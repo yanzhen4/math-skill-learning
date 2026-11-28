@@ -1,0 +1,9 @@
+{
+  "workflow": "smoke",
+  "gpu_requested": "T4",
+  "session": "cs230-fa813605b6",
+  "elapsed_seconds": 19.702769541007,
+  "released_verified": true,
+  "status": "completed",
+  "error_type": null
+}
