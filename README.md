@@ -23,7 +23,8 @@ skills in GRPO training prompts. Evaluation omits skills.
 | `data/datasets/` | Train (6,493), dev (1,000), MATH-500 (500), with source revisions |
 | `data/runs/` | Rollouts, skills, pilot results, evaluations, logs and learning curves |
 | `data/migration_manifest.json` | Original Drive file IDs and checksums of imported experiment data |
-| `configs/checkpoint_storage.json` | Drive root and copied checkpoint inventory |
+| `configs/checkpoint_storage.json` | Drive storage root and folder mapping |
+| `configs/checkpoint_inventory.json` | Verified inventory of 104 copied model-state files |
 | `reports/` | Proposal and milestone PDFs |
 | `tests/` | CPU tests and optional training-stack tests |
 
