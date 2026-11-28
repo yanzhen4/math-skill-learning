@@ -28,6 +28,17 @@ skills in GRPO training prompts. Evaluation omits skills.
 | `reports/` | Proposal and milestone PDFs |
 | `tests/` | CPU tests and optional training-stack tests |
 
+## Local terminal with Colab GPUs
+
+```bash
+bash scripts/setup_colab.sh
+.colab-venv/bin/colab sessions  # first-time Google login
+./colab-run smoke
+```
+
+`./colab-run` supports all project workflows, retrieves results, and verifies GPU release
+before syncing GitHub. See [CLI setup and commands](docs/COLAB_CLI.md).
+
 ## Colab
 
 Open a notebook while signed into the GitHub account that has access to this private repository.

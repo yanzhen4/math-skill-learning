@@ -32,3 +32,7 @@ research_notes/
 .DS_Store
 .idea/
 .vscode/
+
+# Local Colab CLI environment and private session metadata
+.colab-venv/
+.colab/

@@ -1,0 +1,271 @@
+"""Run a local project snapshot on Colab, retrieve data, and verify resource release."""
+
+import argparse
+import json
+import os
+import signal
+import subprocess
+import sys
+import tarfile
+import time
+import uuid
+from datetime import UTC, datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CLI = ROOT / ".colab-venv/bin/colab"
+CONFIG = ROOT / ".colab/sessions.json"
+WORKFLOWS = (
+    "smoke",
+    "baseline-inference",
+    "baseline-grpo",
+    "skill-pipeline",
+    "skill-grpo",
+    "probe",
+)
+
+
+def release_verified(client, endpoint: str, attempts: int = 3) -> None:
+    """Unassign only this job's VM and verify its absence on the backend."""
+    last_error = None
+    for _ in range(attempts):
+        try:
+            if endpoint not in {a.endpoint for a in client.list_assignments()}:
+                return
+            client.unassign(endpoint)
+            if endpoint not in {a.endpoint for a in client.list_assignments()}:
+                return
+        except Exception as error:
+            last_error = error
+        time.sleep(2)
+    raise RuntimeError(f"Resource release could not be verified for {endpoint}") from last_error
+
+
+def make_snapshot(destination: Path) -> None:
+    """Bundle source and text data, including local edits, without credentials or model files."""
+    allowed = {"src", "scripts", "experiments", "configs", "data"}
+    with tarfile.open(destination, "w:gz") as archive:
+        for path in ROOT.rglob("*"):
+            relative = path.relative_to(ROOT)
+            if relative.parts[0] not in allowed and str(relative) not in {
+                "pyproject.toml",
+                "README.md",
+                "uv.lock",
+            }:
+                continue
+            if not path.is_file() or path.is_symlink() or "__pycache__" in path.parts:
+                continue
+            if path.suffix not in {
+                ".py",
+                ".sh",
+                ".toml",
+                ".md",
+                ".lock",
+                ".json",
+                ".jsonl",
+                ".yaml",
+            }:
+                continue
+            archive.add(path, arcname=str(relative), recursive=False)
+
+
+def collect_results(archive_path: Path, run_name: str) -> None:
+    """Accept only regular text files under this run's data directory."""
+    prefix = f"data/runs/{run_name}/"
+    with tarfile.open(archive_path) as archive:
+        for member in archive.getmembers():
+            if (
+                not member.isfile()
+                or not member.name.startswith(prefix)
+                or ".." in Path(member.name).parts
+                or Path(member.name).suffix not in {".json", ".jsonl", ".txt", ".csv", ".md"}
+            ):
+                raise ValueError(f"Unexpected result archive entry: {member.name}")
+        archive.extractall(ROOT, filter="data")
+
+
+def run_cli(*args: object, timeout: int = 300) -> None:
+    """Invoke the pinned CLI against this project's private session store."""
+    subprocess.run(
+        [str(CLI), "--config", str(CONFIG), *map(str, args)], check=True, timeout=timeout
+    )
+
+
+def interrupted(signum, frame) -> None:
+    """Turn interrupts and the wall-clock deadline into exceptions that trigger cleanup."""
+    raise InterruptedError(f"Job interrupted by signal {signum}")
+
+
+def main() -> None:
+    """Allocate one owned session and always release it before local Git synchronization."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("workflow", choices=WORKFLOWS)
+    parser.add_argument("--gpu", default="T4", choices=["T4", "L4", "A100", "H100"])
+    parser.add_argument("--run-name")
+    parser.add_argument("--max-minutes", type=int)
+    parser.add_argument("--max-steps", type=int, default=60)
+    parser.add_argument("--batch-size", type=int, default=4)
+    parser.add_argument("--skills-run", default="skills-seed230")
+    parser.add_argument("--no-push", action="store_true", help="Keep collected results local")
+    args = parser.parse_args()
+    os.chdir(ROOT)
+    sys.path.insert(0, str(ROOT / "src"))
+    from self_derived_skills.colab import Experiment, validate_run_name
+
+    name = validate_run_name(args.run_name or f"{args.workflow}-{datetime.now(UTC):%Y%m%dT%H%M%SZ}")
+    validate_run_name(args.skills_run)
+    max_seconds = (
+        args.max_minutes
+        if args.max_minutes is not None
+        else (10 if args.workflow == "smoke" else 480)
+    ) * 60
+    if max_seconds <= 0:
+        parser.error("--max-minutes must be positive")
+    if args.workflow == "skill-grpo":
+        pilot = json.loads((ROOT / "data/runs" / args.skills_run / "pilot.json").read_text())
+        if not pilot["passed"]:
+            parser.error("Skill pilot did not pass; no GPU allocated")
+    if args.workflow in {"baseline-grpo", "skill-grpo", "skill-pipeline"}:
+        if args.max_steps <= 0 or args.max_steps % 20:
+            parser.error("--max-steps must be positive and divisible by 20")
+    private = ROOT / ".colab" / name
+    private.mkdir(parents=True, exist_ok=True)
+    private.chmod(0o700)
+    source = private / "source.tar.gz"
+    make_snapshot(source)
+    from colab_cli.commands.session import resolve_runtime_options
+    from colab_cli.common import State
+    from colab_cli.state import SessionState
+
+    state = State()
+    state.config_path = str(CONFIG)
+    client = state.client
+    # Authenticate and verify access before reserving compute.
+    client.list_assignments()
+    session_name = f"cs230-{uuid.uuid4().hex[:10]}"
+    variant, accelerator, shape = resolve_runtime_options(args.gpu, None, high_mem=False)
+    endpoint = None
+    released = False
+    job_error = None
+    started = time.monotonic()
+    for sig in (signal.SIGINT, signal.SIGTERM, signal.SIGALRM):
+        signal.signal(sig, interrupted)
+    try:
+        print(f"Allocating {args.gpu}; job {name}; limit {max_seconds // 60} minutes", flush=True)
+        allocation = client.assign(
+            uuid.uuid4(), variant=variant, accelerator=accelerator, shape=shape
+        )
+        endpoint = allocation.endpoint
+        signal.alarm(max_seconds)
+        info = allocation.runtime_proxy_info
+        state.store.add(
+            SessionState(
+                name=session_name,
+                endpoint=endpoint,
+                token=info.token,
+                url=info.url,
+                token_expires_at=info.expires_at(),
+                variant=variant.value,
+                accelerator=accelerator.value,
+            )
+        )
+        # Persist the endpoint before any remote work, for cleanup after a local crash.
+        (private / "session.json").write_text(
+            json.dumps({"session": session_name, "endpoint": endpoint})
+        )
+        run_cli("upload", "-s", session_name, source, "cs230-source.tar.gz")
+        if args.workflow in {"baseline-grpo", "skill-grpo", "probe"}:
+            run_cli("drivemount", "-s", session_name, timeout=600)
+        command = [
+            "python",
+            "scripts/colab_job.py",
+            args.workflow,
+            "--run-name",
+            name,
+            "--max-steps",
+            str(args.max_steps),
+            "--batch-size",
+            str(args.batch_size),
+            "--skills-run",
+            args.skills_run,
+        ]
+        remote = private / "remote.py"
+        remote.write_text(
+            "import os, subprocess, tarfile\n"
+            "from pathlib import Path\n"
+            "root = Path('/content/cs230-project'); root.mkdir(exist_ok=True)\n"
+            "with tarfile.open('/content/cs230-source.tar.gz') as archive:\n"
+            "    archive.extractall(root, filter='data')\n"
+            "os.chdir(root)\n"
+            "for args in [['init'], ['config','user.name','CS230 snapshot'], "
+            "['config','user.email','snapshot@localhost'], ['add','.'], "
+            "['commit','-qm','Local project snapshot']]:\n"
+            "    subprocess.run(['git', *args], check=True, stdout=subprocess.DEVNULL)\n"
+            f"subprocess.run({command!r}, check=True)\n"
+        )
+        try:
+            run_cli("exec", "-s", session_name, "--timeout", "0", "-f", remote, timeout=max_seconds)
+        finally:
+            # Retrieval is bounded; a failed download never prevents resource cleanup.
+            try:
+                result_archive = private / "results.tar.gz"
+                run_cli(
+                    "download",
+                    "-s",
+                    session_name,
+                    "cs230-results.tar.gz",
+                    result_archive,
+                    timeout=120,
+                )
+                collect_results(result_archive, name)
+            except Exception as error:
+                print(f"Result retrieval failed: {type(error).__name__}", flush=True)
+                raise
+    except BaseException as error:
+        job_error = error
+    finally:
+        signal.alarm(0)
+        if endpoint is not None:
+            print("Releasing Colab GPU...", flush=True)
+            try:
+                release_verified(client, endpoint)
+                released = True
+                state.store.remove(session_name)
+                print("Verified: this runtime is no longer allocated.", flush=True)
+            except Exception as error:
+                job_error = error
+                print(
+                    f"CLEANUP REQUIRED: {CLI} --config {CONFIG} stop -s {session_name}", flush=True
+                )
+        output = ROOT / "data/runs" / name
+        output.mkdir(parents=True, exist_ok=True)
+        (output / "local_execution.json").write_text(
+            json.dumps(
+                {
+                    "workflow": args.workflow,
+                    "gpu_requested": args.gpu,
+                    "session": session_name,
+                    "elapsed_seconds": time.monotonic() - started,
+                    "released_verified": released,
+                    "status": "failed" if job_error else "completed",
+                    "error_type": type(job_error).__name__ if job_error else None,
+                },
+                indent=2,
+            )
+            + "\n"
+        )
+    # Sync after release, so a slow or failed Git push never consumes GPU time.
+    if not args.no_push:
+        try:
+            Experiment(name, repo_dir=ROOT).sync()
+        except Exception as error:
+            print("Results retained locally; GitHub synchronization failed.", flush=True)
+            if job_error is None:
+                job_error = error
+    if job_error:
+        raise job_error
+    print(f"Complete: data/runs/{name}")
+
+
+if __name__ == "__main__":
+    main()
