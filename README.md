@@ -30,14 +30,97 @@ skills in GRPO training prompts. Evaluation omits skills.
 
 ## Local terminal with Colab GPUs
 
+### First-time setup (including Eric)
+
+1. Accept the GitHub repository invitation. Pushing experiment results requires repository
+   write access. Sign in to your own GitHub and Google accounts; each person's Colab jobs use
+   that person's compute-unit balance.
+2. Open the shared [checkpoint folder](https://drive.google.com/drive/folders/1dbWrpMLqcX8zoMD6uWxfooF04TH-fGXg).
+   Training requires Editor access. Add a shortcut to this folder at the root of **My Drive**,
+   named exactly `CS230-self-derived-skills-checkpoints`. This makes the shared folder visible
+   at the path expected by the training scripts when your Drive is mounted. Use the shared
+   folder shortcut, rather than creating an unrelated empty folder with the same name.
+3. Install `git`, GitHub CLI (`gh`), and `uv` on your computer. Authenticate and clone:
+
+```bash
+gh auth login
+gh auth setup-git
+gh repo clone yanzhen4/cs230-self-derived-skills
+cd cs230-self-derived-skills
+```
+
+4. Set up the isolated Colab client and authorize your Google account. Select the requested
+   scopes in the Google consent screen, then paste the returned authorization code into the
+   terminal. Listing sessions does not allocate a GPU.
+
 ```bash
 bash scripts/setup_colab.sh
 .colab-venv/bin/colab sessions  # first-time Google login
 ./colab-run smoke
 ```
 
+The smoke run checks CUDA and dataset sizes using a tiny regression model. It does not train
+Qwen. A completed run writes `smoke.json` and `local_execution.json`; the latter should show
+`"released_verified": true`. The local-to-Colab path has passed this live smoke check; a full
+GRPO run through this new launcher has not yet been validated.
+
+### Run the project stages
+
+Run these commands from the repository root, one job at a time. Replace the example run names
+with unique names for your experiments (for example, add your name and a date).
+
+```bash
+git pull --ff-only
+
+# 1. Evaluate the untrained model on dev and MATH-500.
+./colab-run baseline-inference --run-name eric-pre-rl-01 --gpu T4
+
+# 2. Train baseline GRPO; evaluate checkpoint subsets and final dev accuracy.
+./colab-run baseline-grpo --run-name eric-baseline-01 --gpu T4 --max-steps 60
+
+# 3. Generate rollouts and skills, then compare no-skills vs with-skills in the pilot.
+./colab-run skill-pipeline --run-name eric-skills-01 --gpu T4 --max-steps 60
+```
+
+Inspect `data/runs/eric-skills-01/pilot.json`. Only if `passed` is `true`, run:
+
+```bash
+# 4. Train with that skill bank; evaluate without skills in the prompt.
+./colab-run skill-grpo --run-name eric-skill-grpo-01 --gpu T4 \
+  --max-steps 60 --skills-run eric-skills-01
+```
+
+The launcher enforces the pilot gate before allocating a GPU. The imported
+`skills-seed230` pilot failed, so it cannot currently be used to start Skill GRPO.
+The GRPO workflow evaluates checkpoint dev subsets and the final adapter on the full dev set;
+it does not automatically evaluate the trained adapter on MATH-500.
+
+Use `--gpu L4` or `--gpu A100` to request another GPU when your account has access.
+The default evaluation/generation batch size is 4 (`--batch-size`); training batch settings
+live in `configs/grpo_math.yaml`. The default job limit is 480 minutes (10 for smoke), adjustable
+with `--max-minutes`. Reusing a training run name resumes its latest saved checkpoint, so use
+a fresh name when changing the experimental condition.
+
 `./colab-run` supports all project workflows, retrieves results, and verifies GPU release
 before syncing GitHub. See [CLI setup and commands](docs/COLAB_CLI.md).
+
+### Where outputs go
+
+| Artifact | Saved location |
+| --- | --- |
+| Logs, metrics, per-question answers, rollouts, generated skills, pilot reports | Downloaded to local `data/runs/<RUN_NAME>/`, then committed and pushed to this GitHub repository |
+| Training checkpoints, optimizer state, final LoRA adapter | Shared Google Drive folder, under `<RUN_NAME>/checkpoints/` and `<RUN_NAME>/final_adapter/` |
+| Colab session state and temporary transfer archives | Local `.colab/` (Git-ignored) |
+
+The CLI downloads non-model outputs at the end of the job, releases and verifies the GPU,
+then pushes results. Checkpoints are written directly to Drive during training and are not
+downloaded to your computer or committed to GitHub. A failed GitHub push leaves downloaded
+results on your computer. `--no-push` keeps results local without committing or pushing.
+An abrupt runtime loss before the end-of-job download can lose non-model outputs.
+Keep the local launcher running until cleanup completes; Ctrl-C also triggers cleanup.
+
+Coordinate pushes with the other collaborator and pull before starting a job. Results created
+by someone else, or by a browser notebook, appear on your computer after `git pull --ff-only`.
 
 ## Colab
 
@@ -60,6 +143,11 @@ and after each subprocess. The most recent interval can be lost on abrupt runtim
 A failed push leaves files and commits in the runtime and is retried; a final sync failure raises
 an error. Use one writer to the repository at a time; divergent remote updates require Git
 reconciliation before another push.
+
+Follow the same stage order as the terminal commands above. In the Skill GRPO notebook set
+`SKILLS_RUN` to the run name of the skill pipeline whose pilot passed. After a browser-notebook
+run finishes, use **Runtime → Disconnect and delete runtime** to release the GPU. Automatic
+release is provided by `./colab-run`; the browser notebooks require this manual release step.
 
 Training notebooks mount Drive and use:
 
