@@ -1,0 +1,75 @@
+{
+  "accuracy": 0.144,
+  "adapter": "/content/drive/MyDrive/self-derived-skills/runs/grpo-baseline-seed230/final_adapter",
+  "by_level": {
+    "1": {
+      "accuracy": 0.48,
+      "n": 75,
+      "standard_error": 0.057688820407423826
+    },
+    "2": {
+      "accuracy": 0.26666666666666666,
+      "n": 180,
+      "standard_error": 0.032960882164869615
+    },
+    "3": {
+      "accuracy": 0.14150943396226415,
+      "n": 212,
+      "standard_error": 0.023938257260493003
+    },
+    "4": {
+      "accuracy": 0.10176991150442478,
+      "n": 226,
+      "standard_error": 0.020111722973413293
+    },
+    "5": {
+      "accuracy": 0.02280130293159609,
+      "n": 307,
+      "standard_error": 0.008519264147586001
+    }
+  },
+  "by_subject": {
+    "algebra": {
+      "accuracy": 0.20476190476190476,
+      "n": 210,
+      "standard_error": 0.027846045040217402
+    },
+    "counting_and_probability": {
+      "accuracy": 0.15966386554621848,
+      "n": 119,
+      "standard_error": 0.03357811857345877
+    },
+    "geometry": {
+      "accuracy": 0.07207207207207207,
+      "n": 111,
+      "standard_error": 0.024545910009449293
+    },
+    "intermediate_algebra": {
+      "accuracy": 0.03977272727272727,
+      "n": 176,
+      "standard_error": 0.014730699513958882
+    },
+    "number_theory": {
+      "accuracy": 0.06666666666666667,
+      "n": 120,
+      "standard_error": 0.02277100170213244
+    },
+    "prealgebra": {
+      "accuracy": 0.31645569620253167,
+      "n": 158,
+      "standard_error": 0.03700081153262454
+    },
+    "precalculus": {
+      "accuracy": 0.08490566037735849,
+      "n": 106,
+      "standard_error": 0.027073744367693203
+    }
+  },
+  "device": "NVIDIA L4",
+  "limit": null,
+  "mean_completion_tokens": 804.126,
+  "n": 1000,
+  "split": "dev",
+  "standard_error": 0.011102432165971562,
+  "truncated_frac": 0.648
+}

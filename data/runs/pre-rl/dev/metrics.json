@@ -1,0 +1,75 @@
+{
+  "accuracy": 0.326,
+  "adapter": "None",
+  "by_level": {
+    "1": {
+      "accuracy": 0.7066666666666667,
+      "n": 75,
+      "standard_error": 0.052572348738208874
+    },
+    "2": {
+      "accuracy": 0.5888888888888889,
+      "n": 180,
+      "standard_error": 0.036674148133111935
+    },
+    "3": {
+      "accuracy": 0.3490566037735849,
+      "n": 212,
+      "standard_error": 0.03273795984466248
+    },
+    "4": {
+      "accuracy": 0.28761061946902655,
+      "n": 226,
+      "standard_error": 0.03010973668980701
+    },
+    "5": {
+      "accuracy": 0.09120521172638436,
+      "n": 307,
+      "standard_error": 0.016431361635993545
+    }
+  },
+  "by_subject": {
+    "algebra": {
+      "accuracy": 0.580952380952381,
+      "n": 210,
+      "standard_error": 0.034048055116691185
+    },
+    "counting_and_probability": {
+      "accuracy": 0.2184873949579832,
+      "n": 119,
+      "standard_error": 0.03787980251632937
+    },
+    "geometry": {
+      "accuracy": 0.24324324324324326,
+      "n": 111,
+      "standard_error": 0.04072274613518292
+    },
+    "intermediate_algebra": {
+      "accuracy": 0.14204545454545456,
+      "n": 176,
+      "standard_error": 0.026314157892968534
+    },
+    "number_theory": {
+      "accuracy": 0.2,
+      "n": 120,
+      "standard_error": 0.03651483716701108
+    },
+    "prealgebra": {
+      "accuracy": 0.5316455696202531,
+      "n": 158,
+      "standard_error": 0.039698113809368586
+    },
+    "precalculus": {
+      "accuracy": 0.16981132075471697,
+      "n": 106,
+      "standard_error": 0.036468574750367834
+    }
+  },
+  "device": "NVIDIA L4",
+  "limit": null,
+  "mean_completion_tokens": 808.056,
+  "n": 1000,
+  "split": "dev",
+  "standard_error": 0.01482309009619789,
+  "truncated_frac": 0.527
+}

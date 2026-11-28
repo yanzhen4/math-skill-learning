@@ -9,10 +9,14 @@ build/
 dist/
 .ipynb_checkpoints/
 
-# Data, models, and run outputs stay out of Git
-data/
+# Model files and local caches stay out of Git
 outputs/
-runs/
+/checkpoints/
+**/checkpoint-*/
+**/final_adapter/
+*.pt
+*.pth
+*.bin
 wandb/
 trackio/
 *.safetensors
@@ -20,8 +24,6 @@ trackio/
 # Local working material
 tmp/
 research_notes/
-reports/
-*.pdf
 
 # Credentials
 .env

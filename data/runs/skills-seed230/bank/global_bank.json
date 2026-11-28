@@ -1,0 +1,124 @@
+{
+  "bank_subjects": {
+    "algebra": 3,
+    "number_theory": 1,
+    "prealgebra": 5,
+    "precalculus": 1
+  },
+  "bank_tokens": 359,
+  "entries": [
+    {
+      "cluster_size": 8,
+      "completion_tokens": 24,
+      "level": 1,
+      "problem_id": "7f55476428968dab",
+      "rejected": null,
+      "skill": "To expand the expression, you must multiply the coefficient outside the parentheses by each term inside, resulting in the final answer.",
+      "subject": "algebra"
+    },
+    {
+      "cluster_size": 6,
+      "completion_tokens": 39,
+      "level": 3,
+      "problem_id": "d712056b2422e573",
+      "rejected": null,
+      "skill": "To find the slope of the line passing through two points, you must use the slope formula, which relates the change in $y$ to the change in $x$ for a given slope.",
+      "subject": "algebra"
+    },
+    {
+      "cluster_size": 6,
+      "completion_tokens": 57,
+      "level": 1,
+      "problem_id": "8e2a1d739da189b1",
+      "rejected": null,
+      "skill": "To solve problems involving equations where two expressions are equal, you must first identify the core concept of **equivalence** (or equality) and the **properties of equality** (such as the additive and multiplicative properties) that allow you to rearrange terms to isolate the unknown variable.",
+      "subject": "prealgebra"
+    },
+    {
+      "cluster_size": 6,
+      "completion_tokens": 26,
+      "level": 2,
+      "problem_id": "0e65c74843509502",
+      "rejected": null,
+      "skill": "To find the least common multiple, you must identify the highest power of each prime factor present in the factorization of both numbers.",
+      "subject": "prealgebra"
+    },
+    {
+      "cluster_size": 5,
+      "completion_tokens": 32,
+      "level": 3,
+      "problem_id": "6d535233479763fd",
+      "rejected": null,
+      "skill": "To solve complex number subtraction, you must first identify the real and imaginary components of each term and then combine them by separating the real parts from the imaginary parts.",
+      "subject": "algebra"
+    },
+    {
+      "cluster_size": 3,
+      "completion_tokens": 48,
+      "level": 3,
+      "problem_id": "7e26a6c030284f29",
+      "rejected": null,
+      "skill": "To find the area of a circle, you must first identify the formula for the area of a circle, which is $A = \\pi r^2$, and then use the relationship between the diameter and radius to substitute the given value.",
+      "subject": "prealgebra"
+    },
+    {
+      "cluster_size": 3,
+      "completion_tokens": 32,
+      "level": 3,
+      "problem_id": "c3d9d7fd8787608f",
+      "rejected": null,
+      "skill": "To convert a number from base $b$ to base 10, you multiply each digit by the corresponding power of $b$ and sum the results.",
+      "subject": "number_theory"
+    },
+    {
+      "cluster_size": 3,
+      "completion_tokens": 45,
+      "level": 4,
+      "problem_id": "8292fc112f8250dd",
+      "rejected": null,
+      "skill": "To find the number of sides of a regular polygon, use the formula for the sum of interior angles: $(n-2) \\times 180^\\circ$, where $n$ is the number of sides.",
+      "subject": "prealgebra"
+    },
+    {
+      "cluster_size": 3,
+      "completion_tokens": 18,
+      "level": 2,
+      "problem_id": "b7ab027e25cd99b1",
+      "rejected": null,
+      "skill": "To compute the dot product of two vectors, multiply their corresponding components and sum the results.",
+      "subject": "precalculus"
+    },
+    {
+      "cluster_size": 3,
+      "completion_tokens": 29,
+      "level": 2,
+      "problem_id": "3880f4f947fe68ea",
+      "rejected": null,
+      "skill": "To find the area of a right triangle, you can use the formula that the area is half the product of the lengths of its two legs.",
+      "subject": "prealgebra"
+    }
+  ],
+  "num_candidates": 164,
+  "num_kept": 64,
+  "num_problems": 480,
+  "rejected": {
+    "gold_answer": 12,
+    "problem_number": 25,
+    "specific_wording": 46,
+    "truncated": 17
+  },
+  "skills": [
+    "To expand the expression, you must multiply the coefficient outside the parentheses by each term inside, resulting in the final answer.",
+    "To find the slope of the line passing through two points, you must use the slope formula, which relates the change in $y$ to the change in $x$ for a given slope.",
+    "To solve problems involving equations where two expressions are equal, you must first identify the core concept of **equivalence** (or equality) and the **properties of equality** (such as the additive and multiplicative properties) that allow you to rearrange terms to isolate the unknown variable.",
+    "To find the least common multiple, you must identify the highest power of each prime factor present in the factorization of both numbers.",
+    "To solve complex number subtraction, you must first identify the real and imaginary components of each term and then combine them by separating the real parts from the imaginary parts.",
+    "To find the area of a circle, you must first identify the formula for the area of a circle, which is $A = \\pi r^2$, and then use the relationship between the diameter and radius to substitute the given value.",
+    "To convert a number from base $b$ to base 10, you multiply each digit by the corresponding power of $b$ and sum the results.",
+    "To find the number of sides of a regular polygon, use the formula for the sum of interior angles: $(n-2) \\times 180^\\circ$, where $n$ is the number of sides.",
+    "To compute the dot product of two vectors, multiply their corresponding components and sum the results.",
+    "To find the area of a right triangle, you can use the formula that the area is half the product of the lengths of its two legs."
+  ],
+  "writing_seconds": 190.5250930330003,
+  "writing_tokens": 7146
+}

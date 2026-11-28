@@ -44,10 +44,17 @@ def main() -> None:
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--max-steps", type=int, required=True)
+    parser.add_argument(
+        "--checkpoint-root",
+        type=Path,
+        required=True,
+        help="Model storage, separate from experiment data",
+    )
     parser.add_argument("--skill-bank", type=Path, help="Skills for training prompts, if any")
     args = parser.parse_args()
 
-    final_adapter = args.output_dir / "final_adapter"
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    final_adapter = args.checkpoint_root / "final_adapter"
     if final_adapter.exists():
         print(f"Training is already complete: {final_adapter}")
         return
@@ -62,7 +69,7 @@ def main() -> None:
         raise RuntimeError("flash-linear-attention is missing, so training would be very slow")
     device_name = torch.cuda.get_device_name(0) if use_gpu else "cpu"
 
-    checkpoint_dir = args.output_dir / "checkpoints"
+    checkpoint_dir = args.checkpoint_root / "checkpoints"
     checkpoint_dir.mkdir(parents=True, exist_ok=True)
     checkpoint = get_last_checkpoint(str(checkpoint_dir))
     skills = load_skill_bank(args.skill_bank) if args.skill_bank else []

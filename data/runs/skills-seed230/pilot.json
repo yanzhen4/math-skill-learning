@@ -1,0 +1,8 @@
+{
+  "accuracy_with": 0.18,
+  "accuracy_without": 0.2175,
+  "mixed_share_with": 0.31,
+  "mixed_share_without": 0.275,
+  "num_problems": 200,
+  "passed": false
+}

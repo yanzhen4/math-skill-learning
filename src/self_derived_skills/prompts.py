@@ -2,6 +2,10 @@
 
 from collections.abc import Sequence
 
+PADDING_PROBE_PROBLEM = "Find the area in square feet of a square with a perimeter of 32 feet."
+TEMPLATE_PROBE_PROBLEM = "Find x."
+EMPTY_THINK_BLOCK = "<think>\n\n</think>\n\n"
+
 MATH_INSTRUCTION = "Please reason step by step, and put your final answer within \\boxed{}."
 SKILL_HEADER = "Here are some general tips that may help:"
 # Adapted from NuRL's hint prompt (arXiv 2509.25666, Appendix D). "Problems like this" replaces

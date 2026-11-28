@@ -107,3 +107,24 @@ def test_split_fails_on_unknown_dev_id():
     """A manifest that does not match the data fails instead of shrinking the dev set."""
     with pytest.raises(ValueError, match="missing from the problems"):
         split_by_ids(make_problems({1: 5}), ["not-a-real-id"])
+
+
+def test_versioned_snapshots_match_manifest_and_are_disjoint(monkeypatch):
+    """Production loaders work offline with the exact archived split and unique IDs."""
+    import json
+    from pathlib import Path
+
+    import self_derived_skills.data as data
+
+    def no_network(*args, **kwargs):
+        raise AssertionError("Versioned snapshots must work without a dataset download")
+
+    monkeypatch.setattr(data, "load_dataset", no_network)
+    manifest_path = Path("configs/math_split.json")
+    train, dev = data.load_math_splits(manifest_path)
+    test = data.load_math_500()
+    assert (len(train), len(dev), len(test)) == (6493, 1000, 500)
+    train_ids, dev_ids, test_ids = ({p.problem_id for p in split} for split in (train, dev, test))
+    assert not (train_ids & dev_ids or train_ids & test_ids or dev_ids & test_ids)
+    assert dev_ids == set(json.loads(manifest_path.read_text())["dev_ids"])
+    assert len(data.load_eval_problems("dev-subset", manifest_path)) == 200

@@ -31,6 +31,7 @@ MATH_500_SIZE = 500
 
 # Evaluating every checkpoint on the full dev set would take hours on a T4.
 DEV_SUBSET_SIZE = 200
+DATASET_DIR = Path(__file__).resolve().parents[2] / "data" / "datasets"
 
 
 @dataclass(frozen=True)
@@ -88,8 +89,30 @@ def load_math_train() -> list[MathProblem]:
     return problems
 
 
+def load_snapshot(name: str, expected_size: int) -> list[MathProblem] | None:
+    """Read a versioned dataset snapshot and verify its IDs, count and source revision."""
+    path = DATASET_DIR / f"{name}.jsonl"
+    if not path.exists():
+        return None
+    sources = json.loads((DATASET_DIR / "sources.json").read_text())
+    source = "math500" if name == "math500" else "math"
+    revision = MATH_500_REVISION if source == "math500" else MATH_REVISION
+    if sources[source]["revision"] != revision:
+        raise ValueError("Dataset snapshot revision does not match the configured source")
+    problems = [MathProblem(**json.loads(line)) for line in path.read_text().splitlines()]
+    ids = {problem.problem_id for problem in problems}
+    if len(problems) != expected_size or len(ids) != expected_size:
+        raise ValueError(f"Invalid {name} snapshot size or duplicate IDs")
+    if any(p.problem_id != make_problem_id(p.problem) for p in problems):
+        raise ValueError(f"Invalid problem IDs in {name} snapshot")
+    return problems
+
+
 def load_math_500() -> list[MathProblem]:
     """Load MATH-500, the held-out final evaluation set."""
+    snapshot = load_snapshot("math500", MATH_500_SIZE)
+    if snapshot is not None:
+        return snapshot
     rows = load_dataset(MATH_500_DATASET, split="test", revision=MATH_500_REVISION)
     problems = [
         MathProblem(
@@ -153,6 +176,15 @@ def load_math_splits(manifest_path: Path) -> tuple[list[MathProblem], list[MathP
     manifest = json.loads(manifest_path.read_text())
     if manifest["revision"] != MATH_REVISION:
         raise ValueError(f"Manifest revision {manifest['revision']} is not {MATH_REVISION}")
+    dev_size = len(manifest["dev_ids"])
+    train = load_snapshot("train", MATH_TRAIN_USABLE_SIZE - dev_size)
+    dev = load_snapshot("dev", dev_size)
+    if train is not None and dev is not None:
+        if {p.problem_id for p in dev} != set(manifest["dev_ids"]):
+            raise ValueError("Snapshot dev IDs do not match the split manifest")
+        if {p.problem_id for p in train} & {p.problem_id for p in dev}:
+            raise ValueError("Train and dev snapshots overlap")
+        return train, dev
     return split_by_ids(load_math_train(), manifest["dev_ids"])
 
 

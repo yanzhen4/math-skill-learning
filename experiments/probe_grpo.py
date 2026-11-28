@@ -17,12 +17,15 @@ from transformers.utils.import_utils import (
 )
 
 from self_derived_skills.data import load_math_splits
-from self_derived_skills.prompts import build_math_messages
+from self_derived_skills.prompts import (
+    EMPTY_THINK_BLOCK,
+    PADDING_PROBE_PROBLEM,
+    TEMPLATE_PROBE_PROBLEM,
+    build_math_messages,
+)
 from self_derived_skills.run_record import write_run_record
 from self_derived_skills.train import build_trainer, load_model_and_tokenizer
 
-EMPTY_THINK_BLOCK = "<think>\n\n</think>\n\n"
-PADDING_PROBE_PROBLEM = "Find the area in square feet of a square with a perimeter of 32 feet."
 PADDING_LENGTHS = (1, 16, 64)
 GREEDY_TOKENS = 40
 TOP_TOKENS = 50
@@ -103,6 +106,7 @@ def timed_reward(reward_fn: Any, timer: StepTimer, samples: dict[str, list]) -> 
 def main() -> None:
     """Run the checks and write a summary to the output directory."""
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--checkpoint-root", type=Path, required=True)
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--max-steps", type=int, default=6)
@@ -128,7 +132,7 @@ def main() -> None:
     template_kwargs = config["trainer"]["chat_template_kwargs"]
 
     rendered = tokenizer.apply_chat_template(
-        build_math_messages("Find x."),
+        build_math_messages(TEMPLATE_PROBE_PROBLEM),
         tokenize=False,
         add_generation_prompt=True,
         **template_kwargs,
@@ -146,7 +150,7 @@ def main() -> None:
     print(json.dumps(summary["left_padding"], indent=2), flush=True)
 
     trainer = build_trainer(
-        config, train_problems, model, tokenizer, args.output_dir / "trainer", args.max_steps
+        config, train_problems, model, tokenizer, args.checkpoint_root / "trainer", args.max_steps
     )
     timer = StepTimer()
     samples: dict[str, list] = {
@@ -162,7 +166,7 @@ def main() -> None:
 
     trainer.train()
 
-    adapter_dir = args.output_dir / "adapter"
+    adapter_dir = args.checkpoint_root / "adapter"
     trainer.save_model(str(adapter_dir))
 
     # The first step includes one-time setup, so timing estimates exclude it.

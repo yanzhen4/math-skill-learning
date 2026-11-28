@@ -1,0 +1,13 @@
+{
+  "accuracy": 0.17604166666666668,
+  "completion_tokens": 1745611,
+  "groups": {
+    "all_fail": 316,
+    "all_pass": 18,
+    "mixed": 146
+  },
+  "num_problems": 480,
+  "num_rollouts": 1920,
+  "seconds": 7072.110995116996,
+  "truncated_frac": 0.7432291666666667
+}

@@ -1,72 +1,88 @@
-# Self-Derived Skills
+# CS230: Self-Derived Skills
 
-Code for the Stanford CS230 project *Learning Better with Self-Derived Skills: Reinforcement
-Learning for Small Language Models*. The project tests whether conditioning GRPO on procedural
-skills written by the model itself lets Qwen3.5-0.8B reach a given held-out performance with fewer
-sampled tokens and less compute.
+Learning Better with Self-Derived Skills: Reinforcement Learning for Small Language Models.
+Yanzhen Shen and Eric Xia.
 
-The repository currently contains the MATH data split, prompt format, binary reward, and the code
-and Colab notebooks for the two baselines, the untrained model and standard GRPO, plus skill
-construction and GRPO with the global skill bank. Clustered retrieval, per-problem conditioning, and
-the shuffled control are still to come. See [docs/DESIGN.md](docs/DESIGN.md) for the design and the
-reasoning behind it.
-
-## Setup
-
-Install [uv](https://docs.astral.sh/uv/), then run:
-
-```bash
-uv sync
-uv run pytest
-```
-
-To enable the lint and formatting hooks, run `uv run pre-commit install`. Add `--extra train` to
-`uv sync` to install the training stack.
-
-## Running on Colab
-
-Each notebook runs from start to finish with **Runtime > Run all**, and resumes from where it
-stopped if the session disconnects. Results are saved to Google Drive by default.
-
-| Notebook | Produces |
-| :--- | :--- |
-| `notebooks/baseline_inference.ipynb` | Untrained-model accuracy on MATH dev and MATH-500 |
-| `notebooks/baseline_grpo.ipynb` | Standard GRPO training, learning curve, and final dev accuracy |
-| `notebooks/skill_pipeline.ipynb` | Rollouts, the global skill bank, and the pilot that gates RL |
-| `notebooks/skill_grpo.ipynb` | GRPO with the global bank in training prompts, evaluated without it |
-| `notebooks/colab_runner.ipynb` | A short probe of model checks and GRPO step time |
-
-## Data checks
-
-These scripts need network access to download the pinned datasets.
-
-```bash
-uv run python scripts/make_math_split.py    # rewrites configs/math_split.json
-uv run python scripts/check_math_reward.py  # validates the reward on reference solutions
-```
-
-## Datasets
-
-Dataset text is never committed. `configs/math_split.json` stores only the hashed problem IDs that
-define the dev set.
-
-| Dataset | Source | Revision | Use | License |
-| :--- | :--- | :--- | :--- | :--- |
-| MATH train | `EleutherAI/hendrycks_math` | `21a5633` | RL training and dev set | Disputed, see below |
-| MATH-500 | `HuggingFaceH4/MATH-500` | `6e4ed1a` | Final evaluation | None on the card, source repository is MIT |
-
-The MATH code repository is MIT-licensed, but the original `hendrycks/competition_math` dataset was
-disabled on Hugging Face after a January 2025 takedown notice from Art of Problem Solving. A mirror
-remaining online does not settle the dataset's legal status.
+This repository contains the notebooks, Python code, prompts, fixed datasets, and experiment
+results. Model checkpoints and final LoRA adapters live in
+[Google Drive](https://drive.google.com/drive/folders/1dbWrpMLqcX8zoMD6uWxfooF04TH-fGXg).
+The project tests whether Qwen3.5-0.8B learns more efficiently with self-derived procedural
+skills in GRPO training prompts. Evaluation omits skills.
 
 ## Layout
 
+| Path | Contents |
+| --- | --- |
+| `notebooks/` | Colab entry points: settings, bootstrap, one workflow call |
+| `src/self_derived_skills/prompts.py` | Solver prompts, skill-writing prompts, diagnostic prompts |
+| `src/self_derived_skills/colab.py` | Shared setup, orchestration, evaluation, GitHub data synchronization |
+| `src/self_derived_skills/` | Dataset loading, reward, training, generation and skill selection |
+| `experiments/` | Command-line experiment entry points |
+| `scripts/` | Colab bootstrap/install, dataset export, validation, optional published-score check |
+| `configs/` | Training settings and fixed split manifest |
+| `data/datasets/` | Train (6,493), dev (1,000), MATH-500 (500), with source revisions |
+| `data/runs/` | Rollouts, skills, pilot results, evaluations, logs and learning curves |
+| `data/migration_manifest.json` | Original Drive file IDs and checksums of imported experiment data |
+| `configs/checkpoint_storage.json` | Drive root and copied checkpoint inventory |
+| `reports/` | Proposal and milestone PDFs |
+| `tests/` | CPU tests and optional training-stack tests |
+
+## Colab
+
+Open a notebook while signed into the GitHub account that has access to this private repository.
+Select a GPU runtime and add a Colab Secret named `GH_TOKEN` with **Contents: read and write**
+permission for `yanzhen4/cs230-self-derived-skills`. Tokens stay in memory, outside notebook
+outputs and Git URLs.
+
+| Notebook | Workflow |
+| --- | --- |
+| [Baseline inference](https://colab.research.google.com/github/yanzhen4/cs230-self-derived-skills/blob/main/notebooks/baseline_inference.ipynb) | Initial model on dev and MATH-500 |
+| [Baseline GRPO](https://colab.research.google.com/github/yanzhen4/cs230-self-derived-skills/blob/main/notebooks/baseline_grpo.ipynb) | GRPO without skills and checkpoint evaluation |
+| [Skill pipeline](https://colab.research.google.com/github/yanzhen4/cs230-self-derived-skills/blob/main/notebooks/skill_pipeline.ipynb) | Rollouts, global bank and pilot |
+| [Skill GRPO](https://colab.research.google.com/github/yanzhen4/cs230-self-derived-skills/blob/main/notebooks/skill_grpo.ipynb) | Pilot-gated GRPO with skills, evaluated without them |
+| [GPU probe](https://colab.research.google.com/github/yanzhen4/cs230-self-derived-skills/blob/main/notebooks/colab_runner.ipynb) | Model checks and step timing |
+
+Run all cells. Change `RUN_NAME` for a new experiment; existing names resume or reuse saved
+results. Text artifacts are committed to `data/runs/<RUN_NAME>/` and pushed every 60 seconds
+and after each subprocess. The most recent interval can be lost on abrupt runtime deletion.
+A failed push leaves files and commits in the runtime and is retried; a final sync failure raises
+an error. Use one writer to the repository at a time; divergent remote updates require Git
+reconciliation before another push.
+
+Training notebooks mount Drive and use:
+
 ```text
-configs/      Split manifest and run settings
-docs/         Design document
-experiments/  Entry points for runs
-notebooks/    Colab runner
-scripts/      Data preparation and validation
-src/          The self_derived_skills package
-tests/        Unit tests, which need no network or GPU
+MyDrive/CS230-self-derived-skills-checkpoints/<RUN_NAME>/
+  checkpoints/checkpoint-*/
+  final_adapter/
 ```
+
+Checkpoint directories include optimizer, scheduler and random-number state for resuming.
+Inference and skill construction do not mount Drive. The probe stores its model state in its
+own Drive run directory. All prompts are edited in `prompts.py`, and shared workflow behavior
+is edited in `colab.py`.
+
+## Local checks
+
+```bash
+uv sync --locked
+uv run ruff check .
+uv run ruff format --check .
+uv run pytest
+```
+
+Use `uv sync --extra train` for training dependencies and `--extra cuda` on a CUDA system.
+CLI training now requires separate model storage:
+
+```bash
+uv run python experiments/train_grpo.py --config configs/grpo_math.yaml \
+  --output-dir data/runs/my-run --checkpoint-root /path/to/model-storage/my-run --max-steps 60
+```
+
+## Provenance
+
+Based on [Eric's original repository](https://github.com/Ruichu-Xia/self-derived-skills), with
+its Git history retained. Historical artifacts were copied from Eric's shared `runs` folder.
+Original run metadata, metrics, sampling settings and prompts are preserved. This reorganization
+does not rerun training or change the skill pilot gate. See [the design](docs/DESIGN.md),
+[data provenance](data/README.md), and the reports for experiment details.
