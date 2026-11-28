@@ -173,7 +173,7 @@ def main() -> None:
         (private / "session.json").write_text(
             json.dumps({"session": session_name, "endpoint": endpoint})
         )
-        run_cli("upload", "-s", session_name, source, "cs230-source.tar.gz")
+        run_cli("upload", "-s", session_name, source, "content/cs230-source.tar.gz")
         if args.workflow in {"baseline-grpo", "skill-grpo", "probe"}:
             run_cli("drivemount", "-s", session_name, timeout=600)
         command = [
@@ -213,7 +213,7 @@ def main() -> None:
                     "download",
                     "-s",
                     session_name,
-                    "cs230-results.tar.gz",
+                    "content/cs230-results.tar.gz",
                     result_archive,
                     timeout=120,
                 )
