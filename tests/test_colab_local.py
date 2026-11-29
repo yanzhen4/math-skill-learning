@@ -87,7 +87,8 @@ def test_result_archive_recovers_json(tmp_path, monkeypatch):
     assert (tmp_path / "data/runs/test/result.json").read_text() == "{}"
 
 
-def test_upload_failure_still_releases_new_gpu(tmp_path, monkeypatch):
+@pytest.mark.parametrize("reuse", [False, True])
+def test_upload_failure_still_releases_new_gpu(tmp_path, monkeypatch, reuse):
     """Failure before execution must release the newly allocated VM in main's finally block."""
     import sys
     import types
@@ -100,11 +101,14 @@ def test_upload_failure_still_releases_new_gpu(tmp_path, monkeypatch):
     )
 
     def assign(*args, **kwargs):
+        assert not reuse, "Reusing a runtime must not allocate another GPU"
         active.add(endpoint)
         return SimpleNamespace(endpoint=endpoint, runtime_proxy_info=info)
 
     client = SimpleNamespace(
-        list_assignments=lambda: [SimpleNamespace(endpoint=e) for e in active],
+        list_assignments=lambda: [
+            SimpleNamespace(endpoint=e, runtime_proxy_info=info) for e in active
+        ],
         assign=assign,
         unassign=lambda e: active.remove(e),
     )
@@ -132,6 +136,9 @@ def test_upload_failure_still_releases_new_gpu(tmp_path, monkeypatch):
     monkeypatch.setattr(runner.signal, "signal", lambda *a: None)
     monkeypatch.setattr(runner.signal, "alarm", lambda *a: None)
     monkeypatch.setattr(sys, "argv", ["run_colab.py", "smoke", "--run-name", "test", "--no-push"])
+    if reuse:
+        active.add(endpoint)
+        sys.argv.extend(["--existing-endpoint", endpoint])
 
     def failed_upload(*args, **kwargs):
         raise ConnectionError("upload failed")

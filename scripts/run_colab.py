@@ -104,6 +104,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("workflow", choices=WORKFLOWS)
     parser.add_argument("--gpu", default="T4", choices=["T4", "L4", "A100", "H100"])
+    parser.add_argument(
+        "--existing-endpoint", help="Use this existing runtime and release it after the job"
+    )
     parser.add_argument("--run-name")
     parser.add_argument("--max-minutes", type=int)
     parser.add_argument("--max-steps", type=int, default=60)
@@ -167,10 +170,22 @@ def main() -> None:
     for sig in (signal.SIGINT, signal.SIGTERM, signal.SIGALRM):
         signal.signal(sig, interrupted)
     try:
-        print(f"Allocating {args.gpu}; job {name}; limit {max_seconds // 60} minutes", flush=True)
-        allocation = client.assign(
-            uuid.uuid4(), variant=variant, accelerator=accelerator, shape=shape
-        )
+        if args.existing_endpoint:
+            matches = [a for a in client.list_assignments() if a.endpoint == args.existing_endpoint]
+            if len(matches) != 1:
+                raise RuntimeError("Requested existing runtime is no longer available")
+            allocation = matches[0]
+            print(
+                f"Reusing existing {args.gpu}; job {name}; limit {max_seconds // 60} minutes",
+                flush=True,
+            )
+        else:
+            print(
+                f"Allocating {args.gpu}; job {name}; limit {max_seconds // 60} minutes", flush=True
+            )
+            allocation = client.assign(
+                uuid.uuid4(), variant=variant, accelerator=accelerator, shape=shape
+            )
         endpoint = allocation.endpoint
         signal.alarm(max_seconds)
         info = allocation.runtime_proxy_info
