@@ -61,6 +61,7 @@ def main() -> None:
             "baseline-inference",
             "checkpoint-eval",
             "skill-source-eval",
+            "teacher-source-eval",
             "baseline-grpo",
             "skill-pipeline",
             "skill-grpo",
@@ -104,6 +105,14 @@ def main() -> None:
                 "--skills-run",
                 args.skills_run,
                 *(["--revised-skills"] if args.revised_skills else []),
+            )
+        elif args.workflow == "teacher-source-eval":
+            experiment.command(
+                "experiments/evaluate_teacher_sources.py",
+                "--output-dir",
+                output,
+                "--skills-run",
+                args.skills_run,
             )
         elif args.workflow == "checkpoint-eval":
             adapter = checkpoint_root / args.adapter_run / "final_adapter"

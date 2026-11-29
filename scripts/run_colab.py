@@ -20,6 +20,7 @@ WORKFLOWS = (
     "baseline-inference",
     "checkpoint-eval",
     "skill-source-eval",
+    "teacher-source-eval",
     "baseline-grpo",
     "skill-pipeline",
     "skill-grpo",
@@ -127,6 +128,13 @@ def main() -> None:
     ) * 60
     if max_seconds <= 0:
         parser.error("--max-minutes must be positive")
+    if args.workflow == "teacher-source-eval":
+        bank_path = ROOT / "data/runs" / args.skills_run / "bank.json"
+        if not bank_path.is_file():
+            parser.error("Teacher bank is not frozen; no GPU allocated")
+        entries = json.loads(bank_path.read_text()).get("entries", [])
+        if len(entries) != 480 or len({e["problem_id"] for e in entries}) != 480:
+            parser.error("Teacher evaluation requires 480 distinct skills; no GPU allocated")
     if args.workflow == "skill-grpo":
         pilot = json.loads((ROOT / "data/runs" / args.skills_run / "pilot.json").read_text())
         if not pilot["passed"]:
