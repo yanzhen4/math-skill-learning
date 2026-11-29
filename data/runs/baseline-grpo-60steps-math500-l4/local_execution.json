@@ -1,0 +1,9 @@
+{
+  "workflow": "checkpoint-eval",
+  "gpu_requested": "L4",
+  "session": "cs230-21143c9119",
+  "elapsed_seconds": 67.78372866701102,
+  "released_verified": true,
+  "status": "failed",
+  "error_type": "InterruptedError"
+}
