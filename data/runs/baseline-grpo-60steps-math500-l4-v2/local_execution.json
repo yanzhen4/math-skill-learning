@@ -1,0 +1,9 @@
+{
+  "workflow": "checkpoint-eval",
+  "gpu_requested": "L4",
+  "session": "cs230-0752176c9e",
+  "elapsed_seconds": 2444.9588449999574,
+  "released_verified": true,
+  "status": "completed",
+  "error_type": null
+}
