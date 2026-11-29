@@ -82,9 +82,16 @@ def parse_skill(text: str, expected_id: str) -> dict:
         raise ValueError("Unexpected skill schema")
     if skill["problem_id"] != expected_id:
         raise ValueError("Wrong source problem ID")
-    if any(not isinstance(v, str) or not v.strip() for v in skill.values()):
+    for field in ("when_to_use", "procedure"):
+        if isinstance(skill[field], list) and all(isinstance(v, str) for v in skill[field]):
+            skill[field] = "\n".join(skill[field])
+    if any(not isinstance(skill[k], str) or not skill[k].strip() for k in fields):
         raise ValueError("Empty or non-text field")
-    extras = {k: v for k, v in skill.items() if k not in fields}
+    extras = {
+        k: v
+        for k, v in skill.items()
+        if k not in fields and isinstance(v, str) and v.strip() and not k.endswith("word_count")
+    }
     skill["skill"] = f"When to use: {skill['when_to_use']}\nProcedure: {skill['procedure']}"
     # Preserve extra teacher guidance in the skill and the original receipt; never silently drop it.
     if extras:

@@ -37,6 +37,25 @@ def test_wrong_teacher_source_id_rejected():
         parse_skill(output, "expected")
 
 
+def test_optional_null_metadata_does_not_discard_teacher_output():
+    """Preserve auxiliary metadata without injecting it into the student's prompt."""
+    output = json.dumps(
+        {
+            "problem_id": "a",
+            "name": "x",
+            "when_to_use": "y",
+            "procedure": ["First step.", "Second step."],
+            "when_to_use_word_count": None,
+            "note": "Keep signs consistent.",
+        }
+    )
+    parsed = parse_skill(output, "a")
+    assert parsed["when_to_use_word_count"] is None
+    assert "word_count" not in parsed["skill"]
+    assert "Keep signs consistent." in parsed["skill"]
+    assert "First step.\nSecond step." in parsed["skill"]
+
+
 def test_paired_summary_counts_problems_and_ignores_unpaired_rows():
     """A missing condition cannot enter the paired denominator or significance claim."""
 
