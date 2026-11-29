@@ -1,0 +1,24 @@
+{
+  "no_skill": {
+    "cap_accuracy_delta": 0.016129032258064516,
+    "cap_delta_95ci": [
+      0.0,
+      0.04838709677419355
+    ],
+    "text_prefix_matches": 124,
+    "old_truncated": 87,
+    "prefix_matched_truncated_to_correct": 2,
+    "correct_to_wrong": 0
+  },
+  "opus_skill": {
+    "cap_accuracy_delta": 0.0967741935483871,
+    "cap_delta_95ci": [
+      0.04032258064516129,
+      0.16129032258064516
+    ],
+    "text_prefix_matches": 124,
+    "old_truncated": 98,
+    "prefix_matched_truncated_to_correct": 12,
+    "correct_to_wrong": 0
+  }
+}
