@@ -107,6 +107,7 @@ def main() -> None:
     parser.add_argument("--max-minutes", type=int)
     parser.add_argument("--max-steps", type=int, default=60)
     parser.add_argument("--batch-size", type=int, default=4)
+    parser.add_argument("--revised-skills", action="store_true")
     parser.add_argument("--skills-run", default="skills-seed230")
     parser.add_argument("--adapter-download-manifest", type=Path)
     parser.add_argument("--adapter-run", default="grpo-lr1e-5-60steps-seed230")
@@ -208,6 +209,8 @@ def main() -> None:
             "--adapter-run",
             args.adapter_run,
         ]
+        if args.revised_skills:
+            command += ["--revised-skills"]
         if args.adapter_download_manifest:
             command += ["--adapter-download-manifest", "/content/adapter-download.json"]
         remote = private / "remote.py"

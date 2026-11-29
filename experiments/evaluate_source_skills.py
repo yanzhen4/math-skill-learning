@@ -12,6 +12,7 @@ from self_derived_skills.data import load_math_splits
 from self_derived_skills.metrics import append_results, load_results
 from self_derived_skills.rollouts import sample_rollouts
 from self_derived_skills.run_record import write_run_record
+from self_derived_skills.skill_revisions import REVISED_SOURCE_SKILLS
 from self_derived_skills.train import load_model_and_tokenizer
 
 
@@ -20,9 +21,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--skills-run", default="skills-seed230")
+    parser.add_argument("--revised-skills", action="store_true")
     args = parser.parse_args()
     config = yaml.safe_load(Path("configs/grpo_math.yaml").read_text())
     bank = json.loads(Path(f"data/runs/{args.skills_run}/bank/global_bank.json").read_text())
+    conditions = ["no_skill", "matched_skill"]
+    if args.revised_skills:
+        conditions.append("revised_skill")
+    selected = [
+        (i, e)
+        for i, e in enumerate(bank["entries"])
+        if not args.revised_skills or e["problem_id"] in REVISED_SOURCE_SKILLS
+    ]
     historical = {
         r["problem_id"]: r
         for r in load_results(Path(f"data/runs/{args.skills_run}/rollouts/rollouts.jsonl"))
@@ -36,7 +46,11 @@ def main():
             **config,
             "comparison": {
                 "skills_run": args.skills_run,
-                "conditions": ["no_skill", "matched_skill"],
+                "conditions": conditions,
+                "revised_skills": REVISED_SOURCE_SKILLS if args.revised_skills else {},
+                "selection": "previous matched_skill had errors"
+                if args.revised_skills
+                else "all bank source problems",
                 "seed_per_problem": "230 + bank entry index",
                 "samples_per_condition_per_problem": 4,
                 "adapter": None,
@@ -48,13 +62,15 @@ def main():
     model.to("cuda").eval()
     path = args.output_dir / "results.jsonl"
     done = {(r["problem_id"], r["condition"]) for r in load_results(path)}
-    for index, entry in enumerate(bank["entries"]):
+    for index, entry in selected:
         problem = by_id[entry["problem_id"]]
-        for condition in ("no_skill", "matched_skill"):
+        for condition in conditions:
             if (problem.problem_id, condition) in done:
                 continue
             set_seed(config["trainer"]["seed"] + index)
             skills = [entry["skill"]] if condition == "matched_skill" else []
+            if condition == "revised_skill":
+                skills = [REVISED_SOURCE_SKILLS[problem.problem_id]]
             record = sample_rollouts(model, tokenizer, [problem], config["trainer"], skills)[0]
             append_results(
                 path,
@@ -62,7 +78,7 @@ def main():
                     {
                         **record,
                         "condition": condition,
-                        "skill": entry["skill"],
+                        "skill": skills[0] if skills else None,
                         "seed": config["trainer"]["seed"] + index,
                     }
                 ],
@@ -73,14 +89,16 @@ def main():
             )
     records = load_results(path)
     rows = []
-    for entry in bank["entries"]:
+    for _, entry in selected:
         pid = entry["problem_id"]
         row = {
             "problem_id": pid,
             "skill": entry["skill"],
             "historical_correct": sum(r["correct"] for r in historical[pid]["rollouts"]),
         }
-        for condition in ("no_skill", "matched_skill"):
+        if args.revised_skills:
+            row["revised_skill"] = REVISED_SOURCE_SKILLS[pid]
+        for condition in conditions:
             record = next(
                 r for r in records if r["problem_id"] == pid and r["condition"] == condition
             )
@@ -88,7 +106,7 @@ def main():
         rows.append(row)
     totals = {
         k: sum(r[k] for r in rows)
-        for k in ("historical_correct", "no_skill_correct", "matched_skill_correct")
+        for k in ["historical_correct", *[c + "_correct" for c in conditions]]
     }
     result = {
         "n_problems": len(rows),
