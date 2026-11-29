@@ -1,0 +1,18 @@
+{
+  "bank_sha256": "9c2cf5a4e13cc49d2af3469e3d05f7efd65eecac4bb19733ce733112f2ff01e0",
+  "skills_run": "opus-static-first31-v1",
+  "source_split": "train",
+  "interpretation": "source-question diagnostic, not held-out generalization",
+  "conditions": [
+    "no_skill",
+    "opus_skill"
+  ],
+  "num_problems": 31,
+  "samples_per_problem_per_condition": 4,
+  "seed_formula": "1230230 + source_index, shared across conditions",
+  "adapter": null,
+  "conditions_order": "alternates by source index",
+  "primary_endpoint": "mean single-sample accuracy difference",
+  "inference": "paired bootstrap over problems, 10000 resamples, 95% CI",
+  "max_completion_length": 2048
+}
