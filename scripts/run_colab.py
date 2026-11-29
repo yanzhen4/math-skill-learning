@@ -89,9 +89,17 @@ def collect_results(archive_path: Path, run_name: str) -> None:
 
 def run_cli(*args: object, timeout: int = 300) -> None:
     """Invoke the pinned CLI against this project's private session store."""
-    subprocess.run(
-        [str(CLI), "--config", str(CONFIG), *map(str, args)], check=True, timeout=timeout
+    process = subprocess.Popen(
+        [str(CLI), "--config", str(CONFIG), *map(str, args)], start_new_session=True
     )
+    try:
+        code = process.wait(timeout=timeout)
+        if code:
+            raise subprocess.CalledProcessError(code, process.args)
+    finally:
+        if process.poll() is None:
+            os.killpg(process.pid, signal.SIGKILL)
+            process.wait()
 
 
 def interrupted(signum, frame) -> None:
@@ -253,7 +261,9 @@ def main() -> None:
             f"subprocess.run({command!r}, check=True)\n"
         )
         try:
-            run_cli("exec", "-s", session_name, "--timeout", "0", "-f", remote, timeout=max_seconds)
+            from colab_resilient import execute_detached
+
+            execute_detached(run_cli, state.store, session_name, remote, max_seconds, private)
         finally:
             # Retrieval is bounded; a failed download never prevents resource cleanup.
             try:
