@@ -70,6 +70,7 @@ def main() -> None:
     )
     parser.add_argument("--run-name", required=True)
     parser.add_argument("--max-steps", type=int, default=60)
+    parser.add_argument("--max-completion-length", type=int)
     parser.add_argument("--batch-size", type=int, default=4)
     parser.add_argument("--revised-skills", action="store_true")
     parser.add_argument("--skills-run", default="skills-seed230")
@@ -113,6 +114,8 @@ def main() -> None:
                 output,
                 "--skills-run",
                 args.skills_run,
+                *(["--max-completion-length", str(args.max_completion_length)]
+                  if args.max_completion_length is not None else []),
             )
         elif args.workflow == "checkpoint-eval":
             adapter = checkpoint_root / args.adapter_run / "final_adapter"

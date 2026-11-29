@@ -22,8 +22,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--skills-run", default="opus-static-480-v1")
+    parser.add_argument("--max-completion-length", type=int)
     args = parser.parse_args()
     config = yaml.safe_load(Path("configs/grpo_math.yaml").read_text())
+    if args.max_completion_length is not None:
+        if args.max_completion_length <= 0:
+            parser.error("--max-completion-length must be positive")
+        config["trainer"]["max_completion_length"] = args.max_completion_length
     bank_path = Path("data/runs") / args.skills_run / "bank.json"
     bank_text = bank_path.read_text()
     bank = json.loads(bank_text)
@@ -55,6 +60,8 @@ def main() -> None:
         "inference": "paired bootstrap over problems, 10000 resamples, 95% CI",
     }
     settings_path = args.output_dir / "comparison_config.json"
+    if args.max_completion_length is not None:
+        comparison["max_completion_length"] = args.max_completion_length
     if settings_path.exists() and json.loads(settings_path.read_text()) != comparison:
         raise ValueError("Resume configuration changed")
     settings_path.write_text(json.dumps(comparison, indent=2) + "\n")

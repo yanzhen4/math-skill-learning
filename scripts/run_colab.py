@@ -118,6 +118,7 @@ def main() -> None:
     parser.add_argument("--run-name")
     parser.add_argument("--max-minutes", type=int)
     parser.add_argument("--max-steps", type=int, default=60)
+    parser.add_argument("--max-completion-length", type=int)
     parser.add_argument("--batch-size", type=int, default=4)
     parser.add_argument("--revised-skills", action="store_true")
     parser.add_argument("--skills-run", default="skills-seed230")
@@ -139,6 +140,11 @@ def main() -> None:
     ) * 60
     if max_seconds <= 0:
         parser.error("--max-minutes must be positive")
+    if args.max_completion_length is not None:
+        if args.workflow != "teacher-source-eval" or args.max_completion_length <= 0:
+            parser.error(
+                "--max-completion-length requires teacher-source-eval and a positive value"
+            )
     if args.workflow == "teacher-source-eval":
         bank_path = ROOT / "data/runs" / args.skills_run / "bank.json"
         if not bank_path.is_file():
@@ -244,6 +250,8 @@ def main() -> None:
         ]
         if args.revised_skills:
             command += ["--revised-skills"]
+        if args.max_completion_length is not None:
+            command += ["--max-completion-length", str(args.max_completion_length)]
         if args.adapter_download_manifest:
             command += ["--adapter-download-manifest", "/content/adapter-download.json"]
         remote = private / "remote.py"
