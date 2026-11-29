@@ -19,7 +19,8 @@ trainer:
   num_generations: 4
   per_device_train_batch_size: 4
   gradient_accumulation_steps: 8
-  max_completion_length: 1024
+  # Default for future experiments after the 31-source length comparison.
+  max_completion_length: 2048
   chat_template_kwargs:
     enable_thinking: false
   # TRL's default variant: DAPO token normalization and no KL penalty.
