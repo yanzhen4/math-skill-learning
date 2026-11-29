@@ -93,7 +93,24 @@ def execute_detached(run_cli, store, session_name, remote, max_seconds, private)
             if log != last_log:
                 print(log[len(last_log) :].decode(errors="replace"), end="", flush=True)
                 last_log = log
-            status = json.loads(raw) if raw else {}
+            if raw is None:
+                raise RuntimeError("Remote worker status disappeared")
+            status = json.loads(raw)
+            # Persist partial answers locally so a lost VM does not lose completed work.
+            run_name = private.name
+            results = read_remote(
+                session, f"content/cs230-project/data/runs/{run_name}/results.jsonl"
+            )
+            if results:
+                destination = private.parent.parent / "data/runs" / run_name
+                destination.mkdir(parents=True, exist_ok=True)
+                tmp = destination / "results.jsonl.tmp"
+                # Only commit complete JSONL lines during a concurrent remote append.
+                complete = results[: results.rfind(b"\n") + 1]
+                for line in complete.splitlines():
+                    json.loads(line)
+                tmp.write_bytes(complete)
+                tmp.replace(destination / "results.jsonl")
             (private / "remote_status.json").write_text(json.dumps(status, indent=2))
             failures = 0
             if status.get("state") == "finished":

@@ -24,6 +24,8 @@ def test_lost_launcher_reply_does_not_repeat_job(tmp_path, monkeypatch):
             raise subprocess.CalledProcessError(1, "cli")
 
     def read(session, path):
+        if path.endswith("results.jsonl"):
+            return None
         if path.endswith(".log"):
             return b"finished\n"
         return b'{"state":"finished","exit_code":0}'
