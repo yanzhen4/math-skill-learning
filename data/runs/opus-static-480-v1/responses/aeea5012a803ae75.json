@@ -1,0 +1,23 @@
+{
+  "problem_id": "aeea5012a803ae75",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "80047faa5647291d1f8320724162100ee60297d5fe79bcfec1093ca6a93df4a7",
+  "completed_at": "2026-11-29T19:15:43.601089+00:00",
+  "seconds": 6.078600000008009,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4100,
+    "duration_api_ms": 4100,
+    "result": "{\"problem_id\": \"aeea5012a803ae75\", \"name\": \"Simon's Favorite Factoring Trick for x + y + xy = N\", \"when_to_use\": \"Use when positive integers x and y, possibly with upper bounds, satisfy a·xy + b·x + b·y = N, or the plain form x + y + xy = N, and you need x, y, or an expression in them.\", \"procedure\": \"Add 1 to both sides: xy + x + y + 1 = N + 1, so (x+1)(y+1) = N+1. Do not write xy(x+y); that factoring is wrong. List the factor pairs (d, (N+1)/d) of N+1 where both factors are at least 2. Set x = d-1 and y = (N+1)/d - 1, and keep only the pairs that meet the bounds. Check the result by putting it back into x + y + xy. Then compute the quantity you were asked for.\"}",
+    "session_id": "bf2227ee-5d6f-4f4e-9335-436efe82ec7c",
+    "request_id": "0b80b9f0-4ae7-4e4d-9344-7e9d6fcc8705",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 298,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6063
+    }
+  }
+}

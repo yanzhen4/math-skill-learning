@@ -1,0 +1,23 @@
+{
+  "problem_id": "9cf94cfd2f27ec4d",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "aad0f5c4b0f2a8c7651b18c65231bf8a6cdb75702ccce727a0c5cb7007515688",
+  "completed_at": "2026-11-29T19:01:01.122500+00:00",
+  "seconds": 6.457832916988991,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4142,
+    "duration_api_ms": 4142,
+    "result": "{\"problem_id\":\"9cf94cfd2f27ec4d\",\"name\":\"Counting rank-pattern card hands (ordered ranks times suit choices)\",\"when_to_use\":\"You need the probability of a k-card hand from a deck of r ranks with s suits each, where the hand has a given multiplicity pattern such as 3+2.\",\"procedure\":\"Total hands = C(rs,k). For the ranks, use ordered choices when roles differ: r for the triple's rank, then (r−1) for the pair's rank. Do not use C(r,2), C(r,3), or C(r,1)·C(r,1). For suits, the triple contributes C(s,3) and the pair C(s,2). Favorable hands = r(r−1)·C(s,3)·C(s,2). Probability = favorable/total, reduced to lowest terms. Check: never choose cards from a pool of size r or from the leftover deck.\"}",
+    "session_id": "edba293e-e3ab-4460-87b9-407c8268e685",
+    "request_id": "972eb10f-b986-45e1-aeb8-35fc33366f4c",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 297,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6500
+    }
+  }
+}

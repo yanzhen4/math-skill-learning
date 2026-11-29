@@ -76,7 +76,15 @@ def parse_skill(text: str, expected_id: str) -> dict:
     cleaned = text.strip()
     if cleaned.startswith("```") and cleaned.endswith("```"):
         cleaned = "\n".join(cleaned.splitlines()[1:-1])
-    skill = json.loads(cleaned)
+    try:
+        skill = json.loads(cleaned)
+    except json.JSONDecodeError:
+        # Some responses escape the final string delimiter. Repair only this exact
+        # syntax error; the original response remains preserved in its receipt.
+        if cleaned.endswith('\\"}'):
+            skill = json.loads(cleaned[:-3] + '"}')
+        else:
+            raise
     fields = {"problem_id", "name", "when_to_use", "procedure"}
     if not isinstance(skill, dict) or not fields.issubset(skill):
         raise ValueError("Unexpected skill schema")

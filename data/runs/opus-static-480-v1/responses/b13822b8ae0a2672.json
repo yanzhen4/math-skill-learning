@@ -1,0 +1,23 @@
+{
+  "problem_id": "b13822b8ae0a2672",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "cf5d63412eb068bd371444e8f194b8685b3b719c7822f7f0a695bdca699a329e",
+  "completed_at": "2026-11-29T19:03:35.006805+00:00",
+  "seconds": 6.255654499982484,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4728,
+    "duration_api_ms": 4728,
+    "result": "{\"problem_id\":\"b13822b8ae0a2672\",\"name\":\"Direct proportion scaling via group multiplier\",\"when_to_use\":\"Use this when a word problem says q units of output come from p units of input and asks how much output a new input amount N gives, with the rate assumed constant.\",\"procedure\":\"1. Write the rate as output divided by input, q/p, and keep the roles of input and output fixed. 2. Find the scale factor k = N/p. 3. Output = k·q, which is the same as N·q/p. 4. Don't round the input needed per unit of output down to an integer. Only take the floor of the final result, and only if partial units aren't allowed. 5. Check that output/input still equals q/p.\"}",
+    "session_id": "792d3da5-9840-4def-a80f-19bbb82b7557",
+    "request_id": "9feb81ed-792d-4e1e-a0e0-9544d3c54b43",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 230,
+      "cacheReadTokens": 10313,
+      "cacheWriteTokens": 14076
+    }
+  }
+}

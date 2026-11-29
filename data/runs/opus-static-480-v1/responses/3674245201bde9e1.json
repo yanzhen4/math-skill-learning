@@ -1,0 +1,23 @@
+{
+  "problem_id": "3674245201bde9e1",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "e798f5a5a6fd540bf167cbcd813b3b6e1baee106a797bbe98777325301d40aaa",
+  "completed_at": "2026-11-29T09:14:46.060314+00:00",
+  "seconds": 4.7634870409965515,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 2887,
+    "duration_api_ms": 2887,
+    "result": "{\"problem_id\":\"3674245201bde9e1\",\"name\":\"Weekday shift within the same year\",\"when_to_use\":\"You know the weekday of day number a in a year and need the weekday of day number b in the same year, with both given as day-of-year counts.\",\"procedure\":\"Do not reason about leap years, calendar history, or months, because both days are in the same year. 1) Compute d = b − a. 2) Compute r = d mod 7, taking r in 0..6. 3) Starting from the known weekday, count forward r days in the order Sun, Mon, Tue, Wed, Thu, Fri, Sat, wrapping around after Sat. Check: if r = 0, the weekday is unchanged. Use mod 7, never mod 4.\"}",
+    "session_id": "88d58168-0380-494a-b384-81e1be486b7d",
+    "request_id": "af7f8a6f-3d60-40ff-8ecc-8d11e5b1c491",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 241,
+      "cacheReadTokens": 19961,
+      "cacheWriteTokens": 6417
+    }
+  }
+}

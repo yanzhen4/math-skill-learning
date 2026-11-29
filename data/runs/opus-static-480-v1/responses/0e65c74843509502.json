@@ -1,0 +1,23 @@
+{
+  "problem_id": "0e65c74843509502",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "d9339a6bf6b82ca19b39ed0c8b6c775ef273c52ce3667b7d011c23949f605193",
+  "completed_at": "2026-11-29T19:36:37.465642+00:00",
+  "seconds": 4.628155082988087,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3080,
+    "duration_api_ms": 3080,
+    "result": "{\"problem_id\": \"0e65c74843509502\", \"name\": \"LCM via prime factorization or GCD\", \"when_to_use\": \"You need the least common multiple of two or more positive integers, especially when the integers share a common factor.\", \"procedure\": \"Factor each number into primes. For each prime that appears in any of the numbers, take it once, raised to its highest exponent. Multiply these powers to get the LCM. Never add exponents of a shared prime, and don't just multiply the numbers. Check with LCM(a,b) = a·b / gcd(a,b). The LCM must be divisible by each number and must be at most their product.\"}",
+    "session_id": "4c2182e0-92cb-44e1-9de3-d59c545fa112",
+    "request_id": "e63a8552-4cd4-4df0-8c5d-48e6373dbe68",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 203,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 4368
+    }
+  }
+}

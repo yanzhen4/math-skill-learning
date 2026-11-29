@@ -1,0 +1,23 @@
+{
+  "problem_id": "36feea5d46bc5ad0",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "ddfa9769f2f296fdab73aa51a0dfcdb9dbb053e4bccf7863edd047737d62deb7",
+  "completed_at": "2026-11-29T19:11:31.983239+00:00",
+  "seconds": 5.108250082994346,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3612,
+    "duration_api_ms": 3612,
+    "result": "{\"problem_id\":\"36feea5d46bc5ad0\",\"name\":\"Reflecting a circle's center across a line\",\"when_to_use\":\"Use when a circle or point \\\\((a,b)\\\\) is reflected across the line \\\\(y=x\\\\), \\\\(y=-x\\\\), or a coordinate axis, and you need the image's center coordinates.\",\"procedure\":\"1. Reflecting a circle moves only its center; the radius stays the same. 2. Use the rule directly: across \\\\(y=x\\\\), \\\\((a,b)\\\\) goes to \\\\((b,a)\\\\); across \\\\(y=-x\\\\), to \\\\((-b,-a)\\\\); across the x-axis, to \\\\((a,-b)\\\\); across the y-axis, to \\\\((-a,b)\\\\). 3. Do not average the point with its image, and do not add rotations. 4. Check that the midpoint of the point and its image lies on the mirror line. 5. Give both coordinates in the order asked.\"}",
+    "session_id": "54253889-56b4-422c-a024-82729b70605a",
+    "request_id": "4248ee8d-a07d-4815-9147-d4388cdf8a40",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 312,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6528
+    }
+  }
+}

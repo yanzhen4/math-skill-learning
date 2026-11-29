@@ -1,0 +1,23 @@
+{
+  "problem_id": "44ae2c528e923676",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "ab2c0456a69c412856ceb5aa7ddde50169a8b3e1a2267aaccb4fca24844e4142",
+  "completed_at": "2026-11-29T09:27:29.505432+00:00",
+  "seconds": 5.917960208025761,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4408,
+    "duration_api_ms": 4408,
+    "result": "{\"problem_id\":\"44ae2c528e923676\",\"name\":\"Absolute value equal to a linear expression\",\"when_to_use\":\"An equation |ax+b| = cx+d, where the right side contains the variable and may be negative.\",\"procedure\":\"First require cx+d ≥ 0. Then solve both ax+b = cx+d and ax+b = -(cx+d). If a case simplifies to a false constant statement, that case has no solution. Keep only the roots that satisfy cx+d ≥ 0. Substitute each kept root into the original equation to confirm it. Do not rewrite the equation as |A| = |B|, and do not treat both cases as if they must hold at once.\"}",
+    "session_id": "99c79257-e378-402d-90c7-70171c21b78b",
+    "request_id": "1e51c62f-a235-4838-8332-c233f8c0133f",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 221,
+      "cacheReadTokens": 10313,
+      "cacheWriteTokens": 14771
+    }
+  }
+}

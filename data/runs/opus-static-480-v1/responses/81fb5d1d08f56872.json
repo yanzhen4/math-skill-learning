@@ -1,0 +1,23 @@
+{
+  "problem_id": "81fb5d1d08f56872",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "6e9878aece49936ddc8b0916136791818b2b84bb1209c0e049e0e433470bcb88",
+  "completed_at": "2026-11-29T19:19:21.651525+00:00",
+  "seconds": 6.1241872910177335,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4335,
+    "duration_api_ms": 4335,
+    "result": "{\"problem_id\":\"81fb5d1d08f56872\",\"name\":\"Largest bounded integer with prescribed gcd\",\"when_to_use\":\"You need the largest (or smallest) integer n below a bound N such that gcd(n, m) = d, where d divides m.\",\"procedure\":\"1. Write n = d·k. Then gcd(n, m) = d·gcd(k, m/d), so the condition is gcd(k, m/d) = 1. 2. Start from k = floor((N−1)/d) and go down until k shares no prime factor with m/d. 3. Return n = d·k. Pitfall: k may contain primes that also divide d. Only primes of m/d are excluded. Check gcd(n, m) directly.\",\"note\":\"For a strict bound n < N, the largest allowed k is floor((N−1)/d).\"}",
+    "session_id": "339dd445-9e91-4c1f-bea0-5d18e70c3b7c",
+    "request_id": "d2c56286-1108-4c3b-95c5-ff4088414fd6",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 269,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6403
+    }
+  }
+}

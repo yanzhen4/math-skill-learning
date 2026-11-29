@@ -1,0 +1,23 @@
+{
+  "problem_id": "1b4d0262c2fe734c",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "c3a3ec705cf2beb8d1cbc5b400e7a4f1dc4d1990c6ed1d8d3b4eaeeaf1d9ab6a",
+  "completed_at": "2026-11-29T19:32:18.196507+00:00",
+  "seconds": 5.35701712500304,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3448,
+    "duration_api_ms": 3448,
+    "result": "{\"problem_id\":\"1b4d0262c2fe734c\",\"name\":\"Polygon angle sum with grouped equal angles\",\"when_to_use\":\"Use this when an n-gon's interior angles come in groups of equal angles and the problem gives a linear relation between the groups, such as one angle being d less than another.\",\"procedure\":\"1) The interior angles sum to (n-2)·180. 2) Choose one variable, y, and write every angle in terms of it. For example, set x = y - d. 3) Count how many angles are in each group: k·x + m·y = (n-2)·180, with k + m = n. 4) Solve for y. 5) In a convex polygon, every angle must satisfy 0 < angle < 180. If a result breaks this, recheck the group counts and the angle sum.\"}",
+    "session_id": "0a28a470-1068-4b54-a1e1-c81404a0b30d",
+    "request_id": "2a305599-8735-412b-8cb4-5991066b0b85",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 255,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6223
+    }
+  }
+}

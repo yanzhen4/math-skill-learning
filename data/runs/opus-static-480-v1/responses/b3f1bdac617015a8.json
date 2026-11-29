@@ -1,0 +1,23 @@
+{
+  "problem_id": "b3f1bdac617015a8",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "31cf0764b57f0648af74fdd395e8b350c8a7853cfb05003de71dd97ea579b225",
+  "completed_at": "2026-11-29T19:30:05.959370+00:00",
+  "seconds": 8.621263374981936,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 7150,
+    "duration_api_ms": 7150,
+    "result": "{\"problem_id\":\"b3f1bdac617015a8\",\"name\":\"Find a combined angle by expressing double angles through the other angle\",\"when_to_use\":\"Use when a system mixes sin^2 x, sin^2 y, sin 2x and sin 2y with constant coefficients, the angles have a restricted range, and the question asks for a combination such as x + 2y.\",\"procedure\":\"1) Rewrite 1 - 2sin^2 y as cos 2y, then solve the first equation for cos 2y in terms of x. 2) Solve the second equation for sin 2y and expand sin 2x as 2 sin x cos x. 3) Expand cos(x+2y) = cos x cos 2y - sin x sin 2y and substitute both results; the terms should cancel to a simple value. 4) Use the range of x + 2y to pick the angle. Do not divide the equations by each other or square them.\"}",
+    "session_id": "1df6700e-4f58-4f8b-9223-d61700f62d7a",
+    "request_id": "1bd4a17a-49c1-4569-9d75-b42c2313748b",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 545,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 7154
+    }
+  }
+}

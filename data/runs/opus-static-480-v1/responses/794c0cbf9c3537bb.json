@@ -1,0 +1,23 @@
+{
+  "problem_id": "794c0cbf9c3537bb",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "0777228d1d7c4035a54e1e37df1634bc33e93a9e2de59ef2685e608c9c65c738",
+  "completed_at": "2026-11-29T19:12:51.206037+00:00",
+  "seconds": 8.583918791031465,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 6951,
+    "duration_api_ms": 6951,
+    "result": "{\"problem_id\":\"794c0cbf9c3537bb\",\"name\":\"Angle-sum tangents around an altitude\",\"when_to_use\":\"Use when angles at a vertex are measured from an altitude to points on the base line, and their tan or cot values satisfy GP or AP conditions.\",\"procedure\":\"Let a = angle from the altitude to the far point and b = angle from the altitude to the near vertex. The other angles are then a−b and a+b. For a GP, set tan(a−b)tan(a+b)=tan²a. With tangent addition, this reduces to tan⁴a=1, so a=45°. For an AP, set 2cot(a−b)=cot a+cot b and solve for t=tan b. Then use altitude = (given slant)·cos a, half-base = altitude·t, and area = altitude²·t.\"}",
+    "session_id": "ba1c51ec-6c53-44c2-b51a-dd126c994275",
+    "request_id": "55a576de-d43d-4428-90f6-e8de40001d37",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 633,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 7613
+    }
+  }
+}

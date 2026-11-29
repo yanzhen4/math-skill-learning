@@ -1,0 +1,23 @@
+{
+  "problem_id": "c40929aea621d066",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "c119b630cc0290e3035afb29abf04716b89cd035b08f4eef08ca6d16ad5e8cbf",
+  "completed_at": "2026-11-29T19:04:32.603548+00:00",
+  "seconds": 5.593202208983712,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4013,
+    "duration_api_ms": 4013,
+    "result": "{\"problem_id\":\"c40929aea621d066\",\"name\":\"Cone volume ratio from labeled diagram dimensions\",\"when_to_use\":\"Use this when you need the ratio of two cone volumes and each cone's radius and height are given as labels on a diagram, possibly with the two numbers swapped between the cones.\",\"procedure\":\"1. For each cone, the radius is the dashed segment from the base center to the base edge. The height is the dashed segment from the apex down to the base center. Ignore coordinates and ellipse axes, since they only draw the picture. 2. Write V1/V2 = (r1^2·h1)/(r2^2·h2). 3. If r1 = h2 = a and h1 = r2 = b, the ratio becomes a/b. 4. Remove decimals by multiplying the top and bottom by 10, then reduce the fraction.\"}",
+    "session_id": "b29b4236-fbf9-4e2a-96c0-8557a1787c56",
+    "request_id": "94046ea3-d142-4f8e-b468-e8b64a36afaf",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 280,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6905
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "problem_id": "60d4cccf816714b3",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "ea01f2e79961163e0b2bdf445c11e309af882ac47f84ef43dc7ef8c45cf8cfa3",
+  "completed_at": "2026-11-29T19:17:15.431024+00:00",
+  "seconds": 7.961928041011561,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 6443,
+    "duration_api_ms": 6443,
+    "result": "{\"problem_id\":\"60d4cccf816714b3\",\"name\":\"Ellipse from foci and a point\",\"when_to_use\":\"An ellipse has known foci and passes through a known point P, and its parameters in the form (x-h)^2/a^2+(y-k)^2/b^2=1 are required.\",\"procedure\":\"Take the midpoint of the foci as the center (h,k). Set c as half the distance between the foci. Find the semi-major axis as M=(PF1+PF2)/2, then the semi-minor axis as m=sqrt(M^2-c^2). Put M under the coordinate that runs along the focal axis and m under the other one. Pitfall: the form's letter a belongs to x, so it is not always the major axis.\"}",
+    "session_id": "6b692791-84ad-49e1-938c-1e293f8575bf",
+    "request_id": "5af7582d-4020-492c-9dc6-ff32c1abd22f",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 535,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6828
+    }
+  }
+}

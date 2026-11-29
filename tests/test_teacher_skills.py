@@ -56,6 +56,20 @@ def test_optional_null_metadata_does_not_discard_teacher_output():
     assert "First step.\nSecond step." in parsed["skill"]
 
 
+def test_final_escaped_delimiter_repaired_without_changing_guidance():
+    """Repair a malformed final JSON quote while retaining the teacher's words."""
+    output = json.dumps(
+        {
+            "problem_id": "a",
+            "name": "x",
+            "when_to_use": "y",
+            "procedure": "Multiply the three face areas.",
+        }
+    )
+    malformed = output[:-2] + '\\"}'
+    assert parse_skill(malformed, "a")["procedure"] == "Multiply the three face areas."
+
+
 def test_paired_summary_counts_problems_and_ignores_unpaired_rows():
     """A missing condition cannot enter the paired denominator or significance claim."""
 

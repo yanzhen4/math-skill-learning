@@ -1,0 +1,23 @@
+{
+  "problem_id": "c9128305fe37efb3",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "4380eba34e175a72ac00ba60a4e87946311bf19dc0f469b1fa44e20cd98cd33c",
+  "completed_at": "2026-11-29T09:30:51.299731+00:00",
+  "seconds": 6.25055091601098,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4491,
+    "duration_api_ms": 4491,
+    "result": "{\"problem_id\":\"c9128305fe37efb3\",\"name\":\"Read Asymptote right-triangle diagrams and solve with special-triangle ratios\",\"when_to_use\":\"You are given a triangle in Asymptote code with a rightanglemark, side-length labels, and angle labels, and asked for a side length.\",\"procedure\":\"1. Map each point to its vertex label. Plot coordinates only to see the shape; they are not the real lengths. 2. In rightanglemark(A,B,C), the right angle is at the middle point B. A length label at (A+C)/2 belongs to side AC. An angle label belongs to the vertex nearest to it. 3. The side opposite the right angle is the hypotenuse. For a 45° acute angle, each leg equals hypotenuse/√2. For 30-60-90, the sides are in the ratio 1:√3:2. 4. Check that the angles sum to 180°.\"}",
+    "session_id": "4b506ac7-f91f-4b7a-8a1f-7849057cdcd7",
+    "request_id": "b9882eb8-90cc-4da8-9f27-e13c4f072f0a",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 300,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 7147
+    }
+  }
+}

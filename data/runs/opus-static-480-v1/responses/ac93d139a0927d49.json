@@ -1,0 +1,23 @@
+{
+  "problem_id": "ac93d139a0927d49",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "7b4c0e910dedf067d17afaeb588919684d75c0bc508812f113e759e09c82fab5",
+  "completed_at": "2026-11-29T19:34:26.526044+00:00",
+  "seconds": 5.251409415970556,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3715,
+    "duration_api_ms": 3715,
+    "result": "{\"problem_id\":\"ac93d139a0927d49\",\"name\":\"Solve linear equations in z and conjugate z\",\"when_to_use\":\"Use for an equation a·z + b·z̄ = c + di with real coefficients a and b, where you need to find the complex number z.\",\"procedure\":\"Set z = x + iy, so z̄ = x − iy. Expanding gives (a+b)x + i(a−b)y = c + di. Set the real parts equal to get x = c/(a+b), and the imaginary parts equal to get y = d/(a−b). Check: conj(x+iy) = x − iy, so a negative y makes the imaginary part of z̄ positive. To verify, compute a·z and b·z̄ separately, then add them. Never multiply z by z̄. If the verification passes, stop.\"}",
+    "session_id": "e6dcf548-70e4-4554-ad45-b6d9464428fb",
+    "request_id": "e5dc6395-02c7-4183-8465-0665ce2f24e7",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 262,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 4884
+    }
+  }
+}

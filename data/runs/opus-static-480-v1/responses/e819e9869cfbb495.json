@@ -1,0 +1,23 @@
+{
+  "problem_id": "e819e9869cfbb495",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "7ba70fc6cd1221f2a3e5c41bb760d35a5038e5f53f5cd1d76564cdee72a1554f",
+  "completed_at": "2026-11-29T19:04:15.368382+00:00",
+  "seconds": 7.587829666968901,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 6001,
+    "duration_api_ms": 6001,
+    "result": "{\"problem_id\":\"e819e9869cfbb495\",\"name\":\"Realness of (x+iy)^n via imaginary-part factoring over finite rational sets\",\"when_to_use\":\"Use when a, b are drawn uniformly from a finite set of rationals with bounded denominators, and you need P((cos aπ + i sin bπ)^n is real) with different angles, so De Moivre does not apply.\",\"procedure\":\"1) List the distinct reduced fractions in the interval and count them as N; equivalent fractions such as 2/4 and 1/2 count once. 2) Set x=cos aπ and y=sin bπ, then expand Im((x+iy)^n) with the binomial theorem. For n=4, Im=4xy(x²−y²). 3) Count the pairs where x=0, y=0, or x²=y², using inclusion-exclusion for overlaps. 4) Probability = (number of favorable pairs)/N².\"}",
+    "session_id": "0059a1be-284a-4526-86b6-34948f6a4289",
+    "request_id": "c4569f2f-a04c-41f4-a978-d007548099dd",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 511,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6870
+    }
+  }
+}

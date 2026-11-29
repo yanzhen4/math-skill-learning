@@ -1,0 +1,23 @@
+{
+  "problem_id": "c291e5e1052455a5",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "d9ad1824e5c6dc008e559fdbdeb8c6bdf533837fd59f7876e32e721f39e65581",
+  "completed_at": "2026-11-29T09:33:23.567557+00:00",
+  "seconds": 6.27037487499183,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4799,
+    "duration_api_ms": 4799,
+    "result": "{\"problem_id\":\"c291e5e1052455a5\",\"name\":\"Revolve a polygon about a slanted line using Pappus\",\"when_to_use\":\"Use this when a region is bounded by straight lines, including absolute-value 'V' boundaries, and is revolved about a slanted line that bounds the region or lies entirely to one side of it.\",\"procedure\":\"Rewrite |a−x|+y≤c as y≤c−|x−a|, which is an upside-down V with its apex at (a,c). Find the polygon's vertices by intersecting the boundary lines. Compute the area A with the shoelace formula and the centroid as the average of the triangle's vertices. Get the centroid's distance to the axis Ax+By+C=0 as d=|Ax₀+By₀+C|/√(A²+B²). Then the volume is V=2πdA. Pitfall: don't flip the inequality's direction when you remove the absolute value.\"}",
+    "session_id": "85e41ba6-2eff-49fe-9c16-ea9e528ef4ab",
+    "request_id": "3fea2e1c-9433-40cf-ba55-bcdb10890f7a",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 305,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6498
+    }
+  }
+}

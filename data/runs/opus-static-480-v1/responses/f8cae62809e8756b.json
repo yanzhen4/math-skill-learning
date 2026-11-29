@@ -1,0 +1,23 @@
+{
+  "problem_id": "f8cae62809e8756b",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "75ba59b93dd52af77adbfdc6d22d0501e17d113a140eff0f091eed712236397a",
+  "completed_at": "2026-11-29T19:28:01.165423+00:00",
+  "seconds": 6.128342667012475,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4453,
+    "duration_api_ms": 4453,
+    "result": "{\"problem_id\":\"f8cae62809e8756b\",\"name\":\"Two right triangles sharing a leg\",\"when_to_use\":\"A figure has two right triangles that share one leg, usually a perpendicular altitude. One triangle's hypotenuse length and an acute angle are known. The unknown side is in the other triangle, which has its own known acute angle.\",\"procedure\":\"1. Read the coordinates. Label marks at a segment's midpoint name that segment's length; they are not angles. 2. Find the shared leg h. If the known hypotenuse is c and the known angle θ is opposite h, then h = c·sinθ. If θ is adjacent to h, then h = c·cosθ. 3. In the second triangle, use its angle φ to find the target. A hypotenuse is h/sinφ. The other leg is h/tanφ. 4. Simplify the radicals.\"}",
+    "session_id": "6e21a1d6-4727-4aca-a42e-51063e62a206",
+    "request_id": "a607591e-3e53-40fe-9495-6f7d13f88a64",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 285,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 7406
+    }
+  }
+}

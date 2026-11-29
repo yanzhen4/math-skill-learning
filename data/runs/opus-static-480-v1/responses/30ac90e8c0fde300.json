@@ -1,0 +1,23 @@
+{
+  "problem_id": "30ac90e8c0fde300",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "87e2452e9026aa03369e709c0337c215c1fdab12863b853a6c87a3bd960f545c",
+  "completed_at": "2026-11-29T18:59:21.696952+00:00",
+  "seconds": 5.224798124982044,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3360,
+    "duration_api_ms": 3360,
+    "result": "{\"problem_id\":\"30ac90e8c0fde300\",\"name\":\"Remainder modulo a power of a linear factor via shift\",\"when_to_use\":\"Use this to find the remainder of a polynomial P(x), such as x^n, when it is divided by (x - a)^k with k small.\",\"procedure\":\"Let u = x - a, so x = u + a. Expand P(u + a) in powers of u, keeping only the terms up to u^(k-1). For x^n, the coefficient of u^j is C(n,j)·a^(n-j). Drop every term containing u^k or a higher power. Substitute u = x - a back in, then expand and collect the terms in x. Check: the remainder must have degree below k, and evaluating it and its first k-1 derivatives at x = a must give the same values as for P.\",\"note\":\"\"}",
+    "session_id": "e5f3a053-5b25-4d6c-92e4-6ba1bbfd35b7",
+    "request_id": "c07e0f16-8b48-44a5-8d7a-583beea7d42d",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 263,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6595
+    }
+  }
+}

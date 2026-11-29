@@ -1,0 +1,23 @@
+{
+  "problem_id": "c980d78f11375672",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "da5e55b2e42eab8a82ee802380eb3cf08cc6ef1b5444c73fc2bbc95caa8c0832",
+  "completed_at": "2026-11-29T19:15:12.783363+00:00",
+  "seconds": 4.965267250023317,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3482,
+    "duration_api_ms": 3482,
+    "result": "{\"problem_id\":\"c980d78f11375672\",\"name\":\"Area ratio of triangles sharing an axis base\",\"when_to_use\":\"Use this when a point T(r,s) lies on a line segment between the axis intercepts, and the area of the triangle formed by the origin and both intercepts is k times the area of a triangle with vertices T, O and one intercept.\",\"procedure\":\"1. Find the intercepts P(a,0) and Q(0,b). 2. Triangle TOP shares base OP with triangle POQ, so its height is s. 3. From (1/2)ab = k·(1/2)a·s, get s = b/k; read carefully which area is the multiple. 4. Substitute s into the line equation to find r. 5. Check that 0≤r≤a, then compute r+s.\"}",
+    "session_id": "47080ecc-caac-4b19-b8bd-59269c87023f",
+    "request_id": "c7fe18c8-773a-4bc3-a671-7f57bec0e06e",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 257,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 7043
+    }
+  }
+}

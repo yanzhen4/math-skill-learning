@@ -1,0 +1,23 @@
+{
+  "problem_id": "0fb5a10fd73b5274",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "719c9fa68359b8280d1e8df467596624b5a330e9ba0250cb8a87c63d718286ef",
+  "completed_at": "2026-11-29T19:12:09.212763+00:00",
+  "seconds": 5.756654625001829,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4039,
+    "duration_api_ms": 4039,
+    "result": "{\"problem_id\":\"0fb5a10fd73b5274\",\"name\":\"Strict quadratic inequality solvability via discriminant\",\"when_to_use\":\"Find the parameter values for which an upward-opening quadratic ax^2+bx+k<0 (a>0) has at least one real solution x. The parameter appears in the coefficients.\",\"procedure\":\"For a>0, the quadratic is negative somewhere only if its vertex value is below zero. That holds exactly when the discriminant b^2-4ak>0. Use strict >, because when the discriminant is zero the minimum equals 0, so <0 never holds. Solve for the parameter, intersect the result with any stated sign or domain restriction, and write it in interval notation. Use an open endpoint wherever the discriminant equals zero.\"}",
+    "session_id": "40c73e0f-9088-4e85-8d5a-9ed102137fe4",
+    "request_id": "0c44e117-f82d-4f4c-b596-b0da39f05c55",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 258,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 5734
+    }
+  }
+}

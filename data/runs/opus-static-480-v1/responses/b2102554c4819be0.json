@@ -1,0 +1,23 @@
+{
+  "problem_id": "b2102554c4819be0",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "76f94ebd6e654bdc3aa956b71b0402ccf371cd2a1709d0f836ac2450e13cd1ee",
+  "completed_at": "2026-11-29T19:29:45.800711+00:00",
+  "seconds": 5.721164542017505,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4131,
+    "duration_api_ms": 4131,
+    "result": "{\"problem_id\":\"b2102554c4819be0\",\"name\":\"Powers of a unipotent (shear) triangular matrix\",\"when_to_use\":\"You need M^n for a 2x2 triangular matrix whose diagonal entries are both 1, i.e. M = I + N with N nilpotent (N^2 = 0). Example: [[1,0],[c,1]] or [[1,c],[0,1]].\",\"procedure\":\"Write M = I + N, where N keeps only the off-diagonal entry. Since N^2 = 0, the binomial expansion stops after two terms: M^n = I + nN. So you just multiply the off-diagonal entry by n, and the diagonal stays 1. Don't try to diagonalize: M isn't diagonalizable. Multiply rows by columns carefully. As a check, M^2 should have off-diagonal entry 2c and diagonal entries 1.\"}",
+    "session_id": "2d7d2d82-0148-487c-a79e-071b7dcec4d4",
+    "request_id": "25cbf58e-2f86-4bd1-9248-a54b5a8d5d9d",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 293,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 7298
+    }
+  }
+}

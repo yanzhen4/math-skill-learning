@@ -1,0 +1,23 @@
+{
+  "problem_id": "358fab1123850c6f",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "e639b50a236b863a3568c3fd129ec155e3f26edf5ab851fa46f24a800b35d479",
+  "completed_at": "2026-11-29T19:27:11.680538+00:00",
+  "seconds": 5.847797999973409,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3987,
+    "duration_api_ms": 3987,
+    "result": "{\"problem_id\":\"358fab1123850c6f\",\"name\":\"Find the amplitude coefficient of a sign-constrained sine graph\",\"when_to_use\":\"Use when you're given the graph or plotting code of y = a sin(bx) with a sign condition on a (for example a < 0) and asked for a.\",\"procedure\":\"1. Read off the maximum M and minimum m of the curve; then |a| = (M - m)/2. 2. Give a the sign the condition requires; if a < 0, a = -|a|. 3. Check: just to the right of x = 0 the curve should fall when a < 0. 4. If plotting code defines the function, use its coefficient directly. Don't confuse b with 1/b, and don't analyze the period when only a is asked. Answer briefly.\",\"words\":\"79\"}",
+    "session_id": "c0551c06-d243-4782-9104-bd0fb3db4e57",
+    "request_id": "114db2a0-acbf-4748-9407-8d707f415e85",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 259,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6993
+    }
+  }
+}

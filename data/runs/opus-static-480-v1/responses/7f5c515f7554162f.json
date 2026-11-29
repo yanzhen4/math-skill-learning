@@ -1,0 +1,23 @@
+{
+  "problem_id": "7f5c515f7554162f",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "0ec92ae38a0ee5c855825d5afb5c9f897f3f4ea630fac7de781dba6932a582c9",
+  "completed_at": "2026-11-29T09:32:36.472495+00:00",
+  "seconds": 4.845371250004973,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3308,
+    "duration_api_ms": 3308,
+    "result": "{\"problem_id\":\"7f5c515f7554162f\",\"name\":\"Unordered selection via binomial coefficient\",\"when_to_use\":\"Use this when you choose k items from n distinct items, each item can be picked at most once, and the order of picking does not matter.\",\"procedure\":\"1. Write C(n,k) = n(n-1)...(n-k+1)/k!. The numerator has exactly k factors, so do not drop or add any. 2. Cancel only whole denominator factors against numerator factors, for example by dividing k! out step by step. 3. Multiply what remains, which must be an integer. If you get a fraction, recheck your cancellations. Give the answer once and stop.\"}",
+    "session_id": "4ca8fba3-85dd-4261-9121-b9e951b662f0",
+    "request_id": "cc1e647f-cac2-43aa-853d-d2faabac7dc6",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 220,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6423
+    }
+  }
+}

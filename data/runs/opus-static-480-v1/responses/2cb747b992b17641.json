@@ -1,0 +1,23 @@
+{
+  "problem_id": "2cb747b992b17641",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "8c871c691cbd0aaf01dd5f4f2bd4c9b2bdb9eee69e09333516f808cbe330969d",
+  "completed_at": "2026-11-29T09:12:07.362622+00:00",
+  "seconds": 8.5564846250345,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 6950,
+    "duration_api_ms": 6950,
+    "result": "{\"problem_id\":\"2cb747b992b17641\",\"name\":\"Binomial 'at most m' probability over calendar days\",\"when_to_use\":\"Independent repeated trials (e.g., days in a month) each with success probability p, asking P(at most m successes) for small m, as a decimal.\",\"procedure\":\"Set n to the real trial count (30 days for April, June, September or November; 31 for the other months, except February), with q=1-p. Then P = q^(n-m) * sum_{k=0}^{m} C(n,k) p^k q^(m-k). Compute q^(n-m) by repeated squaring, keeping 5 or more significant digits. Check that every term is below 1, that the total is between 0 and 1, and that the total is not 1 unless m is at least n. Round only at the end.\"}",
+    "session_id": "63422ec3-6c81-451f-8672-1c813e8db48e",
+    "request_id": "d1445c21-6a3b-46e6-9a8e-540d07b7f90e",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 552,
+      "cacheReadTokens": 19959,
+      "cacheWriteTokens": 5976
+    }
+  }
+}

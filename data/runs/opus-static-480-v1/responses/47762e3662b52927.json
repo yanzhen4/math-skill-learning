@@ -1,0 +1,23 @@
+{
+  "problem_id": "47762e3662b52927",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "283e20be148f9a0e4f8a7c10b29d702e5dc2a3f7699bf6603ce3f849e0d5134e",
+  "completed_at": "2026-11-29T19:08:04.996454+00:00",
+  "seconds": 6.340904209006112,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4501,
+    "duration_api_ms": 4501,
+    "result": "{\"problem_id\":\"47762e3662b52927\",\"name\":\"Partial fractions via cover-up for distinct linear factors\",\"when_to_use\":\"Use this when a proper rational function (px+q)/((x-r)(x-s)) with r≠s has to be written as A/(x-r)+B/(x-s).\",\"procedure\":\"Factor the denominator and expand it back to check the signs. Clear denominators to get px+q = A(x-s)+B(x-r). Set x=r to get A=(pr+q)/(r-s), and set x=s to get B=(ps+q)/(s-r). Check that A+B=p. Do not factor or alter the numerator, and do not set coefficients to zero. Write the final answer immediately as (A,B) without any further rechecking.\"}",
+    "session_id": "4aea18fc-1c67-4820-a1ac-45bf44c48be7",
+    "request_id": "a839de50-814a-4ae0-acb0-d01d1aa76405",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 250,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6722
+    }
+  }
+}

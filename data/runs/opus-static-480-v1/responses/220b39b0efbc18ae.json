@@ -1,0 +1,23 @@
+{
+  "problem_id": "220b39b0efbc18ae",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "d00203b00f7d42e64b5a1d1767925702939d560862b53987e38f8b4394139719",
+  "completed_at": "2026-11-29T19:27:01.067113+00:00",
+  "seconds": 5.917678666010033,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4298,
+    "duration_api_ms": 4298,
+    "result": "{\"problem_id\": \"220b39b0efbc18ae\", \"name\": \"Parity of exponential ratio functions\", \"when_to_use\": \"Use this when you need to decide whether f(x) = (a^x − c)/(a^x + c), with a > 0 and c > 0, or a similar expression in a^x, is even, odd, or neither.\", \"procedure\": \"1. Write f(−x) and multiply its numerator and denominator by a^x, using a^x·a^(−x) = 1. 2. Simplify to (1 − a^x)/(1 + a^x), or more generally (c − a^x)/(c + a^x) times a factor of c. 3. Pull −1 out of the numerator only. Do not swap terms around a minus sign: 1 − a^x equals −(a^x − 1), not a^x − 1. 4. Compare: if f(−x) = −f(x), the function is odd; if f(−x) = f(x), it is even. 5. Check with x = 1.\"}",
+    "session_id": "6e3189e3-26f5-4208-b1ac-9f49dcaf524a",
+    "request_id": "674f2900-c4ab-42b1-bcc5-957f7f8b5865",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 319,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 5779
+    }
+  }
+}

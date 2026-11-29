@@ -1,0 +1,23 @@
+{
+  "problem_id": "5e303e2c0f7553ac",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "bb8b05caaca8a0e3afa19231fb56857ed9f32a095a1c2af7dc8fb53ee75ed1ab",
+  "completed_at": "2026-11-29T19:01:12.124467+00:00",
+  "seconds": 5.756931540963706,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4231,
+    "duration_api_ms": 4231,
+    "result": "{\"problem_id\": \"5e303e2c0f7553ac\", \"name\": \"Range of constant over positive quadratic\", \"when_to_use\": \"Use when you need the range of f(x) = c/(p + q·x^2) with c > 0, p > 0, q > 0, over all real x.\", \"procedure\": \"1. Let t = x^2, so t can be any value t ≥ 0. The denominator p + q·t then takes every value in [p, ∞). 2. The maximum is f(0) = c/p, and it is attained, so that endpoint is closed. 3. As |x| → ∞, f approaches 0 but never equals it, so that endpoint is open. 4. The range is (0, c/p]. Pitfall: f is positive and is not 1/t, so the range can never include negative values or 0.\"}",
+    "session_id": "0ad68f0e-b629-49d0-8674-91e1ade33437",
+    "request_id": "a80e7832-ea5f-4c69-9ebc-088512d9eb90",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 259,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 5889
+    }
+  }
+}

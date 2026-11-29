@@ -1,0 +1,23 @@
+{
+  "problem_id": "8126aace8065626a",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "1bb1281a97f4c5bf2d40d9c302afabf9f6a27e7d5aec6d895b96e4d77bed4f70",
+  "completed_at": "2026-11-29T19:06:06.156489+00:00",
+  "seconds": 7.305267457966693,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 5216,
+    "duration_api_ms": 5216,
+    "result": "{\"problem_id\":\"8126aace8065626a\",\"name\":\"Chord of a parabola with a given midpoint\",\"when_to_use\":\"Two points lie on y=ax^2+bx+c, and a given point, often the origin, is the midpoint of the chord joining them. You need the chord length or the endpoints.\",\"procedure\":\"Write the endpoints as (t, f(t)) and (-t, f(-t)). Set f(t)+f(-t)=0, which gives 2(at^2+c)=0, so t^2=-c/a. Then f(t)=bt. Compute AB^2=(2t)^2+(2bt)^2=4t^2(1+b^2). Pitfall: the y-coordinates are opposite, not equal, and the vertex or axis of symmetry is irrelevant.\"}",
+    "session_id": "e6d308d3-8b94-4e0e-980d-d67aac079a21",
+    "request_id": "2f7d1b26-5b14-4625-8d4a-20a847fe7e2d",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 445,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6717
+    }
+  }
+}

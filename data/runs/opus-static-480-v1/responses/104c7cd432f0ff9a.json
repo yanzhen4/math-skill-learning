@@ -1,0 +1,23 @@
+{
+  "problem_id": "104c7cd432f0ff9a",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "44ce34289663d63e63c299e8e73b398cf1d7f43f25f6dc274e4cd5a2afcd990e",
+  "completed_at": "2026-11-29T19:25:27.800603+00:00",
+  "seconds": 5.072817708016373,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3539,
+    "duration_api_ms": 3539,
+    "result": "{\"problem_id\":\"104c7cd432f0ff9a\",\"name\":\"Largest number in a range satisfying two remainder conditions\",\"when_to_use\":\"Use when you need the largest (or smallest) integer N in a range [L, U] where N ≡ a (mod m) and N ≡ b (mod n), with gcd(m, n) = 1.\",\"procedure\":\"1. Write N = m·k + a. Do not mix up 'a more than a multiple' with a digit or last-digit rule. 2. Try k = 0, 1, ..., n−1 until m·k + a ≡ b (mod n). This gives the base solution r, with 0 ≤ r < mn. 3. All solutions have the form N = r + mn·t. 4. For the largest value, set t = floor((U − r)/(mn)) and compute N. 5. Check that N mod m = a, N mod n = b, and L ≤ N ≤ U.\"}",
+    "session_id": "c92a58fd-d303-4a48-a183-113552e49e38",
+    "request_id": "7a54dafc-0ed6-4f08-99dc-ebcf3ba8331a",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 301,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6117
+    }
+  }
+}

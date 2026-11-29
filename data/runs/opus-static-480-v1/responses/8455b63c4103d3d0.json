@@ -1,0 +1,23 @@
+{
+  "problem_id": "8455b63c4103d3d0",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "ca7ff22c645b3451e83e8f6269ad21ff9d111534450618896fa232b4302afe69",
+  "completed_at": "2026-11-29T19:29:02.665564+00:00",
+  "seconds": 5.620831834035926,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4020,
+    "duration_api_ms": 4020,
+    "result": "{\"problem_id\":\"8455b63c4103d3d0\",\"name\":\"Decompose a rotation-dilation matrix into scale and angle\",\"when_to_use\":\"You are given a 2x2 matrix that equals a rotation by θ times a uniform dilation k>0 (in either order), so it has the form [[a,-b],[b,a]], and you are asked for k, θ, or a trig function of θ.\",\"procedure\":\"1. Write D = kI and R = [[cosθ,-sinθ],[sinθ,cosθ]]. Their product is [[k cosθ, -k sinθ],[k sinθ, k cosθ]]. 2. Match entries: k cosθ = a and k sinθ = b. Do not set D equal to the given matrix. 3. Then tanθ = b/a and k = √(a²+b²), which is also √det. 4. Check that the off-diagonal entries are negatives of each other.\",\"name_note\":null}",
+    "session_id": "e0684271-a8e8-494c-92c8-215b276145e3",
+    "request_id": "8b0e67a1-db86-4bd2-a2c8-928134b9ab31",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 306,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 7921
+    }
+  }
+}

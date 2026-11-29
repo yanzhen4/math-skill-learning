@@ -1,0 +1,23 @@
+{
+  "problem_id": "48925ff846030aac",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "5ca3db1e46b1965ddef423105095448b3a6e4ed18568a78c4feb8267ed11fc2b",
+  "completed_at": "2026-11-29T19:00:14.628431+00:00",
+  "seconds": 6.164088207995519,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4595,
+    "duration_api_ms": 4595,
+    "result": "{\"problem_id\": \"48925ff846030aac\", \"name\": \"Paintable area = wall minus excluded rectangles\", \"when_to_use\": \"Use this when you need the area of a rectangular surface with H×L dimensions that has one or more rectangular openings or excluded regions of a×b, each lying entirely within the surface.\", \"procedure\": \"1. Compute the total area as H·L. 2. Compute each excluded area as a·b and add them together. 3. Answer with H·L minus the sum of the excluded areas. Pitfalls: this is 2D, so never multiply three lengths or add an extra dimension. Subtract each opening once. Don't shorten a side length instead of subtracting area. Don't invent layouts the problem doesn't state. After you subtract, stop and box the result.\"}",
+    "session_id": "54f9a10d-4ce8-42e1-86e2-dec72cc3474e",
+    "request_id": "f4f60e2b-adb2-4ff9-ba0f-7a9ee4c77a9a",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 258,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 4547
+    }
+  }
+}

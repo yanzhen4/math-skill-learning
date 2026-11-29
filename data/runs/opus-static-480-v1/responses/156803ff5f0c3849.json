@@ -1,0 +1,23 @@
+{
+  "problem_id": "156803ff5f0c3849",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "233b989186bf66db61868480aeb2847cebe9e08e44d04b369d791e1911d46439",
+  "completed_at": "2026-11-29T09:29:19.413007+00:00",
+  "seconds": 6.9297311249538325,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 5414,
+    "duration_api_ms": 5414,
+    "result": "{\"problem_id\": \"156803ff5f0c3849\", \"name\": \"Smallest values in Pascal's triangle via the C(n,1) diagonal\", \"when_to_use\": \"Use when asked for the j-th smallest number in Pascal's triangle that satisfies a size or digit condition, such as the smallest d-digit entries.\", \"procedure\": \"Every positive integer m appears as C(m,1) on the second diagonal. So every integer occurs, and the entries meeting a lower bound L are just L, L+1, L+2, and so on. The j-th smallest qualifying entry is L+j-1; for d digits, L=10^(d-1). Do not list rows or compute large coefficients, and do not confuse rows, row sums, or parity with the entry values.\"}",
+    "session_id": "fdb34b9c-0cd9-4d23-b8e6-79fd61ff5801",
+    "request_id": "492c1c80-0d7d-45e6-b9ff-056aa9185c80",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 369,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6164
+    }
+  }
+}

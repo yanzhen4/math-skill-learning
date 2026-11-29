@@ -1,0 +1,23 @@
+{
+  "problem_id": "b79d917b2777a72a",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "7bbe846030e416622f9c7469e767411657a843b3cd1516606730bdefe20c664b",
+  "completed_at": "2026-11-29T19:13:42.613594+00:00",
+  "seconds": 6.166504917026032,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4346,
+    "duration_api_ms": 4346,
+    "result": "{\"problem_id\":\"b79d917b2777a72a\",\"name\":\"Prime-basis coefficient tally for log sums\",\"when_to_use\":\"Use this when a sum of terms c_i·log_b(n_i) has integer arguments n_i that factor into a few small primes, especially primes whose product is the base b (for example 2 and 5 with base 10).\",\"procedure\":\"1. Write out every term once, keeping its coefficient. 2. Factor each argument as p^k and rewrite c·log_b(p^k) as (c·k)·log_b p. 3. Add up the coefficients for each prime separately and recount the terms so none is dropped or counted twice. 4. If the totals are equal, A·log_b p + A·log_b q = A·log_b(pq). When pq = b, this equals A. Stop at that point.\"}",
+    "session_id": "92b8f697-7625-4b74-b14b-ad1b47309e2c",
+    "request_id": "0fc67f5a-c07b-45ae-ae6c-8e51a83a6946",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 267,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6553
+    }
+  }
+}

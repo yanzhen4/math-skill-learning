@@ -1,0 +1,23 @@
+{
+  "problem_id": "3ed994cb57e23e12",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "dd87c51cfd090b4964bece3e75703ae02c48e8ebbf7af5eed6d0b67b20456ea5",
+  "completed_at": "2026-11-29T19:31:31.270174+00:00",
+  "seconds": 5.6068188329809345,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4024,
+    "duration_api_ms": 4024,
+    "result": "{\"problem_id\":\"3ed994cb57e23e12\",\"name\":\"Composing reflections over coordinate axes\",\"when_to_use\":\"Use this when a point or polygon in the coordinate plane is reflected over the x-axis, the y-axis, or both, one after another, and you need an image's coordinates.\",\"procedure\":\"1. Reflecting over the x-axis maps (x,y) to (x,-y): flip only the sign of y. 2. Reflecting over the y-axis maps (x,y) to (-x,y): flip only the sign of x. 3. Apply each reflection to the previous image, changing exactly one coordinate per step. 4. Check: reflecting over both axes, in either order, gives (-x,-y). Never swap coordinates, and never negate the same coordinate twice.\"}",
+    "session_id": "053cf475-576b-4f8c-b933-3c03673f287a",
+    "request_id": "00bee04b-ef0d-473a-bcee-cfc4aa71bd84",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 258,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 5505
+    }
+  }
+}

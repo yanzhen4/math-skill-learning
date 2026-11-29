@@ -1,0 +1,23 @@
+{
+  "problem_id": "b80ede3b1f49cba0",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "91aec37804e3d4ef8935cffeceb850a3dfb97dc00268c78e7f8121ba098d913d",
+  "completed_at": "2026-11-29T19:01:45.994979+00:00",
+  "seconds": 5.167801917006727,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3645,
+    "duration_api_ms": 3645,
+    "result": "{\"problem_id\":\"b80ede3b1f49cba0\",\"name\":\"Directrix of a vertical parabola y = ax^2 + bx + c\",\"when_to_use\":\"Use this when you need the directrix or focus of a parabola written as y = ax^2 + bx + c with a ≠ 0.\",\"procedure\":\"1. Find the vertex: h = -b/(2a) and k = c - b^2/(4a). 2. Write the parabola as y - k = a(x - h)^2. Compare it with (x - h)^2 = 4p(y - k) to get p = 1/(4a). The value of p is not a. 3. The focus is (h, k + p) and the directrix is y = k - 1/(4a). 4. Check: the directrix must be a horizontal line on the side of the vertex opposite the opening. When a < 0, the parabola opens downward, so the directrix lies above the vertex.\"}",
+    "session_id": "63e7caab-f2c9-40e8-aede-9f503057dfd2",
+    "request_id": "a47ff052-7ab4-473b-b0bd-740085ede3c6",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 293,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6730
+    }
+  }
+}

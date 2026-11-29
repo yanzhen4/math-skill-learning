@@ -1,0 +1,23 @@
+{
+  "problem_id": "f498e3625c0a2090",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "8c7dd0c5f405f8b7d56af131e3a46921a0a3693be4a0ddc3c636569c7d6c7310",
+  "completed_at": "2026-11-29T09:13:37.514094+00:00",
+  "seconds": 4.936124959029257,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3441,
+    "duration_api_ms": 3441,
+    "result": "{\"problem_id\":\"f498e3625c0a2090\",\"name\":\"Conjugate rationalization with signed coefficient extraction\",\"when_to_use\":\"You need to rewrite a fraction (a+b√c)/(d+e√c) in the form A+B√C with integer A, B, C, and then compute some function of A, B, C.\",\"procedure\":\"Multiply the numerator and the denominator by the conjugate d−e√c. The denominator then becomes d²−e²c, with no radical left. Expand the numerator as (a+b√c)(d−e√c) = (ad−bec) + (bd−ae)√c. Divide each term by the denominator. Read off A and B with their signs: −√C means B = −1, not 1. Write the result explicitly as A + (B)√C before you multiply anything.\"}",
+    "session_id": "23c83bab-cbb9-4bbc-8285-e5bc96921c03",
+    "request_id": "c4499d99-690f-4b56-99d0-f31bfbada833",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 260,
+      "cacheReadTokens": 19961,
+      "cacheWriteTokens": 6479
+    }
+  }
+}

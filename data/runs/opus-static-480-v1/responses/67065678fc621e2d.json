@@ -1,0 +1,23 @@
+{
+  "problem_id": "67065678fc621e2d",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "337630037053a67ad80b33a329bbed7afb9668e2862144c94b4858f6db3c86d4",
+  "completed_at": "2026-11-29T19:12:17.651170+00:00",
+  "seconds": 8.433700833993498,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 6968,
+    "duration_api_ms": 6968,
+    "result": "{\"problem_id\":\"67065678fc621e2d\",\"name\":\"3D orthocenter via in-plane coordinates\",\"when_to_use\":\"You need the orthocenter of a triangle whose vertices A, B, C are given as coordinates in 3D space.\",\"procedure\":\"Set p=B−A and q=C−A. Write H=A+u·p+v·q so H stays in the triangle's plane. Use (H−A)·(q−p)=0 to get u(p·q−p·p)+v(q·q−p·q)=0. Use (H−B)·q=0 to get u(p·q)+v(q·q)=p·q. Solve these two linear equations for u and v. Do not use midpoints, which give perpendicular bisectors, or side vectors as altitude directions. Check that (H−C)·p=0.\"}",
+    "session_id": "defb7946-eb95-4a5f-af99-43d769e5de48",
+    "request_id": "b4520c8f-24aa-439a-8e0f-52634fc94d3d",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 627,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6757
+    }
+  }
+}

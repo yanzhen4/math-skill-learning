@@ -1,0 +1,23 @@
+{
+  "problem_id": "16aaa0178451ae4f",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "f91e5670e194a3a93bb8d01f936ab1f3f981faded33b9f663c154f83d623c58a",
+  "completed_at": "2026-11-29T09:28:34.939403+00:00",
+  "seconds": 5.4137767080101185,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3730,
+    "duration_api_ms": 3730,
+    "result": "{\"problem_id\":\"16aaa0178451ae4f\",\"name\":\"Count integers with distinct digits by complement\",\"when_to_use\":\"Use when an integer is chosen uniformly from all n-digit numbers and you need the probability that all of its digits are different.\",\"procedure\":\"1. Total count: 9·10^(n−1), because the leading digit is 1–9. Check it against the size of the range, max − min + 1. 2. Favorable count: choose digits position by position. The leading digit has 9 choices and the second has 9 (0 is allowed, the leading digit is not). Each later position has one fewer choice. 3. For n=2, count the repeated-digit numbers (dd, which gives 9) and subtract. 4. Probability = favorable/total; simplify the fraction.\"}",
+    "session_id": "3e9859c3-6ffb-4f66-a592-fe55aba72947",
+    "request_id": "f3d93fb1-03bc-4b67-a905-b97725fc5776",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 254,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6373
+    }
+  }
+}

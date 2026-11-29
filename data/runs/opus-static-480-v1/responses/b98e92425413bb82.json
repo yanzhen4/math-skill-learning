@@ -1,0 +1,23 @@
+{
+  "problem_id": "b98e92425413bb82",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "3e1f26ec9756e9ea357898c96711f161df92458243b3d373e3592318ed6d07e5",
+  "completed_at": "2026-11-29T19:10:34.293160+00:00",
+  "seconds": 6.725385625031777,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 5184,
+    "duration_api_ms": 5184,
+    "result": "{\"problem_id\":\"b98e92425413bb82\",\"name\":\"Cross-multiplying a single-fraction rational equation\",\"when_to_use\":\"An equation of the form (ax+b)/(cx+d) = p/q, with one rational expression equal to a constant fraction.\",\"procedure\":\"1. Note the restriction cx+d ≠ 0. 2. Cross-multiply all four parts: q(ax+b) = p(cx+d). Keep both q and p. 3. Expand, collect the x terms on one side, and keep track of signs when moving constants across. 4. Solve the linear equation. 5. Substitute the solution into the original fraction, reduce it, and confirm it equals p/q and does not make the denominator zero.\"}",
+    "session_id": "48829253-4def-471f-af6f-86a380305c75",
+    "request_id": "71466bad-5fcc-4854-9436-de8dd1543b1a",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 412,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 4859
+    }
+  }
+}

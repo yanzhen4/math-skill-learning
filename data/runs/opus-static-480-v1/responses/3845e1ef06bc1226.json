@@ -1,0 +1,23 @@
+{
+  "problem_id": "3845e1ef06bc1226",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "5df5e304dabfdb5c992717f3c08d9dde2b578fee10fbd60d218e8c93a042efeb",
+  "completed_at": "2026-11-29T19:15:03.150423+00:00",
+  "seconds": 4.7390276250080206,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3292,
+    "duration_api_ms": 3292,
+    "result": "{\"problem_id\":\"3845e1ef06bc1226\",\"name\":\"Reciprocal trig function via reference angle\",\"when_to_use\":\"Use when you need the exact value of sec, csc, or cot at a standard angle (a multiple of 30° or 45°) that is outside the first quadrant.\",\"procedure\":\"First rewrite the function as a reciprocal: secθ=1/cosθ, cscθ=1/sinθ, cotθ=cosθ/sinθ. Find the reference angle α: 180°−θ in Q2, θ−180° in Q3, 360°−θ in Q4. Look up cosα or sinα from the unit circle. Give it the sign for the quadrant: cos is negative in Q2 and Q3, sin is negative in Q3 and Q4. Then take the reciprocal. Do not compute θ−90° as the reference angle. Stop once you have the answer and box it.\"}",
+    "session_id": "bd123ad4-4ddf-4c4f-9cf1-6e2a1a688b4c",
+    "request_id": "1a692307-a915-4aec-bd7c-ea4546b8fecd",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 298,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6389
+    }
+  }
+}

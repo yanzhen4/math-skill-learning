@@ -1,0 +1,23 @@
+{
+  "problem_id": "72c21668b3d4c909",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "25e43d832c5c23a37326d6d61a4e2ad2dc4833e73da843ba1065f1237c835cd0",
+  "completed_at": "2026-11-29T19:34:01.108195+00:00",
+  "seconds": 6.515239999978803,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4937,
+    "duration_api_ms": 4937,
+    "result": "{\"problem_id\":\"72c21668b3d4c909\",\"name\":\"Sum of cubes from elementary symmetric sums\",\"when_to_use\":\"You are given e1 = a+b+c, e2 = ab+bc+ca and e3 = abc (possibly written as one chained equality, e.g. e2 = e3 = k), and you need a^3+b^3+c^3.\",\"procedure\":\"1. Assign each given value to e1, e2 or e3. A chained equality gives the same value to both. 2. Use the identity p3 = e1^3 - 3·e1·e2 + 3·e3. The last term is +3abc. 3. Substitute the values, minding signs. Do not use e2^2 terms or made-up Newton sums. Check: p2 = e1^2 - 2·e2 must be consistent, and p3 = e1·p2 - e2·e1 + 3·e3.\"}",
+    "session_id": "01193098-e4d7-4eb7-9898-fe6390fab1cf",
+    "request_id": "d0bcd4f6-c56a-4b20-9818-c7df7d5de06b",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 290,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6650
+    }
+  }
+}

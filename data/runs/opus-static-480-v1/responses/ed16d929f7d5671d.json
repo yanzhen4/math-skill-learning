@@ -1,0 +1,23 @@
+{
+  "problem_id": "ed16d929f7d5671d",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "6b7c369ee5f2fbc040845f9663775607139ea525b25b4b7fc4d3f34de1b17667",
+  "completed_at": "2026-11-29T19:36:07.137366+00:00",
+  "seconds": 5.06601558404509,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3401,
+    "duration_api_ms": 3401,
+    "result": "{\"problem_id\":\"ed16d929f7d5671d\",\"name\":\"Counting rectangles from two families of parallel lines\",\"when_to_use\":\"Use this when you are given m parallel lines in one direction and n parallel lines in a perpendicular direction, and you must count the ways to pick lines that enclose a rectangle, or count the rectangles in the grid.\",\"procedure\":\"A rectangle needs exactly two lines from each family. Choosing two lines from the same family gives parallel lines that never meet. Count C(m,2)·C(n,2). Any two lines from one family together with any two from the other always enclose exactly one rectangle, so there are no degenerate cases to subtract. Pitfall: do not use C(m+n,4), and do not count individual regions or worry about concurrency.\"}",
+    "session_id": "0bc63a56-836b-4d85-9510-5b0e74b778d6",
+    "request_id": "e2b2dffa-8551-49c3-80cf-ee62007fa444",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 256,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 7120
+    }
+  }
+}

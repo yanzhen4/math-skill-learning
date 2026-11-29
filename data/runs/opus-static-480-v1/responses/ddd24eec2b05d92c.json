@@ -1,0 +1,23 @@
+{
+  "problem_id": "ddd24eec2b05d92c",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "b353f6d944e646ac9c2744ee9179294f55ef1c0f6e78081686edbd7622bc2337",
+  "completed_at": "2026-11-29T19:00:21.829316+00:00",
+  "seconds": 7.198596375004854,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 5608,
+    "duration_api_ms": 5608,
+    "result": "{\"problem_id\": \"ddd24eec2b05d92c\", \"name\": \"Rational inequality via one-sided sign chart\", \"when_to_use\": \"Use this for an inequality P(x)/Q(x) < k (or >, ≤, ≥), where P and Q are polynomials and the sign of Q changes over the real line.\", \"procedure\": \"Do not multiply by Q. Rewrite the inequality as (P - kQ)/Q < 0. Expand kQ and subtract it term by term, watching every sign: the x^2 coefficient is a - kb, not a + kb. Factor both the numerator and Q into linear factors. Mark all their roots on a number line, test the sign of the expression in each interval, and keep the intervals with the required sign. Always exclude the roots of Q. Include the roots of the numerator only for ≤ or ≥.\"}",
+    "session_id": "ed60c6b0-8ae5-4f62-8ef0-e7eed3ddffab",
+    "request_id": "c973bdac-d66b-4ed5-8355-a8a906e662ff",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 495,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6353
+    }
+  }
+}

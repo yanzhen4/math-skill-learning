@@ -1,0 +1,23 @@
+{
+  "problem_id": "7b87832d43925ede",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "3b07dcba9c07ec17201774dd2755ef35d30b8d5292b9b5123cd98c144ddf5501",
+  "completed_at": "2026-11-29T09:31:16.774055+00:00",
+  "seconds": 5.967612582957372,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4513,
+    "duration_api_ms": 4513,
+    "result": "{\"problem_id\":\"7b87832d43925ede\",\"name\":\"Range of a symmetric quadratic under a linear sum constraint\",\"when_to_use\":\"Use this when real variables satisfy a fixed sum \\\\(a+b+c=s\\\\) and you need the set of all values of \\\\(p=ab+bc+ca\\\\), or of a similar symmetric quadratic.\",\"procedure\":\"1. Square the sum: \\\\(a^2+b^2+c^2 = s^2-2p\\\\). 2. Use the bound \\\\(a^2+b^2+c^2 \\\\ge (a+b+c)^2/3\\\\) to get \\\\(p \\\\le s^2/3\\\\), with equality when \\\\(a=b=c\\\\). 3. Show that every smaller value is reached, for example with \\\\(a=b=t\\\\) and \\\\(c=s-2t\\\\), letting \\\\(t\\\\) range over the reals. 4. Expand any substitution term by term, and do not conclude that \\\\(p\\\\) has a single value.\",\"pitfall\":\"Do not set \\\\(a^2+b^2+c^2\\\\) equal to \\\\((a+b+c)^2\\\\): the cross terms do not vanish.\"}",
+    "session_id": "dda2498d-779e-4750-85f7-e41049fc2bb1",
+    "request_id": "31bb663c-05e3-4e52-9f87-ee00bc7a0fb2",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 380,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6748
+    }
+  }
+}

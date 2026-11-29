@@ -1,0 +1,23 @@
+{
+  "problem_id": "6160f2c956c1a11b",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "18eeb07565b93bd75e8e4387b3dbe6892c044796f79a09f2de07b2a563e99895",
+  "completed_at": "2026-11-29T19:33:33.705138+00:00",
+  "seconds": 5.589227374992333,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4050,
+    "duration_api_ms": 4050,
+    "result": "{\"problem_id\":\"6160f2c956c1a11b\",\"name\":\"Gap between same-index terms of two arithmetic sequences\",\"when_to_use\":\"Two arithmetic sequences have given first terms a and b and common differences d1 and d2, and you need |x_n − y_n| for the same index n. An 'increasing' or 'decreasing' label only fixes the sign of a given magnitude.\",\"procedure\":\"1. Assign signed differences: d = +|d| if the sequence increases and d = −|d| if it decreases. Do not alter the magnitude. 2. Use T_n = T_1 + (n−1)d, which multiplies d by n−1, not by n. 3. Compute x_n − y_n = (a−b) + (n−1)(d1−d2), then take the absolute value. 4. Check by computing each term directly. Once the two results agree, stop.\",\"note\":\"none\"}",
+    "session_id": "83c584a9-2b6a-486e-987c-7dea0f4a1940",
+    "request_id": "03a6cdc9-4a3e-4c79-88af-77d9f68ea283",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 290,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 5543
+    }
+  }
+}

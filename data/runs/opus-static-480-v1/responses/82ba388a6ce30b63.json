@@ -1,0 +1,23 @@
+{
+  "problem_id": "82ba388a6ce30b63",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "326c6c3f06217cabb1878b0ce1a7b715cc818442268721fcfd4767aefd2e44b2",
+  "completed_at": "2026-11-29T19:24:03.467658+00:00",
+  "seconds": 5.5078907500137575,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3840,
+    "duration_api_ms": 3840,
+    "result": "{\"problem_id\":\"82ba388a6ce30b63\",\"name\":\"Find a parameter from a polynomial identity\",\"when_to_use\":\"An equation in x containing an unknown parameter k is meant to hold for every x, and you must find k.\",\"procedure\":\"1. Expand each side term by term. For (A+B)(C+D), write all four products AC+AD+BC+BD. Distributing k(a x^2 + b x + c) gives k·a x^2 + k·b x + k·c; do not square k. 2. Collect each side as ax^3+bx^2+cx+d. 3. Set coefficients of equal powers equal and solve, discarding excluded values such as k=0 before dividing by k. 4. Check that the value satisfies every coefficient equation. Never solve for x.\"}",
+    "session_id": "8abe9e88-7045-4119-903b-550f7d1f44c3",
+    "request_id": "05ba9464-a216-4142-ad11-55f72d5786dc",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 255,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 5189
+    }
+  }
+}

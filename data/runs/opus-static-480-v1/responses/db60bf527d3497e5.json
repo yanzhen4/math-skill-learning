@@ -1,0 +1,23 @@
+{
+  "problem_id": "db60bf527d3497e5",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "ad3d8bc4fdf0f58fc1c8c6ee8cf5cd9e5dad2c4a85e6b79fb1b980c63bc71b4d",
+  "completed_at": "2026-11-29T19:28:40.946420+00:00",
+  "seconds": 6.065329874982126,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4501,
+    "duration_api_ms": 4501,
+    "result": "{\"problem_id\":\"db60bf527d3497e5\",\"name\":\"Shift substitution plus AM-GM for a quadratic over a linear expression\",\"when_to_use\":\"Use this to minimize f(x) = (ax^2+bx+c)/(x-h) with a > 0 on the domain x > h, where the numerator is positive at x = h.\",\"procedure\":\"Set u = x - h, so u > 0. Expand the numerator fully, (a(u+h)^2 + b(u+h) + c)/u = a·u + (2ah+b) + K/u, where K = ah^2+bh+c. By AM-GM, a·u + K/u ≥ 2√(aK). Equality holds when u = √(K/a). So the minimum is 2√(aK) + 2ah + b. Do not drop the constant term or the cross term 2ah·u when expanding.\",\"procedure_check\":\"Confirm that u = √(K/a) is positive and that the derivative of f is zero at x = h + u.\"}",
+    "session_id": "11b340e4-f2c5-42c9-8134-82d6f0ebdb82",
+    "request_id": "2d275feb-ac55-4a39-8b5f-5d5f81c99d07",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 323,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6819
+    }
+  }
+}

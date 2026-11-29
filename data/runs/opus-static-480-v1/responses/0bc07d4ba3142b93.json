@@ -1,0 +1,23 @@
+{
+  "problem_id": "0bc07d4ba3142b93",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "b4990b450a96664b86ea71d631d0a327368d63ee8a9cdfe73c5d8b1cef60cb17",
+  "completed_at": "2026-11-29T19:30:29.476775+00:00",
+  "seconds": 5.452545333013404,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3946,
+    "duration_api_ms": 3946,
+    "result": "{\"problem_id\":\"0bc07d4ba3142b93\",\"name\":\"Shaded fraction from Asymptote polygon coordinates\",\"when_to_use\":\"A diagram is given in Asymptote code: a square is filled, then a polygon inside it is filled white (or shaded), and the question asks what fraction of the square that region covers.\",\"procedure\":\"1. Take the vertices directly from the filldraw paths and do not reinterpret the labels. 2. Find the square's area, s². 3. Use the shoelace formula to get the inner polygon's area: A = |Σ(x_i·y_{i+1} − x_{i+1}·y_i)|/2. 4. The shaded fraction is (s² − A_white)/s², or A_shaded/s². 5. Pitfall: a repeated closing vertex in a path does not add a side, so a path such as (a)--(b)--(c)--(a) is a triangle. Simplify the fraction.\"}",
+    "session_id": "ae7b56c5-d592-41df-a9fa-35097149fd6e",
+    "request_id": "0ce6ace8-eb6a-48e4-ba26-588874b5ecba",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 309,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6802
+    }
+  }
+}

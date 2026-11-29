@@ -1,0 +1,23 @@
+{
+  "problem_id": "0d9709732e88e86b",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "c3ff6f5f97feb9faccbb3fcd8d494c73e50167134bb0aedebf31dd625528792a",
+  "completed_at": "2026-11-29T19:16:22.849344+00:00",
+  "seconds": 6.578734915994573,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 5024,
+    "duration_api_ms": 5024,
+    "result": "{\"problem_id\":\"0d9709732e88e86b\",\"name\":\"Time to hit ground from quadratic height model\",\"when_to_use\":\"A height function y = at^2 + bt + c (a<0) is given and you need the time when the object reaches the ground (y = 0), possibly rounded to a decimal.\",\"procedure\":\"Set y = 0. Divide by the common factor and make the leading coefficient positive. Compute D = b^2 - 4ac carefully: 4·a·c is a product, so do not merge 4 and a into a wrong number. Take t = (-b + sqrt(D))/(2a) and discard the negative root. Skip vertex and physics detours. Simplify the fraction, then convert and round as asked. Plug t back in to check that y = 0.\"}",
+    "session_id": "86ceac17-0b33-4465-9196-30f7d8c25d12",
+    "request_id": "0819927d-934e-4b50-b5af-837bfde8c715",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 250,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6152
+    }
+  }
+}

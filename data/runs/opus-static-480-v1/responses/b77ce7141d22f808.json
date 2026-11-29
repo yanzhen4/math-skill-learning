@@ -1,0 +1,23 @@
+{
+  "problem_id": "b77ce7141d22f808",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "1a8db299606071107b22d30613fa0a31a6205637913576da6f0c28d25a5bd224",
+  "completed_at": "2026-11-29T19:30:17.476653+00:00",
+  "seconds": 5.9116987499874085,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3988,
+    "duration_api_ms": 3988,
+    "result": "{\"problem_id\":\"b77ce7141d22f808\",\"name\":\"Factorial modulo a prime via Wilson's theorem\",\"when_to_use\":\"You need the remainder of k! modulo a prime p, where k < p, and especially when k is close to p-1, for example k = p-2 or k = p-3.\",\"procedure\":\"Wilson's theorem says (p-1)! ≡ -1 (mod p). Write (p-1)! = k!·(k+1)(k+2)···(p-1). Reduce each of those extra factors as p-j ≡ -j, so their product is ≡ (-1)^m·m! with m = p-1-k. That gives k!·(-1)^m·m! ≡ -1. Solve for k! by multiplying by the inverse of (-1)^m·m! mod p, then give a residue in [0, p-1]. Check: never add residues when the problem asks for a product.\"}",
+    "session_id": "962548f4-bfb2-4594-9df1-fda3aa86156f",
+    "request_id": "58094cc3-fc85-45d7-b112-7862f62cb1d4",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 293,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6656
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "problem_id": "ccf5db26eedf44bc",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "807c09dbb38765c39ed56abe1900dc6595ac336513ebb89943c9fc6a85983452",
+  "completed_at": "2026-11-29T19:11:03.126504+00:00",
+  "seconds": 5.806822167010978,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4216,
+    "duration_api_ms": 4216,
+    "result": "{\"problem_id\":\"ccf5db26eedf44bc\",\"name\":\"Cauchy-Schwarz on reciprocals of pairwise sums\",\"when_to_use\":\"You need to minimize a sum of reciprocals of linear expressions in positive variables, such as Σ 1/(sum of a subset of the variables), and the variables have a fixed total S.\",\"procedure\":\"1. Rename each denominator as a_i. Use the constraint to find their total T. For pairwise sums of n variables, T = (n−1)S. 2. Apply Cauchy-Schwarz (equivalently AM-HM): Σ1/a_i ≥ m²/T, where m is the number of terms. 3. Check that all a_i can be equal using valid positive variables. If so, that equal case gives the minimum. Pitfall: do not replace a_i with 1. Stop once the bound is reached and skip calculus.\"}",
+    "session_id": "ebc717d2-208a-472f-bfe3-1437cb098c89",
+    "request_id": "1aa7d988-4185-4a36-b8f4-59a72344f993",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 295,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6761
+    }
+  }
+}

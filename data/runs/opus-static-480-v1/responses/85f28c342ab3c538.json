@@ -1,0 +1,23 @@
+{
+  "problem_id": "85f28c342ab3c538",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "a8c2ec6d6d33bc395f401971c2bafdf16d53478c0b4803738c9a0780fa632c52",
+  "completed_at": "2026-11-29T09:33:48.308352+00:00",
+  "seconds": 8.092307957995217,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 6299,
+    "duration_api_ms": 6299,
+    "result": "{\"problem_id\":\"85f28c342ab3c538\",\"name\":\"Unknown two-digit number from a digit-sum ratio\",\"when_to_use\":\"Use when some two-digit numbers are known, one is unknown, and the total of all their digits must equal k times the total of the numbers.\",\"procedure\":\"Write the unknown number as 10a+b, with a from 1 to 9 and b from 0 to 9. Let D be the digit total of the known numbers and N be their sum. Set D+a+b = k(N+10a+b) and clear any fraction. The result is a linear Diophantine equation in a and b. To get the smallest number, try a in increasing order and keep the first a that gives an integer b from 0 to 9. Add up the digits themselves, not the numbers.\"}",
+    "session_id": "9bcbcc37-f07c-499a-8cf5-5cc8305a34f9",
+    "request_id": "56fde88f-9ad1-484f-bc43-2e321a84217a",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 423,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6684
+    }
+  }
+}

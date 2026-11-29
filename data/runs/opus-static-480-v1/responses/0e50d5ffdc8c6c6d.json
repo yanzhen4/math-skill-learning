@@ -1,0 +1,23 @@
+{
+  "problem_id": "0e50d5ffdc8c6c6d",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "608bdfc5ac415b32eee624770933a08dd1e0924dd1f708942b12d686e0e77fd4",
+  "completed_at": "2026-11-29T19:07:05.356995+00:00",
+  "seconds": 7.7834775829687715,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 6128,
+    "duration_api_ms": 6128,
+    "result": "{\"problem_id\":\"0e50d5ffdc8c6c6d\",\"name\":\"Median-constrained minimum sum of squares\",\"when_to_use\":\"Use this to find the best constant c in Σx_i² ≥ cM², where n = 2m+1 real numbers have sum zero and median M.\",\"procedure\":\"Negating every x_i keeps the setup the same, so assume M > 0. Sort the numbers. The top m+1 values are each ≥ M, so their squares total at least (m+1)M², and their sum is at least (m+1)M. The bottom m values must therefore sum to at most -(m+1)M. By Cauchy-Schwarz, their squares total at least ((m+1)M)²/m. Add the two bounds to get c. Equality holds when the top block all equals M and the bottom block all equals -(m+1)M/m. Do not average two middle terms, because n is odd.\"}",
+    "session_id": "586ccb1c-3c24-4b31-8256-ab724f5f3001",
+    "request_id": "f2620a96-742f-42c7-ae5c-d8dae03d3ad9",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 548,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6686
+    }
+  }
+}

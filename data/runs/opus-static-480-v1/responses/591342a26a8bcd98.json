@@ -1,0 +1,23 @@
+{
+  "problem_id": "591342a26a8bcd98",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "eaef2acee1afc0b223f2e0d39247c90d682248ec88932ab0796afd1de042edb1",
+  "completed_at": "2026-11-29T19:23:46.911052+00:00",
+  "seconds": 5.655023250030354,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3998,
+    "duration_api_ms": 3998,
+    "result": "{\"problem_id\":\"591342a26a8bcd98\",\"name\":\"Recover a + √b from a conjugate pair's sum and product\",\"when_to_use\":\"Use this when a number of the form p + √q and its radical conjugate p − √q have a known sum S and a known product P, and you need p, q, or a combination of them.\",\"procedure\":\"1. Write the conjugate as p − √q. 2. Add the two numbers: the radicals cancel, so 2p = S and p = S/2. 3. Multiply them as a difference of squares: p² − q = P, so q = p² − P. 4. Substitute these values into the requested expression. Pitfall: do not use vectors, complex numbers, or anything beyond these two linear equations. Check: q should be positive, and putting p and q back in should give S and P.\"}",
+    "session_id": "9e0f92b4-3d12-4fe3-9cb1-067154b35eb0",
+    "request_id": "67b0a237-fd0d-4844-8813-d8072e92928a",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 259,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6106
+    }
+  }
+}

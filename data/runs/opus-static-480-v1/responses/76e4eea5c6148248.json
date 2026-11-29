@@ -1,0 +1,23 @@
+{
+  "problem_id": "76e4eea5c6148248",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "226620a0b4aeeaed6d6b0daff290842328610e0692df00b3effae732a658f01d",
+  "completed_at": "2026-11-29T19:05:31.429920+00:00",
+  "seconds": 10.624789167020936,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 8921,
+    "duration_api_ms": 8921,
+    "result": "{\"problem_id\":\"76e4eea5c6148248\",\"name\":\"Count solutions of f(f(x))=c from an Asymptote piecewise-linear graph\",\"when_to_use\":\"Use when f is given as a piecewise-linear graph in Asymptote code and you need the number of x with f(f(x))=c.\",\"procedure\":\"Ignore the dashed grid loops. Turn each thick draw((a,y(a))--(b,y(b))) into a line y=mx+k on its interval. Use the dots or clip as domain endpoints. First solve f(u)=c on every piece to get all u. Then, for each u, solve f(x)=u, keeping only x inside each piece's interval and the domain. Count distinct x, and do not double-count shared breakpoints. Pitfall: never replace the problem with f(x)=c.\"}",
+    "session_id": "c112855c-70c0-4e1e-a8ac-adddaac55fa8",
+    "request_id": "15dbac15-11e5-4690-9b67-f340f4d633a5",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 693,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 7387
+    }
+  }
+}

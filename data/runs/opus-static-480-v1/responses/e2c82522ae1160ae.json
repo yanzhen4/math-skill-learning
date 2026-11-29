@@ -1,0 +1,23 @@
+{
+  "problem_id": "e2c82522ae1160ae",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "1e56c53949a4d0392a24176cfb04786bd4280d5022c3ff53bebcc9d417e34a33",
+  "completed_at": "2026-11-29T19:34:56.574650+00:00",
+  "seconds": 5.619060500001069,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4074,
+    "duration_api_ms": 4074,
+    "result": "{\"problem_id\":\"e2c82522ae1160ae\",\"name\":\"Counting surviving monomials in (x+y+z)^n ± (x−y−z)^n\",\"when_to_use\":\"You need to count the distinct monomials left after expanding (x+y+z)^n + (x−y−z)^n, or the same expression with a minus sign, and combining like terms.\",\"procedure\":\"Use the multinomial theorem. The monomial x^a y^b z^c, with a+b+c=n, has coefficient C·(1+(−1)^{b+c}) in the sum and C·(1−(−1)^{b+c}) in the difference, where C>0. So in the sum, keep monomials with b+c even, which for even n means a is even. In the difference, keep those with b+c odd. For each kept a, there are n−a+1 ways to choose (b,c). Add these counts. The usual pitfall is treating (x+y+z)^n as a binomial in which y and z share one exponent.\"}",
+    "session_id": "f164b465-b922-4b68-88f6-00f944dbd724",
+    "request_id": "a2fe75ac-8f9b-4c5f-9be8-5e35249754c3",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 317,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6163
+    }
+  }
+}

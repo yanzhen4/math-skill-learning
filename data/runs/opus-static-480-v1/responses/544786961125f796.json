@@ -1,0 +1,23 @@
+{
+  "problem_id": "544786961125f796",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "aea3969c48067c149459e816d1f4429fe5e6e8b26278f4c2ed83f4608918691f",
+  "completed_at": "2026-11-29T19:09:52.369639+00:00",
+  "seconds": 4.9177251670043916,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3302,
+    "duration_api_ms": 3302,
+    "result": "{\"problem_id\":\"544786961125f796\",\"name\":\"Additive-shift functional equation: derive the form, then verify\",\"when_to_use\":\"Use for a functional equation of the form f(x + f(y)) = x + y (or similar) that must hold for all real x and y, when the question asks how many solutions exist.\",\"procedure\":\"Put x = 0 to get f(f(y)) = y, so f is a bijection. Put y = 0 to get f(x + c) = x with c = f(0), so f(t) = t − c. Substitute this back: you need t + (y − c) − c = t + y, which forces c = 0. Do not plug in only special candidates. Check that f(t) = t satisfies the original equation, then count the distinct solutions.\"}",
+    "session_id": "d7db9c0e-0027-4e6a-860e-1ef785fb1c30",
+    "request_id": "641b8b44-9ec5-41de-99ef-8a8a2405164e",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 239,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6765
+    }
+  }
+}

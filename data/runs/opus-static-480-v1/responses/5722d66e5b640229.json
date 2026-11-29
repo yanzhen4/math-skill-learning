@@ -1,0 +1,23 @@
+{
+  "problem_id": "5722d66e5b640229",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "1226ced17ed2ef9c335d8957a844966de5ff5e8206d5e61c3edc0213f1bfc62b",
+  "completed_at": "2026-11-29T19:08:31.322743+00:00",
+  "seconds": 5.32708229200216,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3708,
+    "duration_api_ms": 3708,
+    "result": "{\"problem_id\": \"5722d66e5b640229\", \"name\": \"Linear interpolation between two dated values\", \"when_to_use\": \"A quantity changes linearly with time between two known points (t1, y1) and (t2, y2), and you need its value at some t between t1 and t2.\", \"procedure\": \"Copy y1 and y2 exactly as given. Compute the fraction f = (t - t1)/(t2 - t1). Then y = y1 + f·(y2 - y1); for a decrease, y2 - y1 is negative. Keep the result as an exact fraction until the end and don't round the slope early. You can check the answer with y = y2 - (t2 - t)/(t2 - t1)·(y2 - y1). The result must lie between y1 and y2, and if t is closer to t2 it must be closer to y2.\"}",
+    "session_id": "3b2d0674-95f1-4a1d-90cb-301ca506a0bf",
+    "request_id": "a60c0bc7-611c-4b63-890e-edc9a534384a",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 268,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 5634
+    }
+  }
+}

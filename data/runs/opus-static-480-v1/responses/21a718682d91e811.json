@@ -1,0 +1,23 @@
+{
+  "problem_id": "21a718682d91e811",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "6b6f947ff0326bf543db2d572afd4c7cc82cc25477ef846360deb06ad4776449",
+  "completed_at": "2026-11-29T19:00:08.461025+00:00",
+  "seconds": 5.498410707979929,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3891,
+    "duration_api_ms": 3891,
+    "result": "{\"problem_id\":\"21a718682d91e811\",\"name\":\"Evaluate a difference of two function compositions\",\"when_to_use\":\"Use this when you are given explicit functions f and g and must evaluate an expression such as f(g(a)) − g(f(a)) at a number a.\",\"procedure\":\"1) Compute the inner value u = g(a), then compute f(u). 2) Separately, start again from a: compute v = f(a), then compute g(v). Never feed one composition's result into the other. 3) The minus sign goes in front of the whole value g(v). It does not change the input v. 4) Subtract: f(u) − g(v). Check: each composition applies exactly two functions to the original a.\"}",
+    "session_id": "6acf6c93-25b8-48a8-98b1-43d9d329d1de",
+    "request_id": "ecd01b24-864d-4e74-8028-d166bb9f6b34",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 224,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 3774
+    }
+  }
+}

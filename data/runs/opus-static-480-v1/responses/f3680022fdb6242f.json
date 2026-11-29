@@ -1,0 +1,23 @@
+{
+  "problem_id": "f3680022fdb6242f",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "79c06a0a192ee054d9962969d12e8f7051544647d78fb8e79562cf341245c4d2",
+  "completed_at": "2026-11-29T19:22:19.654643+00:00",
+  "seconds": 10.500602332991548,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3575,
+    "duration_api_ms": 3575,
+    "result": "{\"problem_id\": \"f3680022fdb6242f\", \"name\": \"Amplitude bound for linear sine-cosine combinations\", \"when_to_use\": \"Use this when you need the maximum or minimum of a cos x + b sin x (+ c) for real x, where a and b are constants.\", \"procedure\": \"1. Compute R = sqrt(a^2 + b^2). Square each coefficient fully, including the 2 in b = 2, and add the squares; never subtract them. 2. Rewrite the expression as R cos(x - α), where cos α = a/R and sin α = b/R. 3. Because cosine ranges over [-1, 1], the maximum is R + c and the minimum is -R + c. 4. Check that the result keeps the symmetric range [-R, R] and is at least max(|a|, |b|).\"}",
+    "session_id": "13d44626-10c9-4477-92c4-3c7e121977bd",
+    "request_id": "f54d29bd-dea2-49ee-a472-bb14cca9e914",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 269,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 7271
+    }
+  }
+}

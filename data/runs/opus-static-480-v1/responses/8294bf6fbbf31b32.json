@@ -1,0 +1,23 @@
+{
+  "problem_id": "8294bf6fbbf31b32",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "033d1471febe8b14fc31a24553ffd290e145d7d753295a0d432d6ca9e697a447",
+  "completed_at": "2026-11-29T09:29:12.481100+00:00",
+  "seconds": 5.725653291970957,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4235,
+    "duration_api_ms": 4235,
+    "result": "{\"problem_id\": \"8294bf6fbbf31b32\", \"name\": \"Reduce a known remainder to divisor factors\", \"when_to_use\": \"You know n mod M and need n mod d (or a sum of such remainders), where each d divides M.\", \"procedure\": \"Write n = Mk + r. Because d divides M, Mk leaves remainder 0 when divided by d, so n mod d = r mod d. Reduce r fully until 0 ≤ result < d. Don't report r itself when r ≥ d, and don't invent conditions the problem doesn't state. Combine the reduced remainders as the problem asks, give one boxed answer, and stop without re-checking alternative readings.\"}",
+    "session_id": "808bd287-accf-44c9-8ada-6338e3b62053",
+    "request_id": "58774768-8e9d-4c41-b089-ec90c37c1f83",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 225,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6280
+    }
+  }
+}

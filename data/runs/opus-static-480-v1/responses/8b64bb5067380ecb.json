@@ -1,0 +1,23 @@
+{
+  "problem_id": "8b64bb5067380ecb",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "b25ea4a778325b00b6bfb4d0753d4c1d00d824edd0558e6250c8efc9ec24039e",
+  "completed_at": "2026-11-29T19:38:47.302561+00:00",
+  "seconds": 6.0241066250018775,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4473,
+    "duration_api_ms": 4473,
+    "result": "{\"problem_id\":\"8b64bb5067380ecb\",\"name\":\"Ordered draws without replacement for two different ranks\",\"when_to_use\":\"You draw cards one after another without replacement from a deck of N cards. Each rank appears r times, once per suit. You want the probability that the first card has rank A and the second has a different rank B.\",\"procedure\":\"1. Count the copies of each rank: r copies of A and r copies of B (one per suit, not one per deck and not one per suit size). 2. The order matters, so P = (r/N)·(r/(N−1)). A ≠ B, so the first draw does not remove any B cards. 3. Do not use C(N,2), and do not add the reversed order (B, then A). 4. Reduce the fraction to lowest terms.\"}",
+    "session_id": "5fa276c8-20e1-4001-b603-1229bb29be27",
+    "request_id": "2716e0fd-3937-4b55-bfef-d935c37784f7",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 249,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6026
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "problem_id": "408c3c515cfed86f",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "5250d83a28da33feab8b4408533fa60aaf7368fad87cf1f154fffde676530ee2",
+  "completed_at": "2026-11-29T19:05:03.490376+00:00",
+  "seconds": 6.626866709033493,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4896,
+    "duration_api_ms": 4896,
+    "result": "{\"problem_id\":\"408c3c515cfed86f\",\"name\":\"Meeting probability via square-minus-triangles\",\"when_to_use\":\"Two independent arrivals are uniform on an interval of length T, each stays a fixed duration m, and the probability p that their visits overlap is given or asked for.\",\"procedure\":\"Use the same unit for T and m. Visits overlap exactly when |X−Y| < m. Work in the T×T square. The no-overlap region is two corner triangles, each with legs T−m, so (T−m)²/T² = 1−p. Solve this to get m = T − T√(1−p), choosing the root with 0<m<T. Simplify the radical to the form a−b√c, with c squarefree. Pitfall: do not use discrete or geometric distributions, and do not halve p.\"}",
+    "session_id": "d0487fc2-172d-42a0-aebd-55d32e3574d7",
+    "request_id": "de4cc589-5a83-4d03-89cb-cd784659b9a7",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 262,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6879
+    }
+  }
+}

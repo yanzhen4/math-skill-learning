@@ -1,0 +1,23 @@
+{
+  "problem_id": "4f13d8683cd78de2",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "03539ecaf6fd2a9b7b82a5e68963ef3c6299c89d4fa1f11fe7e3399567a4e2f3",
+  "completed_at": "2026-11-29T09:28:11.760503+00:00",
+  "seconds": 6.706539542006794,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 5158,
+    "duration_api_ms": 5158,
+    "result": "{\"problem_id\":\"4f13d8683cd78de2\",\"name\":\"Linear parametrization of digit-pattern numbers modulo m\",\"when_to_use\":\"Use when an integer's digits follow an arithmetic pattern in a single parameter, such as consecutive increasing or decreasing digits, and the question asks for its possible remainders modulo m.\",\"procedure\":\"Let a be the smallest digit. Write the number as a sum of digit times place value, which gives n = A·a + B. Find the range of a from 0 ≤ a and largest digit ≤ 9. Reduce A and B modulo m, for example 1111 ≡ 1 (mod 37). List (A·a + B) mod m for each valid a. Wrap any value that is m or more, and remove duplicates before summing.\"}",
+    "session_id": "a696baa0-e11b-4cf1-a4f4-80065d44a5b9",
+    "request_id": "2c68451d-a4eb-4265-9e27-550c03735b8c",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 477,
+      "cacheReadTokens": 0,
+      "cacheWriteTokens": 26568
+    }
+  }
+}

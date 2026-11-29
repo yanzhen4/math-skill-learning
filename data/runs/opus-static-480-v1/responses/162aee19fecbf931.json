@@ -1,0 +1,23 @@
+{
+  "problem_id": "162aee19fecbf931",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "a9501d194deebaef54e8f553cf9776d53131f0940c242cf21f072c4b99a09235",
+  "completed_at": "2026-11-29T19:08:21.425135+00:00",
+  "seconds": 5.098060666001402,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3569,
+    "duration_api_ms": 3569,
+    "result": "{\"problem_id\":\"162aee19fecbf931\",\"name\":\"Range of a rational function after canceling a common factor\",\"when_to_use\":\"Use when y = P(x)/Q(x) and P and Q share a linear factor (x − a), so the function reduces to a simpler g(x) everywhere except at the hole x = a.\",\"procedure\":\"1. Factor P and Q, then cancel (x − a) to get y = g(x) with x ≠ a. 2. Find the range of g over all real x. 3. Remove the hole value g(a), but only if no other x ≠ a also gives g(x) = g(a). A non-constant linear g is one-to-one, so its range is all reals minus g(a), written (−∞, g(a)) ∪ (g(a), ∞). Pitfall: removing x = a does not split the domain into one side only. Both sides stay in the domain.\"}",
+    "session_id": "ae5601db-dc72-4e83-a5ed-30aabf798af5",
+    "request_id": "770cab4c-b5f1-4917-9244-8b48f5c696cd",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 283,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 5631
+    }
+  }
+}

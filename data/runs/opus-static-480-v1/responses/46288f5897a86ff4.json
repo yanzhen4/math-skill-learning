@@ -1,0 +1,23 @@
+{
+  "problem_id": "46288f5897a86ff4",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "4587e2fcc2871404216c1b7d4db8c6a864301fcd72618e40a91aec48ea47729d",
+  "completed_at": "2026-11-29T19:02:35.619282+00:00",
+  "seconds": 5.014299959002528,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3336,
+    "duration_api_ms": 3336,
+    "result": "{\"problem_id\":\"46288f5897a86ff4\",\"name\":\"Combine same-denominator division terms\",\"when_to_use\":\"Use this for an arithmetic expression of the form (sum)÷d ± b÷d, or any set of terms that are all divided by the same integer d.\",\"procedure\":\"Evaluate the parentheses first to get a. Write each division as a fraction: a/d ± b/d. Since division comes before subtraction, combine the numerators over the shared denominator to get (a ± b)/d. Reduce this fraction by the greatest common divisor, and give an integer if it divides exactly. Pitfall: don't regroup the expression as (a/d ± b)/d, and don't truncate a/d to an integer. Then box the single final value.\"}",
+    "session_id": "4479b9c0-8a9b-4ae0-8373-f9a0f05df29b",
+    "request_id": "19546694-cd59-4ade-aa62-fa0c91b162c0",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 245,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 5017
+    }
+  }
+}

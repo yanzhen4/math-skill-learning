@@ -1,0 +1,23 @@
+{
+  "problem_id": "26104cbb2ab8eb03",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "690de180d6295bd26b719f492400045e12db1039c673a2349ce5971c21cd64ee",
+  "completed_at": "2026-11-29T19:20:04.328941+00:00",
+  "seconds": 5.413849417003803,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3163,
+    "duration_api_ms": 3163,
+    "result": "{\"problem_id\":\"26104cbb2ab8eb03\",\"name\":\"Sum of midpoint coordinates\",\"when_to_use\":\"Use this when you are given segment endpoints (x1,y1) and (x2,y2) and asked for the sum of the coordinates of the segment's midpoint.\",\"procedure\":\"1. Compute xm=(x1+x2)/2 and ym=(y1+y2)/2, keeping the signs of negative values. 2. Add them: xm+ym. As a shortcut, this equals (x1+x2+y1+y2)/2. 3. Do not forget the division by 2. The total of all endpoint coordinates is not the answer. The phrase means the midpoint's own coordinates added together, so commit to that and box it without re-debating.\"}",
+    "session_id": "61143fef-43ea-46b8-9352-491870d75a31",
+    "request_id": "d465e1a9-a458-479c-922b-9c64f8d0b1f7",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 251,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 4816
+    }
+  }
+}

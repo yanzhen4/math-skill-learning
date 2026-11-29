@@ -1,0 +1,23 @@
+{
+  "problem_id": "653620b610e57ced",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "c3ce005a040f207071e001ed36d441e91ddfd05e3a77b7ac61e54919ad458d49",
+  "completed_at": "2026-11-29T19:25:11.857435+00:00",
+  "seconds": 4.8902047910378315,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3325,
+    "duration_api_ms": 3325,
+    "result": "{\"problem_id\": \"653620b610e57ced\", \"name\": \"Subtract a fraction from a whole-number quantity\", \"when_to_use\": \"Use when a whole-number amount W is reduced by a fractional amount a/b and the remaining amount must be given as a fraction.\", \"procedure\": \"1) Copy the starting amount W and the used amount a/b exactly as stated. Do not replace W with the fraction. 2) Rewrite W as (W·b)/b. 3) The remainder is (W·b − a)/b. 4) Simplify using the gcd of the numerator and b, and give one final fraction. Check: the remainder plus a/b must equal W, and the remainder must be between 0 and W. Do not run extra methods that change the result.\"}",
+    "session_id": "d21ccefb-6a7e-429d-9673-7612778bc9df",
+    "request_id": "b962ad89-c357-4aec-8964-9dbf1633524e",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 244,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 3323
+    }
+  }
+}

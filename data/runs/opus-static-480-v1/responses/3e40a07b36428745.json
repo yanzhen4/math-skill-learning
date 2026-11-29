@@ -1,0 +1,23 @@
+{
+  "problem_id": "3e40a07b36428745",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "7838c18e16fe6778a5645de551b1ba73ad4933d4997fdc66475548d2ef413558",
+  "completed_at": "2026-11-29T19:10:45.231943+00:00",
+  "seconds": 5.4824692500405945,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3798,
+    "duration_api_ms": 3798,
+    "result": "{\"problem_id\":\"3e40a07b36428745\",\"name\":\"Square on hypotenuse of right triangle: similar-triangle product\",\"when_to_use\":\"A square has one side lying on the hypotenuse of a right triangle, and its other two vertices touch the legs. The hypotenuse segments outside the square, p and q, are given.\",\"procedure\":\"Take the right angle at the apex opposite the hypotenuse. Let the square's side be s. The two small corner triangles are right triangles, and each is similar to the large triangle. Matching the corresponding legs gives p/s = s/q, so s² = pq. The area is therefore pq, with no square root needed. Pitfalls: do not use the diagram coordinates as lengths, and do not assume the right angle is on the hypotenuse.\",\"_\":\"\"}",
+    "session_id": "70471678-bb81-4306-b56a-a90d33da49e4",
+    "request_id": "dfff799c-d5be-4971-bd10-6acc3dd69bb9",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 261,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6731
+    }
+  }
+}

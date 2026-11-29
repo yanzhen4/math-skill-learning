@@ -1,0 +1,23 @@
+{
+  "problem_id": "d41bf13f66fb0add",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "c5f8e543c785ece499dafaf4d2d6ef61f6508ec60879dd8d3849ee262f87c6ae",
+  "completed_at": "2026-11-29T09:14:13.771632+00:00",
+  "seconds": 4.259390583029017,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 2620,
+    "duration_api_ms": 2620,
+    "result": "{\"problem_id\":\"d41bf13f66fb0add\",\"name\":\"Slope from standard-form linear equation\",\"when_to_use\":\"Use when a line is given as Ax + By = C with B ≠ 0 and you need its slope.\",\"procedure\":\"1. Move the x-term to the other side so you get By = -Ax + C. 2. Divide every term by B to get y = (-A/B)x + C/B. 3. The slope is the coefficient of x, which is m = -A/B. Keep the minus sign. Don't flip the ratio to -B/A, and don't divide by the x-coefficient. If B = 0, the line is vertical and its slope is undefined. To check, differentiate: A + B·y' = 0 gives y' = -A/B.\"}",
+    "session_id": "e61f95ad-4267-4329-b75b-9825ee7f50f2",
+    "request_id": "16a3e1a7-3ebd-4497-ada5-dc73c13b3bb1",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 244,
+      "cacheReadTokens": 19961,
+      "cacheWriteTokens": 3781
+    }
+  }
+}

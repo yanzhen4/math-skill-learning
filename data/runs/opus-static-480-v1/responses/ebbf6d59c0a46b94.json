@@ -1,0 +1,23 @@
+{
+  "problem_id": "ebbf6d59c0a46b94",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "c072a951d72ff8dad53ba4acf14d407de0781128e7a04fd76cea81d08b69ba56",
+  "completed_at": "2026-11-29T19:16:33.424830+00:00",
+  "seconds": 5.327701000031084,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3827,
+    "duration_api_ms": 3827,
+    "result": "{\"problem_id\":\"ebbf6d59c0a46b94\",\"name\":\"Centroid sum-of-squares identity\",\"when_to_use\":\"You are given, or asked for, the sum of the squared distances from a triangle's centroid to its three vertices, and the other quantity in the question is the sum of the squared side lengths (or vice versa).\",\"procedure\":\"1. Put the centroid G at the origin, so the vertex vectors satisfy A+B+C=0. 2. Expand the sum of |A−B|² over the three sides. Using A+B+C=0, this equals 3(|A|²+|B|²+|C|²). 3. So AB²+BC²+CA² = 3(GA²+GB²+GC²). Multiply or divide by 3 as the question requires. Pitfall: don't bring in Ptolemy's theorem, the incircle, or perpendicularity claims. The vector identity alone settles it.\"}",
+    "session_id": "2ca6a2be-b2dd-48ce-9962-60cb42d97e57",
+    "request_id": "c956df95-45f1-4423-b6ff-0bba2df2864a",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 300,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 7260
+    }
+  }
+}

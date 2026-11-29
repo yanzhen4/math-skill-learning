@@ -1,0 +1,23 @@
+{
+  "problem_id": "ab10b560cd6d53bb",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "956d85cc68b41bc809c351bdbf407889deb6e8d2f302001123ff9e4a91737b33",
+  "completed_at": "2026-11-29T19:17:49.090511+00:00",
+  "seconds": 6.962790666962974,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 5462,
+    "duration_api_ms": 5462,
+    "result": "{\"problem_id\":\"ab10b560cd6d53bb\",\"name\":\"Count roots of a sum of weighted poles against a line, interval by interval\",\"when_to_use\":\"Use when counting the real solutions of Σ a_i/(x−r_i) = L(x), where every a_i > 0, the poles satisfy r_1<…<r_n, and L is linear or continuous with finite limits at each pole.\",\"procedure\":\"Let f(x)=Σ a_i/(x−r_i). Each term is decreasing, so f is decreasing on every interval between poles. Look at the one-sided limits. Just left of a pole, f→−∞; just right of it, f→+∞. Far out, f→0 on both sides. For each of the n−1 bounded intervals (r_i, r_{i+1}), f−L runs from +∞ down to −∞, so there is at least one root. On (−∞,r_1), f−L goes from +∞ (when L→−∞) down to −∞, which gives one root. On (r_n,∞), f−L goes from +∞ down to −∞, which gives another. That makes n+1 roots in total. Clearing denominators gives a polynomial of degree n+1, so there are exactly n+1. Do not guess a closed form for the sum.\"}",
+    "session_id": "32680216-a50b-470d-8041-149d45baacdd",
+    "request_id": "febf5e10-8aea-445b-a723-ef48cbfb17da",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 411,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6751
+    }
+  }
+}

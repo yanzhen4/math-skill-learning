@@ -1,0 +1,23 @@
+{
+  "problem_id": "cbe10494c3b2574d",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "d06514ec576ea45545abcdcc32cf35473f0cbbf9d1c16b692e9eaac061896f3a",
+  "completed_at": "2026-11-29T18:59:49.055948+00:00",
+  "seconds": 7.724229208019096,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 6121,
+    "duration_api_ms": 6121,
+    "result": "{\"problem_id\": \"cbe10494c3b2574d\", \"name\": \"Missing digit for divisibility by a composite of 3 and 11\", \"when_to_use\": \"A number written in digits has one unknown digit d (0-9), and you need it to be divisible by m = 3·11 or by another product of coprime factors that have digit rules.\", \"procedure\": \"List the digits from right to left as d0 (units), d1, d2, and so on. For divisibility by 3, the sum of all digits must be ≡ 0 (mod 3). For divisibility by 11, d0 − d1 + d2 − d3 + ... must be ≡ 0 (mod 11). Copy the digits in their exact order and do not drop any. Solve each congruence using only d in 0-9, then pick the value that satisfies both. Check it with the other rule.\"}",
+    "session_id": "39980815-589b-4af9-a693-4332ef235534",
+    "request_id": "1effc463-942d-4500-afcc-31c84bfbeed9",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 453,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6481
+    }
+  }
+}

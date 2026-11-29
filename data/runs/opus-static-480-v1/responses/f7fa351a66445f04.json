@@ -1,0 +1,23 @@
+{
+  "problem_id": "f7fa351a66445f04",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "587fd077178497465bcae7d46542341675ae9ea5fbc7b6d78ae0c3f3fbca718c",
+  "completed_at": "2026-11-29T19:29:40.075098+00:00",
+  "seconds": 6.640109542000573,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 5155,
+    "duration_api_ms": 5155,
+    "result": "{\"problem_id\":\"f7fa351a66445f04\",\"name\":\"Distance from sphere center to plane of inscribed triangle\",\"when_to_use\":\"You know the sphere radius R and the three side lengths a, b, c of a triangle whose vertices lie on the sphere, and you need the distance from the center to the triangle's plane.\",\"procedure\":\"1. Use Heron's formula with s=(a+b+c)/2 to get the area K. 2. Compute the triangle's circumradius r=abc/(4K). 3. The foot of the perpendicular from the center is the triangle's circumcenter, so d=sqrt(R^2-r^2). 4. Simplify the radical and reduce the fraction. Pitfall: the sphere center is not the triangle's circumcenter, and the distance is not R. You should always have r<R.\"}",
+    "session_id": "91a5fff1-a390-432f-99e3-94a8208df790",
+    "request_id": "8ad57f7f-6d01-4011-860e-39e22a818550",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 271,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 7043
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "problem_id": "83378a26415b5de0",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "ca1f1115cc71ac1ed34bb26d3633bba0eb82050601d721c2dd3f8d1df18a61e2",
+  "completed_at": "2026-11-29T19:00:54.660904+00:00",
+  "seconds": 5.9533220829907805,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4221,
+    "duration_api_ms": 4221,
+    "result": "{\"problem_id\":\"83378a26415b5de0\",\"name\":\"Ratio of x-intercepts for lines sharing a y-intercept\",\"when_to_use\":\"Use when two lines share the same nonzero y-intercept b, have known slopes m1 and m2, and the question asks for the ratio of their x-intercepts.\",\"procedure\":\"Write each line as y = m x + b. Set y = 0, which gives the x-intercept x = -b/m. The ratio is then x1/x2 = (-b/m1)/(-b/m2) = m2/m1, so it equals the inverse ratio of the slopes. The negatives and b cancel, which is why b must be nonzero. Pitfall: an x-intercept does not mean the y-intercept is 0. After solving m1·x1 = m2·x2, divide carefully and reduce the fraction.\"}",
+    "session_id": "78883c1b-61fe-47e3-b2f4-79c8b6d6ce4f",
+    "request_id": "c3f0531a-3f5f-444b-a405-5b645fb8e753",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 276,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 5463
+    }
+  }
+}

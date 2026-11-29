@@ -1,0 +1,23 @@
+{
+  "problem_id": "6399fbdc90f26da0",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "2238d5f322599944c4571313884b0e31b64cf51e5633bec1cfe8727527dadd89",
+  "completed_at": "2026-11-29T09:28:23.428562+00:00",
+  "seconds": 6.666225207969546,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4916,
+    "duration_api_ms": 4916,
+    "result": "{\"problem_id\":\"6399fbdc90f26da0\",\"name\":\"Hyperbola parameters from foci and distance difference\",\"when_to_use\":\"Use this when you are given two foci and the locus |PF1 − PF2| = d, and you need the center, a, and b of the hyperbola in standard form.\",\"procedure\":\"1) The center (h,k) is the midpoint of the two foci. 2) a = d/2. 3) c = half the distance between the foci, so take the square root and then halve it. Do not set 2c equal to the squared distance. 4) b = √(c² − a²). Check that c > a. 5) If the foci share an x-coordinate, the transverse axis is vertical and the y-term comes first. Keep the sign of h; it is not 0. Then add the requested values.\"}",
+    "session_id": "a691280e-3f0c-4f78-b2aa-12d31fe58973",
+    "request_id": "d9348d0d-5e23-4d61-b041-9c53f635db47",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 255,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6963
+    }
+  }
+}

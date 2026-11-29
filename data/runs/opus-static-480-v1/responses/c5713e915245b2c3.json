@@ -1,0 +1,23 @@
+{
+  "problem_id": "c5713e915245b2c3",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "4f5875c5e47310fceed2c312cb26b092f47fbee06741436301084002de974413",
+  "completed_at": "2026-11-29T19:35:39.901046+00:00",
+  "seconds": 5.650338457955513,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4127,
+    "duration_api_ms": 4127,
+    "result": "{\"problem_id\":\"c5713e915245b2c3\",\"name\":\"Product of reciprocal-shifted roots via Vieta\",\"when_to_use\":\"Use this when the roots r, s of one quadratic have a known product P = rs, and a new quadratic has the roots r + 1/s and s + 1/r. The task is to find the new product, the new sum, or both.\",\"procedure\":\"1. Use Vieta to write r + s = S and rs = P. 2. Expand the product term by term: (r + 1/s)(s + 1/r) = rs + 1 + 1 + 1/(rs) = P + 2 + 1/P. This result does not depend on S. 3. The new sum is S + (r + s)/(rs) = S + S/P. Pitfall: the cross terms r·(1/r) and (1/s)·s are each 1. Do not replace them with r + s or with r/s + s/r.\"}",
+    "session_id": "69c3431f-e44f-44ec-87be-ce6b17c83b91",
+    "request_id": "06bb6797-6fce-41cb-8daa-9cda650654d3",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 292,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6829
+    }
+  }
+}

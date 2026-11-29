@@ -114,6 +114,11 @@ a fresh name when changing the experimental condition.
 
 `./colab-run` supports all project workflows, retrieves results, and verifies GPU release
 before syncing GitHub. See [CLI setup and commands](docs/COLAB_CLI.md).
+Jobs run in a remote worker independent of the notebook websocket. The local launcher
+retries startup safely, polls durable status with bounded network waits, and releases the
+GPU after completion or failure. Live logs and status are in `.colab/<RUN_NAME>/remote.log`
+and `remote_status.json`. Keep the local launcher running so it can retrieve results and
+verify release. `scripts/setup_colab.sh` installs the bounded websocket-startup fix.
 
 ### Where outputs go
 

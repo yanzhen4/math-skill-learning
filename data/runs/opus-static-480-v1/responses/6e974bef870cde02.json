@@ -1,0 +1,23 @@
+{
+  "problem_id": "6e974bef870cde02",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "1b7f419b61f3f716eadc10ddc8234991ff15f1b73e12cc45e126d7d81434d86b",
+  "completed_at": "2026-11-29T19:01:36.045857+00:00",
+  "seconds": 5.150953124975786,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3150,
+    "duration_api_ms": 3150,
+    "result": "{\"problem_id\":\"6e974bef870cde02\",\"name\":\"Regular polygon sides from exterior angle\",\"when_to_use\":\"A regular polygon is given with each exterior angle measuring e degrees, or each interior angle measuring a degrees, and you need the number of sides n.\",\"procedure\":\"If an interior angle a is given, first set e = 180 − a. Then n = 360 / e, because the exterior angles always add up to 360°. Check that n is an integer of at least 3, and that n·e = 360. Do not set one interior angle equal to the interior-angle sum (n−2)·180. If you use interior angles, the correct equation is (n−2)·180 = n·a. Once the check passes, stop and box n.\"}",
+    "session_id": "f5a2ee70-d509-4939-868a-fc1c8938c772",
+    "request_id": "f0aa3fd0-d64b-403d-98d7-63503b63c93e",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 235,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 4119
+    }
+  }
+}

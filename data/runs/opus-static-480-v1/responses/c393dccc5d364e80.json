@@ -1,0 +1,23 @@
+{
+  "problem_id": "c393dccc5d364e80",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "4435e360ffd22bf29f2338a742ee8284c79aebeaf100f54c517ec2e22672107d",
+  "completed_at": "2026-11-29T19:32:50.550775+00:00",
+  "seconds": 7.118343292037025,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 5086,
+    "duration_api_ms": 5086,
+    "result": "{\"problem_id\":\"c393dccc5d364e80\",\"name\":\"Counting lattice points on x^2 - y^2 = N via same-parity factor pairs\",\"when_to_use\":\"Use when counting integer solutions (x,y) of x^2 - y^2 = N for a given nonzero integer N, especially when N is a perfect square or has a known prime factorization.\",\"procedure\":\"Set a = x-y and b = x+y, so ab = N, x = (a+b)/2 and y = (b-a)/2. Integer solutions require a and b to have the same parity. If N is odd, every divisor works. If N ≡ 2 mod 4, there are no solutions. If 4 divides N, write a = 2a', b = 2b' and count divisors of N/4. Each positive pair (a,b) also gives the negative pair (-a,-b), so double the count. Factor N correctly first: compute exponents carefully, for example (p^e)^2 = p^(2e).\"}",
+    "session_id": "773f14b4-73b5-445a-9308-023305d4b573",
+    "request_id": "ed345c7d-fe16-4314-b2cd-2d756bd2ffc9",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 315,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6360
+    }
+  }
+}

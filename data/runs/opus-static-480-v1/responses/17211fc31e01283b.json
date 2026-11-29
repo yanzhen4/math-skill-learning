@@ -1,0 +1,23 @@
+{
+  "problem_id": "17211fc31e01283b",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "67c467ed38aeb26f484d2abc78cae4554540cb115990d2a27325208c433c734b",
+  "completed_at": "2026-11-29T19:19:27.865455+00:00",
+  "seconds": 6.2071359169785865,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4238,
+    "duration_api_ms": 4238,
+    "result": "{\"problem_id\":\"17211fc31e01283b\",\"name\":\"Isosceles triangle angles from a percent-scaled special angle\",\"when_to_use\":\"An isosceles triangle has one angle given as a percentage more or less than a reference angle, such as a right angle, and you need the other angles.\",\"procedure\":\"Compute the given angle as G = R·(1 + p/100). Do not add p as if it were a number of degrees. If G ≥ 90°, it must be the vertex angle, because two equal base angles that large would sum to at least 180°. In that case each base angle is (180° − G)/2. If G < 90°, consider both cases: G as the vertex angle, or G as a base angle with vertex 180° − 2G. Check that every angle is positive and the sum is 180°.\"}",
+    "session_id": "20408a13-f227-406e-ab9a-f9fd5628ddd6",
+    "request_id": "f681856d-54f8-4987-9668-2326c83ca288",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 253,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6787
+    }
+  }
+}

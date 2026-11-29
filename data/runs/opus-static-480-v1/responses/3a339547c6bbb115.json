@@ -1,0 +1,23 @@
+{
+  "problem_id": "3a339547c6bbb115",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "fdf0b8328b2dc86e1845395d725430760f0fe86ed056a7fe3c74ab015c28b002",
+  "completed_at": "2026-11-29T09:32:14.092273+00:00",
+  "seconds": 5.680265625007451,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4206,
+    "duration_api_ms": 4206,
+    "result": "{\"problem_id\":\"3a339547c6bbb115\",\"name\":\"Internal angle bisector line from vertex coordinates\",\"when_to_use\":\"You know a triangle's vertex coordinates and need the line of the internal bisector of the angle at vertex P, written in a form with one coefficient fixed.\",\"procedure\":\"1) Compute the vectors u=Q−P and v=R−P and their lengths |u| and |v|. 2) Find the point where the bisector meets QR: S=(|v|·Q+|u|·R)/(|u|+|v|). The larger weight goes on the farther vertex, so the weight on Q is |PR|. 3) Write the line through P and S as (yS−yP)(x−xP)−(xS−xP)(y−yP)=0. 4) Multiply the whole equation so the fixed coefficient matches the required form. Check that S lies between Q and R.\"}",
+    "session_id": "93fb4b3e-0d83-4e1b-98af-bb0d8cf40b44",
+    "request_id": "da1986c6-dae6-46a7-84a2-946ddce0b880",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 291,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 7048
+    }
+  }
+}

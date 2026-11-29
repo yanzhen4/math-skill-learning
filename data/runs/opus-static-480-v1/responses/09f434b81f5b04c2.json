@@ -1,0 +1,23 @@
+{
+  "problem_id": "09f434b81f5b04c2",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "c37feb663e8a123804cb8602d33f89e32ccbd2c8a600d079854d89474e1905d9",
+  "completed_at": "2026-11-29T19:29:27.020421+00:00",
+  "seconds": 5.825177333026659,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4389,
+    "duration_api_ms": 4389,
+    "result": "{\"problem_id\":\"09f434b81f5b04c2\",\"name\":\"Focal distance at end of minor axis\",\"when_to_use\":\"Use this when an ellipse has a focus at one point, you know its nearest and farthest distances from that focus (r_min and r_max), and you need the distance from the focus to an endpoint of the minor axis, the point described as midway along the orbit.\",\"procedure\":\"1. The semi-major axis is a = (r_min + r_max)/2, because r_min = a − c and r_max = a + c.\\n2. The two focal distances of any point on an ellipse add up to 2a. A minor-axis endpoint is equally far from both foci, so its distance from the focus is a.\\n3. Do not use the law of cosines or orbital-velocity formulas, and do not assume the distance stays constant around the orbit.\\n4. Check that r_min < answer < r_max.\"}",
+    "session_id": "65d065e9-8637-49ee-9824-7cf9e2dae828",
+    "request_id": "fcc9fd12-d0b7-4384-8307-2bacb3f5498d",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 288,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6878
+    }
+  }
+}

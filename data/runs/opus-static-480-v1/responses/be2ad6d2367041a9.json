@@ -1,0 +1,23 @@
+{
+  "problem_id": "be2ad6d2367041a9",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "fe19111466815c4f6fea3ef29cfbbe7c2febbd13b81fc6290045cfe79fd9532e",
+  "completed_at": "2026-11-29T19:08:37.252408+00:00",
+  "seconds": 5.925338417000603,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4383,
+    "duration_api_ms": 4383,
+    "result": "{\"problem_id\":\"be2ad6d2367041a9\",\"name\":\"Compare expressions pointwise on an interval\",\"when_to_use\":\"Use when you must pick which expression in x (powers, roots, multiples, reciprocals) is always smallest or largest for every x in an interval such as 0<x<1.\",\"procedure\":\"Compare the expressions at the same x, not their ranges or limits. For 0<x<1, use x^n < x < √x < 1 < 1/x for n>1, and x < kx for k>1. Prove each comparison by factoring, for example x−x²=x(1−x)>0. Then check with one value, such as x=1/2, ordering all the options. Give the letter and stop.\"}",
+    "session_id": "56a9c327-632b-4cc9-be4d-02fb7a28134f",
+    "request_id": "b717729a-1e16-4e86-9cb3-34391d19d211",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 228,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6580
+    }
+  }
+}

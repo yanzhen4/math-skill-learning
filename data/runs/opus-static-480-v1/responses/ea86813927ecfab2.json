@@ -1,0 +1,23 @@
+{
+  "problem_id": "ea86813927ecfab2",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "e1707bea70409810d0afddc141e0722411a6dd401b30db25f8a83f0d7ed80477",
+  "completed_at": "2026-11-29T19:01:30.891758+00:00",
+  "seconds": 4.850988167047035,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3183,
+    "duration_api_ms": 3183,
+    "result": "{\"problem_id\":\"ea86813927ecfab2\",\"name\":\"Counting unordered pair tiles including doubles\",\"when_to_use\":\"A set has exactly one tile for each unordered pair {a,b} of values chosen from n values, with repetition allowed (a=b gives a double). Use it for a probability or count involving doubles or non-doubles.\",\"procedure\":\"1. The total number of tiles is C(n,2)+n = n(n+1)/2: the distinct pairs plus one double for each value. 2. There are n doubles. 3. P(double) = n/(n(n+1)/2) = 2/(n+1). Simplify the fraction. Pitfalls: n² counts ordered pairs, so it double-counts every non-double. C(n,2) alone leaves out the doubles.\"}",
+    "session_id": "1bacc1de-56d9-4644-8735-29807ca11db4",
+    "request_id": "65d235f9-4316-46a5-b56d-62551ce2541a",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 258,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 5543
+    }
+  }
+}

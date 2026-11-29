@@ -1,0 +1,23 @@
+{
+  "problem_id": "f442f0c6ab3fa0ac",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "e44646f0253d8462eb89176f345281cb8a50e4aa2492b13a7328ded6031bffa3",
+  "completed_at": "2026-11-29T19:28:24.117601+00:00",
+  "seconds": 4.923647082992829,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3377,
+    "duration_api_ms": 3377,
+    "result": "{\"problem_id\":\"f442f0c6ab3fa0ac\",\"name\":\"Rectilinear polygon area via vertical strips\",\"when_to_use\":\"Use this when you need the area of a polygon whose corners are all right angles and whose side lengths are labeled or given as vertex coordinates.\",\"procedure\":\"1. Write the vertices in order. 2. Cut the shape with vertical lines at each x-coordinate where the boundary turns. 3. Each strip is a rectangle, with area (width) × (top y − bottom y). 4. Add the strip areas. Do not split the shape into triangles. To check, compute the bounding rectangle's area and subtract the areas of the missing notches. Use the axis differences to get side lengths, not distances between vertices that are not adjacent.\"}",
+    "session_id": "adfdbae4-e7b2-4bf4-8b0e-d8c2190b4eac",
+    "request_id": "bec1dc94-5dc7-40aa-976e-cf7dadb77026",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 255,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6587
+    }
+  }
+}

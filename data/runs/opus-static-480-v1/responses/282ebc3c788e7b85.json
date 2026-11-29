@@ -1,0 +1,23 @@
+{
+  "problem_id": "282ebc3c788e7b85",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "59363860c0732255bf6dc7ac3a2b9156f1c6e04fa7cc87ccdb96c8581d85cf10",
+  "completed_at": "2026-11-29T19:03:08.541480+00:00",
+  "seconds": 5.402312999998685,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3866,
+    "duration_api_ms": 3866,
+    "result": "{\"problem_id\": \"282ebc3c788e7b85\", \"name\": \"Rectangular to spherical conversion with quadrant-safe azimuth\", \"when_to_use\": \"Converting a point (x, y, z) to spherical coordinates (ρ, θ, φ), with θ in [0, 2π) as the azimuth in the xy-plane and φ in [0, π] measured from the positive z-axis.\", \"procedure\": \"1) Compute ρ = √(x²+y²+z²). 2) Compute φ = arccos(z/ρ). 3) Find θ from the xy-projection alone: cos θ = x/r and sin θ = y/r, where r = √(x²+y²). Do not use y/ρ, and do not solve from sin θ alone. If x = 0, then θ = π/2 when y > 0 and θ = 3π/2 when y < 0. Otherwise choose the quadrant from the signs of x and y. 4) Write the answer in the order (ρ, θ, φ). 5) Check: ρ sin φ cos θ = x.\"}",
+    "session_id": "c0155d73-4fe6-45b9-8102-1f5c4845b766",
+    "request_id": "cbc80dc0-46b4-493f-ba3e-cc22fc88bc2d",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 349,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 7429
+    }
+  }
+}

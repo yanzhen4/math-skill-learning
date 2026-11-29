@@ -1,0 +1,23 @@
+{
+  "problem_id": "158d32d3ba4580b0",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "26f0208111deb032495aa223d72eac45b758e7524a96974b52a2f08a2eb4c3b9",
+  "completed_at": "2026-11-29T19:00:32.307107+00:00",
+  "seconds": 5.0731108749751,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3556,
+    "duration_api_ms": 3556,
+    "result": "{\"problem_id\":\"158d32d3ba4580b0\",\"name\":\"Rational inequality with a cancelling factor\",\"when_to_use\":\"Use this to solve P(x)/Q(x) < 0 (or ≤, >, ≥) when the numerator and denominator share a linear factor (x − a).\",\"procedure\":\"Factor both P and Q fully. Record the domain restriction x ≠ a for every zero of Q. Cancel each common factor (x − a) to get a simpler expression R(x), keeping x ≠ a. Solve R(x) < 0 using a sign chart on R's own critical points. Remove every excluded point from the solution, which usually splits an interval into two pieces, as in (−∞, a) ∪ (a, b). Pitfall: don't drop a removed point or test a point outside an interval.\"}",
+    "session_id": "5db1e2b9-3cc5-4567-8cf1-d6d2062a41ab",
+    "request_id": "556d7e40-0450-4b51-8620-a91127ba0da1",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 268,
+      "cacheReadTokens": 0,
+      "cacheWriteTokens": 26182
+    }
+  }
+}

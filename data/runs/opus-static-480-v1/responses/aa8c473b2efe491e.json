@@ -1,0 +1,23 @@
+{
+  "problem_id": "aa8c473b2efe491e",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "4c5da76c5ad0e5aab7fee30ca3660a0e9d892aeebc2c58a4ad5791130a63bad4",
+  "completed_at": "2026-11-29T09:33:07.841143+00:00",
+  "seconds": 5.04008058400359,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3572,
+    "duration_api_ms": 3572,
+    "result": "{\"problem_id\":\"aa8c473b2efe491e\",\"name\":\"Complement count for a forbidden pair in a committee\",\"when_to_use\":\"You are choosing an unordered group of k items from n, and two specific items may not both appear in the group.\",\"procedure\":\"1) Count all groups: C(n,k). 2) Count the bad groups that contain both forbidden items by fixing those two in the group and choosing the rest: C(n-2,k-2). 3) The answer is C(n,k) - C(n-2,k-2). Check: the total should equal C(n-2,k) + 2·C(n-2,k-1), which counts groups with neither item plus groups with exactly one of them. Compute C(n,k) as n(n-1)...(n-k+1)/k!, canceling factors before multiplying. The result must be a positive number no larger than C(n,k).\"}",
+    "session_id": "11c24a24-0710-4781-8200-98874fdefae6",
+    "request_id": "d16da392-a2c9-43cb-bb37-a7478e8227e3",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 279,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6327
+    }
+  }
+}

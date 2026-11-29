@@ -1,0 +1,23 @@
+{
+  "problem_id": "d8f92453501245d1",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "e8e4b59681f3c930bd981399e186b45bb6c0e60a37ed616ddbb1457a918be90a",
+  "completed_at": "2026-11-29T19:32:00.501233+00:00",
+  "seconds": 6.111016208014917,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3641,
+    "duration_api_ms": 3641,
+    "result": "{\"problem_id\":\"d8f92453501245d1\",\"name\":\"Counting orderings of a known set of distinct items\",\"when_to_use\":\"Use this when you need to count the ways to arrange a fixed set of n distinct items, such as digits, into exactly n positions, with each item used exactly once.\",\"procedure\":\"1. Confirm that the n items are all different and fill all n positions, so none is left out and none repeats. 2. Count the arrangements as n! = n×(n−1)×…×1. 3. Do not use n^n, because that allows repeats. Do not multiply by any extra choices, because the set of items is already fixed. Do not use n!/n!. 4. If n is small, list the arrangements and make sure the list has exactly n! entries, then box that count.\"}",
+    "session_id": "e308dbf4-e899-49b7-80d5-a1ce2f432bad",
+    "request_id": "343c010a-c45f-492e-9ffd-032cbfb94309",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 247,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 4819
+    }
+  }
+}

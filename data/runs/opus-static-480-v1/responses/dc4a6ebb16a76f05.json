@@ -1,0 +1,23 @@
+{
+  "problem_id": "dc4a6ebb16a76f05",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "12ca7310fbce553dace959a3d5ff4f6054a7795af978c7b1b03fd3128bd7433e",
+  "completed_at": "2026-11-29T09:31:05.252709+00:00",
+  "seconds": 4.702128749981057,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3113,
+    "duration_api_ms": 3113,
+    "result": "{\"problem_id\":\"dc4a6ebb16a76f05\",\"name\":\"Least nonnegative residue of a negative integer mod 9\",\"when_to_use\":\"Use this when you need the n with 0 ≤ n < m and −A ≡ n (mod m), where A is a positive integer. It is fastest for m = 9 or m = 3, where the digit-sum rule applies.\",\"procedure\":\"1. Find r = A mod m. For m = 9, repeatedly sum the digits of A, and use 0 if the result is 9. 2. If r = 0, then n = 0. Otherwise n = m − r. 3. Check that 0 ≤ n < m and that A + n is divisible by m. Never treat −x ≡ x (mod m) as a rule, and stop as soon as the check passes.\"}",
+    "session_id": "37d9d2f0-6251-4e81-9237-f4c82f3e7cad",
+    "request_id": "82f80414-7602-4bd9-87a6-5d0f8ff4419b",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 260,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6440
+    }
+  }
+}

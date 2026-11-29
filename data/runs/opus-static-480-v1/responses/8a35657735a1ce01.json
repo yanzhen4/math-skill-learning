@@ -1,0 +1,23 @@
+{
+  "problem_id": "8a35657735a1ce01",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "21cef09b8c9ed3af592facdae2e52aabd9278ac61930660390597fbac3c28ad0",
+  "completed_at": "2026-11-29T19:26:36.960686+00:00",
+  "seconds": 5.560145833005663,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4105,
+    "duration_api_ms": 4105,
+    "result": "{\"problem_id\":\"8a35657735a1ce01\",\"name\":\"Exact cosine of pentagon angles via a quadratic\",\"when_to_use\":\"You need the exact value of cos θ or sin θ where θ is a multiple of 180°/5 or of 18°, for example angles tied to a regular pentagon.\",\"procedure\":\"Let c = cos θ where 5θ is a multiple of 360°. Use cos 2θ = cos 3θ, then substitute 2c² − 1 = 4c³ − 3c. Factor out (c − 1) to get 4c² + 2c − 1 = 0, so c = (−1 ± √5)/4. Pick the root by sign: an acute angle needs a positive cosine. Don't guess identities or use hexagons, since a hexagon gives 60° angles.\"}",
+    "session_id": "80ab20cb-d3ac-4cd6-a674-51d6cd90bc3c",
+    "request_id": "41c59e29-8137-4083-a820-d10cf29fb8be",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 266,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 7186
+    }
+  }
+}

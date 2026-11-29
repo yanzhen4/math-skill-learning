@@ -1,0 +1,23 @@
+{
+  "problem_id": "486237e693d746e4",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "1b99c1ab676db084c4b406c22d483b2770c4b7083fdb5c1f2fa4f1654456cc5f",
+  "completed_at": "2026-11-29T19:20:33.783233+00:00",
+  "seconds": 5.516931249992922,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3850,
+    "duration_api_ms": 3850,
+    "result": "{\"problem_id\":\"486237e693d746e4\",\"name\":\"Y-intercept of line through two points\",\"when_to_use\":\"You are given two points (x1,y1) and (x2,y2) with x1≠x2, and you need the point where the line through them crosses the y-axis.\",\"procedure\":\"1. Compute the slope m=(y2−y1)/(x2−x1). 2. Find b=y1−m·x1; do not assume b equals a given y-value. 3. Check that y2=m·x2+b. If it fails, recompute. 4. Answer with the ordered pair (0,b). Watch signs when you multiply by a negative (0−x1), and do not change the slope midway through.\"}",
+    "session_id": "49a59ccf-7744-4b73-8b88-1a498ce6b83b",
+    "request_id": "65d2b6b9-3eff-4cee-b7dc-6b04efd3b873",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 222,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 4065
+    }
+  }
+}

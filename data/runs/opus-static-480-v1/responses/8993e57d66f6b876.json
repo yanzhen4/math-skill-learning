@@ -1,0 +1,23 @@
+{
+  "problem_id": "8993e57d66f6b876",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "f6bab76fee9ff6a8ea4bb0d967b3b0929783b7b9c46a716f06f86b378cd881be",
+  "completed_at": "2026-11-29T19:24:48.756240+00:00",
+  "seconds": 4.9214377499883994,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3255,
+    "duration_api_ms": 3255,
+    "result": "{\"problem_id\":\"8993e57d66f6b876\",\"name\":\"Angle from norm conditions via dot-product expansion\",\"when_to_use\":\"Use this when you are given equalities among the norms of vectors u, v and a combination such as u+v or u−v, and you need the angle between u and v.\",\"procedure\":\"Copy each given condition exactly. Do not assume perpendicularity, and do not replace ‖u+v‖ with ‖u‖+‖v‖. Square the norms: ‖u±v‖²=‖u‖²+‖v‖²±2u·v. Set every given norm in terms of a common length s>0 and solve for u·v. Then compute cosθ=u·v/(‖u‖‖v‖) and take θ in [0°,180°]. If cosθ is negative, θ is obtuse.\"}",
+    "session_id": "ff183362-9cd8-4832-b5d9-b0bae4102e59",
+    "request_id": "9fd6cb86-af31-4bb4-9fba-0169f5850f39",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 268,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6480
+    }
+  }
+}

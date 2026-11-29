@@ -1,0 +1,23 @@
+{
+  "problem_id": "699fbfc4e2c8fdc7",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "ba19b9a4c9dc9decc4a59808e3b3bc8b6940cf119728b95e61a08dbb0e8b22fe",
+  "completed_at": "2026-11-29T19:19:15.524557+00:00",
+  "seconds": 7.619712874991819,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4403,
+    "duration_api_ms": 4403,
+    "result": "{\"problem_id\":\"699fbfc4e2c8fdc7\",\"name\":\"Combine equal powers of fractions before expanding\",\"when_to_use\":\"Use this when you need to evaluate a product of rational numbers that are all raised to the same integer exponent, written as (a/b)^n · (c/d)^n.\",\"procedure\":\"1. Rewrite the product as ((a·c)/(b·d))^n. 2. Cancel common factors between the numerator and denominator, reducing to lowest terms p/q. 3. Compute p^n/q^n. Do not use common denominators, because this is multiplication, not addition. Check: the final numerator and denominator must share no common factor.\"}",
+    "session_id": "b04473e9-d2ae-423b-b199-9c1bb8c01358",
+    "request_id": "a6ae9014-1a82-4641-9f68-79209a171a09",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 221,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 5711
+    }
+  }
+}

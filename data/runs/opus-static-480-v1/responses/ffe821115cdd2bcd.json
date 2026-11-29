@@ -1,0 +1,23 @@
+{
+  "problem_id": "ffe821115cdd2bcd",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "7430d7d17db0e1e3ba844426c92a9d615d839fc50a722fcb5cdde167d57f3aca",
+  "completed_at": "2026-11-29T09:33:17.294581+00:00",
+  "seconds": 4.777188250038307,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3271,
+    "duration_api_ms": 3271,
+    "result": "{\"problem_id\":\"ffe821115cdd2bcd\",\"name\":\"Frustum to cut-off cone height via similarity\",\"when_to_use\":\"A frustum of a right circular cone is given with its altitude h and its two base measurements (areas, radii, or circumferences), and you need the height of the removed top cone or of the original cone.\",\"procedure\":\"1. Turn each base into a radius. For an area, use r = sqrt(A/π), so the ratio of radii is the square root of the ratio of areas. 2. Let x be the height of the small cone. The large cone then has height x + h. 3. By similarity, x/(x + h) = r_top/r_bottom, which gives x = h·r_top/(r_bottom − r_top). Pitfall: do not use the area ratio directly as a height ratio. Check that x > 0.\",\"name_check\":\"\"}",
+    "session_id": "f9e4001b-96c1-45a8-9827-357f43ea99b3",
+    "request_id": "e3c42ff1-fa56-4571-be7b-e977789432bb",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 275,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 7691
+    }
+  }
+}

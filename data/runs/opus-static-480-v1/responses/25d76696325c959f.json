@@ -1,0 +1,23 @@
+{
+  "problem_id": "25d76696325c959f",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "9f0af945e5690eb981e78b68f82f42b2ff19afdbf6c7f5367b2bacc2008b7ac5",
+  "completed_at": "2026-11-29T19:25:53.712256+00:00",
+  "seconds": 6.333780999993905,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4708,
+    "duration_api_ms": 4708,
+    "result": "{\"problem_id\":\"25d76696325c959f\",\"name\":\"Area-ratio threshold via distance to a fixed side\",\"when_to_use\":\"A point P is chosen uniformly inside triangle ABC, and you need the probability that area(PBC) is below (or above) a fraction k of area(ABC).\",\"procedure\":\"Area(PBC)/Area(ABC) = d/h, where d is the distance from P to line BC and h is the altitude from A to BC. So the condition is d < k·h. Points with d ≥ k·h form a smaller triangle near A, similar to ABC with ratio (1−k). That gives P = 1 − (1−k)². Pitfalls: measure the height to BC itself, not to another side. Don't plug in P's drawn position, because P is random.\"}",
+    "session_id": "22ffab8d-f547-4aea-bbeb-01b2ae824b4b",
+    "request_id": "a98446eb-3409-49a0-bbcf-c9a4848b7a35",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 254,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 7112
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "problem_id": "98f40862aeda36b7",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "56eefd4b9e926d7266a018bdfbaeb027f9c920381dc86106377586e4bde3e731",
+  "completed_at": "2026-11-29T19:38:34.583377+00:00",
+  "seconds": 11.114288959011901,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 9179,
+    "duration_api_ms": 9179,
+    "result": "{\"problem_id\":\"98f40862aeda36b7\",\"name\":\"Chained similar right triangles in a rectangle\",\"when_to_use\":\"Use when a rectangle has a point P on one side with ∠APD=90°, a segment perpendicular to that side runs between the parallel sides, and the lengths of the right triangle at P are known.\",\"procedure\":\"Each line through P makes a right triangle with the sides of the rectangle, and these triangles are similar: ABP ~ PTQ ~ QSD. Use matching angles to pair the legs, then scale them by the hypotenuse ratio PQ/AP. Substitute any given equal segments, such as BP=PT. Solve AB²+BP²=AP², then find QS = AB − TQ. Finally, SD = QS·PT/TQ.\"}",
+    "session_id": "204df876-ded4-4e4b-b1eb-c7ff43a4b123",
+    "request_id": "13fc122a-8b9b-4f11-8c75-92233a7c8e97",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 676,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 7705
+    }
+  }
+}

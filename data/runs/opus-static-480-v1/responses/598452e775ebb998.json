@@ -1,0 +1,23 @@
+{
+  "problem_id": "598452e775ebb998",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "be70d1cbf575bd47b1977387a92bfbc669c0e625d1343eb67a0b52dd36e669ec",
+  "completed_at": "2026-11-29T19:04:56.859017+00:00",
+  "seconds": 4.762709292001091,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 2949,
+    "duration_api_ms": 2949,
+    "result": "{\"problem_id\":\"598452e775ebb998\",\"name\":\"Trapezoid area with bases given as multiples of height\",\"when_to_use\":\"Use this when a trapezoid's height is a variable h and each base is described as a multiple of that height, such as b1 = p·h and b2 = q·h, and the area is required in terms of h.\",\"procedure\":\"1. Translate each phrase literally. \\\"k times the height\\\" means the base is k·h. The variable named after the comma is the height, not the base. 2. Use A = (b1 + b2)/2 · h. 3. Add the coefficients to get A = (p + q)·h²/2. 4. Reduce this to a single fraction. Do not write a whole number over 1. The answer must contain h², not h.\"}",
+    "session_id": "6b4d108b-a259-4c7e-a51f-3e4285ffc669",
+    "request_id": "0f672c3c-eeb6-432f-8909-8b9e9c1ef56c",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 242,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 4490
+    }
+  }
+}

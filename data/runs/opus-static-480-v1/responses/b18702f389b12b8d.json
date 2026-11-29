@@ -1,0 +1,23 @@
+{
+  "problem_id": "b18702f389b12b8d",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "8175b6b98cb82040c0fdd5217955406299c4f1595172a215c2c21b1b19fa13bf",
+  "completed_at": "2026-11-29T19:19:58.904886+00:00",
+  "seconds": 5.702160792017821,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4168,
+    "duration_api_ms": 4168,
+    "result": "{\"problem_id\":\"b18702f389b12b8d\",\"name\":\"Find the missing complex addend by subtraction\",\"when_to_use\":\"You need the complex number z such that w + z = v, where w = a+bi and v = c+di are given.\",\"procedure\":\"1. Write z = v − w. Do not try to solve for the real and imaginary parts one at a time. 2. Distribute the minus sign over both parts: z = (c−a) + (d−b)i. 3. Be careful when b is negative, because subtracting it adds |b|. 4. Check that w + z equals v in both parts. 5. Box only the single number z in the form x+yi, then stop.\"}",
+    "session_id": "511a4deb-7225-45df-870e-3bd62551de65",
+    "request_id": "1650d288-47f7-4369-9b84-bb6be00b185a",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 212,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 4565
+    }
+  }
+}

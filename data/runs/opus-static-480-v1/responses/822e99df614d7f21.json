@@ -1,0 +1,23 @@
+{
+  "problem_id": "822e99df614d7f21",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "63b78ef1b7aaa7672f5bd86abbbcd18e648eeda48c653018c3b56489fbccd7e8",
+  "completed_at": "2026-11-29T09:32:25.867261+00:00",
+  "seconds": 6.126685291004833,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4668,
+    "duration_api_ms": 4668,
+    "result": "{\"problem_id\":\"822e99df614d7f21\",\"name\":\"Mixed repeating decimal to fraction\",\"when_to_use\":\"Use this when a decimal has n digits after the point that do not repeat, followed by a repeating block of k digits, written as 0.A followed by a bar over B.\",\"procedure\":\"Write out the digits so the block repeats exactly as written, for example 0.A B B B... Let N be the integer formed by the digits of A followed by B, and let M be the integer formed by the digits of A alone. Then x = (N − M) / (10^n · (10^k − 1)). As a check, the denominator is k nines followed by n zeros. Reduce the fraction using the gcd. Keep any zero digits in B, and never multiply by a power of ten whose length does not match the block.\",\"note\":\"\"}",
+    "session_id": "40017597-dbb5-4b70-be08-6cb0c5f6bd01",
+    "request_id": "c8252cb6-cb08-45ec-8eeb-b7aebd488803",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 261,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6108
+    }
+  }
+}

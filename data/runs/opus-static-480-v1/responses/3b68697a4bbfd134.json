@@ -1,0 +1,23 @@
+{
+  "problem_id": "3b68697a4bbfd134",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "ee91488ad4438756cb0057eb1c80929630a9e5a19eb31fa1bfd15e3fbf9fc502",
+  "completed_at": "2026-11-29T09:30:10.780669+00:00",
+  "seconds": 5.803922042017803,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4234,
+    "duration_api_ms": 4234,
+    "result": "{\"problem_id\":\"3b68697a4bbfd134\",\"name\":\"Face-diagonal feasibility test for a rectangular box\",\"when_to_use\":\"You are given three proposed face-diagonal lengths of a rectangular box with edges a, b, c and must decide whether a real box can have them. Note that \\\"box\\\" means a general rectangular solid, not a cube.\",\"procedure\":\"Set p²=a²+b², q²=b²+c², r²=c²+a², with p≤q≤r. Solving gives a²=(p²+r²−q²)/2, and similarly for b² and c². So the box exists exactly when each squared edge is positive, which reduces to p²+q²>r². A set fails when the squares of the two smallest lengths add up to no more than the square of the largest. Test every option and compare squares, not the lengths themselves.\"}",
+    "session_id": "88136d23-ebf0-4352-b03a-7435e8530434",
+    "request_id": "a22a5fc1-1168-428a-b588-5d612a017f22",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 272,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 7062
+    }
+  }
+}

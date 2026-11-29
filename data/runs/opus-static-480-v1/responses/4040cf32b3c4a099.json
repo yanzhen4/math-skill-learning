@@ -1,0 +1,23 @@
+{
+  "problem_id": "4040cf32b3c4a099",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "b58ba897efe0364084599157b7ceb5342cfd7f9a6957dc50ac3336954812c398",
+  "completed_at": "2026-11-29T19:17:55.789187+00:00",
+  "seconds": 6.693204792041797,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 5178,
+    "duration_api_ms": 5178,
+    "result": "{\"problem_id\":\"4040cf32b3c4a099\",\"name\":\"Two-type count-and-cost system\",\"when_to_use\":\"A known total number of items N is split between two types with unit prices a < b, and the total cost T is given. You need to find how many items are of each type.\",\"procedure\":\"Let h be the number of items at price b and p be the number at price a. Write p + h = N and ap + bh = T. Each price is per item, so never divide a price by N. Substitute p = N − h to get h = (T − aN)/(b − a). Check that h is an integer with 0 ≤ h ≤ N. Then confirm that a(N−h) + bh = T.\"}",
+    "session_id": "d26f5479-3487-4bd6-acfe-5ac16a016e84",
+    "request_id": "139e1ab0-400d-40a4-ac37-d1f7560d0b45",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 211,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 5995
+    }
+  }
+}

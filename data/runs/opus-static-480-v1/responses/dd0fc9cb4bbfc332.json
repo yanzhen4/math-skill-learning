@@ -1,0 +1,23 @@
+{
+  "problem_id": "dd0fc9cb4bbfc332",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "58889fe943ecf26808fbc661b804cef0b31691a6d269d4589380437857688164",
+  "completed_at": "2026-11-29T19:34:15.321018+00:00",
+  "seconds": 8.412692332989536,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 6398,
+    "duration_api_ms": 6398,
+    "result": "{\"problem_id\":\"dd0fc9cb4bbfc332\",\"name\":\"Count digits across arithmetic-sequence terms\",\"when_to_use\":\"Use when the cost or total depends on how many digits are written for each term of one or more finite arithmetic sequences, given a first term a, a common difference d, and n terms.\",\"procedure\":\"1. Find the last term a+(n-1)d, using all n terms. 2. For each digit length k, count the terms in [10^(k-1), 10^k - 1] as floor((hi-a)/d) - ceil((lo-a)/d) + 1, clipped to the indices 0 to n-1. 3. Add k times each count. 4. Check that the counts sum to n. Pitfall: count the digits, do not add the digit values.\"}",
+    "session_id": "e6f4f269-9eb7-46be-a30d-b36dfdfde1c4",
+    "request_id": "e67688a0-af16-4ddd-82b2-fa418684fab4",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 488,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6285
+    }
+  }
+}

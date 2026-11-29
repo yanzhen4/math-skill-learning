@@ -1,0 +1,23 @@
+{
+  "problem_id": "d192df95e5724d66",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "120b12b3143e9df1fe7418c9f76b8978bfbfb8f64c1c30442df883547514e489",
+  "completed_at": "2026-11-29T19:27:31.779824+00:00",
+  "seconds": 8.18192750000162,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 6578,
+    "duration_api_ms": 6578,
+    "result": "{\"problem_id\":\"d192df95e5724d66\",\"name\":\"Unit-circle symmetric sums via conjugate reciprocity\",\"when_to_use\":\"Complex a,b,c have |a|=|b|=|c|=1, a symmetric rational condition on them is given, and |a+b+c| is required.\",\"procedure\":\"Clear denominators to get a polynomial relation, for example a³+b³+c³=k·abc. Let s=a+b+c, p=ab+bc+ca and q=abc. Rewrite the relation with a³+b³+c³=s³−3sp+3q. Since conj(a)=1/a, p=q·conj(s). Substitute this to get s³ in terms of q·f(|s|²), then take moduli using |q|=1. Solve the resulting real equation for t=|s|≥0, splitting cases on the sign inside the absolute value. Factor the cubics; they often contain repeated roots. Pitfall: a²≠−conj(a)².\"}",
+    "session_id": "7b2f5d55-dbcd-4b18-9c20-59376aea767e",
+    "request_id": "80155c72-289e-44ce-857b-6a29217728fd",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 651,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6938
+    }
+  }
+}

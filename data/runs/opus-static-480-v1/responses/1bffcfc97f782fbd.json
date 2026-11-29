@@ -1,0 +1,23 @@
+{
+  "problem_id": "1bffcfc97f782fbd",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "21614704f21b00c549fbdab556c3b113b1c414445c9e6a89ca33a3022e6e9b1f",
+  "completed_at": "2026-11-29T19:23:31.518370+00:00",
+  "seconds": 5.1089794160216115,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3596,
+    "duration_api_ms": 3596,
+    "result": "{\"problem_id\":\"1bffcfc97f782fbd\",\"name\":\"Angle ratio with a known angle sum\",\"when_to_use\":\"A polygon's interior angles are given in a ratio a:b:c:..., and you need one particular angle. The angle sum is known: 180° for a triangle, or (n−2)·180° for an n-gon.\",\"procedure\":\"Write each angle as its ratio term times k, so the angles are ak, bk, ck, and so on. Set (a+b+c+...)k equal to the angle sum S and solve for k = S/(a+b+...). Multiply k by the ratio term you need, using the largest term for the largest angle. Check that the angles add up to S, and give each term its own coefficient; don't write the first one as plain k.\"}",
+    "session_id": "392fc90a-04ee-458f-b631-c0dfdfb5b2bd",
+    "request_id": "d6ed95c5-22aa-437d-aeaf-3c870912f812",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 247,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 3357
+    }
+  }
+}

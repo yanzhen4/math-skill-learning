@@ -1,0 +1,23 @@
+{
+  "problem_id": "fc652d5e82cb637a",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "18be58e087575a4b5b02fd70a4ea043e07aacf0512e6dbf924812a31006e6490",
+  "completed_at": "2026-11-29T19:07:30.531698+00:00",
+  "seconds": 5.339658999990206,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3661,
+    "duration_api_ms": 3661,
+    "result": "{\"problem_id\":\"fc652d5e82cb637a\",\"name\":\"LCM via highest prime powers\",\"when_to_use\":\"Use this when you need the smallest positive integer that is divisible by every number in a given set of positive integers. That number is the least common multiple (LCM) of the set.\",\"procedure\":\"1) Break each number into its prime factors. 2) For each prime that appears in any factorization, keep the largest exponent it has. 3) Multiply those prime powers together. 4) Check the result by dividing it by each original number once. Do not list multiples as a check, because it wastes effort. Pitfall: never multiply the original numbers together when they share factors. Shared primes are counted only once, at their largest power.\"}",
+    "session_id": "e6fd40d0-e149-4bcf-9be5-0c6a4848f546",
+    "request_id": "b111686a-ad16-4508-a369-94525af90b43",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 230,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 4494
+    }
+  }
+}

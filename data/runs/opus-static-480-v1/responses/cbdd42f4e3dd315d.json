@@ -1,0 +1,23 @@
+{
+  "problem_id": "cbdd42f4e3dd315d",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "3df7e50949c07f861a36907a2fd88f121cdcf518815c12d96feca243cb7260a4",
+  "completed_at": "2026-11-29T19:14:05.240442+00:00",
+  "seconds": 5.603489916014951,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3940,
+    "duration_api_ms": 3940,
+    "result": "{\"problem_id\":\"cbdd42f4e3dd315d\",\"name\":\"Back-substitution through a chain of equations\",\"when_to_use\":\"You have a system where each variable is given explicitly in terms of the next one, such as x = f(y), y = g(z), and so on, and the last variable in the chain has a known numerical value.\",\"procedure\":\"1. Start from the equation that gives the known value. 2. Substitute that value into the equation one link up the chain and compute the variable it defines. 3. Repeat, moving one equation upward each time, until you reach the target variable. 4. When every link adds a constant, as in v_i = v_{i+1} + c_i, you can check the result with target = known value + the sum of all the c_i. Keep the sign of each constant as written.\"}",
+    "session_id": "340c63f4-47ca-47e3-8635-0c2e95b055d1",
+    "request_id": "788d6944-c7f7-4119-acf1-6288a88a4415",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 247,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 2758
+    }
+  }
+}

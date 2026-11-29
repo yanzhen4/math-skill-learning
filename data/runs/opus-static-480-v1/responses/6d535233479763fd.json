@@ -1,0 +1,23 @@
+{
+  "problem_id": "6d535233479763fd",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "f98e258eb5f6a63a83f1332807042ec5cf242062ff34a06815fe3bee148393b5",
+  "completed_at": "2026-11-29T19:09:57.340620+00:00",
+  "seconds": 4.967179458006285,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3353,
+    "duration_api_ms": 3353,
+    "result": "{\"problem_id\":\"6d535233479763fd\",\"name\":\"Linear combination of complex numbers\",\"when_to_use\":\"Use this when you need to evaluate an expression like p·z − q·w, where z = x₁ + y₁i and w = x₂ + y₂i are given complex numbers and p, q are real numbers.\",\"procedure\":\"Substitute z and w exactly as given, each in its own parentheses: p(x₁ + y₁i) − q(x₂ + y₂i). Do not change z before substituting. Multiply out each term, applying the sign to both parts. The real part is p·x₁ − q·x₂, and the imaginary part is p·y₁ − q·y₂. Write the result as R + Ii. Check: the imaginary part of z must appear exactly once.\"}",
+    "session_id": "c643409b-c48c-421c-bd1b-354cf975fe2c",
+    "request_id": "3871c7c5-3929-453f-9f35-4b9c4f076b76",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 255,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 3800
+    }
+  }
+}

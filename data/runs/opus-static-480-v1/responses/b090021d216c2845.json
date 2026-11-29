@@ -1,0 +1,23 @@
+{
+  "problem_id": "b090021d216c2845",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "7d6ade0e7b6274132c87b942e34ca1b55e6e300fec7b44152dc9b255c0d93e4f",
+  "completed_at": "2026-11-29T19:39:00.866885+00:00",
+  "seconds": 6.919750083994586,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 5372,
+    "duration_api_ms": 5372,
+    "result": "{\"problem_id\":\"b090021d216c2845\",\"name\":\"Intersect a scaled direction vector with a parametric line\",\"when_to_use\":\"Use when you need a vector from the origin that ends on a line x = p1 + d1·t, y = p2 + d2·t and is parallel to a given vector (u, v).\",\"procedure\":\"1. Write the unknown vector as k(u, v); its tip is the point (ku, kv). 2. Set the coordinates equal: ku = p1 + d1·t and kv = p2 + d2·t. 3. Solve this 2×2 linear system for t and k. 4. Answer with (ku, kv). Pitfall: do not use the line's direction vector or normal vector as the answer. Check: the point must satisfy both line equations.\"}",
+    "session_id": "3ebd6553-d411-4956-a6f8-ffdbb67ce524",
+    "request_id": "5617bc6d-ee3e-4b39-9d9a-f87547923bb3",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 332,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 7386
+    }
+  }
+}

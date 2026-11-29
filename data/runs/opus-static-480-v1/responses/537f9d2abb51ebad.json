@@ -1,0 +1,23 @@
+{
+  "problem_id": "537f9d2abb51ebad",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "e19f5928e1544b84f065c8ab395651fc99e4108bb0ccb07e957e3f771bf982f1",
+  "completed_at": "2026-11-29T19:29:21.187330+00:00",
+  "seconds": 18.514379457978066,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 16927,
+    "duration_api_ms": 16927,
+    "result": "{\"problem_id\":\"537f9d2abb51ebad\",\"name\":\"Projection matrix onto a vector via outer product\",\"when_to_use\":\"You need the matrix P where Pv is the orthogonal projection of any v onto the line spanned by a given nonzero vector w in R^n.\",\"procedure\":\"Use P = (w w^T)/(w·w). First compute w·w as a single scalar. Then build the outer product entry by entry, P_ij = w_i w_j/(w·w). Row i is w_i times w^T, so every entry is a product of two components and its sign is the product of their signs. Do not divide by the norm twice. Check that P is symmetric, that trace(P) = 1 and that Pw = w. Write the answer once, without rederiving it.\"}",
+    "session_id": "47c35ff1-e0f6-46e4-9df3-4abd614734a8",
+    "request_id": "8ebc2255-0b99-4d65-b779-a001941b291a",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 247,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 7775
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "problem_id": "9bf2c0e36b3c9c07",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "1b5ac4894ec3565c494a5a6299d5282dad1a82a4d611886a06ba26656384550b",
+  "completed_at": "2026-11-29T19:17:31.214214+00:00",
+  "seconds": 10.97433183301473,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 9419,
+    "duration_api_ms": 9419,
+    "result": "{\"problem_id\":\"9bf2c0e36b3c9c07\",\"name\":\"Diagonal substitution for composite functional equations\",\"when_to_use\":\"Use for a functional equation over all reals that has f(f(x−y)) on one side and products of f(x), f(y) plus polynomial terms on the other, when the goal is all possible values of f at a point.\",\"procedure\":\"Set y=x to get f(f(0)) as an expression in f(x) and x, which gives f(x)^2 in terms of x^2 and a=f(0). Evaluate it at x=a, combine with x=y=0, and solve for a. Then set y=0 and test each sign choice f(x)=±√(x^2+a^2). Keep only candidates that satisfy the original equation for all x and y, and sum f at the point over those.\"}",
+    "session_id": "aa188bd4-75c7-4925-b8cd-b91052de7997",
+    "request_id": "d3d28ae4-5ce8-4844-aabf-2c55b19698f7",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 877,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6808
+    }
+  }
+}

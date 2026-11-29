@@ -1,0 +1,23 @@
+{
+  "problem_id": "a87788f3575c1360",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "5fc1820f7cf90f2f71a419ae0b66781b7b3d76b7fb91ac90cd80db235d359745",
+  "completed_at": "2026-11-29T19:14:53.370264+00:00",
+  "seconds": 5.501232417009305,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3907,
+    "duration_api_ms": 3907,
+    "result": "{\"problem_id\":\"a87788f3575c1360\",\"name\":\"Sum probability for two fair n-sided dice\",\"when_to_use\":\"Two independent fair dice, each with faces 1..n, are rolled, and you need P(sum = s) for an integer s with 2 ≤ s ≤ 2n.\",\"procedure\":\"1) The sample space is n² ordered outcomes, and repeated values like (a,a) count. 2) To count favorable outcomes, take a from max(1, s−n) to min(n, s−1) and set b = s−a. The count is min(s−1, 2n+1−s). 3) Count (a,b) and (b,a) separately when a≠b. 4) The probability is count/n², reduced. Pitfall: don't use unordered pairs, and don't assume the dice can't show the same number.\"}",
+    "session_id": "70588815-dd17-489e-8685-19ca2d4f6d37",
+    "request_id": "2b57709f-ef8d-4985-ac2c-3343763141aa",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 266,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6419
+    }
+  }
+}

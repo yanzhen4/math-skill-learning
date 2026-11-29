@@ -1,0 +1,23 @@
+{
+  "problem_id": "dd505721e523705d",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "1ec460a7ba95e1d238fb9daecfc25f9db51e1a39f5456e2d020f7a4d5967e771",
+  "completed_at": "2026-11-29T19:03:48.576734+00:00",
+  "seconds": 8.67284745798679,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 7072,
+    "duration_api_ms": 7072,
+    "result": "{\"problem_id\":\"dd505721e523705d\",\"name\":\"Pair factors by equal constant products, then factor as a homogeneous quadratic\",\"when_to_use\":\"Use when an expression has the form k(x+a)(x+b)(x+c)(x+d) + m x^2, and the constants can be paired so that ab = cd.\",\"procedure\":\"Pair the factors so that ab = cd = p. Let u = x^2 + (c+d)x + p, so the other pair equals u + (a+b-c-d)x. Expand the expression into the form A u^2 + B u x + C x^2. Factor this like a quadratic in u/x. Substitute u back in. For each resulting quadratic, compute its discriminant: if it is a perfect square, split that quadratic into linear integer factors. Do not expand the whole product into a quartic.\"}",
+    "session_id": "131bc202-4c69-4159-b7db-288a3887b764",
+    "request_id": "b7017158-b9a1-4b53-ad14-c35ea05e3ca0",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 631,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6075
+    }
+  }
+}

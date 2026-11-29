@@ -1,0 +1,23 @@
+{
+  "problem_id": "0235c08b38fabf89",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "3b73b4842e58082f39163fdb86382800fa4d8bd456dce6257713fd34233a224a",
+  "completed_at": "2026-11-29T19:26:48.209293+00:00",
+  "seconds": 5.060150833975058,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3316,
+    "duration_api_ms": 3316,
+    "result": "{\"problem_id\":\"0235c08b38fabf89\",\"name\":\"Remainder mod 99 via two-digit block sums\",\"when_to_use\":\"You need the remainder of a large integer N when it is divided by 99, or by any divisor of 99 such as 9, 11 or 33.\",\"procedure\":\"Since 100 ≡ 1 (mod 99), split N's digits into two-digit blocks starting from the right; the leftmost block may have one digit. Add the blocks as ordinary two-digit numbers. If the sum is 99 or more, repeat the block split on the sum or subtract multiples of 99. The result, between 0 and 98, is the remainder. Pitfall: avoid combining mod 9 and mod 11 results by hand, and never reduce modulo 3 alone.\"}",
+    "session_id": "d5600871-4a6f-4114-aaee-ff2200989bc7",
+    "request_id": "2048fb4a-f376-4106-ae13-2b980696c445",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 257,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6063
+    }
+  }
+}

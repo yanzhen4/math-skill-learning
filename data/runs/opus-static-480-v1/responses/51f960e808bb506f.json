@@ -1,0 +1,23 @@
+{
+  "problem_id": "51f960e808bb506f",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "0d33ab30978c96bf235ba992a4eb2d8fbf78be3e27cf3bdd2c482c2e4a483791",
+  "completed_at": "2026-11-29T19:17:42.122884+00:00",
+  "seconds": 5.527547499979846,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4004,
+    "duration_api_ms": 4004,
+    "result": "{\"problem_id\":\"51f960e808bb506f\",\"name\":\"Plane through a point containing a symmetric-form line\",\"when_to_use\":\"Use when you need the plane through a point P that also contains a line written as (x−x0)/a = (y−y0)/b = (z−z0)/c, with P not on the line.\",\"procedure\":\"1) Take the base point Q=(x0,y0,z0) and direction d=⟨a,b,c⟩ from the line. Watch the signs: x+1 means x0=−1. 2) Compute v=P−Q. 3) Set n=d×v. 4) Write n·(X−P)=0 and expand. 5) Divide by the gcd of the coefficients and make A>0. 6) Check that both P and Q satisfy the equation.\"}",
+    "session_id": "370bf6d8-a38c-419e-a744-9085681655fe",
+    "request_id": "4b6f5088-e37f-4ad9-9d0f-c10e78c43cbf",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 252,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6749
+    }
+  }
+}

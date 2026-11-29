@@ -1,0 +1,23 @@
+{
+  "problem_id": "6ab87eda6b635990",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "ee22db5ce3f9b4d4e7f16a5aac43a804e092752a343e54fee895f5eeb5c69d3b",
+  "completed_at": "2026-11-29T19:06:43.360932+00:00",
+  "seconds": 5.381606374983676,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3764,
+    "duration_api_ms": 3764,
+    "result": "{\"problem_id\":\"6ab87eda6b635990\",\"name\":\"Maximize product growth by adding items to factor sets\",\"when_to_use\":\"You count outcomes as a product of independent choice-set sizes a·b·c, a fixed number of new elements can go into any of the sets, and you want the largest possible increase.\",\"procedure\":\"1. The current total is P = a·b·c. 2. List every way to distribute the new elements, such as (a+2)bc, a(b+1)(c+1), and so on. 3. Compute each new product and subtract P. 4. Pick the largest difference. To check, adding to the smallest factors usually helps most, so splitting can beat putting both in one set. The pitfall is reporting the new total instead of the increase.\"}",
+    "session_id": "774466b0-b47c-482a-940a-6956420af28c",
+    "request_id": "7231fe52-7359-4bf8-8d9c-dd0e74689557",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 241,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6641
+    }
+  }
+}

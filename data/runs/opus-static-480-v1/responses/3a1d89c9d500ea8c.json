@@ -1,0 +1,23 @@
+{
+  "problem_id": "3a1d89c9d500ea8c",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "573f1491ea7df2f0e78a6c7aac0f684abf56640c5787a491f427bf46418402b2",
+  "completed_at": "2026-11-29T19:36:43.573987+00:00",
+  "seconds": 6.101803916040808,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3898,
+    "duration_api_ms": 3898,
+    "result": "{\"problem_id\":\"3a1d89c9d500ea8c\",\"name\":\"Half-sum tangent from sine and cosine sums\",\"when_to_use\":\"You are given numeric values cos a + cos b = C and sin a + sin b = S, and you are asked for tan((a+b)/2), or for a related quantity such as tan(a+b).\",\"procedure\":\"1. Apply sum-to-product: C = 2cos(h)cos(d) and S = 2sin(h)cos(d), where h = (a+b)/2 and d = (a-b)/2. 2. Divide the sine equation by the cosine equation. The common factor 2cos(d) cancels, so tan(h) = S/C. 3. Put the sine sum in the numerator; do not invert the ratio. Simplify the fraction carefully. 4. If tan(a+b) is required, use tan(a+b) = 2t/(1-t²) with t = tan(h). There is no need to solve for h or d themselves.\"}",
+    "session_id": "276f7f17-f924-42b2-a186-6d9b6db07ef8",
+    "request_id": "8d185979-334a-4674-ac78-4878c2d45ea1",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 319,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 7450
+    }
+  }
+}

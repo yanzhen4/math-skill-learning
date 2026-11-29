@@ -1,0 +1,23 @@
+{
+  "problem_id": "ac6139baf4821f56",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "621493ca745a5d9d58d2fffe95066f3b18654bb35b1142947cb8059fa2897a87",
+  "completed_at": "2026-11-29T19:08:43.473115+00:00",
+  "seconds": 6.216039624996483,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4575,
+    "duration_api_ms": 4575,
+    "result": "{\"problem_id\":\"ac6139baf4821f56\",\"name\":\"Area of a triangle cut from nested right triangles on a shared leg\",\"when_to_use\":\"A right angle at D has two points C and B on the same leg ray (DC < DB) and a point A on the other leg. Hypotenuses AC and AB are known along with DC, and you need the area of triangle ABC.\",\"procedure\":\"1. Find AD = sqrt(AC^2 - DC^2). 2. Find DB = sqrt(AB^2 - AD^2). 3. The base is BC = DB - DC, and the height is AD, because AD is perpendicular to the line DB. 4. Area = (1/2)·BC·AD, which is the same as area(ABD) - area(ACD). Pitfall: triangle ABC has no right angle, so never multiply AC by AB.\"}",
+    "session_id": "0f8849de-20e2-414f-b6ce-68ac86b1547c",
+    "request_id": "fa32ec88-44fc-462d-964d-62017fa85973",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 278,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 7132
+    }
+  }
+}

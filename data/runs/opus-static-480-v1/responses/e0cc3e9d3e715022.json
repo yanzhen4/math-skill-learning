@@ -1,0 +1,23 @@
+{
+  "problem_id": "e0cc3e9d3e715022",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "89ac39780fa25d3306a78a46c88f476a3353d78b4f1667aad202068d43c759f2",
+  "completed_at": "2026-11-29T19:25:01.618168+00:00",
+  "seconds": 5.656983709021006,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3797,
+    "duration_api_ms": 3797,
+    "result": "{\"problem_id\":\"e0cc3e9d3e715022\",\"name\":\"Amplitude from sinusoid graph or plotting code\",\"when_to_use\":\"You are given a graph or plotting code for y = a sin(bx + c) + d (or the cosine form) with positive a and are asked for the amplitude a.\",\"procedure\":\"Read the maximum M and minimum m of the curve off the graph, or compute them from the plotted function. Then a = (M − m)/2 and d = (M + m)/2. If the code defines the function explicitly, a is the coefficient in front of sin; check that it matches (M − m)/2. Keep the reasoning short and give the boxed answer right away.  Pitfall: don't confuse a with d, the period, or the phase shift.\"}",
+    "session_id": "8d071981-9ffe-489f-a716-860033b2146b",
+    "request_id": "b6d56b6c-1694-46f3-b2e4-69356175adbd",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 247,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6337
+    }
+  }
+}

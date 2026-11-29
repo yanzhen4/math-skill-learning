@@ -1,0 +1,23 @@
+{
+  "problem_id": "97fcbd4edbcf8cbf",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "9dabd41b78d66801c56b2313c473afb1f70df7ab8369fa94edade86bc2643db0",
+  "completed_at": "2026-11-29T19:22:40.509855+00:00",
+  "seconds": 6.56118666700786,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4285,
+    "duration_api_ms": 4285,
+    "result": "{\"problem_id\":\"97fcbd4edbcf8cbf\",\"name\":\"Sum of roots after moving all terms to one side\",\"when_to_use\":\"Use when a quadratic equation has terms on both sides and you need the sum (or product) of its roots, not the roots themselves.\",\"procedure\":\"1. Subtract the entire right side from the left side, term by term, so you get ax^2+bx+c=0. Combine x-terms (b = b_left − b_right) and constants (c = c_left − c_right) separately, and watch the signs. 2. The sum of the roots is −b/a, and the product is c/a. 3. Do not factor or use the quadratic formula. Pitfall: if the roots aren't integers, that doesn't mean your rearrangement is wrong.\"}",
+    "session_id": "cf2ba24f-8eb2-4b20-be61-5b412fae38fd",
+    "request_id": "3a775598-1737-431b-8907-4abf9d471512",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 251,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 5031
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "problem_id": "f9c9dab1652d178c",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "9dab65b6fc403fcfb154d8e2a113dad834d53f83cd880ee274916b52caf87069",
+  "completed_at": "2026-11-29T19:10:57.316154+00:00",
+  "seconds": 5.523202791984659,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4083,
+    "duration_api_ms": 4083,
+    "result": "{\"problem_id\":\"f9c9dab1652d178c\",\"name\":\"Subtract polynomials then factor out full GCF\",\"when_to_use\":\"Use this when you need to fully factor a difference (or sum) of polynomials written in parentheses.\",\"procedure\":\"1. Change the sign of every term inside the subtracted parentheses: -(-x) = +x and -(+x) = -x. 2. Combine like terms by degree and drop any zero terms. 3. Find the GCF: take the gcd of all the coefficients (for example, check whether the smaller coefficient divides the larger one) and the lowest power of the variable. Factor both out. 4. Factor what remains further, using difference of squares or a trinomial pattern if one fits. Check by expanding the result back out.\"}",
+    "session_id": "214727a2-872e-4e40-8a47-b3b37994fc4b",
+    "request_id": "a65fa890-8aa8-4ef4-96b4-281b7f96647e",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 251,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 4582
+    }
+  }
+}

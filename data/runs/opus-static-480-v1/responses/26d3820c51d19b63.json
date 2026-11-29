@@ -1,0 +1,23 @@
+{
+  "problem_id": "26d3820c51d19b63",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "be7e576385cb92ddd032bef91847ef411ee07a1191ecd83670c6d0125cae5e34",
+  "completed_at": "2026-11-29T19:04:45.474389+00:00",
+  "seconds": 7.871325415966567,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 6235,
+    "duration_api_ms": 6235,
+    "result": "{\"problem_id\":\"26d3820c51d19b63\",\"name\":\"Substitute a verbal difference relation and read off the target multiple\",\"when_to_use\":\"Use when one linear equation in two variables is paired with a verbal relation like \\\"x is d less/more than y\\\", and the question asks for a multiple k·y rather than y itself.\",\"procedure\":\"1. Translate the words: \\\"x is d less than y\\\" means x = y − d, and \\\"d more\\\" means x = y + d. 2. Substitute into p·x + q·y = r, then expand and combine like terms to get (p+q)·y = r ± p·d. 3. If k = p+q, the right-hand side is already the answer, so don't divide. Otherwise, solve for y and multiply by k. 4. Check by plugging x and y back into both relations.\"}",
+    "session_id": "169c5a03-0e59-45e4-be39-6f864e77d533",
+    "request_id": "aabd0c0a-cb56-4991-9a01-d6b041bc729e",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 260,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 3259
+    }
+  }
+}

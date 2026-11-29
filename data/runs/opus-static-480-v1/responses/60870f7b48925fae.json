@@ -1,0 +1,23 @@
+{
+  "problem_id": "60870f7b48925fae",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "8e468922c319a358551df47844767b58e8663cd78bda5544836b73a9b8ba346d",
+  "completed_at": "2026-11-29T19:18:33.038527+00:00",
+  "seconds": 5.426411999971606,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3881,
+    "duration_api_ms": 3881,
+    "result": "{\"problem_id\":\"60870f7b48925fae\",\"name\":\"Splitting a group into two role-labeled teams\",\"when_to_use\":\"Use when n people, counting the speaker if they say \\\"I\\\" or \\\"we\\\", are split into two teams with different roles of sizes k and n−k, and every person gets exactly one role.\",\"procedure\":\"First find n. Add the narrator to the named others; for example, \\\"my m friends and I\\\" gives n = m+1. Choose the first team in C(n,k) ways. Everyone left forms the second team automatically, so do not multiply by another factor. Because the roles differ, the answer is C(n,k), not C(n,k)/2. Pitfalls: leaving out the narrator, choosing the second team again, or assigning roles to single people instead of teams.\"}",
+    "session_id": "335086a5-aecc-49ca-9cf1-359524055e15",
+    "request_id": "ef8a5d3b-a9f0-44bd-9bf3-2534a5b2ce62",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 254,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6262
+    }
+  }
+}

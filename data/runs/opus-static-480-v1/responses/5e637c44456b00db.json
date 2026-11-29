@@ -1,0 +1,23 @@
+{
+  "problem_id": "5e637c44456b00db",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "2395f664780963e7e3534ae48e764af536b5de85ec5dc016876dc533db6eed67",
+  "completed_at": "2026-11-29T19:19:47.009204+00:00",
+  "seconds": 8.83846620802069,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 7288,
+    "duration_api_ms": 7288,
+    "result": "{\"problem_id\": \"5e637c44456b00db\", \"name\": \"Dihedral angle between adjacent lateral faces of a regular square pyramid\", \"when_to_use\": \"Use this when a pyramid has a square base and equal lateral edges with apex angle α between adjacent lateral edges, and you need the dihedral angle along a shared lateral edge.\", \"procedure\": \"Set every lateral edge to 1. The base side satisfies s² = 2 − 2cos α, and the base diagonal satisfies d² = 2s². By symmetry, the perpendiculars from the two neighbouring base vertices to the shared edge meet it at one foot, and each has length sin α. Apply the law of cosines to the triangle they form: cos θ = (2sin²α − d²)/(2sin²α) = 1 − s²/sin²α. Keep the negative (obtuse) value. Pitfall: the faces meet along the lateral edge, not along a base edge.\"}",
+    "session_id": "92a2adba-fb1e-4dab-8a97-cba8d865906f",
+    "request_id": "02ad9dc7-cfc7-4021-9535-c7a6d5f7c037",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 574,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 7119
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "problem_id": "d2e1348ce68fca66",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "72eac36c8c603273b9731d6fe9a04c62bd2ec8e142f71d0c8395497b69c0dc52",
+  "completed_at": "2026-11-29T09:31:57.692505+00:00",
+  "seconds": 5.30065949994605,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3741,
+    "duration_api_ms": 3741,
+    "result": "{\"problem_id\":\"d2e1348ce68fca66\",\"name\":\"Range of a rational function with a removable hole\",\"when_to_use\":\"Use this when a rational function f(x) = k(x-a)(x-b)/(x-a) has a factor that cancels from the numerator and denominator, so f(x) is linear everywhere except at the hole x = a.\",\"procedure\":\"1. Cancel the common factor to get g(x) = k(x-b), and record that x ≠ a. 2. Find the hole's y-value by evaluating g(a) = k(a-b) carefully. 3. A nonconstant linear function hits every real number, so the range is all reals except g(a). Write it as (-∞, g(a)) ∪ (g(a), ∞). Pitfall: substitute x = a, not x = b. Neither side of the domain is cut off; both still extend to infinity.\"}",
+    "session_id": "30fbce76-9d1e-49ec-ba24-5baf54e6c6ee",
+    "request_id": "d0ef4c1c-f64a-42c7-8fd2-d36931678a2e",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 284,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6598
+    }
+  }
+}

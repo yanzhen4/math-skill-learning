@@ -1,0 +1,23 @@
+{
+  "problem_id": "ccbf84bed3143285",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "0e463c26f948077140f0ba4c5510022e6b1bbedec62f017ff2e329c031581726",
+  "completed_at": "2026-11-29T19:34:50.949155+00:00",
+  "seconds": 8.03680829203222,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 6358,
+    "duration_api_ms": 6358,
+    "result": "{\"problem_id\": \"ccbf84bed3143285\", \"name\": \"Factor the smallest factorial out of factorial sums\", \"when_to_use\": \"Use this when a fraction has sums or differences of factorials, like a·n! + b·m!, in its numerator or denominator and needs to be simplified.\", \"procedure\": \"1. Find the smallest factorial k! that appears. 2. Rewrite each larger factorial with n! = n(n−1)···(k+1)·k!. Then 2·(k+1)! = 2(k+1)·k!, but 2·k! stays as 2·k!. 3. Factor k! out of the sum: k!(c1 + c2). 4. Write the other part of the fraction as a product times k! and cancel k!. 5. Reduce the result. Check: each coefficient must be exactly what multiplies k!, with no extra factor added to a term that is already k!.\"}",
+    "session_id": "1ee7f023-8eb0-4701-97b1-01825611fc33",
+    "request_id": "b17564fc-9018-47c4-a88b-76ecac330794",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 293,
+      "cacheReadTokens": 0,
+      "cacheWriteTokens": 26734
+    }
+  }
+}

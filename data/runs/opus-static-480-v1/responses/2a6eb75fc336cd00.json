@@ -1,0 +1,23 @@
+{
+  "problem_id": "2a6eb75fc336cd00",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "8e3ce7918f19db5db60f7846d4aa255b8f018deb8d219e41d552ce8569977861",
+  "completed_at": "2026-11-29T19:26:43.143222+00:00",
+  "seconds": 6.175771291949786,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4131,
+    "duration_api_ms": 4131,
+    "result": "{\"problem_id\":\"2a6eb75fc336cd00\",\"name\":\"Coin combinations by casework on the largest coin\",\"when_to_use\":\"Use this to count the unordered ways, as non-negative integer solutions, to make a target amount T from coins with values 1, a, and b, where b > a > 1.\",\"procedure\":\"Write the equation b·z + a·y + x = T with x, y, z ≥ 0. Let z, the count of the largest coin, run from 0 to floor(T/b). For each z, set R = T − b·z. Any y from 0 to floor(R/a) works because pennies fill the rest, so add floor(R/a) + 1. Sum over all z. Zero counts are allowed. Do not require at least one penny.\"}",
+    "session_id": "9069a582-bbe9-47f7-a929-77ff03d8b72e",
+    "request_id": "189d9178-19e8-413e-a6f9-7b92b5aaeb75",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 241,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6116
+    }
+  }
+}

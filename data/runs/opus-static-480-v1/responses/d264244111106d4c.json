@@ -1,0 +1,23 @@
+{
+  "problem_id": "d264244111106d4c",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "7043c746d3729542c9d797e1407bd9e99abead1cdcd9637b4e206ffc82d2d0a1",
+  "completed_at": "2026-11-29T19:39:07.703468+00:00",
+  "seconds": 6.8290627500391565,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 5262,
+    "duration_api_ms": 5262,
+    "result": "{\"problem_id\": \"d264244111106d4c\", \"name\": \"Divisor reduction for integer-valued fractions\", \"when_to_use\": \"You need the positive integers n that make (a·n + c)/n, or (n + c)/n, an integer, where a and c are integers. The question may ask you to count those n or add them up.\", \"procedure\": \"1. Rewrite the fraction as a + c/n. 2. The fraction is an integer exactly when n divides |c|, so the valid n are the positive divisors of |c|. 3. List the divisors in pairs (d, |c|/d) so none are missed. 4. Add the divisors directly, or use the divisor-sum formula: multiply (p^(e+1) − 1)/(p − 1) over each prime power p^e in the factorization of |c|. Pitfall: the divisors do not add up to |c| itself. Give the answer as soon as the sum is done.\"}",
+    "session_id": "114f465e-37c6-4a08-a870-e76b44911798",
+    "request_id": "d949e44a-f2f7-45a0-beac-c7865bacb68a",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 296,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6169
+    }
+  }
+}

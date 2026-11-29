@@ -1,0 +1,23 @@
+{
+  "problem_id": "e628c4d0bdb8b36a",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "1958c40bde67ebef3cfe00cef89c3954e3f60f66e4a2a7db91675b4b4cb452fb",
+  "completed_at": "2026-11-29T19:26:10.965720+00:00",
+  "seconds": 6.176190250029322,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4547,
+    "duration_api_ms": 4547,
+    "result": "{\"problem_id\":\"e628c4d0bdb8b36a\",\"name\":\"Perimeter of a circular sector region from an Asymptote arc\",\"when_to_use\":\"Use when a shaded region is bounded by an arc of a circle with radius r and two radii, and the arc is given by Arc(center, r, a, b) or shown in a diagram.\",\"procedure\":\"1) Find the arc's central angle: θ = b − a in degrees, measured counterclockwise. Compute it carefully; for example, 180 − (−90) = 270, not 90. 2) Arc length = (θ/360)·2πr. 3) Check which straight edges actually bound the region. If a triangle is cut out at the center, the boundary is the two radii and not the chord. 4) Perimeter = 2r + arc length.\"}",
+    "session_id": "b36a40b5-bf20-4525-af82-488d08152e12",
+    "request_id": "37d89250-1f8a-4e61-846c-f72a4701d79b",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 433,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6989
+    }
+  }
+}

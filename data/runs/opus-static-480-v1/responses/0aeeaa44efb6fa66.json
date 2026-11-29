@@ -1,0 +1,23 @@
+{
+  "problem_id": "0aeeaa44efb6fa66",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "b894d352fab8ae883ab44170985e781b00b7371ab49e607a4532ce5af62a3eec",
+  "completed_at": "2026-11-29T09:34:07.341291+00:00",
+  "seconds": 6.495717584039085,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4906,
+    "duration_api_ms": 4906,
+    "result": "{\"problem_id\":\"0aeeaa44efb6fa66\",\"name\":\"Reciprocal-sum substitution for sum of squares\",\"when_to_use\":\"You are given a sum of ratios and the sum of their reciprocals, and you need the sum of the squared ratios.\",\"procedure\":\"Set u=x/a, v=y/b, w=z/c, so a/x=1/u and so on. Write the reciprocal condition as (uv+vw+wu)/(uvw)=k, which gives uv+vw+wu = k·uvw. Then compute u²+v²+w² = (u+v+w)² − 2(uv+vw+wu). When k=0, the pairwise sum is 0, so the answer is the square of the given sum. Pitfall: don't square the reciprocal equation or substitute one equation into the other. Neither gives the pairwise products.\"}",
+    "session_id": "fd43fcd6-bcf1-4841-b9fd-e73153d71913",
+    "request_id": "170b257a-752d-44ff-afe3-59417ff80645",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 279,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6974
+    }
+  }
+}

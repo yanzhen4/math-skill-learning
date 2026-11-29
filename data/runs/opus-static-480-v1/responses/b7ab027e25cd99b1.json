@@ -1,0 +1,23 @@
+{
+  "problem_id": "b7ab027e25cd99b1",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "e4d9ff8eb105efa3183df95d6a648b9122879110241703717fbdaa7f96a55540",
+  "completed_at": "2026-11-29T19:22:33.942425+00:00",
+  "seconds": 5.373173083004076,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3680,
+    "duration_api_ms": 3680,
+    "result": "{\"problem_id\":\"b7ab027e25cd99b1\",\"name\":\"Componentwise dot product of coordinate vectors\",\"when_to_use\":\"You need the dot product of two vectors whose components are given explicitly in the same number of dimensions, \\\\(\\\\mathbf{a}=(a_1,\\\\dots,a_n)\\\\) and \\\\(\\\\mathbf{b}=(b_1,\\\\dots,b_n)\\\\).\",\"procedure\":\"1. Pair the matching components and multiply each pair: \\\\(a_i b_i\\\\). 2. Track signs: a negative times a positive is negative. 3. Add the products: \\\\(\\\\mathbf{a}\\\\cdot\\\\mathbf{b}=\\\\sum a_i b_i\\\\). The result is a single number, not a vector. Pitfall: don't detour through \\\\(|\\\\mathbf{a}||\\\\mathbf{b}|\\\\cos\\\\theta\\\\), since the angle is unknown, and don't report a product of magnitudes as the answer.\"}",
+    "session_id": "eb63b5fc-59a4-468c-a92e-cdac30d5f89c",
+    "request_id": "dfd16c9a-ebc8-4a0e-951d-599230575158",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 328,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 4207
+    }
+  }
+}

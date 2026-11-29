@@ -1,0 +1,23 @@
+{
+  "problem_id": "71706508ed971113",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "b2ec10d30a9253062998982fe662a7a306455b3c70cf999d32a54c7c2f1954f8",
+  "completed_at": "2026-11-29T19:22:09.149210+00:00",
+  "seconds": 15.707735042029526,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3921,
+    "duration_api_ms": 3921,
+    "result": "{\"problem_id\":\"71706508ed971113\",\"name\":\"Find a parameter from a known intersection coordinate\",\"when_to_use\":\"Two lines are given, one with an unknown constant or coefficient, and you know one coordinate of their intersection point.\",\"procedure\":\"1. Plug the known coordinate into the line that has no unknowns and solve for the other coordinate. 2. Plug both coordinates into the line with the parameter and solve for the parameter. 3. Pitfall: keep signs when rearranging, since -ax + y = k gives y = ax + k. Multiply decimals in parts, e.g. 2.5·c = 2c + 0.5c. Don't use intercepts. Check that the point satisfies both equations.\"}",
+    "session_id": "c87bb898-0806-4fe7-b3a0-78ae6d0f4054",
+    "request_id": "6f71ef38-77fe-4d24-bfb7-abb0cbd79b90",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 238,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 5756
+    }
+  }
+}

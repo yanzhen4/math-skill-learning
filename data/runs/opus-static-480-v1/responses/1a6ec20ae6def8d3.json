@@ -1,0 +1,23 @@
+{
+  "problem_id": "1a6ec20ae6def8d3",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "0195227ed13e8498231ced257352cc3aee094d44faa74b8c3808ca1fcf868592",
+  "completed_at": "2026-11-29T09:33:55.603582+00:00",
+  "seconds": 7.292373124975711,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 5773,
+    "duration_api_ms": 5773,
+    "result": "{\"problem_id\":\"1a6ec20ae6def8d3\",\"name\":\"Equal-time route comparison with backtracking\",\"when_to_use\":\"Use when a traveler at a point between A and B either goes straight to B at speed w, or goes back to A at speed w and then travels the whole distance A to B at speed kw, and the two times are equal.\",\"procedure\":\"Let x be the distance to A and y the distance to B. Direct time is y/w. Detour time is x/w + (x+y)/(kw). Set the two times equal and multiply by kw to get ky = kx + x + y, so x/y = (k-1)/(k+1). Pitfall: the second leg covers the full distance x+y, not just y, and the walk back to A must be counted.\"}",
+    "session_id": "0aaee9cd-f011-4876-839e-a070f4ac79f9",
+    "request_id": "564c3560-cdef-4ea2-98ce-6bd1fce626b3",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 415,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 7011
+    }
+  }
+}

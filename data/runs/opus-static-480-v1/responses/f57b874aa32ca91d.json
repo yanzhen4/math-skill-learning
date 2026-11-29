@@ -1,0 +1,23 @@
+{
+  "problem_id": "f57b874aa32ca91d",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "c1c88242a98e3336c3eff9d2ab7cfb7d17cbdec9debedcf391b275fb32a13c13",
+  "completed_at": "2026-11-29T19:37:46.569368+00:00",
+  "seconds": 9.328044082969427,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 7895,
+    "duration_api_ms": 7895,
+    "result": "{\"problem_id\":\"f57b874aa32ca91d\",\"name\":\"Exponent recurrence for products of radical-power sequences\",\"when_to_use\":\"Use when a_n = a_{n-1}^p·a_{n-2}^q, all terms are powers of one base b^{e_n/m}, and you need the first k where a_1⋯a_k is an integer.\",\"procedure\":\"Write a_n = b^{e_n/m}. Then e_n = p·e_{n-1} + q·e_{n-2}, using the given starting exponents. Let S_k = e_1 + … + e_k, and update S_k at each step. Do every calculation mod m so the numbers stay small. Stop at the first k where S_k ≡ 0 (mod m). Check: recompute each e_n from the two exponents just before it, and never from a guessed pattern.\"}",
+    "session_id": "41e12f37-696d-4bf2-81de-b4f9b27487c5",
+    "request_id": "383bdfa0-9358-447f-9d75-8badca19c32f",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 671,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6411
+    }
+  }
+}

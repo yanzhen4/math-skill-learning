@@ -1,0 +1,23 @@
+{
+  "problem_id": "d2a1e1a7e4712f26",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "ac83a8c02aa227b1a5b8b6ee0b0cea3bbbaf7e23add1b0efa408338a870aea92",
+  "completed_at": "2026-11-29T19:13:13.128111+00:00",
+  "seconds": 5.953323666995857,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4555,
+    "duration_api_ms": 4555,
+    "result": "{\"problem_id\":\"d2a1e1a7e4712f26\",\"name\":\"Largest prime factor by verified trial division\",\"when_to_use\":\"You need the largest prime factor of a positive integer N small enough to factor by hand, for example N < 10^5.\",\"procedure\":\"Test the primes p = 2, 3, 5, 7, 11, 13, ... in order, up to √N. For each p, compute N mod p by long division. Only accept p as a factor after checking that p × (N/p) multiplies back to N exactly. For 11, take the alternating digit sum starting from the units digit. Split off the factor p, then repeat on the cofactor using its own square root as the limit. A remaining cofactor greater than 1 is prime. Report the largest prime found.\"}",
+    "session_id": "e1f51cfe-3c28-4a9e-97b1-de6936829ac6",
+    "request_id": "b7f02696-a80b-4be9-a36e-d6cbc27b3198",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 246,
+      "cacheReadTokens": 0,
+      "cacheWriteTokens": 25147
+    }
+  }
+}

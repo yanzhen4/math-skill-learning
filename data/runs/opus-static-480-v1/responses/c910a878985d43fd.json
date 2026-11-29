@@ -1,0 +1,23 @@
+{
+  "problem_id": "c910a878985d43fd",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "65c0ee6919ad548d54817dc77f659e4940f8e488931a2c5224c6bf3088010f33",
+  "completed_at": "2026-11-29T19:07:25.186359+00:00",
+  "seconds": 4.941185541974846,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3130,
+    "duration_api_ms": 3130,
+    "result": "{\"problem_id\":\"c910a878985d43fd\",\"name\":\"Build a row-operation matrix by applying it to the identity\",\"when_to_use\":\"Use when you need a matrix M such that MN applies fixed row operations to any N, such as swapping rows, scaling rows, or adding a multiple of one row to another.\",\"procedure\":\"Row i of MN equals sum_k M_ik·(row k of N). So, for each output row i, write it as a combination of the rows of N and put those coefficients in row i of M. The shortcut is the same thing: apply the operations to the identity matrix I. Do not solve for entries or use N^{-1}. Check by multiplying M by the general N.\"}",
+    "session_id": "c17de999-13be-443c-8b40-e2da702d8030",
+    "request_id": "e0fd9345-68b3-4218-bb25-1a01e81631f5",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 220,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 7236
+    }
+  }
+}

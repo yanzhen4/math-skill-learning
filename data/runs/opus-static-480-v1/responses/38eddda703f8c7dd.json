@@ -1,0 +1,23 @@
+{
+  "problem_id": "38eddda703f8c7dd",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "7dcc5102c0da8449c8e489415d6e23093b11ffc98d9f3618db1551f398f3cfe2",
+  "completed_at": "2026-11-29T19:03:03.133748+00:00",
+  "seconds": 4.801511999976356,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3191,
+    "duration_api_ms": 3191,
+    "result": "{\"problem_id\":\"38eddda703f8c7dd\",\"name\":\"Unordered selection via binomial coefficient\",\"when_to_use\":\"Use this when you need to count the subsets of size k chosen from n distinct objects and the order of choosing does not matter.\",\"procedure\":\"Compute C(n,k) = n!/(k!(n−k)!). First replace k with min(k, n−k), because C(n,k) = C(n,n−k). Then compute the product n(n−1)…(n−k+1) and divide it by k!. Pitfall: you must divide by k!. If you only cancel (n−k)!, you get the ordered count P(n,k), which is too large. After computing the result once, give your final answer and stop.\"}",
+    "session_id": "1343ccac-8afd-4ec2-81b0-b8ac1f9243d4",
+    "request_id": "d4c6ce12-a576-46b2-8a6f-481cfba63156",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 232,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 4921
+    }
+  }
+}

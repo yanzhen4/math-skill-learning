@@ -1,0 +1,23 @@
+{
+  "problem_id": "74e9ce5ea9519b96",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "79747670febb64e62738dbaf77c76ee0f0d48681ad0c67ed7a3fea59c8316fe8",
+  "completed_at": "2026-11-29T09:27:48.661633+00:00",
+  "seconds": 5.954621083976235,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4472,
+    "duration_api_ms": 4472,
+    "result": "{\"problem_id\":\"74e9ce5ea9519b96\",\"name\":\"Two altitudes, one area\",\"when_to_use\":\"Use this when a triangle has two altitudes drawn to two different sides. You know both altitude lengths and the length of one of those sides, and you need the other side.\",\"procedure\":\"1) Name the triangle by its three vertices. For each perpendicular, match the segment to its base: the segment from a vertex to the line through the other two vertices is the altitude to that side. 2) Write the area two ways: base1·h1 = base2·h2. 3) Solve for the unknown base: base2 = base1·h1/h2. Pitfall: do not use coordinates or assume parallel lines. Pair each base with its own altitude.\",\"answer\":\"Use the identity base1·h1 = base2·h2.\"}",
+    "session_id": "a1bbea09-8426-4204-9565-cf8e42a8df29",
+    "request_id": "b217a93b-b3b3-4960-874b-dae970714665",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 264,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6902
+    }
+  }
+}

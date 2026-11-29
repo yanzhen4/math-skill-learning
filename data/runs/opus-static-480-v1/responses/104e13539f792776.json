@@ -1,0 +1,23 @@
+{
+  "problem_id": "104e13539f792776",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "13d79f3662de5701efc3fef8d36d6352da7d4a1dada331d4dbec2c80f0d43f8c",
+  "completed_at": "2026-11-29T19:21:09.324673+00:00",
+  "seconds": 5.112070375005715,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3300,
+    "duration_api_ms": 3300,
+    "result": "{\"problem_id\":\"104e13539f792776\",\"name\":\"Identify a rational parametric curve with sum-of-squares identities\",\"when_to_use\":\"Use when the coordinates are rational functions of t that share a denominator like 1+t^2, and you must name or find the curve, for example from numerators 1−t^2 and 2t.\",\"procedure\":\"Don't solve for t. Look for a simple identity instead: compute x^2+y^2 or a similar combination, and expand over the common denominator squared. For example, (1−t^2)^2+(2t)^2=(1+t^2)^2. If the result is a constant, the curve is a circle centered at the origin. A pitfall is substituting a solution for t back into the equations, which leads to messy algebra. To check, plug in t=0 and t=1.\"}",
+    "session_id": "f8cd50d3-131b-46c8-836e-76fdfcd1ff77",
+    "request_id": "02397e24-d098-444c-ba19-2ac52cac254b",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 259,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6814
+    }
+  }
+}

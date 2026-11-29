@@ -1,0 +1,23 @@
+{
+  "problem_id": "614d98a9fc488b36",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "1f39a655e4d1d4b2809523477d860b7a25ab9c0c7a4191fa5da1c4d4266a965a",
+  "completed_at": "2026-11-29T19:26:31.395821+00:00",
+  "seconds": 5.832373832992744,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4177,
+    "duration_api_ms": 4177,
+    "result": "{\"problem_id\":\"614d98a9fc488b36\",\"name\":\"Circle center on an axis through two points\",\"when_to_use\":\"Two points (x1,y1), (x2,y2) lie on a circle, and the center is known to be on the x-axis, i.e. at (h,0). For the y-axis, swap the roles of the coordinates.\",\"procedure\":\"Write h^2 terms out of (x1-h)^2+y1^2=(x2-h)^2+y2^2, which cancel. This leaves a linear equation: 2h(x2-x1)=x2^2+y2^2-x1^2-y1^2. Solve it for h, being careful with signs when you move constants across the equals sign. Then r=sqrt((x1-h)^2+y1^2). As a check, the distance to the second point must give the same r. If it doesn't, recheck the linear step before taking any square roots.\"}",
+    "session_id": "fcf19c87-f6dc-4866-81dc-8482d674416e",
+    "request_id": "917e6aab-9c1d-44f6-9ce1-1c52e5f839dd",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 287,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6396
+    }
+  }
+}

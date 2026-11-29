@@ -1,0 +1,23 @@
+{
+  "problem_id": "c74d496fb70a1188",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "d9b9261fdcaa4ec16ab48516cdfe977dc2d8fc6b9774469b71820f2aa1efce5f",
+  "completed_at": "2026-11-29T09:31:52.389442+00:00",
+  "seconds": 8.30387800000608,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 6529,
+    "duration_api_ms": 6529,
+    "result": "{\"problem_id\":\"c74d496fb70a1188\",\"name\":\"Fold-over triangle area via reflected apex distance\",\"when_to_use\":\"Use when an isosceles triangle with AB = AC is folded over base BC so that apex A lands on a known point P, and the positions of B, C and P can be found from figure coordinates or lengths.\",\"procedure\":\"1. Turn areas into side lengths, then set up coordinates from the drawing commands. 2. Find the base BC from the endpoints, after subtracting any offsets. 3. Folding is a reflection, so the height from A to line BC equals the perpendicular distance from P to line BC. Include any gap between BC and the shape that contains P. 4. Area = (1/2)·BC·height. Pitfall: measure only to the nearest side and forget the gap.\"}",
+    "session_id": "ddcbf69e-081d-4d3f-980b-72d8706a24fa",
+    "request_id": "1cd0ba6a-982a-4ff7-baa5-664efa01c070",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 481,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 7197
+    }
+  }
+}

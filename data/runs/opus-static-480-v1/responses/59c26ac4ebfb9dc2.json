@@ -1,0 +1,23 @@
+{
+  "problem_id": "59c26ac4ebfb9dc2",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "75678159fa8b782a5802f0b3a98053ff90d1b12d43e76368f53580c95ebed11d",
+  "completed_at": "2026-11-29T19:15:25.153501+00:00",
+  "seconds": 5.1346312499954365,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3679,
+    "duration_api_ms": 3679,
+    "result": "{\"problem_id\":\"59c26ac4ebfb9dc2\",\"name\":\"Inverse of a matrix power from a given inverse\",\"when_to_use\":\"You are given the inverse \\\\(\\\\mathbf{A}^{-1}\\\\) of a square matrix and asked for \\\\((\\\\mathbf{A}^n)^{-1}\\\\), the inverse of a power of \\\\(\\\\mathbf{A}\\\\).\",\"procedure\":\"Use \\\\((\\\\mathbf{A}^n)^{-1} = (\\\\mathbf{A}^{-1})^n\\\\). Multiply the given matrix by itself \\\\(n\\\\) times, using row-by-column entries. Do not compute \\\\(\\\\mathbf{A}\\\\), and do not invent a matrix. Stop once the product is done. Optional check: \\\\(\\\\det((\\\\mathbf{A}^{-1})^n) = (\\\\det \\\\mathbf{A}^{-1})^n\\\\), not \\\\(\\\\det \\\\mathbf{A}^{-1}\\\\). Pitfall: \\\\((\\\\mathbf{A}^{-1})^2\\\\) is not \\\\(\\\\mathbf{A}\\\\).\"}",
+    "session_id": "78ef79ad-2929-4387-b850-105c402dcdc4",
+    "request_id": "70ea4acc-8222-4cc8-a1c4-f8930ef3350f",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 377,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 7175
+    }
+  }
+}

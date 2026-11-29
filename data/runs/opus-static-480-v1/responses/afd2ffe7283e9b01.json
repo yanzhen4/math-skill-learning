@@ -1,0 +1,23 @@
+{
+  "problem_id": "afd2ffe7283e9b01",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "343fee007cef2bb8198282375ec3061f6c322eb2a2af7ff69b12bbdbbc2fc405",
+  "completed_at": "2026-11-29T19:35:02.471747+00:00",
+  "seconds": 5.889113750017714,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4326,
+    "duration_api_ms": 4326,
+    "result": "{\"problem_id\":\"afd2ffe7283e9b01\",\"name\":\"Complement counting for mixed-group selection\",\"when_to_use\":\"Use this when k items are chosen at random from two disjoint groups of sizes a and b, and you need the probability that the selection has at least one item from each group.\",\"procedure\":\"1. The total number of selections is C(a+b,k). It is not C(a,k)·C(b,k). 2. List only the two bad cases: all chosen from group A, which is C(a,k), and all chosen from group B, which is C(b,k). A term is 0 when k exceeds that group's size. Leave out the mixed cases. 3. The probability is 1 − [C(a,k)+C(b,k)]/C(a+b,k). 4. Cancel factors before multiplying, then reduce the fraction. Check: summing C(a,i)C(b,k−i) over all i must give C(a+b,k).\"}",
+    "session_id": "bcd5e9e1-672a-4dc7-baae-01500ec01b15",
+    "request_id": "e63ee945-b8f8-4199-8ad3-5a64ad6050d1",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 299,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6355
+    }
+  }
+}

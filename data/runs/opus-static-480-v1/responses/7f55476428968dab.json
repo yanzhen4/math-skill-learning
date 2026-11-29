@@ -1,0 +1,23 @@
+{
+  "problem_id": "7f55476428968dab",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "9d7004bd8344f8b0bf9ac4b39e766ada0c9d00a6b6bf6fa84ff0f81a009c6b0c",
+  "completed_at": "2026-11-29T18:59:09.753650+00:00",
+  "seconds": 6.773707874992397,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 5038,
+    "duration_api_ms": 5038,
+    "result": "{\"problem_id\":\"7f55476428968dab\",\"name\":\"Distribute a constant over a linear binomial\",\"when_to_use\":\"Use this when asked to expand or simplify an expression of the form k(ax + b), where k, a and b are constants that may be negative or fractional.\",\"procedure\":\"Apply k(ax + b) = (k·a)x + (k·b). Multiply k by the x-coefficient a to get the x-term, then multiply k by the constant b to get the constant term. Carry the signs through: a negative k flips the sign of both terms. Write the result as (ka)x + kb, with the x-term first. To check, substitute x = 1 into both forms and confirm they give the same value.\"}",
+    "session_id": "c04d6765-2b88-48bf-974c-315a14e8ac65",
+    "request_id": "781bdd8b-62f6-46ff-bea0-39383fa1d657",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 225,
+      "cacheReadTokens": 10313,
+      "cacheWriteTokens": 11820
+    }
+  }
+}

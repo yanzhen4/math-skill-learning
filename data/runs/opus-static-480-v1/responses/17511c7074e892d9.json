@@ -1,0 +1,23 @@
+{
+  "problem_id": "17511c7074e892d9",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "26e7cfabfd29a6e739be17ee87a8b324a48c180fe2a222c91ec14f6a11d4876a",
+  "completed_at": "2026-11-29T09:29:00.678304+00:00",
+  "seconds": 6.459847083024215,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4922,
+    "duration_api_ms": 4922,
+    "result": "{\"problem_id\":\"17511c7074e892d9\",\"name\":\"Expand reciprocal-trig squares into a sec²+csc² form\",\"when_to_use\":\"Use when minimizing a sum like (sin x + csc x)^2 + (cos x + sec x)^2, or another sum of squared trig functions plus their reciprocals, on an interval where sin x and cos x are both positive.\",\"procedure\":\"Expand each square: (s + 1/s)^2 = s^2 + 2 + 1/s^2. Combine using sin^2 + cos^2 = 1. Then rewrite csc^2 + sec^2 = 1/(sin^2 cos^2) = 4/sin^2(2x), which is smallest when sin 2x = 1. Add the constants and evaluate there. Do not use half-angle substitutions. Check the result: equality holds at sin x = cos x.\"}",
+    "session_id": "69c369cf-0a1c-4f37-9281-5577b60f309b",
+    "request_id": "7a9154ce-7977-416d-a354-b361a3d71ced",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 289,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 7546
+    }
+  }
+}

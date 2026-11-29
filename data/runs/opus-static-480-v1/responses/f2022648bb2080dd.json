@@ -1,0 +1,23 @@
+{
+  "problem_id": "f2022648bb2080dd",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "616f370aaa6ddf16769f0524f95661063f952446064a56f77be528496809bef4",
+  "completed_at": "2026-11-29T19:20:48.256246+00:00",
+  "seconds": 7.02116208296502,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4462,
+    "duration_api_ms": 4462,
+    "result": "{\"problem_id\":\"f2022648bb2080dd\",\"name\":\"Cylinder inscribed in hemisphere via axial cross-section\",\"when_to_use\":\"A right circular cylinder of radius r stands on the flat base of a hemisphere of radius R, with its axis along the hemisphere's axis, and its top rim touches the curved surface. You need the height h, or r given h.\",\"procedure\":\"1. Take a vertical cross-section through the axis. It shows a rectangle of half-width r and height h inside a semicircle of radius R. 2. The top corner (r, h) lies on the semicircle, so r² + h² = R². 3. Solve: h = √(R² − r²). Pitfalls: the bottom base lies on the hemisphere's flat base, so it is not centered at mid-height as it would be in a full sphere. Do not set h = 2r or invent a second sphere.\",\"answer_hint_removed\":true}",
+    "session_id": "1534b014-5e2d-4051-a4dd-ca18d0f10837",
+    "request_id": "3eaa7c07-cee2-40ca-a7f4-8b1513a63690",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 300,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 7136
+    }
+  }
+}

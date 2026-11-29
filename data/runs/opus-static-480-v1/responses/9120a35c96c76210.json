@@ -1,0 +1,23 @@
+{
+  "problem_id": "9120a35c96c76210",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "85b09acfc89927e6f566c408041707e370b2211887d45f3070097940513ab7ce",
+  "completed_at": "2026-11-29T19:06:57.571028+00:00",
+  "seconds": 5.592998583044391,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4065,
+    "duration_api_ms": 4065,
+    "result": "{\"problem_id\": \"9120a35c96c76210\", \"name\": \"Equal-degree product equation with offset\", \"when_to_use\": \"A word problem gives each of two quantities as a product of two linear expressions in x (for example hours times rate) and says one exceeds the other by a constant d.\", \"procedure\": \"Write P1 = P2 + d. Expand both products completely. Combine all constants on each side before moving terms, and track signs carefully. The x^2 terms cancel, which leaves a linear equation; solve it. Check the answer by substituting x back into every factor. Each factor must be positive when it stands for a real quantity, and P1 - P2 must equal d. If either check fails, look for a constant-handling error.\"}",
+    "session_id": "e342c489-916b-42c9-99d6-22a5d10177fc",
+    "request_id": "239148d2-60f9-4430-ba8c-8205088e5b35",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 233,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 5784
+    }
+  }
+}

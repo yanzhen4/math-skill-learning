@@ -1,0 +1,23 @@
+{
+  "problem_id": "017beb04307eec8d",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "8ad01362d5107571345b78d4a20f3d85e41daa40170b1f0674c49cd3d4cbaa7b",
+  "completed_at": "2026-11-29T19:34:42.905240+00:00",
+  "seconds": 4.517571125004906,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3076,
+    "duration_api_ms": 3076,
+    "result": "{\"problem_id\":\"017beb04307eec8d\",\"name\":\"Solve for a missing dimension from the space diagonal\",\"when_to_use\":\"Use this when you know a rectangular box's space diagonal d and two of its three edges, and you need the third edge.\",\"procedure\":\"1. Use the full formula d^2 = a^2 + b^2 + c^2, with all three edges. Do not drop any edge, and do not use the 2D formula d^2 = a^2 + b^2. 2. Rearrange to unknown^2 = d^2 - (known1)^2 - (known2)^2. 3. Take the positive square root. 4. Check: put all three edges back in and confirm their squares add up to d^2.\"}",
+    "session_id": "0483afbc-7e6b-4488-bf71-29a9146ab044",
+    "request_id": "bd0ebf48-5f3b-4687-b266-e75619a89bf1",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 230,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 3213
+    }
+  }
+}

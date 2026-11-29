@@ -1,0 +1,23 @@
+{
+  "problem_id": "c77ed1567dc01e6b",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "c41f2b7221aebc92e8462a062d72680c09114e5accba7eb4e01925cbb462398a",
+  "completed_at": "2026-11-29T19:10:09.786124+00:00",
+  "seconds": 6.509407625009771,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3759,
+    "duration_api_ms": 3759,
+    "result": "{\"problem_id\": \"c77ed1567dc01e6b\", \"name\": \"Largest number below a bound with a given remainder\", \"when_to_use\": \"Use this to find the largest integer n < N (or n ≤ M) with n ≡ r (mod d), where 0 ≤ r < d.\", \"procedure\": \"1. Write n = dk + r. 2. For a strict bound n < N, set M = N − 1. 3. Solve dk + r ≤ M, which gives k = floor((M − r)/d). 4. Compute n = dk + r. Shortcut: n = M − ((M − r) mod d). Pitfall: do not subtract r from a multiple of d, because that gives remainder d − r. Do not list terms by hand. Check that n ≤ M and n + d > M.\"}",
+    "session_id": "7d165922-e66e-4ff9-83af-3a4b36293c98",
+    "request_id": "2815e9da-e295-4c2a-964b-090f3a267049",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 257,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 4854
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "problem_id": "4982c7f9d4235dc7",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "37fe0b8949d9c11ec8f065d5d11e43750c945f3bff28fae4904890c93a79c348",
+  "completed_at": "2026-11-29T19:14:25.621044+00:00",
+  "seconds": 7.262172708986327,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 5244,
+    "duration_api_ms": 5244,
+    "result": "{\"problem_id\":\"4982c7f9d4235dc7\",\"name\":\"Weighted AM-GM split for a monomial under a reciprocal-sum constraint\",\"when_to_use\":\"You need the minimum of x^a y^b z^c (with positive integer exponents) for positive x, y, z, given that 1/x + 1/y + 1/z = S.\",\"procedure\":\"Split the constraint into a + b + c equal-sized pieces: write 1/x as a copies of 1/(ax), 1/y as b copies of 1/(by), and 1/z as c copies of 1/(cz). Apply AM-GM to these pieces: S/(a+b+c) ≥ [1/(a^a b^b c^c x^a y^b z^c)]^{1/(a+b+c)}. Solve this for x^a y^b z^c. Equality holds when ax = by = cz, and each of these equals (a+b+c)/S. Check your answer by substituting x, y, z back into the constraint. A common mistake is guessing that x = y = z, which is wrong when the exponents differ.\",\"when_to_use_note\":\"\"}",
+    "session_id": "72416d75-abe6-4889-bd40-aa6f616bbb6c",
+    "request_id": "3c811565-af8e-4005-be2b-7edc1b88c66e",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 362,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6956
+    }
+  }
+}

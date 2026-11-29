@@ -1,0 +1,23 @@
+{
+  "problem_id": "9f1806ec0fd6e7d4",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "2ca9d410d1ea1e7414bd300a2ff9a6db807e43bbcfc59343ecf7c7ff99fb97aa",
+  "completed_at": "2026-11-29T19:36:02.067119+00:00",
+  "seconds": 5.6797724579810165,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4110,
+    "duration_api_ms": 4110,
+    "result": "{\"problem_id\":\"9f1806ec0fd6e7d4\",\"name\":\"Divisor count of a scaled power from a prescribed divisor count\",\"when_to_use\":\"Use when an integer n has a given divisor count d(n), possibly with parity or coprimality conditions, and you need d(c·n^k) for a constant c.\",\"procedure\":\"1. Write n = ∏p_i^{e_i}, so ∏(e_i+1) = d(n). If d(n) is a prime q, then n = p^{q-1}. 2. Factor c into primes. 3. Use the conditions to decide which primes of c also divide n. For example, if n is odd, the prime 2 does not divide n. 4. Raise each exponent of n to k·e_i, then add the exponents of c's primes where they overlap. 5. Multiply (exponent+1) over all primes. Pitfall: d(n^k) is not k·d(n) and not d(n)^k.\"}",
+    "session_id": "99d8733a-45f4-48b2-8de0-49d969b9fb9c",
+    "request_id": "0ad1d4e0-c2a2-4027-a73b-6cba0ea378f1",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 309,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6488
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "problem_id": "137a8b1ec9745716",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "b1c58133389a1596f0cfb121f0602a7f9d304a256afaa63588b9b330a9fd6807",
+  "completed_at": "2026-11-29T19:13:30.366247+00:00",
+  "seconds": 10.195312541967724,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 8235,
+    "duration_api_ms": 8235,
+    "result": "{\"problem_id\":\"137a8b1ec9745716\",\"name\":\"Largest equilateral triangle inside a rectangle\",\"when_to_use\":\"Use this when you must find the maximum area of an equilateral triangle that fits inside an a×b rectangle, with a ≤ b.\",\"procedure\":\"1. If b ≥ 2a/√3, the triangle's height equals a. Its side is 2a/√3 and its area is a²/√3. 2. Otherwise, put one vertex at a corner and the other two on the far sides: s·cosθ = b and s·sin(θ+60°) = a. Eliminating θ gives s² = 4(a²+b²−√3ab). The area is (√3/4)s² = √3(a²+b²) − 3ab. 3. Check: a square with a = b = 1 gives s² = 4(2−√3).\"}",
+    "session_id": "00d0d622-f0c6-4f45-8e15-0cd5515b3f8e",
+    "request_id": "e00d5fe7-d948-4f3d-8bf7-de5e7165c9db",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 642,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 7088
+    }
+  }
+}

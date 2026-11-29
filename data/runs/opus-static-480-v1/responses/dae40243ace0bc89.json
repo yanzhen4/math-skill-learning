@@ -1,0 +1,23 @@
+{
+  "problem_id": "dae40243ace0bc89",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "d25a31d7a95beac21e97d8d92c49b5dd76409d426bb8c0571033a334aade069d",
+  "completed_at": "2026-11-29T19:26:04.784475+00:00",
+  "seconds": 5.759109291946515,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4062,
+    "duration_api_ms": 4062,
+    "result": "{\"problem_id\":\"dae40243ace0bc89\",\"name\":\"Counting numbers in a range that contain several required digits\",\"when_to_use\":\"Use this when you must count integers in a range of fixed-length numbers that contain every digit in a set of k distinct required digits, and some positions, such as a restricted leading digit, cannot hold the required digits.\",\"procedure\":\"1. Write the numbers as digit strings, and record the allowed values for each position from the range bounds. 2. Count the positions where a required digit is allowed, and call that m. 3. If k = m, the required digits fill those positions in k! orders, so multiply k! by the number of choices for the remaining positions. 4. Otherwise, use inclusion-exclusion over which required digits are missing. 5. Pitfall: do not drop a requirement just because one position cannot hold that digit.\",\"note\":\"Dropping a required digit makes the count too large.\"}",
+    "session_id": "34e66ef8-0e61-4c7d-8d9e-234afa6e6852",
+    "request_id": "c0c7a716-e15d-4bce-b81a-bd01faaa4324",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 294,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6074
+    }
+  }
+}

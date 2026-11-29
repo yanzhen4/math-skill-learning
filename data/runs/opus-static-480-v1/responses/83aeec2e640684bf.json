@@ -1,0 +1,23 @@
+{
+  "problem_id": "83aeec2e640684bf",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "8e359d11bfe754bbc5c9e2245f45500bf101600fc9bf8c7ffd6d4907d9605c3c",
+  "completed_at": "2026-11-29T19:11:26.846469+00:00",
+  "seconds": 4.7531863750191405,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3287,
+    "duration_api_ms": 3287,
+    "result": "{\"problem_id\":\"83aeec2e640684bf\",\"name\":\"Complete real factorization of x^(2n) − c^(2n)\",\"when_to_use\":\"Use when asked to factor a binomial x^(2n) − c^(2n) completely over the reals into monic factors.\",\"procedure\":\"1. Write it as a difference of squares: (x^n − c^n)(x^n + c^n). 2. Keep applying a² − b² = (a−b)(a+b) to every difference factor until you reach linear factors, such as x² − c² = (x−c)(x+c). 3. A sum x² + c² with c ≠ 0 has discriminant −4c² < 0, so it is irreducible over the reals; keep it once. 4. Check: expand the product and confirm the original degree. Never replace x² + c² with repeated linear factors.\"}",
+    "session_id": "f033f71e-ba24-4835-a940-373e2a598d79",
+    "request_id": "b18be794-8a09-48a2-9c8f-c3e2300482aa",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 272,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6006
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "problem_id": "0751706205298103",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "8f7e444586a431fb33ef45997dbce3661686812803aa89f0c9d7ad788b638919",
+  "completed_at": "2026-11-29T19:26:20.086862+00:00",
+  "seconds": 9.114389791036956,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 7628,
+    "duration_api_ms": 7628,
+    "result": "{\"problem_id\":\"0751706205298103\",\"name\":\"Recover four ordered integers from their pairwise differences and sum\",\"when_to_use\":\"Use when four integers satisfy a>b>c>d, their sum S is known, and the multiset of all six pairwise positive differences is given.\",\"procedure\":\"Set the three adjacent gaps as p=a−b, q=b−c and r=c−d. The six differences are then p, q, r, p+q, q+r and p+q+r, and the largest given difference equals p+q+r. List every ordered triple (p,q,r) whose six differences match the given multiset exactly, counting a triple and its reverse separately. For each triple, use S=4a−(3p+2q+r) to solve for a. Keep only integer solutions, then combine the distinct values of a as asked. Pitfall: four numbers have exactly three adjacent gaps, so not every given difference is an adjacent gap.\"}",
+    "session_id": "3678bae2-c39a-4348-8d2d-1520c247c1df",
+    "request_id": "20968edb-b29d-406c-af59-fd8ae30aa01f",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 735,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6441
+    }
+  }
+}

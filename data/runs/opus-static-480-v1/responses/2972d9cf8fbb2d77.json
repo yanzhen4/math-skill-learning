@@ -1,0 +1,23 @@
+{
+  "problem_id": "2972d9cf8fbb2d77",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "8eb376b7a66cfdaf5a6947987524038df50c68b32d831dd72203443a582becc9",
+  "completed_at": "2026-11-29T19:31:37.063127+00:00",
+  "seconds": 5.788525792013388,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4346,
+    "duration_api_ms": 4346,
+    "result": "{\"problem_id\":\"2972d9cf8fbb2d77\",\"name\":\"Mean of polynomial roots via factoring or Vieta\",\"when_to_use\":\"Use this when asked for the mean, or the sum, of all solutions of a polynomial equation, especially one with no constant term, so x factors out.\",\"procedure\":\"Factor out the lowest power x^k; that gives the root x=0. Do not drop it. Factor what remains, for example a quadratic using roots (-b±√D)/(2a). List every root. Mean = (sum of roots)/(number of roots). Check: for a degree-n polynomial with n distinct roots, the sum equals -(coefficient of x^{n-1})/(leading coefficient), so the mean is that value divided by n.\"}",
+    "session_id": "b8e279cb-75d3-41f2-8a08-92e2b8b804c7",
+    "request_id": "6925d089-143c-40df-b793-42a044608080",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 247,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 5077
+    }
+  }
+}

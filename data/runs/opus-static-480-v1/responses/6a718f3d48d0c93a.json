@@ -1,0 +1,23 @@
+{
+  "problem_id": "6a718f3d48d0c93a",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "b65383966f18712a60784abf13d799ae2eccabb85e5bc6fa6d73bd45ce29111b",
+  "completed_at": "2026-11-29T19:06:28.406615+00:00",
+  "seconds": 6.040807250014041,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4436,
+    "duration_api_ms": 4436,
+    "result": "{\"problem_id\":\"6a718f3d48d0c93a\",\"name\":\"Area ratio for triangles sharing an apex\",\"when_to_use\":\"Two triangles share a vertex, and their bases lie on the same line, for example a cevian from that vertex splitting the opposite side into segments with a known ratio. One triangle's area is known, and the other is asked for.\",\"procedure\":\"1. Note that both triangles have the same height, which is the perpendicular distance from the shared vertex to the base line. 2. Then Area1/Area2 = base1/base2. 3. Compute the unknown area as known area × (its base ÷ known triangle's base). Pitfall: don't read lengths from diagram coordinates, since figures are not to scale. Also don't assume the triangles are similar, so never square the ratio.\"}",
+    "session_id": "64d62378-c2a8-4b49-9e53-00bdb5084239",
+    "request_id": "49ff5524-4508-4f55-b1ec-bd3172e59552",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 261,
+      "cacheReadTokens": 19958,
+      "cacheWriteTokens": 6659
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "problem_id": "310ffb263220931d",
+  "model_requested": "claude-opus-5-5-medium",
+  "request_sha256": "aed907719421f0692f4fa1d38cbdaa38c89cf0790e4c04ffb6f568107fc3622d",
+  "completed_at": "2026-11-29T09:13:45.902637+00:00",
+  "seconds": 8.386386417027097,
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 6987,
+    "duration_api_ms": 6987,
+    "result": "{\"problem_id\":\"310ffb263220931d\",\"name\":\"Cauchy-Schwarz bound for sums of radical products\",\"when_to_use\":\"An inequality LHS ≥ c, where the LHS is a sum of products of square roots. The terms can be regrouped as a dot product u·v, and |u|² and |v|² are both constants.\",\"procedure\":\"Find the domain first. Factor each term into a·b + c·d so that a² + c² = A and b² + d² = B are constants. Cauchy-Schwarz gives LHS ≤ √(AB). If √(AB) = c, only the equality case can work. Solve a/b = c/d by cross-multiplying and squaring, which leaves a polynomial. Keep the roots that lie in the domain. Do not try values one at a time.\"}",
+    "session_id": "245ba4b2-4519-4fc9-a5db-78493f3b8fc2",
+    "request_id": "91438fdc-3323-41fd-8381-6f17a0dd4ad8",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 633,
+      "cacheReadTokens": 19961,
+      "cacheWriteTokens": 6692
+    }
+  }
+}
