@@ -59,6 +59,7 @@ def main() -> None:
         choices=[
             "smoke",
             "baseline-inference",
+            "checkpoint-eval",
             "baseline-grpo",
             "skill-pipeline",
             "skill-grpo",
@@ -69,11 +70,14 @@ def main() -> None:
     parser.add_argument("--max-steps", type=int, default=60)
     parser.add_argument("--batch-size", type=int, default=4)
     parser.add_argument("--skills-run", default="skills-seed230")
+    parser.add_argument("--adapter-download-manifest", type=Path)
+    parser.add_argument("--adapter-run", default="grpo-lr1e-5-60steps-seed230")
     args = parser.parse_args()
     sys.path.insert(0, str(Path.cwd() / "src"))
     from self_derived_skills.colab import DRIVE_FOLDER, Experiment, validate_run_name
 
     validate_run_name(args.run_name)
+    validate_run_name(args.adapter_run)
     output = Path("data/runs") / args.run_name
     output.mkdir(parents=True, exist_ok=True)
     try:
@@ -82,12 +86,47 @@ def main() -> None:
             return
         subprocess.run(["bash", "scripts/colab_install.sh"], check=True)
         checkpoint_root = Path("/content/drive/MyDrive") / DRIVE_FOLDER
-        if args.workflow in {"baseline-grpo", "skill-grpo", "probe"}:
+        if args.workflow in {"baseline-grpo", "skill-grpo", "probe"} or (
+            args.workflow == "checkpoint-eval" and not args.adapter_download_manifest
+        ):
             if not checkpoint_root.is_dir():
                 raise FileNotFoundError(f"Mount Drive with checkpoint folder: {checkpoint_root}")
         experiment = Experiment(args.run_name, checkpoint_root, sync_to_github=False)
         if args.workflow == "baseline-inference":
             experiment.baseline_inference(args.batch_size, published_score_check=False)
+        elif args.workflow == "checkpoint-eval":
+            adapter = checkpoint_root / args.adapter_run / "final_adapter"
+            if args.adapter_download_manifest:
+                import hashlib
+                import shutil
+                from urllib.request import urlopen
+
+                adapter = Path("/content/eval-adapter")
+                adapter.mkdir(exist_ok=True)
+                manifest = json.loads(args.adapter_download_manifest.read_text())
+                for filename in ("adapter_config.json", "adapter_model.safetensors"):
+                    entry = manifest[filename]
+                    target = adapter / filename
+                    with urlopen(entry["url"], timeout=120) as response, target.open("wb") as f:
+                        shutil.copyfileobj(response, f)
+                    if target.stat().st_size != entry["size"]:
+                        raise ValueError(f"Adapter size mismatch: {filename}")
+                    entry["sha256"] = hashlib.sha256(target.read_bytes()).hexdigest()
+                (output / "adapter_source.json").write_text(
+                    json.dumps(
+                        {
+                            "run": args.adapter_run,
+                            "files": {
+                                k: {f: v[f] for f in ("drive_id", "size", "sha256")}
+                                for k, v in manifest.items()
+                            },
+                        },
+                        indent=2,
+                    )
+                )
+            if not (adapter / "adapter_config.json").is_file():
+                raise FileNotFoundError(f"Missing adapter: {adapter}")
+            experiment.evaluate("math500", "math500", adapter, args.batch_size)
         elif args.workflow in {"baseline-grpo", "skill-grpo"}:
             experiment.grpo(
                 args.max_steps,

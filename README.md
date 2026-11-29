@@ -95,6 +95,17 @@ The launcher enforces the pilot gate before allocating a GPU. The imported
 The GRPO workflow evaluates checkpoint dev subsets and the final adapter on the full dev set;
 it does not automatically evaluate the trained adapter on MATH-500.
 
+Evaluate an existing final adapter on all 500 MATH-500 problems separately:
+
+```bash
+./colab-run checkpoint-eval --gpu L4 --run-name baseline-math500-01 \
+  --adapter-run grpo-lr1e-5-60steps-seed230 --batch-size 16
+```
+
+This reads `<adapter-run>/final_adapter/` from the checkpoint Drive folder and writes
+`data/runs/<run-name>/math500/`. It uses one greedy answer per problem, no skills, and the
+configured 1,024-token output limit. It does not train or change the adapter.
+
 Use `--gpu L4` or `--gpu A100` to request another GPU when your account has access.
 The default evaluation/generation batch size is 4 (`--batch-size`); training batch settings
 live in `configs/grpo_math.yaml`. The default job limit is 480 minutes (10 for smoke), adjustable

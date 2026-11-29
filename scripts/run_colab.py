@@ -18,6 +18,7 @@ CONFIG = ROOT / ".colab/sessions.json"
 WORKFLOWS = (
     "smoke",
     "baseline-inference",
+    "checkpoint-eval",
     "baseline-grpo",
     "skill-pipeline",
     "skill-grpo",
@@ -106,6 +107,8 @@ def main() -> None:
     parser.add_argument("--max-steps", type=int, default=60)
     parser.add_argument("--batch-size", type=int, default=4)
     parser.add_argument("--skills-run", default="skills-seed230")
+    parser.add_argument("--adapter-download-manifest", type=Path)
+    parser.add_argument("--adapter-run", default="grpo-lr1e-5-60steps-seed230")
     parser.add_argument("--no-push", action="store_true", help="Keep collected results local")
     args = parser.parse_args()
     os.chdir(ROOT)
@@ -114,6 +117,7 @@ def main() -> None:
 
     name = validate_run_name(args.run_name or f"{args.workflow}-{datetime.now(UTC):%Y%m%dT%H%M%SZ}")
     validate_run_name(args.skills_run)
+    validate_run_name(args.adapter_run)
     max_seconds = (
         args.max_minutes
         if args.max_minutes is not None
@@ -174,7 +178,19 @@ def main() -> None:
             json.dumps({"session": session_name, "endpoint": endpoint})
         )
         run_cli("upload", "-s", session_name, source, "content/cs230-source.tar.gz")
-        if args.workflow in {"baseline-grpo", "skill-grpo", "probe"}:
+        if args.adapter_download_manifest:
+            if args.workflow != "checkpoint-eval":
+                raise ValueError("Adapter download is only supported for checkpoint-eval")
+            run_cli(
+                "upload",
+                "-s",
+                session_name,
+                args.adapter_download_manifest.resolve(),
+                "content/adapter-download.json",
+            )
+        if args.workflow in {"baseline-grpo", "skill-grpo", "probe"} or (
+            args.workflow == "checkpoint-eval" and not args.adapter_download_manifest
+        ):
             run_cli("drivemount", "-s", session_name, timeout=600)
         command = [
             "python",
@@ -188,7 +204,11 @@ def main() -> None:
             str(args.batch_size),
             "--skills-run",
             args.skills_run,
+            "--adapter-run",
+            args.adapter_run,
         ]
+        if args.adapter_download_manifest:
+            command += ["--adapter-download-manifest", "/content/adapter-download.json"]
         remote = private / "remote.py"
         remote.write_text(
             "import os, subprocess, tarfile\n"
