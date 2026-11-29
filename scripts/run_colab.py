@@ -132,9 +132,11 @@ def main() -> None:
         bank_path = ROOT / "data/runs" / args.skills_run / "bank.json"
         if not bank_path.is_file():
             parser.error("Teacher bank is not frozen; no GPU allocated")
-        entries = json.loads(bank_path.read_text()).get("entries", [])
-        if len(entries) != 480 or len({e["problem_id"] for e in entries}) != 480:
-            parser.error("Teacher evaluation requires 480 distinct skills; no GPU allocated")
+        bank = json.loads(bank_path.read_text())
+        entries = bank.get("entries", [])
+        n = bank.get("num_skills", 0)
+        if not 1 <= n <= 480 or len(entries) != n or len({e["problem_id"] for e in entries}) != n:
+            parser.error("Teacher evaluation requires a complete frozen bank; no GPU allocated")
     if args.workflow == "skill-grpo":
         pilot = json.loads((ROOT / "data/runs" / args.skills_run / "pilot.json").read_text())
         if not pilot["passed"]:

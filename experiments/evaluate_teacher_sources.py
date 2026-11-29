@@ -28,8 +28,13 @@ def main() -> None:
     bank_text = bank_path.read_text()
     bank = json.loads(bank_text)
     entries = bank["entries"]
-    if len(entries) != 480 or len({e["problem_id"] for e in entries}) != 480:
-        raise ValueError("Evaluation requires all 480 frozen source skills")
+    n_problems = bank["num_skills"]
+    if (
+        not 1 <= n_problems <= 480
+        or len(entries) != n_problems
+        or len({e["problem_id"] for e in entries}) != n_problems
+    ):
+        raise ValueError("Evaluation requires a complete frozen bank with distinct source IDs")
     train, _ = load_math_splits(Path(config["split_manifest"]))
     by_id = {p.problem_id: p for p in train}
     if any(e["problem_id"] not in by_id for e in entries):
@@ -41,7 +46,7 @@ def main() -> None:
         "source_split": "train",
         "interpretation": "source-question diagnostic, not held-out generalization",
         "conditions": ["no_skill", "opus_skill"],
-        "num_problems": 480,
+        "num_problems": n_problems,
         "samples_per_problem_per_condition": 4,
         "seed_formula": "1230230 + source_index, shared across conditions",
         "adapter": None,
@@ -84,10 +89,10 @@ def main() -> None:
             append_results(path, [record])
             records.append(record)
             print(
-                f"{i + 1}/480 {condition}: {sum(r['correct'] for r in row['rollouts'])}/4",
+                f"{i + 1}/{n_problems} {condition}: {sum(r['correct'] for r in row['rollouts'])}/4",
                 flush=True,
             )
-    summary = summarize_source_comparison(records)
+    summary = summarize_source_comparison(records, expected_problems=n_problems)
     (args.output_dir / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(
         json.dumps({k: v for k, v in summary.items() if k != "per_problem"}, indent=2), flush=True

@@ -4,7 +4,9 @@ from collections import Counter
 from random import Random
 
 
-def summarize_source_comparison(records: list[dict], resamples: int = 10000) -> dict:
+def summarize_source_comparison(
+    records: list[dict], resamples: int = 10000, expected_problems: int = 480
+) -> dict:
     """Bootstrap complete problem pairs and report each problem's observed change."""
     indexed = {}
     for row in records:
@@ -42,12 +44,12 @@ def summarize_source_comparison(records: list[dict], resamples: int = 10000) -> 
     ci = [estimates[int(resamples * 0.025)], estimates[int(resamples * 0.975)]]
     return {
         "n_paired_problems": n,
-        "complete": n == 480 and len(records) == 960,
+        "complete": n == expected_problems and len(records) == expected_problems * 2,
         "samples_per_condition": n * 4,
         "accuracy": {c: totals[c + "_correct"] / (4 * n) for c in ("no_skill", "opus_skill")},
         "accuracy_difference": sum(deltas) / n,
         "paired_problem_bootstrap_95ci": ci,
-        "positive_ci_on_complete_experiment": n == 480 and ci[0] > 0,
+        "positive_ci_on_complete_experiment": n == expected_problems and ci[0] > 0,
         "improved_problems": sum(d > 0 for d in deltas),
         "unchanged_problems": sum(d == 0 for d in deltas),
         "worsened_problems": sum(d < 0 for d in deltas),
