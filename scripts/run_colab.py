@@ -19,6 +19,7 @@ WORKFLOWS = (
     "smoke",
     "baseline-inference",
     "checkpoint-eval",
+    "skill-source-eval",
     "baseline-grpo",
     "skill-pipeline",
     "skill-grpo",

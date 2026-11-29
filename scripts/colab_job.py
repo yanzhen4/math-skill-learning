@@ -60,6 +60,7 @@ def main() -> None:
             "smoke",
             "baseline-inference",
             "checkpoint-eval",
+            "skill-source-eval",
             "baseline-grpo",
             "skill-pipeline",
             "skill-grpo",
@@ -94,6 +95,14 @@ def main() -> None:
         experiment = Experiment(args.run_name, checkpoint_root, sync_to_github=False)
         if args.workflow == "baseline-inference":
             experiment.baseline_inference(args.batch_size, published_score_check=False)
+        elif args.workflow == "skill-source-eval":
+            experiment.command(
+                "experiments/evaluate_source_skills.py",
+                "--output-dir",
+                output,
+                "--skills-run",
+                args.skills_run,
+            )
         elif args.workflow == "checkpoint-eval":
             adapter = checkpoint_root / args.adapter_run / "final_adapter"
             if args.adapter_download_manifest:
