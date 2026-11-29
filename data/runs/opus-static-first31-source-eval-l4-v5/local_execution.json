@@ -1,9 +1,9 @@
 {
   "workflow": "teacher-source-eval",
   "gpu_requested": "L4",
-  "session": "cs230-e3fbfe6c9c",
-  "elapsed_seconds": 1519.683965083037,
+  "session": "cs230-53cf833547",
+  "elapsed_seconds": 394.8826957910205,
   "released_verified": true,
-  "status": "failed",
-  "error_type": "CalledProcessError"
+  "status": "completed",
+  "error_type": null
 }
