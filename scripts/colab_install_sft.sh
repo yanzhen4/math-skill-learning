@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # A dedicated SFT runtime uses the ReVPT LLaMA-Factory stack.
 set -euo pipefail
-python -m pip install -q -r requirements/llamafactory.txt 'flash-linear-attention[cuda]==0.6.0'
+python -m pip install -q -r requirements/llamafactory.txt 'flash-linear-attention==0.5.0'
 python -m pip install -q --no-deps -e .
 python -m pip uninstall -q -y torchao
 python - <<'PY'
