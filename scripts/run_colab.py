@@ -22,6 +22,7 @@ WORKFLOWS = (
     "skill-source-eval",
     "teacher-source-eval",
     "baseline-grpo",
+    "skill-sft",
     "skill-pipeline",
     "skill-grpo",
     "probe",
@@ -122,6 +123,7 @@ def main() -> None:
     parser.add_argument("--batch-size", type=int, default=4)
     parser.add_argument("--revised-skills", action="store_true")
     parser.add_argument("--skills-run", default="skills-seed230")
+    parser.add_argument("--sft-data-run", default="sonnet-sft-480-v1")
     parser.add_argument("--adapter-download-manifest", type=Path)
     parser.add_argument("--adapter-run", default="grpo-lr1e-5-60steps-seed230")
     parser.add_argument("--no-push", action="store_true", help="Keep collected results local")
@@ -131,6 +133,7 @@ def main() -> None:
     from self_derived_skills.colab import Experiment, validate_run_name
 
     name = validate_run_name(args.run_name or f"{args.workflow}-{datetime.now(UTC):%Y%m%dT%H%M%SZ}")
+    validate_run_name(args.sft_data_run)
     validate_run_name(args.skills_run)
     validate_run_name(args.adapter_run)
     max_seconds = (
@@ -154,6 +157,12 @@ def main() -> None:
         n = bank.get("num_skills", 0)
         if not 1 <= n <= 480 or len(entries) != n or len({e["problem_id"] for e in entries}) != n:
             parser.error("Teacher evaluation requires a complete frozen bank; no GPU allocated")
+    if args.workflow == "skill-sft":
+        from self_derived_skills.sft import validate_source_run
+
+        validate_source_run(ROOT / "data/runs" / args.sft_data_run)
+        if args.max_steps <= 0:
+            parser.error("--max-steps must be positive")
     if args.workflow == "skill-grpo":
         pilot = json.loads((ROOT / "data/runs" / args.skills_run / "pilot.json").read_text())
         if not pilot["passed"]:
@@ -229,7 +238,7 @@ def main() -> None:
                 args.adapter_download_manifest.resolve(),
                 "content/adapter-download.json",
             )
-        if args.workflow in {"baseline-grpo", "skill-grpo", "probe"} or (
+        if args.workflow in {"baseline-grpo", "skill-grpo", "skill-sft", "probe"} or (
             args.workflow == "checkpoint-eval" and not args.adapter_download_manifest
         ):
             run_cli("drivemount", "-s", session_name, timeout=600)
@@ -245,6 +254,8 @@ def main() -> None:
             str(args.batch_size),
             "--skills-run",
             args.skills_run,
+            "--sft-data-run",
+            args.sft_data_run,
             "--adapter-run",
             args.adapter_run,
         ]

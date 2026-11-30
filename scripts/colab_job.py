@@ -63,6 +63,7 @@ def main() -> None:
             "skill-source-eval",
             "teacher-source-eval",
             "baseline-grpo",
+            "skill-sft",
             "skill-pipeline",
             "skill-grpo",
             "probe",
@@ -74,6 +75,7 @@ def main() -> None:
     parser.add_argument("--batch-size", type=int, default=4)
     parser.add_argument("--revised-skills", action="store_true")
     parser.add_argument("--skills-run", default="skills-seed230")
+    parser.add_argument("--sft-data-run", default="sonnet-sft-480-v1")
     parser.add_argument("--adapter-download-manifest", type=Path)
     parser.add_argument("--adapter-run", default="grpo-lr1e-5-60steps-seed230")
     args = parser.parse_args()
@@ -90,7 +92,7 @@ def main() -> None:
             return
         subprocess.run(["bash", "scripts/colab_install.sh"], check=True)
         checkpoint_root = Path("/content/drive/MyDrive") / DRIVE_FOLDER
-        if args.workflow in {"baseline-grpo", "skill-grpo", "probe"} or (
+        if args.workflow in {"baseline-grpo", "skill-grpo", "skill-sft", "probe"} or (
             args.workflow == "checkpoint-eval" and not args.adapter_download_manifest
         ):
             if not checkpoint_root.is_dir():
@@ -150,6 +152,8 @@ def main() -> None:
             if not (adapter / "adapter_config.json").is_file():
                 raise FileNotFoundError(f"Missing adapter: {adapter}")
             experiment.evaluate("math500", "math500", adapter, args.batch_size)
+        elif args.workflow == "skill-sft":
+            experiment.sft(args.sft_data_run, args.max_steps)
         elif args.workflow in {"baseline-grpo", "skill-grpo"}:
             experiment.grpo(
                 args.max_steps,

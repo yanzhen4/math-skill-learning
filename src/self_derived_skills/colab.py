@@ -50,6 +50,23 @@ class Experiment:
         self.sync_to_github = sync_to_github
         self.config = "configs/grpo_math.yaml"
 
+    def sft(self, data_run: str = "sonnet-sft-480-v1", max_steps: int = 60) -> None:
+        """Train a supervised adapter from a finished generation run."""
+        from self_derived_skills.sft import validate_source_run
+
+        validate_run_name(data_run)
+        source = self.repo_dir / "data/runs" / data_run
+        validate_source_run(source)
+        if self.checkpoint_dir is None:
+            raise ValueError("SFT requires a mounted checkpoint directory")
+        self.command(
+            "experiments/train_sft.py",
+            "--data", source / "train.jsonl",
+            "--output-dir", self.run_dir,
+            "--checkpoint-root", self.checkpoint_dir,
+            "--max-steps", max_steps,
+        )
+
     def sync(self) -> None:
         """Commit and push this run's text data, retrying any previously unpushed commit."""
         if not self.sync_to_github:

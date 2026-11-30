@@ -202,3 +202,53 @@ its Git history retained. Historical artifacts were copied from Eric's shared `r
 Original run metadata, metrics, sampling settings and prompts are preserved. This reorganization
 does not rerun training or change the skill pilot gate. See [the design](docs/DESIGN.md),
 [data provenance](data/README.md), and the reports for experiment details.
+
+### Multi-skill supervised fine-tuning (SFT)
+
+`configs/sft_math.yaml` trains the pinned Qwen3.5-0.8B base model with LoRA
+(rank 32, alpha 64), learning rate `1e-4`, batch size 1 and accumulation 16.
+The initial run is 60 optimizer steps. Only the assistant completion contributes
+to loss: skill selection, reason, solution and the end-of-turn token. Question,
+candidate skills and padding are masked. Thinking is disabled. The completion
+limit is 2048 tokens and total input-plus-output limit is 4096; oversized examples
+raise an error without truncation. No validation/test examples enter this dataset.
+Training reports loss; held-out math accuracy must be measured separately.
+
+Prepare a local environment and check the currently available samples without a GPU:
+
+```bash
+uv venv .sft-venv --python 3.12
+uv pip install --python .sft-venv/bin/python -e '.[train]' pytest
+.sft-venv/bin/python experiments/train_sft.py \
+  --data data/runs/sonnet-sft-480-v1/train.jsonl \
+  --output-dir .colab/sft-preflight --prepare-only
+```
+
+Preparation freezes a snapshot in the specified output directory. Use a new
+output directory to check a newer dataset. The source dataset's local checks
+verify the final answer, format and evidence excerpts; independent mathematical
+reasoning and skill applicability review remains pending.
+
+When generation has finished, start training from the local terminal:
+
+```bash
+./colab-run skill-sft --gpu L4 \
+  --sft-data-run sonnet-sft-480-v1 \
+  --run-name sft-sonnet480-lr1e4-60steps-seed230 \
+  --max-steps 60 --max-minutes 120
+```
+
+The runner checks generation completion before requesting a GPU, mounts Drive,
+installs the existing pinned CUDA training stack, downloads text results, and
+releases its runtime on exit. The remote job freezes the accepted data and config;
+restarts resume that snapshot and the latest optimizer checkpoint. Use a new run
+name for a different dataset or configuration. Model and optimizer checkpoints
+are stored only under
+`MyDrive/CS230-self-derived-skills-checkpoints/<run-name>/`; the final LoRA adapter
+is `final_adapter/`. Text snapshots, token counts and training logs are saved to
+`data/runs/<run-name>/` and returned locally for GitHub synchronization.
+
+Alternatively, run `notebooks/skill_sft.ipynb`, whose final cell releases its
+runtime after the SFT call. Training implementation lives in
+`experiments/train_sft.py` and `src/self_derived_skills/sft.py`; generation and
+student prompts live in `src/self_derived_skills/sft_prompts.py`.

@@ -36,3 +36,6 @@ research_notes/
 # Local Colab CLI environment and private session metadata
 .colab-venv/
 .colab/
+
+# Local SFT validation environment
+.sft-venv/
