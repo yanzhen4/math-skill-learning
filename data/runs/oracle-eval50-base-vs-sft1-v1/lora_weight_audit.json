@@ -1,0 +1,17 @@
+{
+  "keys_count": 372,
+  "sample_keys": [
+    "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_A.weight",
+    "base_model.model.model.language_model.layers.0.linear_attn.in_proj_a.lora_B.weight",
+    "base_model.model.model.language_model.layers.0.linear_attn.in_proj_b.lora_A.weight",
+    "base_model.model.model.language_model.layers.0.linear_attn.in_proj_b.lora_B.weight",
+    "base_model.model.model.language_model.layers.0.linear_attn.in_proj_qkv.lora_A.weight",
+    "base_model.model.model.language_model.layers.0.linear_attn.in_proj_qkv.lora_B.weight",
+    "base_model.model.model.language_model.layers.0.linear_attn.in_proj_z.lora_A.weight",
+    "base_model.model.model.language_model.layers.0.linear_attn.in_proj_z.lora_B.weight"
+  ],
+  "language_model_keys": 372,
+  "lora_B_count": 186,
+  "nonzero_lora_B_count": 186,
+  "lora_B_absmax": 0.00031062852940522134
+}

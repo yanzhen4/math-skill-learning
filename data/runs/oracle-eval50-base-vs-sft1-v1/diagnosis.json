@@ -10,6 +10,12 @@
     "matching_old_evaluator_keys": 0
   },
   "fix": "Use identical ImageTextToText architecture; assert all saved adapter tensors match loaded tensors; verify enabled/disabled logit delta before generation.",
-  "actual_checkpoint_weight_audit": "CPU web Colab in progress",
+  "actual_checkpoint_weight_audit": {
+    "total_lora_tensors": 372,
+    "all_keys_include_language_model": true,
+    "nonzero_B_matrices": 186,
+    "total_B_matrices": 186,
+    "cpu_runtime_released_verified": true
+  },
   "corrected_runtime_verification": "pending"
 }
