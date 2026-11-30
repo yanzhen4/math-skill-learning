@@ -22,12 +22,19 @@ def write_run_record(output_dir: Path, config: dict[str, Any], device_name: str)
     """Write a timestamped record of the command, config, code, data, and environment."""
     output_dir.mkdir(parents=True, exist_ok=True)
     started_at = datetime.now(UTC)
+    try:
+        git_commit = run_git("rev-parse", "HEAD")
+    except subprocess.CalledProcessError as error:
+        if "not a git repository" not in error.stderr:
+            raise
+        git_commit = None
+    git_dirty = bool(run_git("status", "--porcelain")) if git_commit else None
     record = {
         "started_at": started_at.isoformat(),
         "command": sys.argv,
         "config": config,
-        "git_commit": run_git("rev-parse", "HEAD"),
-        "git_dirty": bool(run_git("status", "--porcelain")),
+        "git_commit": git_commit,
+        "git_dirty": git_dirty,
         "dataset_revisions": {"math": MATH_REVISION, "math_500": MATH_500_REVISION},
         "device": device_name,
         "python": platform.python_version(),

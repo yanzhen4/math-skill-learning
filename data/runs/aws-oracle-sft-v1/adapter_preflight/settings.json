@@ -1,0 +1,15 @@
+{
+  "loader": "AutoModelForImageTextToText",
+  "adapter_verification": "exact_keys_values_and_logit_delta_v1",
+  "model": "Qwen/Qwen3.5-0.8B",
+  "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "prompts_sha256": "c0f86deee74dc3d2f369800a04bd1766b8aa5e1a2b9ad427af1408e1c2ef4cc4",
+  "adapter": "/opt/cs230/checkpoints/sft-lf-sonnet480-lr1e-5-60steps-seed230/final_adapter",
+  "max_new_tokens": 2048,
+  "do_sample": false,
+  "enable_thinking": false,
+  "batch_size": 4,
+  "dtype": "bfloat16",
+  "kernel": "default",
+  "experiment": "eval50_oracle_skill_diagnostic"
+}

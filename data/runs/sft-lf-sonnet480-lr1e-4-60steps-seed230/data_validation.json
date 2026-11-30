@@ -1,0 +1,11 @@
+{
+  "framework": "llamafactory",
+  "examples": 475,
+  "max_total_tokens": 1946,
+  "max_completion_tokens": 637,
+  "supervised_tokens": 103708,
+  "prompt_loss": false,
+  "truncated_examples": 0,
+  "independent_reasoning_audit": "pending",
+  "data_sha256": "9495fed3175e7da4ff6599dcd29f6cf5f3cb2b2e7cbc91b66d53bd1bc097d1f6"
+}

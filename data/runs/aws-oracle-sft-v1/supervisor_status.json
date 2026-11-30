@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-11-30T13:09:04.720173+00:00",
+  "status": "complete",
+  "suite_state": {
+    "stage": "suite",
+    "status": "complete",
+    "updated_at": 1796043942.9592721,
+    "human_math_audit": "pending"
+  },
+  "suite_pid": null,
+  "gpu_workers": [],
+  "paired_review_rows": 50,
+  "responses_reviewed": 100,
+  "paired_counts": {
+    "50": {
+      "base_correct": 15,
+      "sft_correct": 14,
+      "wrong_to_correct": 5,
+      "correct_to_wrong": 6
+    },
+    "49": {
+      "base_correct": 15,
+      "sft_correct": 14,
+      "wrong_to_correct": 5,
+      "correct_to_wrong": 6
+    }
+  },
+  "verified_runs": {
+    "5e-5": {
+      "global_step": 60,
+      "eval_correct": [
+        15,
+        14,
+        16
+      ],
+      "adapter_logit_delta": 2.0625
+    },
+    "1e-4": {
+      "global_step": 60,
+      "eval_correct": [
+        15,
+        16,
+        15
+      ],
+      "adapter_logit_delta": 2.67578125
+    }
+  },
+  "recovery_attempts": {
+    "run_record_git_metadata_missing": 1
+  },
+  "training_data_audit": "pending",
+  "report": "REPORT.md"
+}

@@ -1,0 +1,6 @@
+{
+  "model_class": "Qwen3_5ForConditionalGeneration",
+  "matched_tensors": 372,
+  "all_saved_values_loaded": true,
+  "enabled_vs_disabled_max_logit_difference": 1.02734375
+}

@@ -2,6 +2,7 @@
 import fcntl
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import subprocess
@@ -31,6 +32,35 @@ def run(stage, args):
         raise RuntimeError(f'{stage} failed; inspect its log before resuming')
 
 
+def verify_adapter(directory):
+    audit = json.loads((directory / 'adapter_load_audit.json').read_text())
+    delta = audit['enabled_vs_disabled_max_logit_difference']
+    assert audit['model_class'] == 'Qwen3_5ForConditionalGeneration'
+    assert audit['matched_tensors'] == 372 and audit['all_saved_values_loaded'] is True
+    assert math.isfinite(delta) and delta > 0
+
+
+def pair_eval_complete(directory, adapter, prompt_ids, prompt_hash):
+    metrics_path = directory / 'metrics.json'
+    if not metrics_path.is_file():
+        return False
+    settings = json.loads((directory / 'settings.json').read_text())
+    assert settings == dict(loader='AutoModelForImageTextToText',
+        adapter_verification='exact_keys_values_and_logit_delta_v1',
+        model='Qwen/Qwen3.5-0.8B', revision='2fc06364715b967f1860aea9cf38778875588b17',
+        prompts_sha256=prompt_hash, adapter=str(adapter) if adapter else None,
+        max_new_tokens=2048, do_sample=False, enable_thinking=False, batch_size=4,
+        dtype='bfloat16', kernel='default', experiment='eval50_oracle_skill_diagnostic')
+    metrics = json.loads(metrics_path.read_text())
+    rows = [json.loads(line) for line in (directory / 'results.jsonl').read_text().splitlines()]
+    assert len(rows) == metrics['questions'] == 50
+    assert {row['problem_id'] for row in rows} == prompt_ids
+    assert sum(row['correct'] for row in rows) == metrics['correct']
+    if adapter:
+        verify_adapter(directory)
+    return True
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     lock = (OUT / 'suite.lock').open('w')
@@ -40,18 +70,24 @@ def main():
         WANDB_API_KEY=Path('/home/ubuntu/.config/cs230/wandb-key').read_text().strip())
     assert json.loads((FIRST/'trainer_state.json').read_text())['global_step'] == 60
     assert hashlib.sha256((FIRST/'adapter_model.safetensors').read_bytes()).hexdigest() == '2e08605ad6f48c8bdee995394ca6b29f0f03c47174d3125bd0f90b7514e39ddd'
-    assert hashlib.sha256((SKILLS/'eval_prompts.jsonl').read_bytes()).hexdigest() == 'c0f86deee74dc3d2f369800a04bd1766b8aa5e1a2b9ad427af1408e1c2ef4cc4'
+    prompts = SKILLS/'eval_prompts.jsonl'
+    prompt_hash = hashlib.sha256(prompts.read_bytes()).hexdigest()
+    assert prompt_hash == 'c0f86deee74dc3d2f369800a04bd1766b8aa5e1a2b9ad427af1408e1c2ef4cc4'
+    prompt_ids = {json.loads(line)['problem_id'] for line in prompts.read_text().splitlines()}
+    assert len(prompt_ids) == 50
     common = ['experiments/evaluate_oracle_skills.py', '--skills-run', str(SKILLS)]
-    run('adapter_preflight', common + ['--adapter', str(FIRST), '--output-dir', str(OUT/'adapter_preflight'), '--verify-only'])
-    audit = json.loads((OUT/'adapter_preflight/adapter_load_audit.json').read_text())
-    assert audit['matched_tensors'] == 372 and audit['all_saved_values_loaded']
-    assert audit['enabled_vs_disabled_max_logit_difference'] > 0
+    preflight = OUT/'adapter_preflight'
+    if not (preflight/'adapter_load_audit.json').is_file():
+        run('adapter_preflight', common + ['--adapter', str(FIRST), '--output-dir', str(preflight), '--verify-only'])
+    verify_adapter(preflight)
     for name, adapter in [('aws_base', None), ('aws_sft_lr1e-5_step60', FIRST)]:
-        args = common + ['--output-dir', str(OUT/name)]
-        if adapter:
-            args += ['--adapter', str(adapter)]
-        run(name, args)
-        assert json.loads((OUT/name/'metrics.json').read_text())['questions'] == 50
+        directory = OUT/name
+        if not pair_eval_complete(directory, adapter, prompt_ids, prompt_hash):
+            args = common + ['--output-dir', str(directory)]
+            if adapter:
+                args += ['--adapter', str(adapter)]
+            run(name, args)
+            assert pair_eval_complete(directory, adapter, prompt_ids, prompt_hash)
     write_state('oracle_pair', 'complete', human_math_audit='pending')
     plan = json.loads((PROJECT/'configs/sft_lr_sweep.json').read_text())
     for item in plan['runs'][1:]:
@@ -65,7 +101,10 @@ def main():
         assert json.loads((checkpoint/'final_adapter/trainer_state.json').read_text())['global_step'] == 60
         assert json.loads((output/'eval_step60_metrics.json').read_text())['questions'] == 50
         # Verify the newly trained adapter too, before accepting the run.
-        run(name+'_adapter_check', common + ['--adapter', str(checkpoint/'final_adapter'), '--output-dir', str(OUT/(name+'_adapter_check')), '--verify-only'])
+        audit_dir = OUT/(name+'_adapter_check')
+        if not (audit_dir/'adapter_load_audit.json').is_file():
+            run(name+'_adapter_check', common + ['--adapter', str(checkpoint/'final_adapter'), '--output-dir', str(audit_dir), '--verify-only'])
+        verify_adapter(audit_dir)
     write_state('suite', 'complete', human_math_audit='pending')
 
 
