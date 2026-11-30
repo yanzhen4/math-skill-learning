@@ -23,6 +23,7 @@ def main() -> None:
     parser.add_argument("--max-steps", type=int, default=60)
     parser.add_argument("--learning-rate", type=float)
     parser.add_argument("--prepare-only", action="store_true")
+    parser.add_argument("--eval-prompts", type=Path, default=Path("data/datasets/math500_sft_eval50_prompts.jsonl"))
     args = parser.parse_args()
     from transformers import AutoTokenizer
 
@@ -46,7 +47,12 @@ def main() -> None:
     report = prepare_factory_data(rows, tokenizer, config, output / "llamafactory_data")
     settings = {"framework": "llamafactory", "config": config, "data_sha256": report["data_sha256"]}
     settings["evaluation"] = {"steps": [0, 30, 60], "max_new_tokens": 2048, "do_sample": False,
-        "prompts_sha256": hashlib.sha256(Path("data/datasets/math500_sft_eval50_prompts.jsonl").read_bytes()).hexdigest()}
+        "prompts_sha256": hashlib.sha256(args.eval_prompts.read_bytes()).hexdigest()}
+    if args.eval_prompts.name == 'eval_prompts.jsonl':
+        audit = json.loads((args.eval_prompts.parent / 'audit.json').read_text())
+        if not audit.get('approved') or audit['prompts_sha256'] != settings['evaluation']['prompts_sha256']:
+            raise ValueError('Evaluation skill audit or hash invalid')
+        settings['evaluation']['protocol'] = 'oracle_skill_diagnostic_v1'
     settings_path = output / "sft_settings.json"
     if settings_path.exists() and json.loads(settings_path.read_text()) != settings:
         raise ValueError("Run settings changed; use a new output directory")
@@ -121,7 +127,7 @@ def main() -> None:
 
     wandb.define_metric("math_eval/step")
     wandb.define_metric("math_eval/*", step_metric="math_eval/step")
-    evaluator = MathEvalCallback(tokenizer, output, root, config)
+    evaluator = MathEvalCallback(tokenizer, output, root, config, source=args.eval_prompts)
     try:
         run_exp(config, callbacks=[LogWriter(), evaluator])
     finally:

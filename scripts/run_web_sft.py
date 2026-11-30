@@ -11,15 +11,18 @@ from pathlib import Path
 def main():
     root = Path('/content/cs230-project')
     drive = Path('/content/drive/MyDrive/CS230-self-derived-skills-checkpoints')
-    name = 'sft-lf-sonnet480-lr1e-5-60steps-seed230'
+    name = os.environ.get('CS230_SFT_RUN', 'sft-lf-sonnet480-lr1e-5-60steps-seed230')
+    lr = os.environ.get('CS230_SFT_LR', '1e-5')
+    eval_prompts = os.environ.get('CS230_EVAL_PROMPTS', 'data/datasets/math500_sft_eval50_prompts.jsonl')
     checkpoint = drive / name
-    assert (checkpoint / 'final_adapter/checkpoint-20/trainer_state.json').is_file(), 'Expected checkpoint20 missing; stop instead of restarting'
+    if name == 'sft-lf-sonnet480-lr1e-5-60steps-seed230':
+        assert (checkpoint / 'final_adapter/checkpoint-20/trainer_state.json').is_file(), 'Expected checkpoint20 missing'
     output = root / 'data/runs' / name
     output.mkdir(parents=True, exist_ok=True)
     destination = drive / 'web-colab-code' / 'text-results' / name
     destination.mkdir(parents=True, exist_ok=True)
     started = time.time()
-    status = {'execution_mode': 'web_colab_foreground', 'resume_expected_step': 20, 'status': 'running'}
+    status = {'execution_mode': 'web_colab_foreground', 'resume_expected_step': 20 if name == 'sft-lf-sonnet480-lr1e-5-60steps-seed230' else None, 'status': 'running'}
     (destination / 'web_execution.json').write_text(json.dumps(status, indent=2)+'\n')
     try:
         subprocess.run(['bash', 'scripts/colab_install_sft.sh'], check=True)
@@ -27,7 +30,7 @@ def main():
         subprocess.run([sys.executable,'experiments/train_sft.py',
             '--data','data/runs/sonnet-sft-frozen-v1/train.jsonl',
             '--output-dir',str(output),'--checkpoint-root',str(checkpoint),
-            '--learning-rate','1e-5','--max-steps','60'],
+            '--learning-rate',lr,'--max-steps','60','--eval-prompts',eval_prompts],
             check=True, env=env, timeout=7200)
         assert (checkpoint / 'final_adapter/sft_complete.json').exists()
         status['status'] = 'completed'
