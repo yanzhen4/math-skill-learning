@@ -9,13 +9,15 @@ description = "GRPO for small language models conditioned on self-derived proced
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
 dependencies = [
-    "datasets==5.1.0",
+    # SFT pins 4.0.0 in requirements/llamafactory.txt; GRPO pins 5.1.0 below.
+    "datasets>=4.0.0,<6",
     "math-verify[antlr4_13_2]==0.9.0",
 ]
 
 [project.optional-dependencies]
 # torch stays unpinned so Colab can keep its preinstalled CUDA build. Runs record the actual version.
 train = [
+    "datasets==5.1.0",
     "accelerate==1.15.0",
     "peft==0.21.2",
     "pyyaml==6.0.3",

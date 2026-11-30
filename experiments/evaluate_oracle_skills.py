@@ -20,6 +20,7 @@ def main():
     parser.add_argument('--output-dir', type=Path, required=True)
     parser.add_argument('--adapter', type=Path)
     parser.add_argument('--t4-fp16', action='store_true')
+    parser.add_argument('--verify-only', action='store_true', help='Validate trained adapter without generating answers')
     args = parser.parse_args()
     source = args.skills_run / 'eval_prompts.jsonl'
     audit = json.loads((args.skills_run / 'audit.json').read_text())
@@ -38,7 +39,7 @@ def main():
         raise ValueError('Existing results have different settings')
     sp.write_text(json.dumps(settings, indent=2)+'\n')
     tracking = None
-    if os.environ.get('WANDB_API_KEY'):
+    if os.environ.get('WANDB_API_KEY') and not args.verify_only:
         import wandb
         tracking = wandb.init(entity='prsim', project='cs230-self-derived-skills',
             id=('oracle-eval50-v2-t4-' if args.t4_fp16 else 'oracle-eval50-v2-')+args.output_dir.name, resume='allow',
@@ -48,7 +49,7 @@ def main():
     done = {r['problem_id'] for r in results}
     assert len(done) == len(results) and done <= {r['problem_id'] for r in rows}
     if len(results) < 50:
-        assert torch.cuda.is_available(), 'Run on the authorized web Colab GPU'
+        assert torch.cuda.is_available(), 'A CUDA GPU is required'
         if args.t4_fp16:
             import transformers.models.qwen3_5.modeling_qwen3_5 as backend
             backend.causal_conv1d_fn = backend.causal_conv1d_update = None
@@ -82,11 +83,18 @@ def main():
                 active = model(**probe, use_cache=False).logits[:, -1, :].float()
                 with model.disable_adapter():
                     disabled = model(**probe, use_cache=False).logits[:, -1, :].float()
+            if not torch.isfinite(active).all() or not torch.isfinite(disabled).all():
+                raise RuntimeError('Nonfinite enabled/disabled adapter logits')
             delta = float((active - disabled).abs().max())
             adapter_audit['enabled_vs_disabled_max_logit_difference'] = delta
             (args.output_dir / 'adapter_load_audit.json').write_text(json.dumps(adapter_audit, indent=2)+'\n')
             if not delta > 0:
                 raise RuntimeError('LoRA has no measurable effect on probe logits')
+        if args.verify_only:
+            if not args.adapter:
+                raise ValueError('--verify-only requires --adapter')
+            print(json.dumps(adapter_audit), flush=True)
+            return
         todo = [r for r in rows if r['problem_id'] not in done]
         for start in range(0, len(todo), 4):
             batch = todo[start:start+4]

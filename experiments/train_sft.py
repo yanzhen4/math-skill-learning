@@ -1,4 +1,4 @@
-"""Run LLaMA-Factory LoRA SFT with frozen text data and Drive-only model storage."""
+"""Run LLaMA-Factory LoRA SFT with frozen text data and explicit persistent checkpoint storage."""
 
 import argparse
 import hashlib
@@ -20,6 +20,7 @@ def main() -> None:
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--checkpoint-root", type=Path)
+    parser.add_argument("--checkpoint-storage", choices=["drive", "aws-ebs"], default="drive")
     parser.add_argument("--max-steps", type=int, default=60)
     parser.add_argument("--learning-rate", type=float)
     parser.add_argument("--prepare-only", action="store_true")
@@ -64,11 +65,14 @@ def main() -> None:
     if args.prepare_only:
         return
     drive = Path("/content/drive/MyDrive").resolve()
-    if args.checkpoint_root is None or not drive.is_dir():
+    if args.checkpoint_root is None:
         raise ValueError("Mount Google Drive for model checkpoints")
     root = args.checkpoint_root.resolve()
-    if not root.is_relative_to(drive):
-        raise ValueError("Checkpoints must be under mounted Drive")
+    if args.checkpoint_storage == "drive":
+        if not drive.is_dir() or not root.is_relative_to(drive):
+            raise ValueError("Checkpoints must be under mounted Drive")
+    elif not root.is_relative_to(Path("/opt/cs230/checkpoints")):
+        raise ValueError("AWS checkpoints must be under /opt/cs230/checkpoints")
     import torch
     from llamafactory.train.tuner import run_exp
     from transformers import TrainerCallback
