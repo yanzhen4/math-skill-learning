@@ -8,7 +8,8 @@ import json
 
 root = Path('/content/cs230-project')
 drive = Path('/content/drive/MyDrive/CS230-self-derived-skills-checkpoints')
-output = drive/'web-colab-code/text-results/oracle-eval50-base-vs-sft1-v2'
+t4 = os.environ.get('CS230_EVAL_T4') == '1'
+output = drive / 'web-colab-code/text-results' / ('oracle-eval50-base-vs-sft1-v2-t4' if t4 else 'oracle-eval50-base-vs-sft1-v2')
 output.mkdir(parents=True, exist_ok=True)
 checkpoint = drive/'sft-lf-sonnet480-lr1e-5-60steps-seed230/final_adapter'
 assert (checkpoint/'sft_complete.json').is_file()
@@ -25,7 +26,7 @@ try:
         status['stage']=name; persist()
         subprocess.run([sys.executable,'experiments/evaluate_oracle_skills.py',
             '--skills-run','data/runs/opus-eval50-oracle-skills-v1',
-            '--output-dir',str(output/name),*extra],check=True,env=env,timeout=7200)
+            '--output-dir',str(output/name),*extra,*(['--t4-fp16'] if t4 else [])],check=True,env=env,timeout=7200)
     status.update(status='completed',stage='completed')
 finally:
     if status['status'] != 'completed': status['status']='failed'

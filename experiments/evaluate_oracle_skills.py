@@ -19,6 +19,7 @@ def main():
     parser.add_argument('--skills-run', type=Path, required=True)
     parser.add_argument('--output-dir', type=Path, required=True)
     parser.add_argument('--adapter', type=Path)
+    parser.add_argument('--t4-fp16', action='store_true')
     args = parser.parse_args()
     source = args.skills_run / 'eval_prompts.jsonl'
     audit = json.loads((args.skills_run / 'audit.json').read_text())
@@ -31,7 +32,7 @@ def main():
     settings = dict(loader='AutoModelForImageTextToText', adapter_verification='exact_keys_values_and_logit_delta_v1', model='Qwen/Qwen3.5-0.8B', revision='2fc06364715b967f1860aea9cf38778875588b17',
                     prompts_sha256=digest, adapter=str(args.adapter) if args.adapter else None,
                     max_new_tokens=2048, do_sample=False, enable_thinking=False,
-                    batch_size=4, dtype='bfloat16', experiment='eval50_oracle_skill_diagnostic')
+                    batch_size=4, dtype='float16' if args.t4_fp16 else 'bfloat16', kernel='torch_fallback' if args.t4_fp16 else 'default', experiment='eval50_oracle_skill_diagnostic')
     sp = args.output_dir / 'settings.json'
     if sp.exists() and json.loads(sp.read_text()) != settings:
         raise ValueError('Existing results have different settings')
@@ -40,16 +41,21 @@ def main():
     if os.environ.get('WANDB_API_KEY'):
         import wandb
         tracking = wandb.init(entity='prsim', project='cs230-self-derived-skills',
-            id='oracle-eval50-v2-'+args.output_dir.name, resume='allow',
-            name='oracle-eval50-v2-'+args.output_dir.name, config=settings)
+            id=('oracle-eval50-v2-t4-' if args.t4_fp16 else 'oracle-eval50-v2-')+args.output_dir.name, resume='allow',
+            name=('oracle-eval50-v2-t4-' if args.t4_fp16 else 'oracle-eval50-v2-')+args.output_dir.name, config=settings)
     target = args.output_dir / 'results.jsonl'
     results = [json.loads(l) for l in target.read_text().splitlines()] if target.exists() else []
     done = {r['problem_id'] for r in results}
     assert len(done) == len(results) and done <= {r['problem_id'] for r in rows}
     if len(results) < 50:
         assert torch.cuda.is_available(), 'Run on the authorized web Colab GPU'
+        if args.t4_fp16:
+            import transformers.models.qwen3_5.modeling_qwen3_5 as backend
+            backend.causal_conv1d_fn = backend.causal_conv1d_update = None
+            backend.chunk_gated_delta_rule = backend.fused_recurrent_gated_delta_rule = None
+            backend.is_fast_path_available = False
         tokenizer = AutoTokenizer.from_pretrained(settings['model'], revision=settings['revision'])
-        model = AutoModelForImageTextToText.from_pretrained(settings['model'], revision=settings['revision'], dtype=torch.bfloat16)
+        model = AutoModelForImageTextToText.from_pretrained(settings['model'], revision=settings['revision'], dtype=torch.float16 if args.t4_fp16 else torch.bfloat16)
         if args.adapter:
             saved = load_file(str(args.adapter / 'adapter_model.safetensors'))
             model = PeftModel.from_pretrained(model, str(args.adapter))
@@ -65,6 +71,11 @@ def main():
                 'matched_tensors': len(saved), 'all_saved_values_loaded': True}
             del saved, loaded
         model.to('cuda').eval()
+        probe_check = tokenizer('Compute 2 + 3.', return_tensors='pt').to(model.device)
+        with torch.inference_mode():
+            check_logits = model(**probe_check, use_cache=False).logits[:, -1, :]
+        if not torch.isfinite(check_logits).all():
+            raise RuntimeError('Nonfinite logits in hardware compatibility check')
         if args.adapter:
             probe = tokenizer('Compute 2 + 3.', return_tensors='pt').to(model.device)
             with torch.inference_mode():
