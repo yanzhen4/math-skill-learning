@@ -120,6 +120,7 @@ def main() -> None:
     parser.add_argument("--run-name")
     parser.add_argument("--max-minutes", type=int)
     parser.add_argument("--max-steps", type=int, default=60)
+    parser.add_argument("--learning-rate", type=float)
     parser.add_argument("--max-completion-length", type=int)
     parser.add_argument("--batch-size", type=int, default=4)
     parser.add_argument("--revised-skills", action="store_true")
@@ -171,6 +172,9 @@ def main() -> None:
     if args.workflow in {"baseline-grpo", "skill-grpo", "skill-pipeline"}:
         if args.max_steps <= 0 or args.max_steps % 20:
             parser.error("--max-steps must be positive and divisible by 20")
+    if args.learning_rate is not None:
+        if args.workflow != "skill-sft" or not 0 < args.learning_rate < 1:
+            parser.error("--learning-rate requires skill-sft and a value between 0 and 1")
     private = ROOT / ".colab" / name
     private.mkdir(parents=True, exist_ok=True)
     private.chmod(0o700)
@@ -260,6 +264,8 @@ def main() -> None:
             "--adapter-run",
             args.adapter_run,
         ]
+        if args.learning_rate is not None:
+            command += ["--learning-rate", str(args.learning_rate)]
         if args.revised_skills:
             command += ["--revised-skills"]
         if args.max_completion_length is not None:

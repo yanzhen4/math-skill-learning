@@ -50,7 +50,12 @@ class Experiment:
         self.sync_to_github = sync_to_github
         self.config = "configs/grpo_math.yaml"
 
-    def sft(self, data_run: str = "sonnet-sft-480-v1", max_steps: int = 60) -> None:
+    def sft(
+        self,
+        data_run: str = "sonnet-sft-480-v1",
+        max_steps: int = 60,
+        learning_rate: float | None = None,
+    ) -> None:
         """Train a supervised adapter from a finished generation run."""
         from self_derived_skills.sft import validate_source_run
 
@@ -69,6 +74,7 @@ class Experiment:
             self.checkpoint_dir,
             "--max-steps",
             max_steps,
+            *(["--learning-rate", learning_rate] if learning_rate is not None else []),
         )
 
     def sync(self) -> None:

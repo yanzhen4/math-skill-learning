@@ -19,6 +19,7 @@ def main() -> None:
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--checkpoint-root", type=Path)
     parser.add_argument("--max-steps", type=int, default=60)
+    parser.add_argument("--learning-rate", type=float)
     parser.add_argument("--prepare-only", action="store_true")
     args = parser.parse_args()
     from transformers import AutoTokenizer
@@ -27,6 +28,10 @@ def main() -> None:
     if args.max_steps <= 0:
         raise ValueError("max_steps must be positive")
     config["max_steps"] = args.max_steps
+    if args.learning_rate is not None:
+        if not 0 < args.learning_rate < 1:
+            raise ValueError("learning-rate must be between 0 and 1")
+        config["learning_rate"] = args.learning_rate
     output = args.output_dir.resolve()
     output.mkdir(parents=True, exist_ok=True)
     frozen = output / "sft_train_snapshot.jsonl"

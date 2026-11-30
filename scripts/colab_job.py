@@ -71,6 +71,7 @@ def main() -> None:
     )
     parser.add_argument("--run-name", required=True)
     parser.add_argument("--max-steps", type=int, default=60)
+    parser.add_argument("--learning-rate", type=float)
     parser.add_argument("--max-completion-length", type=int)
     parser.add_argument("--batch-size", type=int, default=4)
     parser.add_argument("--revised-skills", action="store_true")
@@ -161,7 +162,7 @@ def main() -> None:
                 raise FileNotFoundError(f"Missing adapter: {adapter}")
             experiment.evaluate("math500", "math500", adapter, args.batch_size)
         elif args.workflow == "skill-sft":
-            experiment.sft(args.sft_data_run, args.max_steps)
+            experiment.sft(args.sft_data_run, args.max_steps, args.learning_rate)
         elif args.workflow in {"baseline-grpo", "skill-grpo"}:
             experiment.grpo(
                 args.max_steps,
