@@ -40,8 +40,8 @@ def main():
     if os.environ.get('WANDB_API_KEY'):
         import wandb
         tracking = wandb.init(entity='prsim', project='cs230-self-derived-skills',
-            id='oracle-eval50-v1-'+args.output_dir.name, resume='allow',
-            name='oracle-eval50-v1-'+args.output_dir.name, config=settings)
+            id='oracle-eval50-v2-'+args.output_dir.name, resume='allow',
+            name='oracle-eval50-v2-'+args.output_dir.name, config=settings)
     target = args.output_dir / 'results.jsonl'
     results = [json.loads(l) for l in target.read_text().splitlines()] if target.exists() else []
     done = {r['problem_id'] for r in results}

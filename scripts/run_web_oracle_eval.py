@@ -8,7 +8,7 @@ import json
 
 root = Path('/content/cs230-project')
 drive = Path('/content/drive/MyDrive/CS230-self-derived-skills-checkpoints')
-output = drive/'web-colab-code/text-results/oracle-eval50-base-vs-sft1-v1'
+output = drive/'web-colab-code/text-results/oracle-eval50-base-vs-sft1-v2'
 output.mkdir(parents=True, exist_ok=True)
 checkpoint = drive/'sft-lf-sonnet480-lr1e-5-60steps-seed230/final_adapter'
 assert (checkpoint/'sft_complete.json').is_file()
