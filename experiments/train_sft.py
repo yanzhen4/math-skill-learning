@@ -1,6 +1,7 @@
 """Run LLaMA-Factory LoRA SFT with frozen text data and Drive-only model storage."""
 
 import argparse
+import hashlib
 import json
 import os
 import shutil
@@ -44,6 +45,8 @@ def main() -> None:
     )
     report = prepare_factory_data(rows, tokenizer, config, output / "llamafactory_data")
     settings = {"framework": "llamafactory", "config": config, "data_sha256": report["data_sha256"]}
+    settings["evaluation"] = {"steps": [0, 30, 60], "max_new_tokens": 2048, "do_sample": False,
+        "prompts_sha256": hashlib.sha256(Path("data/datasets/math500_sft_eval50_prompts.jsonl").read_bytes()).hexdigest()}
     settings_path = output / "sft_settings.json"
     if settings_path.exists() and json.loads(settings_path.read_text()) != settings:
         raise ValueError("Run settings changed; use a new output directory")
@@ -103,6 +106,7 @@ def main() -> None:
     config["run_name"] = output.name
     tracking = wandb.init(
         project="cs230-self-derived-skills",
+        entity="prsim",
         id=output.name,
         name=output.name,
         group="sonnet-sft-lr-sweep",
@@ -113,8 +117,13 @@ def main() -> None:
     (output / "wandb_run.json").write_text(json.dumps(
         {"url": tracking.url, "id": tracking.id, "project": tracking.project}, indent=2
     ) + "\n")
+    from self_derived_skills.sft_eval import MathEvalCallback
+
+    wandb.define_metric("math_eval/step")
+    wandb.define_metric("math_eval/*", step_metric="math_eval/step")
+    evaluator = MathEvalCallback(tokenizer, output, root, config)
     try:
-        run_exp(config, callbacks=[LogWriter()])
+        run_exp(config, callbacks=[LogWriter(), evaluator])
     finally:
         wandb.finish()
         for name in [

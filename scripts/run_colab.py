@@ -196,22 +196,24 @@ def main() -> None:
         key = os.environ.get("WANDB_API_KEY")
         if not key:
             try:
-                credential = netrc.netrc().authenticators("api.wandb.ai")
+                credential = netrc.netrc().authenticators("api.forge.coreweave.com")
                 key = credential[2] if credential else None
             except (OSError, netrc.NetrcParseError):
                 pass
         if not key:
             raise RuntimeError("W&B login required before SFT; run wandb login --relogin")
         response = requests.post(
-            "https://api.wandb.ai/graphql", auth=("api", key),
+            "https://api.forge.coreweave.com/graphql", auth=("api", key),
             json={"query": "{ viewer { username } }"}, timeout=30,
         )
         if response.status_code != 200 or not response.json().get("data", {}).get("viewer"):
             raise RuntimeError("W&B authentication failed; run wandb login --relogin")
+        if response.json()["data"]["viewer"]["username"] != "yanzhen4_stanford":
+            raise RuntimeError("Log in to the Stanford W&B account yanzhen4_stanford before SFT")
         wandb_secret = private / "wandb-auth.json"
         wandb_secret.touch(mode=0o600)
         wandb_secret.chmod(0o600)
-        wandb_secret.write_text(json.dumps({"WANDB_API_KEY": key}))
+        wandb_secret.write_text(json.dumps({"WANDB_API_KEY": key, "WANDB_BASE_URL": "https://api.forge.coreweave.com"}))
     # Authenticate and verify access before reserving compute.
     client.list_assignments()
     session_name = f"cs230-{uuid.uuid4().hex[:10]}"
