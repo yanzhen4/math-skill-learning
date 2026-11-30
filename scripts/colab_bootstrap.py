@@ -10,7 +10,7 @@ REPO_DIR = Path("/content/cs230-self-derived-skills")
 HELPER = "credential.helper=!f() { echo username=x-access-token; echo password=$GH_TOKEN; }; f"
 
 
-def bootstrap(run_name: str, needs_checkpoints: bool = False):
+def bootstrap(run_name: str, needs_checkpoints: bool = False, training_backend: str = "grpo"):
     """Authenticate with Colab Secrets, prepare the checkout, and return an Experiment."""
     from google.colab import userdata
 
@@ -30,4 +30,4 @@ def bootstrap(run_name: str, needs_checkpoints: bool = False):
     sys.path.insert(0, str(REPO_DIR / "src"))
     from self_derived_skills.colab import setup
 
-    return setup(run_name, needs_checkpoints)
+    return setup(run_name, needs_checkpoints, training_backend)

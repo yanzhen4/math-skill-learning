@@ -79,7 +79,9 @@ def prepare_sft(rows: list[dict], tokenizer, config: dict) -> tuple[list[dict], 
 def validate_source_run(source: Path) -> None:
     """Require finished generation and locally accepted rows before allocating a GPU."""
     progress = json.loads((source / "progress.json").read_text())
-    if not progress.get("complete") or progress["completed"] != progress["total"]:
+    finished = progress.get("complete") or progress.get("pass_finished")
+    processed = progress.get("processed", progress.get("completed", 0))
+    if not finished or processed != progress["total"]:
         raise ValueError("SFT generation is still in progress; no training started")
     rows = [json.loads(line) for line in (source / "train.jsonl").read_text().splitlines()]
     audits = {r["problem_id"]: r for r in json.loads((source / "audit.json").read_text())}

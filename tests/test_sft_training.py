@@ -1,4 +1,4 @@
-"""Exercise real collator, adapter gradients and Trainer locally on a tiny CPU model."""
+"""Exercise LLaMA-Factory adapter gradients locally on a tiny CPU model."""
 
 import pytest
 
@@ -7,15 +7,16 @@ def test_real_trainer_updates_only_adapter(tmp_path):
     """Mask prompt/padding and perform two optimizer steps without saving model files."""
     torch = pytest.importorskip("torch")
     pytest.importorskip("peft")
+    pytest.importorskip("llamafactory")
     from datasets import Dataset
+    from llamafactory.hparams import FinetuningArguments, TrainingArguments
+    from llamafactory.train.sft.trainer import CustomSeq2SeqTrainer
     from peft import LoraConfig, get_peft_model
     from transformers import (
         AutoTokenizer,
         DataCollatorForSeq2Seq,
         GPT2Config,
         GPT2LMHeadModel,
-        Trainer,
-        TrainingArguments,
     )
 
     torch.set_num_threads(2)
@@ -55,7 +56,9 @@ def test_real_trainer_updates_only_adapter(tmp_path):
     assert batch["labels"][0, :2].tolist() == [-100, -100]
     trainable = {n: p.detach().clone() for n, p in model.named_parameters() if p.requires_grad}
     frozen = {n: p.detach().clone() for n, p in model.named_parameters() if not p.requires_grad}
-    trainer = Trainer(
+    trainer = CustomSeq2SeqTrainer(
+        finetuning_args=FinetuningArguments(finetuning_type="lora"),
+        processor=None,
         model=model,
         args=TrainingArguments(
             output_dir=str(tmp_path),
@@ -69,7 +72,7 @@ def test_real_trainer_updates_only_adapter(tmp_path):
         ),
         train_dataset=Dataset.from_list(rows),
         data_collator=collator,
-        processing_class=tokenizer,
+        tokenizer=tokenizer,
     )
     result = trainer.train()
     assert result.global_step == 2

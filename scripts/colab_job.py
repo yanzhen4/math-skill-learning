@@ -90,7 +90,12 @@ def main() -> None:
         if args.workflow == "smoke":
             smoke(output)
             return
-        subprocess.run(["bash", "scripts/colab_install.sh"], check=True)
+        installer = (
+            "scripts/colab_install_sft.sh"
+            if args.workflow == "skill-sft"
+            else "scripts/colab_install.sh"
+        )
+        subprocess.run(["bash", installer], check=True)
         checkpoint_root = Path("/content/drive/MyDrive") / DRIVE_FOLDER
         if args.workflow in {"baseline-grpo", "skill-grpo", "skill-sft", "probe"} or (
             args.workflow == "checkpoint-eval" and not args.adapter_download_manifest
@@ -116,8 +121,11 @@ def main() -> None:
                 output,
                 "--skills-run",
                 args.skills_run,
-                *(["--max-completion-length", str(args.max_completion_length)]
-                  if args.max_completion_length is not None else []),
+                *(
+                    ["--max-completion-length", str(args.max_completion_length)]
+                    if args.max_completion_length is not None
+                    else []
+                ),
             )
         elif args.workflow == "checkpoint-eval":
             adapter = checkpoint_root / args.adapter_run / "final_adapter"

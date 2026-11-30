@@ -47,7 +47,7 @@ def release_verified(client, endpoint: str, attempts: int = 3) -> None:
 
 def make_snapshot(destination: Path) -> None:
     """Bundle source and text data, including local edits, without credentials or model files."""
-    allowed = {"src", "scripts", "experiments", "configs", "data"}
+    allowed = {"src", "scripts", "experiments", "configs", "data", "requirements"}
     with tarfile.open(destination, "w:gz") as archive:
         for path in ROOT.rglob("*"):
             relative = path.relative_to(ROOT)
@@ -68,6 +68,7 @@ def make_snapshot(destination: Path) -> None:
                 ".json",
                 ".jsonl",
                 ".yaml",
+                ".txt",
             }:
                 continue
             archive.add(path, arcname=str(relative), recursive=False)

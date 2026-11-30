@@ -203,52 +203,58 @@ Original run metadata, metrics, sampling settings and prompts are preserved. Thi
 does not rerun training or change the skill pilot gate. See [the design](docs/DESIGN.md),
 [data provenance](data/README.md), and the reports for experiment details.
 
-### Multi-skill supervised fine-tuning (SFT)
+### Multi-skill SFT with LLaMA-Factory
 
-`configs/sft_math.yaml` trains the pinned Qwen3.5-0.8B base model with LoRA
-(rank 32, alpha 64), learning rate `1e-4`, batch size 1 and accumulation 16.
-The initial run is 60 optimizer steps. Only the assistant completion contributes
-to loss: skill selection, reason, solution and the end-of-turn token. Question,
-candidate skills and padding are masked. Thinking is disabled. The completion
-limit is 2048 tokens and total input-plus-output limit is 4096; oversized examples
-raise an error without truncation. No validation/test examples enter this dataset.
-Training reports loss; held-out math accuracy must be measured separately.
+The `skill-sft` workflow uses **LLaMA-Factory 0.9.5**, adapted from
+[ReVPT's Qwen3.5 recipe](https://github.com/Paulineli/hiTune/tree/main/revpt/qwen35/SFT).
+Core dependencies are pinned in `requirements/llamafactory.txt`, independently of
+GRPO: Transformers 5.6.0, PEFT 0.18.1, Accelerate 1.11.0, Datasets 4.0.0, TRL 0.24.0.
+Colab installs `scripts/colab_install_sft.sh` for this workflow.
 
-Prepare a local environment and check the currently available samples without a GPU:
+`configs/llamafactory_sft.yaml` specifies Qwen3.5-0.8B, LoRA rank 32 / alpha 64 /
+dropout 0, learning rate 1e-4, microbatch 1 with accumulation 16, and 60 optimizer
+steps. Training uses BF16 on L4, gradient checkpointing, cosine decay and 5% warmup.
+Use `template: qwen3_5` with `enable_thinking: false`. Prompt and padding labels
+are masked; only the skill choice, reason, solution and response-ending tokens
+contribute to loss. Packing is disabled. The total cutoff is 4096 tokens; a
+separate preflight enforces at most 2048 answer tokens and rejects any truncation.
+The pipeline checks the actual LLaMA-Factory processor's labels before training.
+
+Prepare a local validation environment without requesting a GPU:
 
 ```bash
-uv venv .sft-venv --python 3.12
-uv pip install --python .sft-venv/bin/python -e '.[train]' pytest
-.sft-venv/bin/python experiments/train_sft.py \
+uv venv .llamafactory-venv --python 3.12
+uv pip install --python .llamafactory-venv/bin/python -r requirements/llamafactory.txt pytest
+PYTHONPATH=src .llamafactory-venv/bin/python experiments/train_sft.py \
   --data data/runs/sonnet-sft-480-v1/train.jsonl \
-  --output-dir .colab/sft-preflight --prepare-only
+  --output-dir .colab/llamafactory-preflight --prepare-only
 ```
 
-Preparation freezes a snapshot in the specified output directory. Use a new
-output directory to check a newer dataset. The source dataset's local checks
-verify the final answer, format and evidence excerpts; independent mathematical
-reasoning and skill applicability review remains pending.
+Preparation freezes the available training rows and exports ShareGPT `train.json`
+and `dataset_info.json`. Use a new output directory to inspect newer data.
+Local generation checks cover answers, format and evidence excerpts; independent
+reasoning and skill-applicability review remains pending. Training reports loss;
+held-out math accuracy is measured separately.
 
-When generation has finished, start training from the local terminal:
+After generation completes, launch from the local terminal:
 
 ```bash
 ./colab-run skill-sft --gpu L4 \
   --sft-data-run sonnet-sft-480-v1 \
-  --run-name sft-sonnet480-lr1e4-60steps-seed230 \
+  --run-name sft-lf-sonnet480-lr1e4-60steps-seed230 \
   --max-steps 60 --max-minutes 120
 ```
 
-The runner checks generation completion before requesting a GPU, mounts Drive,
-installs the existing pinned CUDA training stack, downloads text results, and
-releases its runtime on exit. The remote job freezes the accepted data and config;
-restarts resume that snapshot and the latest optimizer checkpoint. Use a new run
-name for a different dataset or configuration. Model and optimizer checkpoints
-are stored only under
-`MyDrive/CS230-self-derived-skills-checkpoints/<run-name>/`; the final LoRA adapter
-is `final_adapter/`. Text snapshots, token counts and training logs are saved to
-`data/runs/<run-name>/` and returned locally for GitHub synchronization.
+The runner checks source completion before allocation, mounts Drive, retrieves
+text results, and verifies release of its runtime on exit. Resume uses frozen
+training rows/configuration and the latest optimizer checkpoint. Change the run
+name when changing data or configuration. Adapter and optimizer state stay under
+`MyDrive/CS230-self-derived-skills-checkpoints/<run-name>/final_adapter/`;
+intermediate `checkpoint-*` directories also live there. Text snapshots, resolved
+configuration and logs go to `data/runs/<run-name>/` and return locally for GitHub.
 
-Alternatively, run `notebooks/skill_sft.ipynb`, whose final cell releases its
-runtime after the SFT call. Training implementation lives in
-`experiments/train_sft.py` and `src/self_derived_skills/sft.py`; generation and
-student prompts live in `src/self_derived_skills/sft_prompts.py`.
+`notebooks/skill_sft.ipynb` provides the same workflow and releases its runtime in
+its final cell. Python implementation lives in `experiments/train_sft.py` and
+`src/self_derived_skills/llamafactory_sft.py`. Generation/student prompts remain in
+`src/self_derived_skills/sft_prompts.py`. The older `configs/sft_math.yaml` records
+the initial direct-Trainer recipe and is not used by this entry point.

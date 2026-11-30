@@ -39,3 +39,5 @@ research_notes/
 
 # Local SFT validation environment
 .sft-venv/
+
+.llamafactory-venv/

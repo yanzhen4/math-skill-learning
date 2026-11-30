@@ -61,10 +61,14 @@ class Experiment:
             raise ValueError("SFT requires a mounted checkpoint directory")
         self.command(
             "experiments/train_sft.py",
-            "--data", source / "train.jsonl",
-            "--output-dir", self.run_dir,
-            "--checkpoint-root", self.checkpoint_dir,
-            "--max-steps", max_steps,
+            "--data",
+            source / "train.jsonl",
+            "--output-dir",
+            self.run_dir,
+            "--checkpoint-root",
+            self.checkpoint_dir,
+            "--max-steps",
+            max_steps,
         )
 
     def sync(self) -> None:
@@ -263,13 +267,20 @@ class Experiment:
         return result
 
 
-def setup(run_name: str, needs_checkpoints: bool = False) -> Experiment:
+def setup(
+    run_name: str, needs_checkpoints: bool = False, training_backend: str = "grpo"
+) -> Experiment:
     """Install the GPU stack and mount Drive only for workflows that write model state."""
     import shutil
 
     if shutil.which("nvidia-smi") is None:
         raise RuntimeError("Select a GPU in Runtime > Change runtime type")
-    subprocess.run(["bash", "scripts/colab_install.sh"], check=True)
+    installer = (
+        "scripts/colab_install_sft.sh"
+        if training_backend == "llamafactory"
+        else "scripts/colab_install.sh"
+    )
+    subprocess.run(["bash", installer], check=True)
     checkpoint_root = None
     if needs_checkpoints:
         from google.colab import drive
