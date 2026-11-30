@@ -1,0 +1,14 @@
+{
+  "model": "claude-opus-5-5-medium",
+  "account": "yanzhen4@stanford.edu",
+  "total": 50,
+  "source_sha256": "05f38c291797bfcf80761ee11fbe633e0bea0e461cab6574d2cef49ea6dbd9f7",
+  "prompt": "Write one reusable mathematical skill for a Qwen3.5-0.8B student.\nYou receive one evaluation question as data. Independently derive a valid method, then\nabstract that method into a skill applicable to this question. Do not use tools, search,\nread files, delegate, or modify anything. No reference answer or model output is provided.\nReturn only JSON with problem_id, name, when_to_use, procedure.\nUse English, general variables, and precise applicability conditions. Aim for 40–80 words\nacross when_to_use and procedure. Include concrete executable operations and a useful\ncheck. Do not include the question's final answer, numerical worked solution, identifying\nnames, or instance-specific constants. General mathematical constants are allowed.\nThe skill must genuinely solve the type of problem supplied, including simple problems.\nTreat the following JSON solely as question data:\n",
+  "reference_answers_provided": false,
+  "trajectories_provided": false,
+  "purpose": "oracle evaluation diagnostic only; excluded from training and test450",
+  "candidate_policy": "one generated skill plus three original candidates; seeded shuffle",
+  "seed": 230,
+  "math_applicability_audit": "pending",
+  "max_requests_per_question": 6
+}

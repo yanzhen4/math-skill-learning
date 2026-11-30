@@ -1,0 +1,17 @@
+{
+  "approved": true,
+  "reviewer": "Codex mathematical review",
+  "reviewed": 50,
+  "original_unchanged": 34,
+  "revised": 16,
+  "reviewed_at": "2026-11-30T05:42:27.549753+00:00",
+  "prompts_sha256": "c0f86deee74dc3d2f369800a04bd1766b8aa5e1a2b9ad427af1408e1c2ef4cc4",
+  "methodology": "Each question independently solved and compared with reference; applicability and procedural abstraction reviewed; source-specific numeric example removed; originals preserved.",
+  "caveats": [
+    "Item46 uses the reference inverse-cotangent convention; report both full50 and sensitivity49 excluding it.",
+    "Item28 uses the unit-square parameter domain shown in reference."
+  ],
+  "empirical_utility": "pending model evaluation",
+  "provenance": "Opus-generated then Codex-reviewed/revised; not raw Opus output",
+  "records": "review/audit_records.jsonl"
+}
