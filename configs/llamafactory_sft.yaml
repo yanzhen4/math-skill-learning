@@ -28,7 +28,7 @@ fp16: false
 gradient_checkpointing: true
 seed: 230
 logging_steps: 1
-report_to: none
+report_to: wandb
 save_strategy: steps
 save_steps: 20
 save_total_limit: 2

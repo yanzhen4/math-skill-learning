@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import shutil
 from pathlib import Path
 
@@ -95,9 +96,27 @@ def main() -> None:
             """Persist metrics after each logging step."""
             (output / "train_log.json").write_text(json.dumps(state.log_history, indent=2) + "\n")
 
+    import wandb
+
+    os.environ["WANDB_LOG_MODEL"] = "false"
+    os.environ["WANDB_WATCH"] = "false"
+    config["run_name"] = output.name
+    tracking = wandb.init(
+        project="cs230-self-derived-skills",
+        id=output.name,
+        name=output.name,
+        group="sonnet-sft-lr-sweep",
+        resume="allow",
+        config=settings,
+        dir=str(output),
+    )
+    (output / "wandb_run.json").write_text(json.dumps(
+        {"url": tracking.url, "id": tracking.id, "project": tracking.project}, indent=2
+    ) + "\n")
     try:
         run_exp(config, callbacks=[LogWriter()])
     finally:
+        wandb.finish()
         for name in [
             "all_results.json",
             "train_results.json",

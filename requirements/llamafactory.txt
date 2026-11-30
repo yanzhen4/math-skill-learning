@@ -5,3 +5,4 @@ peft==0.18.1
 accelerate==1.11.0
 datasets==4.0.0
 trl==0.24.0
+wandb==0.31.2

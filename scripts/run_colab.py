@@ -187,6 +187,31 @@ def main() -> None:
     state = State()
     state.config_path = str(CONFIG)
     client = state.client
+    # Validate tracking access before reserving a billable GPU.
+    wandb_secret = None
+    if args.workflow == "skill-sft":
+        import netrc
+        import requests
+
+        key = os.environ.get("WANDB_API_KEY")
+        if not key:
+            try:
+                credential = netrc.netrc().authenticators("api.wandb.ai")
+                key = credential[2] if credential else None
+            except (OSError, netrc.NetrcParseError):
+                pass
+        if not key:
+            raise RuntimeError("W&B login required before SFT; run wandb login --relogin")
+        response = requests.post(
+            "https://api.wandb.ai/graphql", auth=("api", key),
+            json={"query": "{ viewer { username } }"}, timeout=30,
+        )
+        if response.status_code != 200 or not response.json().get("data", {}).get("viewer"):
+            raise RuntimeError("W&B authentication failed; run wandb login --relogin")
+        wandb_secret = private / "wandb-auth.json"
+        wandb_secret.touch(mode=0o600)
+        wandb_secret.chmod(0o600)
+        wandb_secret.write_text(json.dumps({"WANDB_API_KEY": key}))
     # Authenticate and verify access before reserving compute.
     client.list_assignments()
     session_name = f"cs230-{uuid.uuid4().hex[:10]}"
@@ -247,6 +272,11 @@ def main() -> None:
             args.workflow == "checkpoint-eval" and not args.adapter_download_manifest
         ):
             run_cli("drivemount", "-s", session_name, timeout=600)
+        if wandb_secret is not None:
+            try:
+                run_cli("upload", "-s", session_name, wandb_secret, "content/cs230-wandb-auth.json")
+            finally:
+                wandb_secret.unlink(missing_ok=True)
         command = [
             "python",
             "scripts/colab_job.py",
@@ -274,12 +304,17 @@ def main() -> None:
             command += ["--adapter-download-manifest", "/content/adapter-download.json"]
         remote = private / "remote.py"
         remote.write_text(
-            "import os, subprocess, tarfile\n"
+            "import os, subprocess, tarfile, json\n"
             "from pathlib import Path\n"
             "root = Path('/content/cs230-project'); root.mkdir(exist_ok=True)\n"
             "with tarfile.open('/content/cs230-source.tar.gz') as archive:\n"
             "    archive.extractall(root, filter='data')\n"
             "os.chdir(root)\n"
+            "secret = Path('/content/cs230-wandb-auth.json')\n"
+            "if secret.exists():\n"
+            "    secret.chmod(0o600)\n"
+            "    os.environ.update(json.loads(secret.read_text()))\n"
+            "    secret.unlink()\n"
             "for args in [['init'], ['config','user.name','CS230 snapshot'], "
             "['config','user.email','snapshot@localhost'], ['add','.'], "
             "['commit','-qm','Local project snapshot']]:\n"
@@ -309,6 +344,8 @@ def main() -> None:
     except BaseException as error:
         job_error = error
     finally:
+        if wandb_secret is not None:
+            wandb_secret.unlink(missing_ok=True)
         signal.alarm(0)
         if endpoint is not None:
             print("Releasing Colab GPU...", flush=True)
