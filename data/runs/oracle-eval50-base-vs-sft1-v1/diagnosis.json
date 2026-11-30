@@ -1,0 +1,15 @@
+{
+  "comparison_valid": false,
+  "reason": "Independent evaluator used AutoModelForCausalLM whereas LLaMA-Factory trains AutoModelForImageTextToText. Adapter parameter namespaces differ by model.language_model.",
+  "meta_architecture_probe": {
+    "targets": [
+      "q_proj",
+      "v_proj"
+    ],
+    "training_adapter_keys": 24,
+    "matching_old_evaluator_keys": 0
+  },
+  "fix": "Use identical ImageTextToText architecture; assert all saved adapter tensors match loaded tensors; verify enabled/disabled logit delta before generation.",
+  "actual_checkpoint_weight_audit": "CPU web Colab in progress",
+  "corrected_runtime_verification": "pending"
+}

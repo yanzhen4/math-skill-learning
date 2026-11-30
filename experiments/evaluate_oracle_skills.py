@@ -7,8 +7,9 @@ import re
 from pathlib import Path
 
 import torch
-from peft import PeftModel
-from transformers import AutoModelForCausalLM, AutoTokenizer
+from peft import PeftModel, get_peft_model_state_dict
+from transformers import AutoModelForImageTextToText, AutoTokenizer
+from safetensors.torch import load_file
 from self_derived_skills.evaluate import generate_completions
 from self_derived_skills.reward import math_reward
 
@@ -27,7 +28,7 @@ def main():
     rows = [json.loads(l) for l in source.read_text().splitlines()]
     assert len(rows) == len({r['problem_id'] for r in rows}) == 50
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    settings = dict(model='Qwen/Qwen3.5-0.8B', revision='2fc06364715b967f1860aea9cf38778875588b17',
+    settings = dict(loader='AutoModelForImageTextToText', adapter_verification='exact_keys_values_and_logit_delta_v1', model='Qwen/Qwen3.5-0.8B', revision='2fc06364715b967f1860aea9cf38778875588b17',
                     prompts_sha256=digest, adapter=str(args.adapter) if args.adapter else None,
                     max_new_tokens=2048, do_sample=False, enable_thinking=False,
                     batch_size=4, dtype='bfloat16', experiment='eval50_oracle_skill_diagnostic')
@@ -48,10 +49,33 @@ def main():
     if len(results) < 50:
         assert torch.cuda.is_available(), 'Run on the authorized web Colab GPU'
         tokenizer = AutoTokenizer.from_pretrained(settings['model'], revision=settings['revision'])
-        model = AutoModelForCausalLM.from_pretrained(settings['model'], revision=settings['revision'], dtype=torch.bfloat16)
+        model = AutoModelForImageTextToText.from_pretrained(settings['model'], revision=settings['revision'], dtype=torch.bfloat16)
         if args.adapter:
+            saved = load_file(str(args.adapter / 'adapter_model.safetensors'))
             model = PeftModel.from_pretrained(model, str(args.adapter))
+            loaded = get_peft_model_state_dict(model)
+            missing = sorted(set(saved) - set(loaded))
+            unexpected = sorted(set(loaded) - set(saved))
+            if missing or unexpected:
+                raise RuntimeError(f'LoRA key mismatch: missing={missing[:5]}, unexpected={unexpected[:5]}')
+            mismatched = [k for k in saved if not torch.equal(saved[k].to(loaded[k].dtype), loaded[k].cpu())]
+            if mismatched:
+                raise RuntimeError(f'LoRA values failed to load: {mismatched[:5]}')
+            adapter_audit = {'model_class': type(model.base_model.model).__name__,
+                'matched_tensors': len(saved), 'all_saved_values_loaded': True}
+            del saved, loaded
         model.to('cuda').eval()
+        if args.adapter:
+            probe = tokenizer('Compute 2 + 3.', return_tensors='pt').to(model.device)
+            with torch.inference_mode():
+                active = model(**probe, use_cache=False).logits[:, -1, :].float()
+                with model.disable_adapter():
+                    disabled = model(**probe, use_cache=False).logits[:, -1, :].float()
+            delta = float((active - disabled).abs().max())
+            adapter_audit['enabled_vs_disabled_max_logit_difference'] = delta
+            (args.output_dir / 'adapter_load_audit.json').write_text(json.dumps(adapter_audit, indent=2)+'\n')
+            if not delta > 0:
+                raise RuntimeError('LoRA has no measurable effect on probe logits')
         todo = [r for r in rows if r['problem_id'] not in done]
         for start in range(0, len(todo), 4):
             batch = todo[start:start+4]
