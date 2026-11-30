@@ -1,0 +1,30 @@
+{
+  "status": "inputs_prepared_not_started",
+  "model": "Qwen/Qwen3.5-0.8B",
+  "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "source_prompts_sha256": "c0f86deee74dc3d2f369800a04bd1766b8aa5e1a2b9ad427af1408e1c2ef4cc4",
+  "questions": 50,
+  "max_new_tokens": 2048,
+  "do_sample": false,
+  "enable_thinking": false,
+  "conditions": [
+    "original_four",
+    "check_conditions_four",
+    "provided_relevant_one"
+  ],
+  "skill_rewrite_status": "pending_design_and_review",
+  "notes": [
+    "Fresh same-hardware baseline for comparisons.",
+    "provided_relevant_one uses audited label to construct an explicitly oracle-assisted diagnostic.",
+    "Model inputs contain no gold answer or reference solution.",
+    "Candidate order unchanged in four-candidate arms.",
+    "Token budget identical; log selection tokens and truncation.",
+    "Eval50 is development diagnostic; test450 remains untouched.",
+    "No GPU allocated yet; AWS GRPO unchanged."
+  ],
+  "input_sha256": {
+    "original_four": "2c0332bcc30001ceb2c7c2a789090d8083906b9fb8c2e461267eb983d7a269e8",
+    "check_conditions_four": "64789463f5e0aeaeb7e70eb2b14dabb70e4fdb47ad02b4a2dd0ccf87403c2985",
+    "provided_relevant_one": "0ab96556572bc6a0d5f13fbbb42dc7f1d767b73fe9b6d881b3e420490edbdab6"
+  }
+}
