@@ -1,0 +1,17 @@
+{
+  "completed": 477,
+  "accepted_local": 475,
+  "needs_review": 2,
+  "total": 480,
+  "deferred": 3,
+  "processed": 480,
+  "pass_finished": true,
+  "complete": false,
+  "usage": {
+    "inputTokens": 1908,
+    "outputTokens": 364455,
+    "cacheReadTokens": 8854091,
+    "cacheWriteTokens": 3665628
+  },
+  "updated_at": "2026-11-30T02:53:58.541299+00:00"
+}

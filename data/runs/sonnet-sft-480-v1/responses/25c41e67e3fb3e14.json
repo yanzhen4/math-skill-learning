@@ -1,0 +1,21 @@
+{
+  "problem_id": "25c41e67e3fb3e14",
+  "model": "claude-sonnet-5-5-medium",
+  "request_sha256": "d1372f08fe33d1143cb1a4d53b4f0cabf3cf64a3898ed55bc5b38e59a335944a",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 11553,
+    "duration_api_ms": 11553,
+    "result": "{\"problem_id\":\"25c41e67e3fb3e14\",\"status\":\"ok\",\"selected_skill\":\"S2\",\"acceptable_skill_ids\":[\"S2\"],\"target\":\"Selected skill: S2\\nReason: Interior point M has known angles at A and C, so trig Ceva can determine the unknown angle at B.\\n\\nBase angles: ∠A=∠B=(180°−106°)/2=37°. So ∠MAB=37°−7°=30° and ∠MCB=106°−23°=83°. Let ∠MBA=x, so ∠MBC=37°−x.\\n\\nTrig Ceva: (sin7°/sin30°)·(sin x/sin(37°−x))·(sin83°/sin23°)=1.\\nSince sin83°=cos7° and sin30°=½, the first and third factors multiply to 2sin7°cos7°/sin23°=sin14°/sin23°.\\nSo sin x/sin(37°−x)=sin23°/sin14°, hence x=23° (the ratio increases with x, so this is the only solution) and ∠MBC=14°.\\n\\nIn triangle MBC: ∠CMB=180°−83°−14°=83°.\\n\\n\\\\boxed{83^\\\\circ}\",\"skill_execution_checks\":[{\"check\":\"Applied trig Ceva with the angle splits at A, B and C\",\"evidence\":\"Trig Ceva: (sin7°/sin30°)·(sin x/sin(37°−x))·(sin83°/sin23°)=1.\"},{\"check\":\"Found all vertex angles and split the angles at A and C around M\",\"evidence\":\"∠MAB=37°−7°=30° and ∠MCB=106°−23°=83°\"},{\"check\":\"Simplified with a double-angle identity and solved for an integer x\",\"evidence\":\"So sin x/sin(37°−x)=sin23°/sin14°, hence x=23°\"},{\"check\":\"Got the target angle from the small triangle as 180° minus the other two angles\",\"evidence\":\"∠CMB=180°−83°−14°=83°\"}],\"issues\":[]}",
+    "session_id": "806f0928-8ac7-4750-829e-d045fde469a9",
+    "request_id": "992b8d94-f40b-45a3-ac33-5509b3ce0f0a",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 1736,
+      "cacheReadTokens": 27875,
+      "cacheWriteTokens": 0
+    }
+  }
+}

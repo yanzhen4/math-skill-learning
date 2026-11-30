@@ -1,0 +1,21 @@
+{
+  "problem_id": "17211fc31e01283b",
+  "model": "claude-sonnet-5-5-medium",
+  "request_sha256": "29cac2a0806a9be22600c2763c92568fa942385b59e295ca13e737e1324a28b8",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3620,
+    "duration_api_ms": 3620,
+    "result": "{\"problem_id\":\"17211fc31e01283b\",\"status\":\"ok\",\"selected_skill\":\"S1\",\"acceptable_skill_ids\":[\"S1\"],\"target\":\"Selected skill: S1\\nReason: The triangle is isosceles with one angle given as a percentage larger than a right angle, so I compute that angle and use the angle sum.\\n\\nGiven angle: G = 90°·(1 + 50/100) = 90°·1.5 = 135°.\\nSince 135° ≥ 90°, it must be the vertex angle, because two equal base angles that large would sum to at least 180°.\\nEach base angle is (180° − 135°)/2 = 45°/2 = 22.5°.\\nCheck: 22.5° + 22.5° + 135° = 180°, and all angles are positive.\\n\\n\\\\boxed{22.5}\",\"skill_execution_checks\":[{\"check\":\"Computes the given angle as a percentage increase of the right angle, not by adding 50 degrees\",\"evidence\":\"G = 90°·(1 + 50/100) = 90°·1.5 = 135°\"},{\"check\":\"Computes each base angle for the vertex angle G ≥ 90°\",\"evidence\":\"(180° − 135°)/2 = 45°/2 = 22.5°\"},{\"check\":\"Verifies that the angle sum is 180°\",\"evidence\":\"22.5° + 22.5° + 135° = 180°\"}],\"issues\":[]}",
+    "session_id": "e6af81fa-3928-48df-bb2a-d0c7b4d4121a",
+    "request_id": "68d8f038-3212-40ad-929d-b92dbfcae416",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 469,
+      "cacheReadTokens": 18978,
+      "cacheWriteTokens": 7813
+    }
+  }
+}

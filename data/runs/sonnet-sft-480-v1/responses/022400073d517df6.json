@@ -1,0 +1,21 @@
+{
+  "problem_id": "022400073d517df6",
+  "model": "claude-sonnet-5-5-medium",
+  "request_sha256": "f846fe990aba08cff5df26d055c8e299865ee733a64c95f2f80dfea2970b7748",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 7040,
+    "duration_api_ms": 7040,
+    "result": "{\"problem_id\": \"022400073d517df6\", \"status\": \"ok\", \"selected_skill\": \"S2\", \"acceptable_skill_ids\": [\"S2\"], \"target\": \"Selected skill: S2\\nReason: The deposits double each day starting at 1 cent, so the running total is a doubling sum to compare with 200 cents.\\n\\n$2 = 200 cents. After n deposits the total is 1(2^n - 1) cents.\\nNeed 2^n - 1 > 200, so 2^n > 201.\\n2^7 = 128 gives a total of 127, which is not enough. 2^8 = 256 gives a total of 255 > 200, so n = 8.\\nDeposit 1 is on Sunday, so deposit 8 falls (8 - 1) mod 7 = 0 days after Sunday, which is Sunday.\\n\\\\boxed{Sunday}\", \"skill_execution_checks\": [{\"check\": \"Converted the target to cents and used the doubling-sum total a(2^n - 1) with a = 1\", \"evidence\": \"After n deposits the total is 1(2^n - 1) cents.\"}, {\"check\": \"Found the smallest n with total exceeding the target\", \"evidence\": \"2^8 = 256 gives a total of 255 > 200, so n = 8\"}, {\"check\": \"Converted deposit count to the day of week using (n - 1) mod 7\", \"evidence\": \"(8 - 1) mod 7 = 0 days after Sunday\"}], \"issues\": []}",
+    "session_id": "c4cc9ddb-1ad5-4486-8117-a21d6f2a1a73",
+    "request_id": "9994f751-8453-4ac1-b9d4-cfaef702ad50",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 987,
+      "cacheReadTokens": 18978,
+      "cacheWriteTokens": 7959
+    }
+  }
+}

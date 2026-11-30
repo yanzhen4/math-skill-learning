@@ -1,0 +1,21 @@
+{
+  "problem_id": "0338750d4b91f593",
+  "model": "claude-sonnet-5-5-medium",
+  "request_sha256": "83928da250d320040a3a10d46b6c65b26b1e61e483a29460874e56371b9e309d",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4746,
+    "duration_api_ms": 4746,
+    "result": "{\"problem_id\": \"0338750d4b91f593\", \"status\": \"ok\", \"selected_skill\": \"S1\", \"acceptable_skill_ids\": [\"S1\"], \"target\": \"Selected skill: S1\\nReason: The point (-2, 0) has a zero coordinate, so it is a vertex of a hyperbola centered at the origin, which fixes the form and a².\\n\\nSince (-2, 0) is on the curve, the hyperbola opens horizontally with a² = (-2)² = 4:\\nx²/4 − y²/b² = 1.\\n\\nSubstitute (-3, 4):\\n9/4 − 16/b² = 1\\n16/b² = 9/4 − 1 = 5/4\\nb² = 64/5 > 0.\\n\\nSubstitute (t, 2):\\nt²/4 − 4/(64/5) = 1\\nt²/4 − 5/16 = 1\\nt²/4 = 21/16\\nt² = 21/4.\\n\\n\\\\boxed{\\\\frac{21}{4}}\", \"skill_execution_checks\": [{\"check\": \"Identified the vertex (-2, 0) and set a² = p² in the horizontal form\", \"evidence\": \"a² = (-2)² = 4\"}, {\"check\": \"Substituted the second known point and solved for b², checking b² > 0\", \"evidence\": \"16/b² = 9/4 − 1 = 5/4\"}, {\"check\": \"Substituted the point with the unknown coordinate and solved for t²\", \"evidence\": \"t²/4 − 4/(64/5) = 1\"}], \"issues\": []}",
+    "session_id": "256ec252-1533-4448-9947-071d55db849c",
+    "request_id": "a1e83875-71ff-48c4-9244-bff7feeef383",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 521,
+      "cacheReadTokens": 18976,
+      "cacheWriteTokens": 8809
+    }
+  }
+}

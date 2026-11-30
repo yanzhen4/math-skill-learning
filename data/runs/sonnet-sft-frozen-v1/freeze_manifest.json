@@ -1,0 +1,7 @@
+{
+  "source_run": "sonnet-sft-480-v1",
+  "frozen_at": "2026-11-30T02:54:32.796159+00:00",
+  "train_file_sha256": "4b742b79b65c60c1df62db6d7bb8ee4b9e3daba1f4c3cc24681dd0dd8604874c",
+  "accepted_examples": 475,
+  "independent_reasoning_audit": "pending"
+}

@@ -1,0 +1,21 @@
+{
+  "problem_id": "afd2ffe7283e9b01",
+  "model": "claude-sonnet-5-5-medium",
+  "request_sha256": "8098fca9649bf9041c6ba7a4734c6b98d35fbb6c85766e01ce3984167a55ab56",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3999,
+    "duration_api_ms": 3999,
+    "result": "{\"problem_id\":\"afd2ffe7283e9b01\",\"status\":\"ok\",\"selected_skill\":\"S2\",\"acceptable_skill_ids\":[\"S2\"],\"target\":\"Selected skill: S2\\nReason: We need the probability that 5 people chosen from two disjoint groups include at least one from each, so I subtract the two all-one-group cases from 1.\\n\\nTotal committees: C(25,5) = 25·24·23·22·21/120 = 53130.\\nAll boys: C(10,5) = 252.\\nAll girls: C(15,5) = 3003.\\nBad cases: 252 + 3003 = 3255.\\nP(bad) = 3255/53130 = 31/506, after dividing the numerator and denominator by 105.\\nP = 1 − 31/506 = 475/506.\\n\\n\\\\boxed{\\\\dfrac{475}{506}}\",\"skill_execution_checks\":[{\"check\":\"Counts the total number of selections as C(a+b,k) using the combined pool\",\"evidence\":\"C(25,5) = 25·24·23·22·21/120 = 53130\"},{\"check\":\"Counts the two bad cases, all from group A and all from group B\",\"evidence\":\"All boys: C(10,5) = 252.\\nAll girls: C(15,5) = 3003.\"},{\"check\":\"Subtracts the bad-case probability from 1 and reduces the fraction\",\"evidence\":\"P = 1 − 31/506 = 475/506\"}],\"issues\":[]}",
+    "session_id": "0a754491-0e47-4b83-b6dd-151fe3cb35c2",
+    "request_id": "3c8da0fe-f9c4-4a31-b390-d65b89ba3b13",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 483,
+      "cacheReadTokens": 18978,
+      "cacheWriteTokens": 7499
+    }
+  }
+}

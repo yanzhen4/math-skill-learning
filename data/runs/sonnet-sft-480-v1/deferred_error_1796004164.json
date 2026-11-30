@@ -1,0 +1,4 @@
+{
+  "error": "Cursor failed for 567d80abce26cfc4: ActionRequiredError: Request blocked by Anthropic We are unable to complete this request because it was blocked under Anthropic's Usage Policy.\n",
+  "at": "2026-11-30T01:08:46.252375+00:00"
+}
