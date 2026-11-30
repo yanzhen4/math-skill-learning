@@ -1,9 +1,9 @@
 {
   "workflow": "skill-sft",
   "gpu_requested": "L4",
-  "session": "cs230-0747ef2806",
-  "elapsed_seconds": 191.23542791698128,
-  "released_verified": false,
+  "session": "cs230-0e00fe43a0",
+  "elapsed_seconds": 252.52001837501302,
+  "released_verified": true,
   "status": "failed",
-  "error_type": "ColabRequestError"
+  "error_type": "CalledProcessError"
 }
