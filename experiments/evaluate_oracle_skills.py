@@ -2,6 +2,8 @@
 import argparse
 import hashlib
 import json
+import os
+import re
 from pathlib import Path
 
 import torch
@@ -33,6 +35,12 @@ def main():
     if sp.exists() and json.loads(sp.read_text()) != settings:
         raise ValueError('Existing results have different settings')
     sp.write_text(json.dumps(settings, indent=2)+'\n')
+    tracking = None
+    if os.environ.get('WANDB_API_KEY'):
+        import wandb
+        tracking = wandb.init(entity='prsim', project='cs230-self-derived-skills',
+            id='oracle-eval50-v1-'+args.output_dir.name, resume='allow',
+            name='oracle-eval50-v1-'+args.output_dir.name, config=settings)
     target = args.output_dir / 'results.jsonl'
     results = [json.loads(l) for l in target.read_text().splitlines()] if target.exists() else []
     done = {r['problem_id'] for r in results}
@@ -57,12 +65,26 @@ def main():
             tmp.write_text(''.join(json.dumps(r, ensure_ascii=False)+'\n' for r in results))
             tmp.replace(target)
             print(f'Oracle eval {len(results)}/50', flush=True)
+            if tracking:
+                tracking.log({'eval/completed':len(results), 'eval/correct_so_far':sum(r['correct'] for r in results)})
     metrics = dict(questions=50, correct=sum(r['correct'] for r in results),
         accuracy=sum(r['correct'] for r in results)/50,
         truncation_rate=sum(r['truncated'] for r in results)/50,
         skill_selection_and_execution_audit='pending')
+    labels = {r['problem_id']:r['oracle_skill_id'] for r in
+        map(json.loads, (args.skills_run/'oracle_labels.jsonl').read_text().splitlines())}
+    selected = [r for r in results if (m := re.search(r'Selected skill:\s*(S[1-4])',r['completion']))
+                and m.group(1)==labels[r['problem_id']]]
+    subset = [r for r in results if r['problem_id'] != '997fde6876681f18']
+    metrics.update(oracle_skill_selected=len(selected),oracle_selection_rate=len(selected)/50,
+        correct_given_oracle_selection=sum(r['correct'] for r in selected)/len(selected) if selected else None,
+        sensitivity49_correct=sum(r['correct'] for r in subset),
+        sensitivity49_accuracy=sum(r['correct'] for r in subset)/len(subset))
     (args.output_dir/'metrics.json').write_text(json.dumps(metrics, indent=2)+'\n')
     print(json.dumps(metrics), flush=True)
+    if tracking:
+        tracking.log({'eval/'+k:v for k,v in metrics.items() if isinstance(v,(int,float))})
+        tracking.finish()
 
 
 if __name__ == '__main__':
