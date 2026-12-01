@@ -35,3 +35,7 @@ Upstream sources:
 Dataset attribution and licensing remain those of the upstream sources. The original repository
 notes the MATH source takedown and the absence of a license on the MATH-500 dataset card;
 these snapshots are kept within this private project repository.
+
+## Current skill-transfer evaluation
+
+`analysis/skill-transfer-315-v3-one-source/` contains 39 skill-source questions and 266 test questions across 39 clusters (305 total). Load `test_questions_with_reference.jsonl` directly for evaluation.

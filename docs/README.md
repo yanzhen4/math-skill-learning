@@ -8,7 +8,7 @@
 | --- | ---: | --- |
 | 训练侧聚类与题目 | 219 组、778 题 | [聚类审核](../data/analysis/training-cluster-quality-v1/full-review/)中的 recommended 与 reserve 文件 |
 | 训练侧来源／应用题 | 219／559 | 每组第一条为来源题，其余用于应用 |
-| 评估侧来源／测试题 | 39／276 | [固定划分](../data/analysis/skill-transfer-315-v3-one-source/) |
+| 评估侧来源／测试题 | 39／266 | [固定划分](../data/analysis/skill-transfer-315-v3-one-source/) |
 | 全量 skill 原稿 | 258 条 | [v1](../data/runs/cluster-skills-quarter-v1/all-skill-drafts-v1/skills.jsonl) |
 | 全量 skill 静态修订稿 | 258 条 | [v2](../data/runs/cluster-skills-quarter-v1/all-skill-reviewed-v2/skills.jsonl) |
 | 静态审核修改 | 88 条修订，170 条保留 | [逐条原文、修订文及原因](../data/runs/cluster-skills-quarter-v1/all-skill-reviewed-v2/review_records.jsonl) |
@@ -18,7 +18,7 @@
 
 原稿包含21条此前已审核的skill和237条新草稿。为赶全量生成时限，新草稿使用来源题及数据集参考解答直接提炼。v2由Codex逐条静态检查全部258条并修订，另有21项公式及文件一致性检查。静态修订与实际跨题模型验证的记录分别保留。
 
-评估侧计划文件保留39＋276的原始划分。第一批双审核另从其中指定了10道开发题，具体ID及未触及的保留题见 [dual-review-v2/config.json](../data/runs/cluster-skills-quarter-v1/dual-review-v2/config.json)。复用这些开发题后的报告应按该记录区分开发与最终测试。
+当前评估划分为39道skill来源题＋266道正式测试题，共305题，覆盖39个聚类。
 
 ## 已完成的早期实验
 

@@ -19,8 +19,8 @@
 | 材料 | 入口与用途 |
 | --- | --- |
 | 训练侧 219 组、778 题 | [审核目录](data/analysis/training-cluster-quality-v1/full-review/) 的 `recommended_groups.jsonl`（148 组、636 题）和 `reserve_groups.jsonl`（71 组、142 题）。来源／应用题为 219／559。 |
-| 迁移评估侧 39 组、315 题 | [固定划分](data/analysis/skill-transfer-315-v3-one-source/)，每组一题作为 skill 来源，共 39 题，其余 276 题为迁移候选。 |
-| 迁移主对照与开发题边界 | 主对照的用户要求是每组一题，共 39 题。运行前确认具体题 ID 清单。276 题候选池内已有 10 题用于开发审核，具体 ID 见 [双审核配置](data/runs/cluster-skills-quarter-v1/dual-review-v2/config.json)。 |
+| 迁移评估侧 39 组、305 题 | [固定划分](data/analysis/skill-transfer-315-v3-one-source/)，每组一题作为 skill 来源，共 39 题，其余 266 题为正式测试题。 |
+| 迁移测试入口 | 直接加载固定划分中的 `test_questions_with_reference.jsonl`，共266题。若执行每组1题的39题子集实验，另行冻结具体ID。 |
 | 全量 258 条 skill | [v1 原稿](data/runs/cluster-skills-quarter-v1/all-skill-drafts-v1/skills.jsonl)、[v2 静态修订](data/runs/cluster-skills-quarter-v1/all-skill-reviewed-v2/skills.jsonl)、[逐条修订记录](data/runs/cluster-skills-quarter-v1/all-skill-reviewed-v2/review_records.jsonl)。v2 修订 88 条、保留 170 条。跨题验证以对应的运行记录为准。 |
 | 新 SFT 轨迹预览 | [v1](data/runs/sft-multiskill-preview-10-v1/) 和 [v2](data/runs/sft-multiskill-preview-10-v2/)，各有训练文本、输入、审核和可读预览。 |
 | 旧冻结训练数据 | [sonnet-sft-frozen-v1](data/runs/sonnet-sft-frozen-v1/) 的 `train.jsonl` 和 `freeze_manifest.json`，475 条。旧 GRPO 用 `problem_id` 从 [train.jsonl](data/datasets/train.jsonl) 连接标准答案。 |
@@ -34,11 +34,10 @@
 
 | 划分 | 用途与边界 |
 | --- | --- |
-| 新训练侧（219 个聚类、778 道唯一题） | 219 道来源题用于提炼训练侧 skill，559 道应用题用于检验 skill 和构造 SFT／RL 轨迹。与新评估侧 315 题的 ID 交集为 0。778 是题池规模，最终训练轨迹另以生成清单为准。 |
-| 新评估侧（39 个聚类、315 题） | 39 道来源题用于生成评估侧的 39 条 skill，276 道为迁移候选，与来源题的 ID 交集为 0。评估侧 skill 用于推理条件，训练侧 skill 用于训练数据构建。 |
-| 开发审核与最终题池 | 双审核配置中的开发 ID 有 10 个属于上述 276 题。去掉这 10 题后，剩 266 个候选 ID，仍覆盖 39 个聚类。配置的 `untouched_final_test_ids` 列出该审核批次的 50 题子集。最终主对照按每个聚类选 1 题，共 39 题，跑前冻结并记录具体 ID。 |
-| 历史 AWS SFT／GRPO | 用旧冻结 475 条训练，评估用旧 oracle50。历史 475 与新训练侧重叠 44 道，与新评估侧重叠 13 道（1 道来源题、12 道迁移候选）。若把旧 checkpoint 用于新迁移对照，先按其训练 ID 筛题，并记录排除和实际分母。 |
-| 历史 MATH500 划分 | 旧 eval50 和旧 test450 是同一历史协议的两个集合。旧 eval50 与新迁移候选重叠 2 道。旧 test450 与新训练侧重叠 29 道，与新评估侧重叠 7 道（1 道来源题、6 道迁移候选）。报告中注明使用哪套划分。 |
+| 新训练侧（219 个聚类、778 道唯一题） | 219 道来源题用于提炼训练侧 skill，559 道应用题用于检验 skill 和构造 SFT／RL 轨迹。与新评估侧 305 题的 ID 交集为 0。778 是题池规模，最终训练轨迹另以生成清单为准。 |
+| 新评估侧（39 个聚类、305 题） | 39 道来源题用于生成评估侧的 39 条 skill，266 道为正式测试题，与来源题的 ID 交集为 0。评估侧 skill 用于推理条件，训练侧 skill 用于训练数据构建。 |
+| 历史 AWS SFT／GRPO | 用旧冻结475条训练，评估用旧oracle50。历史475与新训练侧重叠44道，与当前评估侧重叠13道（1道来源题、12道测试题）。若把旧checkpoint用于新迁移对照，先按其训练ID筛题，并记录排除和实际分母。 |
+| 历史 MATH500 划分 | 旧eval50和旧test450是同一历史协议的两个集合。旧eval50与当前测试集重叠2道。旧test450与新训练侧重叠29道，与当前评估侧重叠6道（1道来源题、5道测试题）。报告中注明使用哪套划分。 |
 
 对每个待评估 checkpoint，先把训练和开发使用过的题 ID 跟测试清单做交集检查，再发布结果。多候选对照中的题目及参考答案用于独立评分，模型输入只含题目与该条件提供的 skill。
 
@@ -50,7 +49,7 @@
 - **旧 SFT。** 475 条冻结数据，三组独立从 base 开始，学习率 `1e-5 / 5e-5 / 1e-4`，各 60 步。[SFT 配置](configs/llamafactory_sft.yaml) 使用 batch 1、梯度累积 16、4096 输入截断长度、cosine 调度和 0.05 warmup，具体学习率由 [sweep](configs/sft_lr_sweep.json) 覆盖。旧 oracle50 上 Base 15/50，三组 SFT 依次 14/50、16/50、15/50。[AWS SFT 报告](data/runs/aws-oracle-sft-v1/REPORT.md)
 - **旧 AWS GRPO。** Base→GRPO 用 `1e-5`，SFT→GRPO 从 `sft-lf-sonnet480-lr5e-5-60steps-seed230/final_adapter` 起步，用 `5e-5`。各 60 步，使用同一批 475 题及原有候选 prompt。DAPO，`beta=0`，组内缩放，单题 4 rollouts，batch 4、梯度累积 8、采样温度 1、top-p 1、top-k 0、最多 2048 输出 token，线性调度、无 warmup、每 20 步保存。奖励为最终答案等价性的 0/1。两组旧 oracle50 准确率在 0／30／60 步分别为 15／17／16 题和 16／3／3 题。[AWS GRPO 规格](scripts/aws/rl_supervisor_prompt.txt)
 - **旧 oracle50 口径。** 提供一条适用 skill 和三条干扰，greedy、batch 4、最多 2048 输出 token。固定 prompt SHA-256 为 `c0f86deee74dc3d2f369800a04bd1766b8aa5e1a2b9ad427af1408e1c2ef4cc4`。49 题敏感性分析排除反余切分支题 `997fde6876681f18`。逐题分别记录答案、skill 选择、数学执行、格式和截断。
-- **新迁移实验。** 以 [计划](plan.md) 中的 Base、较大模型、SFT、RL、SFT→RL 为行，对照无 skill、给适用 skill、适用 skill 加三条干扰、给全部 39 条。每场对比固定题目与评分方式，关联 skill 版本和 prompt 哈希。使用同一推理条件比较训练前后，开发审核题与最终测试分开记录。
+- **新迁移实验。** 以 [计划](plan.md) 中的 Base、较大模型、SFT、RL、SFT→RL 为行，对照无 skill、给适用 skill、适用 skill 加三条干扰、给全部 39 条。每场对比固定题目与评分方式，关联 skill 版本和 prompt 哈希。使用同一推理条件比较训练前后，以最终答案准确率为评估指标。
 
 旧 oracle v1 曾用 CausalLM 加载 ConditionalGeneration checkpoint，结果已作废。复核已训练 adapter 时，检查 372 个 LoRA 张量的名称和值、启用和禁用的 logits 都为有限值、两者差值大于零。新初始化的 base LoRA 可因 B 矩阵为零而起始差值为零，训练后再检查。完成一个 run 时核对实际步数、完成标记、评估逐题数量和 checkpoint。
 
