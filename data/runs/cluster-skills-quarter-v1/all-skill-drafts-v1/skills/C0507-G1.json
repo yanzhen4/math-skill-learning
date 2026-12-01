@@ -1,0 +1,18 @@
+{
+  "group_id": "C0507-G1",
+  "side": "training",
+  "source_id": "67f7306621f6aa1d",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Converting a base-b numeral to decimal",
+    "when_to_use": "Use when a numeral written in an integer base b ≥ 2 must be converted to base ten. Every digit must satisfy 0 ≤ digit ≤ b − 1. This method is for converting into decimal, not for converting from decimal into another base.",
+    "procedure": [
+      "Write the digits d_k d_(k−1) ... d_1 d_0, numbering positions from the right starting at 0.",
+      "Confirm that every digit is less than b. If any digit is not, the numeral is invalid in that base.",
+      "Compute the value as Σ d_i · b^i.",
+      "Add the terms to get the decimal value."
+    ],
+    "pitfall_check": "Recompute using Horner's method. Start with v = d_k, then for each following digit set v = v·b + next digit. The final v must match the expanded sum. Also confirm that the highest power used is b^k when there are k + 1 digits."
+  }
+}

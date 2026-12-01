@@ -1,0 +1,17 @@
+{
+  "group_id": "common_base_logarithm",
+  "side": "evaluation",
+  "source_id": "7df230fd2c35e309",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Evaluating log_b(a) by writing both as powers of a common base",
+    "when_to_use": "Use this to evaluate log_b(a) exactly when b > 0, b ≠ 1, a > 0, and both a and b are rational powers of one base c. It does not apply when a ≤ 0 or when no common base exists; in that case, use the change-of-base formula for an approximation.",
+    "procedure": [
+      "Find a base c with b = c^p and a = c^q, where p and q are rational and p ≠ 0. Roots and reciprocals count as rational exponents.",
+      "Rewrite the problem as solving b^x = a, which becomes c^{px} = c^q.",
+      "Set the exponents equal: x = q/p."
+    ],
+    "pitfall_check": "Write a reciprocal such as 1/c^k as c^{−k}, and a root such as √c as c^{1/2}. To check, confirm that b^x equals a exactly."
+  }
+}

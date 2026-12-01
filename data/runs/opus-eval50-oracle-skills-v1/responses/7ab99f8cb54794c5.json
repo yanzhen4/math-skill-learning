@@ -1,0 +1,21 @@
+{
+  "problem_id": "7ab99f8cb54794c5",
+  "request_sha256": "a8178bef379eb496ddd2fccfe04b6f999f7aaae56fee5f67f5bb94ffa14f3071",
+  "completed_at": "2026-11-30T05:35:27.766190+00:00",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4713,
+    "duration_api_ms": 4713,
+    "result": "```json\n{\"problem_id\": \"7ab99f8cb54794c5\", \"name\": \"Even-odd split to find f(c) from f(-c)\", \"when_to_use\": \"Use when a polynomial has unknown coefficients only on its even-power terms (or only on its odd-power terms), you are given f(-c), and you are asked for f(c).\", \"procedure\": \"1. Write f(x) = E(x) + O(x), where E holds the even-power terms and the constant, and O holds the odd-power terms. 2. Because E(-c) = E(c) and O(-c) = -O(c), we get f(c) = f(-c) + 2·O(c). 3. Evaluate O(c) using only the known terms and substitute. Check: f(c) + f(-c) should equal 2·E(c), and f(c) - f(-c) should equal 2·O(c).\"}\n```",
+    "session_id": "138788c4-4a8d-4e79-9e8f-1945885a517f",
+    "request_id": "772fab2c-5328-42ee-835b-6e60e20ee1f5",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 356,
+      "cacheReadTokens": 19974,
+      "cacheWriteTokens": 402
+    }
+  }
+}

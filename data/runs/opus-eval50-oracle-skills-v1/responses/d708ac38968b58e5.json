@@ -1,0 +1,21 @@
+{
+  "problem_id": "d708ac38968b58e5",
+  "request_sha256": "ef3f1b8df6961c56e62d7b966c38b96848da04d3d323bf116fda811d3f38b4f9",
+  "completed_at": "2026-11-30T05:40:01.634877+00:00",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 7728,
+    "duration_api_ms": 7728,
+    "result": "```json\n{\"problem_id\": \"d708ac38968b58e5\", \"name\": \"Arguments of roots of geometric-series polynomials\", \"when_to_use\": \"Use when a polynomial's coefficients form a geometric pattern, such as all 1s or alternating ±1, and the question asks about the arguments θ in [0, 2π) of its complex roots, for example their sum.\", \"procedure\": \"Write P(z) = Σ_{j=0}^{n} (cz)^j, where c is 1 or -1. Then P(z) = ((cz)^{n+1} − 1)/(cz − 1), so the roots are the solutions of (cz)^{n+1} = 1 with cz ≠ 1. Solve z^{n+1} = c^{-(n+1)}. If the right side is 1, then θ_k = 2πk/(n+1). If it is -1, then θ_k = (2k+1)π/(n+1). Use k = 0 to n. Remove the angle of the root that cancels with the denominator, which is z = 1/c. Add the remaining angles, using the arithmetic-series formula. Check: exactly n angles remain, and each excluded angle makes the denominator equal to zero.\"}\n```",
+    "session_id": "b026d451-f40e-42f6-a12d-1a96d70ea583",
+    "request_id": "4bbe21ca-5786-486c-bdfb-f823224e4dfd",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 722,
+      "cacheReadTokens": 19974,
+      "cacheWriteTokens": 470
+    }
+  }
+}

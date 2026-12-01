@@ -1,0 +1,19 @@
+{
+  "group_id": "complete_square",
+  "side": "evaluation",
+  "source_id": "d8e12bb2160f16ef",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Vertex form of a quadratic by completing the square",
+    "when_to_use": "Use when a quadratic ax^2+bx+c with a≠0 must be rewritten as a(x-h)^2+k, or when you need h, k, the vertex, the axis of symmetry, or the extreme value. It does not apply when a=0, and it is not the method for a form written with (x+h), where the sign convention is reversed.",
+    "procedure": [
+      "Identify a, b and c, keeping their signs.",
+      "Factor a out of the x-terms: a(x^2+(b/a)x)+c.",
+      "Add and subtract (b/(2a))^2 inside the parentheses: a(x+b/(2a))^2+c-b^2/(4a).",
+      "Match this to a(x-h)^2+k, so h=-b/(2a) and k=c-b^2/(4a).",
+      "Report the requested parameter, keeping its sign."
+    ],
+    "pitfall_check": "The usual error is a sign error in h: (x+p)^2 means h=-p. Check by expanding a(x-h)^2+k and confirming that it reproduces the original b and c. Another check is that k equals the original quadratic evaluated at x=h."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "group_id": "C0038-G1",
+  "side": "training",
+  "source_id": "2678b199680fe2a9",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "QM-AM bound for cyclic sums of (a²+b²)/(a+b)",
+    "when_to_use": "Use to minimize a sum of terms of the form (a² + b²)/(a + b) over pairs of positive variables when the sum of the variables is fixed. Each variable must appear in the same number of pairs, so that the sum of the pair totals is a fixed multiple of the fixed sum. Do not use it if any variable can be zero or negative, or if the problem asks for a maximum.",
+    "procedure": [
+      "For each pair, apply QM-AM: (a² + b²)/2 ≥ ((a + b)/2)².",
+      "Rearrange this inequality, using a + b > 0, to get (a² + b²)/(a + b) ≥ (a + b)/2.",
+      "Add these bounds over all pairs. The right-hand side becomes (sum of pair totals)/2. Express it through the fixed sum: for all three pairs of three variables, it equals x + y + z.",
+      "Equality requires a = b in every pair. Here that means all the variables are equal.",
+      "Confirm that the equal values satisfy the constraint, then state the bound as the minimum."
+    ],
+    "pitfall_check": "Check that the equality case is actually attainable within the domain. Also evaluate the original expression at the equal values to confirm that it matches the bound."
+  }
+}

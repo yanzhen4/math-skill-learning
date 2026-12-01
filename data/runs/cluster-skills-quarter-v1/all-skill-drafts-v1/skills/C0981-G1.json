@@ -1,0 +1,19 @@
+{
+  "group_id": "C0981-G1",
+  "side": "training",
+  "source_id": "027b589333feebbf",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Condition for a quadratic to be a perfect square",
+    "when_to_use": "Use when a quadratic x² + bx + c with leading coefficient 1 has coefficients that depend on a parameter, and it must equal the square of a binomial. For a leading coefficient k², use (kx + a)² instead.",
+    "procedure": [
+      "Set the quadratic equal to (x + a)² = x² + 2ax + a².",
+      "Match coefficients: b = 2a and c = a².",
+      "Eliminate a, or equivalently use the discriminant condition b² = 4c.",
+      "Solve the resulting equation for the parameter.",
+      "Reject any solutions that the problem's constraints exclude, such as a parameter required to be nonzero."
+    ],
+    "pitfall_check": "Substitute each surviving parameter value and confirm the quadratic factors exactly as (x + a)²."
+  }
+}

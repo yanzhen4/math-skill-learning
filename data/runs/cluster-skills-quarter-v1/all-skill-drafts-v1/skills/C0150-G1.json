@@ -1,0 +1,18 @@
+{
+  "group_id": "C0150-G1",
+  "side": "training",
+  "source_id": "017d18a6bc9fd5d7",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Multiply powers of fractions",
+    "when_to_use": "Use this for products of rational numbers raised to positive integer powers, where every denominator is nonzero. For negative exponents, first rewrite each one as the reciprocal raised to the positive power.",
+    "procedure": [
+      "Use (a/b)^n = a^n/b^n for each power.",
+      "Multiply the numerators together and the denominators together.",
+      "Cancel common factors, preferably before multiplying out.",
+      "Write the result in lowest terms."
+    ],
+    "pitfall_check": "A common mistake is applying the exponent only to the numerator. Another is attaching an exponent to a factor that is not raised to that power. To check, confirm the final fraction's numerator and denominator have gcd 1."
+  }
+}

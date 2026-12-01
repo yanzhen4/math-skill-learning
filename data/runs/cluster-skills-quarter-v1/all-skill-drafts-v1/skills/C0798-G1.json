@@ -1,0 +1,18 @@
+{
+  "group_id": "C0798-G1",
+  "side": "training",
+  "source_id": "23b2a16a6c1bb80a",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Largest or smallest multiple of d relative to a bound N",
+    "when_to_use": "Use to find the largest multiple of a positive integer d below or at most N, or the smallest multiple above or at least N. Here N and d are integers. Pay attention to whether the inequality is strict.",
+    "procedure": [
+      "Divide using the division algorithm: N = dq + r with 0 ≤ r < d.",
+      "For the largest multiple ≤ N, the answer is dq.",
+      "For the largest multiple < N, the answer is dq when r > 0 and d(q−1) when r = 0.",
+      "For the smallest multiple ≥ N, the answer is N when r = 0 and d(q+1) otherwise. For the smallest multiple > N, the answer is d(q+1)."
+    ],
+    "pitfall_check": "Check that the result is divisible by d. Then check that adding or subtracting d moves past the bound. Be especially careful with the r = 0 case under a strict inequality."
+  }
+}

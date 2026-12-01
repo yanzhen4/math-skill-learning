@@ -1,0 +1,18 @@
+{
+  "group_id": "C0315-G1",
+  "side": "training",
+  "source_id": "1d16483338ab7102",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Even/odd test for rational functions of powers",
+    "when_to_use": "Use this to classify f(x) built from powers of x, such as reciprocals or quotients of polynomials, as even, odd, or neither. The domain must be symmetric about 0.",
+    "procedure": [
+      "Substitute −x and use (−x)^n = x^n for even n and −x^n for odd n.",
+      "Simplify f(−x).",
+      "If f(−x)=f(x), f is even. If f(−x)=−f(x), f is odd. Otherwise it is neither.",
+      "Shortcut: a quotient of an even function and an even function is even; a quotient of an odd function and an even function is odd."
+    ],
+    "pitfall_check": "A constant term does not change the parity of a polynomial that has only even powers. Mixing even and odd powers in one polynomial makes it neither. Check with x=1: compare f(1) with f(−1)."
+  }
+}

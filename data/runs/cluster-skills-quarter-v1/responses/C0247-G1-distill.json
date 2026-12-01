@@ -1,0 +1,20 @@
+{
+  "request_hash": "9e012c211670c98d1b45e13640bc503d7594cfa0c8432bff492a70fc7329c757",
+  "completed_at": "2026-12-01T06:32:25.676073+00:00",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 12389,
+    "duration_api_ms": 12389,
+    "result": "{\"name\":\"由 sinθ±cosθ 的已知值经平方求 sin2θ（及 sinθcosθ）\",\"when_to_use\":\"适用条件：θ 是实数，已知 sinθ+cosθ=k 或 sinθ−cosθ=k（k 为实常数，也可先把 a·sinθ+a·cosθ=b 这类等系数式化成这一形式），要求的是 sin2θ、sinθcosθ，或只依赖 k² 的对称式（如 sin⁴θ+cos⁴θ、1/sinθ+1/cosθ）。有解的必要条件是 |k|≤√2。不适用的情况：系数不相等（如 a·sinθ+b·cosθ 且 |a|≠|b|），此时平方不会只剩 sin2θ，应改用辅助角公式或联立方程；所求量与 k 的符号或 θ 所在象限有关（如 cos2θ、tanθ、单独的 sinθ），这时只平方不够，必须另外确定符号；θ 为复数时不受 |k|≤√2 的限制，存在性要另行讨论。\",\"procedure\":[\"存在性检查：sinθ±cosθ=√2·sin(θ±π/4)，所以要求 |k|≤√2。若 |k|>√2，则实数 θ 不存在，直接判定无解。\",\"两边平方：(sinθ+cosθ)²=1+2sinθcosθ=1+sin2θ；(sinθ−cosθ)²=1−sin2θ。\",\"求解：和式得 sin2θ=k²−1，差式得 sin2θ=1−k²；需要时 sinθcosθ=sin2θ/2。\",\"若要求的是其他对称式，用 p=sinθ+cosθ、q=sinθcosθ 改写后代入。例如 sin²θcos²θ=q²，sin⁴θ+cos⁴θ=1−2q²，sin³θ+cos³θ=p(1−q)。\",\"若题目需要 sinθ、cosθ 的具体值，或需要 cos2θ 等与符号有关的量：sinθ、cosθ 是方程 t²−pt+q=0 的两根（差式时把 cosθ 换成 −cosθ 再套用）。由 |sinθ−cosθ|=√(2−k²)（差式时对应为 |sinθ+cosθ|=√(2−k²)）以及题设的 θ 范围确定符号；再由 cos2θ=(cosθ−sinθ)(cosθ+sinθ) 求出 cos2θ。\"],\"pitfall_check\":\"1）平方会把 k 和 −k 两种情形混在一起：只依赖 k² 的量不受影响，含奇次 sinθ 或 cosθ、或依赖象限的量必须回到原式定符号，否则会多出增根。2）和式与差式的公式符号相反，平方展开时要逐项核对 ±2sinθcosθ。3）结果检查：sin2θ 必须在 [−1,1] 内，等价于 k²≤2；判别式 p²−4q=2−k² 应 ≥0，两根都在 [−1,1] 内，且两根平方和等于 1。4）把求出的 sinθ、cosθ 代回原式，确认和（或差）确实等于 k，而不是 −k。\"}",
+    "session_id": "31fc523b-b155-4008-85e0-71173b01622a",
+    "request_id": "1663518a-5da0-4507-bfbf-5fd6e38778a1",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 1126,
+      "cacheReadTokens": 10313,
+      "cacheWriteTokens": 11159
+    }
+  }
+}

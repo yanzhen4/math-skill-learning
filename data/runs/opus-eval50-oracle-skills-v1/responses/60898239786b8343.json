@@ -1,0 +1,21 @@
+{
+  "problem_id": "60898239786b8343",
+  "request_sha256": "4c765b884684062f386aa16a5df13abd53448fb2c13d5111c3a55d67a098bdd6",
+  "completed_at": "2026-11-30T05:36:12.939190+00:00",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 7196,
+    "duration_api_ms": 7196,
+    "result": "```json\n{\"problem_id\": \"60898239786b8343\", \"name\": \"Alternating angle sum in a cyclic polygon with an even number of sides\", \"when_to_use\": \"Use this when a polygon with 2n vertices is inscribed in a circle, some interior angles at alternating vertices are given, and you need the missing angle at another vertex from the same alternating set.\", \"procedure\": \"1) Label the vertices in order. Check that the known and unknown angles are all at every-other vertex. 2) Each interior angle equals 180 minus half the sum of the two arcs next to that vertex. 3) Add the angles over one alternating set. Their adjacent arcs cover the whole circle once, so the sum is n·180 − 180 = (n−1)·180. 4) Subtract the known angles from (n−1)·180. Check: every angle must lie strictly between 0 and 180.\"}\n```",
+    "session_id": "2be3aeea-5dba-4448-be20-7b5588748426",
+    "request_id": "bc555432-4cd4-4d60-be3c-c555d6d286aa",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 629,
+      "cacheReadTokens": 19974,
+      "cacheWriteTokens": 623
+    }
+  }
+}

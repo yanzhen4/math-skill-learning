@@ -1,0 +1,18 @@
+{
+  "group_id": "reciprocal_sum_cauchy",
+  "side": "evaluation",
+  "source_id": "381b77b087a902ac",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Minimizing a sum of reciprocals under a fixed sum (AM-HM / Cauchy)",
+    "when_to_use": "Use to minimize 1/x + 1/y, or Σ 1/x_i, given x_i > 0 and Σ x_i = S. Positivity is required. With signs allowed, the sum is unbounded below. The bound is the minimum only if the equality point satisfies all constraints.",
+    "procedure": [
+      "Apply Cauchy-Schwarz or AM-HM: (Σ x_i)(Σ 1/x_i) ≥ n².",
+      "This gives Σ 1/x_i ≥ n²/S. For two variables, the bound is 4/S.",
+      "Equality holds when all x_i are equal: x_i = S/n.",
+      "For weighted sums a/x + b/y with x + y = S, the minimum is (√a + √b)²/S. It is attained when x : y = √a : √b."
+    ],
+    "pitfall_check": "Check that the equality point is allowed. It must be positive and must satisfy any extra constraints, such as integer values or bounds. If it is not allowed, the bound is not attained. Substitute the equality point to confirm it gives the bound, and test a nearby point to confirm it gives a larger value."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "request_hash": "53299baec9c3793e234cf0d73225d412d5c943ca6327a88028ab38c6ca75af53",
+  "completed_at": "2026-12-01T06:15:04.538205+00:00",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 6875,
+    "duration_api_ms": 6875,
+    "result": "```json\n{\"answer_correct\":true,\"reasoning_correct\":true,\"needs_human_review\":false,\"evidence\":\"化为标准形式：x^2/50 - y^2/22 = 2 两边同除以 2，得 x^2/100 - y^2/44 = 1，所以 a^2=100、b^2=44，焦点在 x 轴上。由 c^2=a^2+b^2=144 得 c=12，焦点为 (±12,0)，焦距 2c=24，与参考答案 24 一致。验证部分逐项复算均成立：(1) 顶点 (±10,0) 代回原方程，100/50=2，成立。(2) 取 x=20，400/100 - y^2/44 = 1，得 y^2=132。到两焦点的距离为 √((20-12)^2+132)=√196=14 和 √((20+12)^2+132)=√1156=34，差为 20=2a，符合双曲线定义。(3) 易错点的说法也正确：若误取 a^2=50、b^2=22，则 c^2=72，2c=2√72=12√2。c 只取正根，题目问的是长度，不涉及单位或分支问题。参考解答写得清楚，没有歧义。\",\"issues\":[]}\n```",
+    "session_id": "4cffec5b-eb7d-49f4-a788-c2fbfe3df0b4",
+    "request_id": "dc2c8e15-acb2-4966-97ab-ce29b78287e4",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 606,
+      "cacheReadTokens": 10313,
+      "cacheWriteTokens": 10638
+    }
+  }
+}

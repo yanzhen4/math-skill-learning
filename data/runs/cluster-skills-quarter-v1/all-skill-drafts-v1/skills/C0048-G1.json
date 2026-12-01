@@ -1,0 +1,18 @@
+{
+  "group_id": "C0048-G1",
+  "side": "training",
+  "source_id": "384f21f0cb1e959c",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Inverse of a matrix power from a known inverse",
+    "when_to_use": "Use when A⁻¹ is given, or easy to get, and you need (A^k)⁻¹ for a positive integer k. This requires A to be invertible. Do not apply the same idea to sums: (A + B)⁻¹ ≠ A⁻¹ + B⁻¹.",
+    "procedure": [
+      "Use the identity (A^k)⁻¹ = (A⁻¹)^k, which holds because A⁻¹⋯A⁻¹·A⋯A = I.",
+      "Compute (A⁻¹)^k by repeated matrix multiplication, using row-by-column products.",
+      "For a large k, square repeatedly, or look for a pattern or cycle in the powers.",
+      "There is no need to find A itself."
+    ],
+    "pitfall_check": "Do not square the entries individually; matrix squaring is a matrix product. Check that det((A⁻¹)^k) = (det A⁻¹)^k. Optionally, invert your result and confirm it equals A^k."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "request_hash": "c17755e464d4d4ac8bb64a6bc7fd3f39b6a44a22c93fb5644ab45b1749fb8463",
+  "completed_at": "2026-12-01T07:23:01.700560+00:00",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 14085,
+    "duration_api_ms": 14085,
+    "result": "{\"skill_applicable\":true,\"skill_sufficient\":true,\"followed_skill\":true,\"answer_correct\":true,\"reasoning_correct\":true,\"needs_human_review\":false,\"first_error\":\"\",\"error_type\":\"none\",\"evidence\":\"适用条件：把原式移项为 x²/50 − y²/22 − 2 = 0，得 A=1/50、B=0、C=−1/22、D=0、E=−2。方程不含 xy 项，AC = −1/1100 < 0，而且属于 skill 写明的“已是标准形、右边不等于 1”的情形，所以适用。逐步核对：第 1 步，B=D=0，配方这一步为空，h=k=0，K = −E + 0 + 0 = 2，与 skill 的公式一致。第 2 步，K≠0，两边除以 2 得 x²/100 − y²/44 = 1；K/A = 100 > 0，实轴水平；a² = 100，b² = |−44| = 44，按 skill 规则读取分母，正确。第 3 步，c² = 100 + 44 = 144，c = 12，并检查了 c > a = 10。第 4 步，焦点为 (±12, 0)，焦距 2c = 24。pitfall 检查：第 1 条，标准式乘 2 后还原为原方程；第 2 条，没有直接用 50 和 22 当作 a²、b²；第 4 条，取的是 2c；第 5 条，顶点 (10,0) 代入标准式得 1。以上都做了，且正确。充分性：skill 第 4 步和 pitfall 第 4 条已明确写出“焦距为 2c”。解题者补充的“distance between the foci 即 2c”只是题目用语和焦距之间的对应，不是新的关键方法。另一项补充是用焦点定义做核验，只用于验证，不在求解链路上，所以不影响 skill_sufficient。核验计算：x=20 时 y² = 44×3 = 132；到 (−12,0) 的距离为 √(1024+132) = √1156 = 34，到 (12,0) 的距离为 √(64+132) = √196 = 14，差为 20 = 2a，正确。另外 |x| ≥ 10 的定义域说明也正确。最终答案 24 与参考答案 2c = 24 一致，求解路径也与参考解相同。\"}",
+    "session_id": "eb9bf1fb-f0b2-472c-8cc6-5ff6adafb60c",
+    "request_id": "598fe53b-021a-40da-ba5a-f59743bada42",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 1285,
+      "cacheReadTokens": 10313,
+      "cacheWriteTokens": 12715
+    }
+  }
+}

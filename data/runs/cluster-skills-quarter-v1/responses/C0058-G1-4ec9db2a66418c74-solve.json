@@ -1,0 +1,20 @@
+{
+  "request_hash": "6e51e1dc853999fff77bb2fd8c6d372ca3ab9556313a70c4c8c806fcd79b85e5",
+  "completed_at": "2026-12-01T06:58:27.806585+00:00",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 7027,
+    "duration_api_ms": 7027,
+    "result": "{\"method\":\"加权 AM-GM 不等式，并用导数法独立验证。适用条件：x>0，所以每一项都是正数。\",\"solution\":\"定义域为 x>0。把 4x^5 拆成 4 个 x^5，把 5x^{-4} 拆成 5 个 x^{-4}，共得到 9 个正项。由 AM-GM 不等式：4x^5+5x^{-4} = x^5+x^5+x^5+x^5+x^{-4}+x^{-4}+x^{-4}+x^{-4}+x^{-4} \\\\ge 9\\\\sqrt[9]{(x^5)^4(x^{-4})^5} = 9\\\\sqrt[9]{x^{20-20}} = 9。等号成立当且仅当这 9 项全部相等，即 x^5=x^{-4}，也就是 x^9=1。在 x>0 的条件下，x=1。所以最小值为 9，且可以在 x=1 处取到。\",\"verification\":\"导数法：设 f(x)=4x^5+5x^{-4}，则 f'(x)=20x^4-20x^{-5}=20x^{-5}(x^9-1)。当 0<x<1 时 f'(x)<0，当 x>1 时 f'(x)>0，所以唯一临界点 x=1 是全局最小点，f(1)=4+5=9。边界检查：当 x\\\\to0^+ 时 f\\\\to+\\\\infty；当 x\\\\to+\\\\infty 时 f\\\\to+\\\\infty。数值检查：f(2)=128+5/16>9；f(0.5)=0.125+80>9。题目没有歧义，也没有需要排除的增根。\",\"final_answer\":\"\\\\boxed{9}\"}",
+    "session_id": "f1f6471d-2faa-4717-a62a-7949f30b5cb7",
+    "request_id": "f6798e28-b50d-47d1-ac23-c5dd0a9b13ee",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 727,
+      "cacheReadTokens": 10313,
+      "cacheWriteTokens": 9912
+    }
+  }
+}

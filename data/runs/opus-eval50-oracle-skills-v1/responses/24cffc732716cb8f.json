@@ -1,0 +1,21 @@
+{
+  "problem_id": "24cffc732716cb8f",
+  "request_sha256": "165dd1c2c72743f79bca219166236ea5f18e3f32660cc40b9e72364bb85076a8",
+  "completed_at": "2026-11-30T05:38:57.673719+00:00",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4768,
+    "duration_api_ms": 4768,
+    "result": "{\"problem_id\": \"24cffc732716cb8f\", \"name\": \"Combine equal-exponent powers of mixed numbers\", \"when_to_use\": \"Use this when an expression is a product a^n · b^n with the same exponent n, and a or b is a mixed number or a fraction, especially when a·b looks like it might simplify to 1 or to an integer.\", \"procedure\": \"1) Rewrite each mixed number W p/q as the improper fraction (Wq+p)/q. 2) Use a^n·b^n = (a·b)^n. 3) Multiply the fractions, cancelling common factors across numerators and denominators, then reduce. 4) Raise the reduced result to the power n (1^n = 1). Check: cross-multiply to confirm the improper fraction equals the original mixed number.\"}",
+    "session_id": "e84a2173-89fc-4e80-9c95-900cbec4b966",
+    "request_id": "ee80fb46-c11d-433f-9605-cf0c33a50938",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 263,
+      "cacheReadTokens": 19974,
+      "cacheWriteTokens": 412
+    }
+  }
+}

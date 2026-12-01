@@ -1,0 +1,18 @@
+{
+  "group_id": "C0133-G1",
+  "side": "training",
+  "source_id": "3aba25f71208c191",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "AM-GM after splitting a variable to match the denominator",
+    "when_to_use": "Use to minimize expressions such as a + 1/(b(a−b)), where a > b > 0, so that a can be written as a sum of positive parts whose product matches the denominator. It requires every part to be positive, and the equality case must be reachable under the constraints.",
+    "procedure": [
+      "Rewrite the linear term as a sum of the denominator's factors, for example a = (a−b) + b.",
+      "Apply three-term AM-GM: the sum of (a−b), b and 1/(b(a−b)) is at least 3 times the cube root of their product.",
+      "The product is 1, so its cube root is 1 and the minimum is 3.",
+      "Solve the equality condition, (a−b) = b = 1/(b(a−b)), for the variables."
+    ],
+    "pitfall_check": "Confirm the equality point satisfies the constraints strictly, for example a > b > 0. Substitute it into the original expression and check that it gives the bound."
+  }
+}

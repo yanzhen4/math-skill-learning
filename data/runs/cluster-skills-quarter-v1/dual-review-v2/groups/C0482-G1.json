@@ -1,0 +1,159 @@
+{
+  "group_id": "C0482-G1",
+  "side": "training",
+  "source_id": "e5bd63cf1c1ec58c",
+  "source_question": "What is the range of the function $$F(x) = |x+1|+|x-5|~?$$Express your answer in interval notation.",
+  "development_ids": [
+    "a787902f08f917bf"
+  ],
+  "rounds": [
+    {
+      "version": 0,
+      "skill": {
+        "name": "两个绝对值之和 |x−a|+|x−b| 的值域（分段线性加三角不等式）",
+        "when_to_use": "适用于实数 x 的函数 F(x)=|x−a|+|x−b|（a、b 为实常数），也适用于可化为这种形式的 F(x)=|px+q|+|rx+s|（p、r≠0），即先提出系数，写成 |p|·|x+q/p|+|r|·|x+s/r|。定义域应为全体实数，或者是已知区间。要精确套用下面的公式，必须是系数相同的两个绝对值之和。不适用的情况：两项是差 |x−a|−|x−b|，这时值域是有界区间 [−|a−b|, |a−b|]；两项系数不同；项数超过两个；带额外的定义域限制。这些情况都要改用一般的分段分析，在每个转折点和定义域端点处求值。",
+        "procedure": [
+          "求转折点：令每个绝对值里面的式子等于 0，得到 x=a 和 x=b。设 m=min(a,b)，M=max(a,b)。",
+          "分段去掉绝对值：x<m 时 F=−2x+(a+b)，严格递减；m≤x≤M 时 F=M−m=|a−b|，是常数；x>M 时 F=2x−(a+b)，严格递增。",
+          "求各段的取值：左段是 (|a−b|, +∞)，中段是 {|a−b|}，右段是 (|a−b|, +∞)。取并集，再利用 F 连续且无上界，得到值域 [|a−b|, +∞)。",
+          "用三角不等式独立验证最小值：|x−a|+|x−b|=|x−a|+|b−x| ≥ |(x−a)+(b−x)|=|b−a|。当 x−a 与 b−x 同号时取等号，即 x∈[m,M]，所以最小值能取到。",
+          "验证无上界并且每个值都能取到：对任意 y>|a−b|，取 x=(y+a+b)/2，此时 x>M，代入右段表达式正好得到 F=y。",
+          "若定义域限制在区间 [s,t] 上：在 s、t 以及落在区间内的转折点处求 F 的值，再结合每段的单调性，取最小值到最大值作为值域。"
+        ],
+        "pitfall_check": "1）去绝对值时每段的符号要逐项检查，比如 x<m 时两项都取相反数。可以代入每段内部的一个点，比较原式和分段表达式的结果。2）端点处的开闭要正确：最小值在中段能取到，所以写 [ 而不是 (。3）若 a=b，中段退化为一点，最小值是 0，在 x=a 处取到，公式仍然成立。4）有系数时，比如 |2x+1|+|x−3|，不能直接套用 |a−b|，最小值要在两个转折点处分别求值后比较。5）不要把两项之和与两项之差的值域混淆。6）最后检查：在两个转折点处 F 都应等于 |a−b|，并在段外各取一点验证 F 大于 |a−b|。"
+      },
+      "skill_sha256": "75cc6a980e562d20a8290bc12b8880b9efa9350bb3180640d06d966e76910d56",
+      "static_audit": {
+        "approved": false,
+        "evidence": "The core math is correct, but the scope statements contradict each other and the coefficient problem flagged in the earlier review is still unfixed, so the skill cannot be approved as written. (1) Derivation check: let m=min(a,b) and M=max(a,b). For x<m, F=(a−x)+(b−x)=−2x+a+b. For m≤x≤M, F=M−m=|a−b|. For x>M, F=2x−(a+b). As x approaches m from the left, F approaches −2m+a+b=M−m, so the pieces join and F is continuous. The range is [|a−b|,+∞). In the surjectivity step, x=(y+a+b)/2 satisfies x>M exactly when y>2M−a−b=|a−b|, so that step is correct. In the triangle inequality step, equality requires (x−a)(b−x)≥0, which means x∈[m,M]; this is correct. (2) How it solves the source problem: the two turning points give m=−1 and M=5. The middle piece is constant at |a−b|=6, and both outer pieces are strictly monotone and unbounded, so the range is [6,∞). This matches the approved answer, and the method genuinely solves the problem rather than restating it. (3) Leakage: the skill contains none of the source problem's specific numbers (−1, 5, 6) or its answer. The example |2x+1|+|x−3| is not from the source problem. (4) Counterexample checks: a=b=0 gives F=2|x| with range [0,∞), matching the formula, so the degenerate case is handled correctly. a=−3, b=−7 gives F(−5)=4=|a−b|, so negative values are handled correctly. |2x−2|+|2x−6| has equal coefficients; its true minimum is 4, but applying the procedure's |a−b| to a=1, b=3 gives 2. This is wrong and confirms that the factor c is missing. |2x+1|+|x−3| has unequal coefficients; evaluating at the turning points gives 3.5 and 7, so the minimum is 3.5. Pitfall 4's rule of evaluating at the turning points and comparing is correct here, because when |p|+|r|>0 the function is convex and piecewise linear with a nonzero outer slope. The difference |x−a|−|x−b| is continuous and its range is exactly [−|a−b|,|a−b|], so that claim is correct. (5) Generalization limits: the method covers only the sum of two absolute values of linear terms in x. With equal coefficients c, the range is [c|a−b|,∞). With unequal coefficients, the minimum is taken at a turning point and the function is still unbounded above. On a restricted domain, the endpoints and the turning points inside the domain must also be evaluated, with attention to whether each endpoint is open or closed.",
+        "issues": [
+          "The known issue is not fixed: when_to_use says |px+q|+|rx+s| can be rewritten by factoring out coefficients, and it requires 'equal coefficients', but the procedure always gives the minimum as |a−b| without the factor |p|. For |p|=|r|=c, the minimum should be c|a−b|, which equals |q/p−s/r|·|p|. The counterexample |2x−2|+|2x−6| has true minimum 4, but the formula gives 2.",
+          "Contradictory scope: when_to_use first says the rewrite applies for any p, r≠0, then lists 'the two terms have different coefficients' as not applicable. The general case should be stated as unequal |p| and |r|, and what it means for coefficients to be equal should be made explicit.",
+          "Contradictory domain handling: when_to_use allows the domain to be a known interval and step 6 of the procedure handles a restricted domain [s,t], yet the not-applicable list includes 'an extra domain restriction'. These need to be made consistent.",
+          "Step 6 covers only a closed interval [s,t]. It does not say how open or half-open intervals and unbounded intervals (for example [s,+∞)) change the brackets of the range or remove the upper bound.",
+          "The equality condition in the triangle inequality should read 'same sign or zero', that is (x−a)(b−x)≥0. Saying only 'same sign' wrongly excludes the endpoints x=a and x=b, where equality also holds.",
+          "Too much extension: the range of the difference and the multi-term case could be cut down to a single sentence telling the reader to use the general piecewise method, which would keep the core method short."
+        ],
+        "needs_human_review": false
+      },
+      "validation": [
+        {
+          "problem_id": "a787902f08f917bf",
+          "problem": "What is the range of the function $$G(x) = |x+1|-|x-1|~?$$Express your answer in interval notation.",
+          "answer": {
+            "method": "这道题不能直接套用给定 skill。skill 处理的是两个绝对值之和 |x−a|+|x−b|，而本题是差：G(x)=|x+1|−|x−1|。skill 的 when_to_use 和 pitfall_check 第 5 条都明确说，差的情形不适用，应改用一般的分段分析；when_to_use 还给出了差的结论，值域为 [−|a−b|, |a−b|]。实际沿用了 skill 的以下步骤：procedure 第 1 步（令绝对值内部为 0，求转折点），procedure 第 2 步的分段去绝对值框架，以及 pitfall_check 第 1、2、6 条（逐段检查符号、端点开闭、代点核验）。需要自己补充的关键步骤有：差的各段表达式和单调性，即两侧为常数、中段线性；利用连续性和介值定理说明中段值全部取到；用三角不等式证明有界，|G(x)|≤|(x+1)−(x−1)|=2。最后用 skill 中关于差的结论（a=−1，b=1，|a−b|=2）进行对照核验。",
+            "solution": "定义域为全体实数 R，没有额外限制。\n转折点：x+1=0 得 x=−1；x−1=0 得 x=1。\n(1) 当 x<−1 时，x+1<0，x−1<0，所以 G=−(x+1)+(x−1)=−2，是常数。\n(2) 当 −1≤x≤1 时，x+1≥0，x−1≤0，所以 G=(x+1)+(x−1)=2x。它在 [−1,1] 上连续且严格递增，取值从 G(−1)=−2 到 G(1)=2，由介值定理，[−2,2] 中每个值都能取到。\n(3) 当 x>1 时，两项都非负，所以 G=(x+1)−(x−1)=2，是常数。\n三段取值合并：{−2}∪[−2,2]∪{2}=[−2,2]。\n有界性的独立证明：由三角不等式，||x+1|−|x−1||≤|(x+1)−(x−1)|=2，所以对所有 x 都有 −2≤G(x)≤2。端点 ±2 能取到，例如 G(−1)=−2，G(1)=2，所以区间两端都是闭的。\n本题不涉及方程求解，所以没有增根问题；也没有单位和精度问题。",
+            "verification": "代点检查：G(−5)=4−6=−2；G(−1)=0−2=−2；G(0)=1−1=0，符合中段公式 2x=0；G(0.5)=1.5−0.5=1，等于 2×0.5；G(1)=2−0=2；G(7)=8−6=2。各段表达式都与原式一致。\n用 skill 中关于差的结论独立对照：a=−1，b=1，|a−b|=2，值域为 [−2,2]，结果一致。\n中段的连续性保证了中间值全部取到，两个端点的值也都能取到。\n题目没有歧义。",
+            "final_answer": "\\boxed{[-2,2]}"
+          },
+          "audit": {
+            "skill_applicable": false,
+            "skill_sufficient": false,
+            "followed_skill": false,
+            "answer_correct": true,
+            "reasoning_correct": true,
+            "needs_human_review": false,
+            "first_error": "求解者没有数学错误。问题出在 skill 的适用条件：本题 G(x)=|x+1|−|x−1| 是两个绝对值之差，而该 skill 的 when_to_use 和 pitfall_check 第5条都明确把差的情形列为不适用，要求改用一般分段分析。所以这个 skill 的核心 procedure 不能直接用于本题。",
+            "error_type": "skill_condition",
+            "evidence": "一、适用条件。skill 只适用于 F(x)=|x−a|+|x−b| 这种系数相同的两项之和，并明确排除 |x−a|−|x−b|。本题是差，所以不适用。求解者在 method 中正确识别了这一点。\n\n二、skill 明确包含、且求解者实际用到的部分：procedure 第1步，令绝对值内部为0，得到转折点 −1 和 1；procedure 第2步中按转折点分段去绝对值的框架；pitfall_check 第1、2、6条，即逐段检查符号、端点开闭、代点核验；when_to_use 中给出的差的结论 [−|a−b|,|a−b|]，求解者只用它做对照。\n\n三、skill 的核心步骤没有执行，也不适用于差：第2步中的各段表达式（−2x+(a+b)、常数|a−b|、2x−(a+b)）及其单调性；第3步得到的值域 [|a−b|,+∞)；第4步用三角不等式 |x−a|+|b−x|≥|b−a| 证明最小值；第5步取 x=(y+a+b)/2 证明无上界。因此 followed_skill 判为 false。这是合理的偏离，不是执行错误。\n\n四、求解者自行补充的关键方法：差的各段表达式，即 x<−1 时 G=−2，−1≤x≤1 时 G=2x，x>1 时 G=2；中段 G=2x 连续且严格递增，用介值定理说明 [−2,2] 中每个值都能取到；用反向三角不等式 ||u|−|v||≤|u−v| 证明有界 |G|≤2。skill 对差只给了一句结论，没有给出推导步骤，所以 skill_sufficient 判为 false。\n\n五、数学核查。x<−1 时，−(x+1)+(x−1)=−2，正确。中段 (x+1)+(x−1)=2x，在 [−1,1] 上取到 [−2,2]，正确。x>1 时，(x+1)−(x−1)=2，正确。三段并集为 [−2,2]。端点 G(−1)=−2、G(1)=2 都能取到，所以区间两端闭合。代点 G(−5)=−2、G(0)=0、G(0.5)=1、G(7)=2，均与分段式一致。\n\n六、最终答案 [−2,2] 与参考解答数学等价，automatic_check 也为 match。"
+          }
+        }
+      ],
+      "needs_split": false,
+      "passed": false,
+      "rewrite": {
+        "skill": {
+          "name": "线性绝对值组合的值域（转折点分段线性法）",
+          "when_to_use": "用于求 F(x)=c₁|p₁x+q₁|+c₂|p₂x+q₂|+… 的值域，其中 pᵢ≠0。各项可以是和，也可以是差，系数可以不同。定义域可以是全体实数，也可以是任意区间（开、闭、半开或无界）。如果式子里还含有 x 的一次项，或者绝对值里面不是一次式，就不能套用第3步的斜率判断，要改用一般的分段分析。",
+          "procedure": [
+            "标准化：利用 |px+q|=|p|·|x+q/p|，把 F 写成 Σcᵢ|x−aᵢ|，其中 cᵢ 带符号，差就是 cᵢ<0。提出的 |p| 必须乘进 cᵢ。把转折点 aᵢ 从小到大排列。",
+            "F 是连续函数，在相邻两个转折点之间是一次函数。在每个转折点处求出 F(aᵢ)。可以在每段内部代入一个点，核对去掉绝对值后的式子。",
+            "看两侧外段的斜率。设 S=Σcᵢ，则 x 大于最大转折点时斜率为 S，x 小于最小转折点时斜率为 −S。若 S>0，值域为 [min F(aᵢ), +∞)；若 S<0，值域为 (−∞, max F(aᵢ)]；若 S=0，两侧外段都是常数，值域为 [min F(aᵢ), max F(aᵢ)]。由连续性和介值定理，区间内的中间值都能取到。",
+            "定义域是区间 I 时：候选点改为落在 I 内的转折点和 I 的端点。闭端点处的值能取到，开端点处的值只能趋近。I 无界的那一侧，按该侧外段斜率的符号判断 F 趋于 +∞、−∞ 还是保持常数。取候选值中的最小值和最大值，并看它们能否取到，以此确定区间两端的开闭。",
+            "用不等式独立验证。两项系数相同、都为 c>0 时，c(|x−a|+|x−b|) ≥ c|a−b|，等号成立的条件是 (x−a)(b−x)≥0，即 x 在两个转折点之间（含端点）。两项相减时，用反向三角不等式 ||x−a|−|x−b|| ≤ |a−b|，上下界在两个转折点处取到。"
+          ],
+          "pitfall_check": "1）提出系数后，最小值是 c|a−b|，漏掉因子 c 是常见错误。系数不同时不要套这个公式，要在各转折点处求值后比较。2）各段去绝对值的符号要逐项检查。3）外段斜率为 0 时值域是有界的，不能写成 +∞。4）区间两端的开闭，要看极值能否取到：在开端点处趋近的值，如果在别处也能取到，仍然写闭括号。5）若 aᵢ 相同，先把这些项合并再分析。"
+        },
+        "changes": [
+          "把适用范围从“系数相同的两项之和”统一扩展为“带符号、带权的线性绝对值组合”，用同一套转折点分段线性方法处理和、差以及不同系数，覆盖了验证题中差的情形",
+          "纠正提出系数时漏乘 |p| 的错误：系数相同时最小值改为 c|a−b|",
+          "用外段斜率 S=Σcᵢ 的符号统一判断值域是否有上界或下界，替代原来只适用于和的固定结论",
+          "消除适用范围的自相矛盾：删掉“系数不同不适用”和“带定义域限制不适用”，改为明确的处理分支",
+          "定义域分支补充了开区间、半开区间和无界区间的开闭判断规则",
+          "三角不等式的等号条件改为 (x−a)(b−x)≥0，即同号或为零，补上端点；同时补充了差的反向三角不等式验证",
+          "删除了关于差的值域的直接结论、多项式式子的冗余说明，以及与来源题相同结构的取点公式",
+          "没有包含来源题或验证题的具体数字和答案"
+        ],
+        "needs_split": false,
+        "split_reason": "对于和、差、带权组合以及受限定义域，核心方法都是同一个：先找转折点，再分段写成一次函数，在转折点处求值，最后看外段斜率。三角不等式只用作验证，不是另一种独立方法，所以不需要拆分。"
+      }
+    },
+    {
+      "version": 1,
+      "skill": {
+        "name": "线性绝对值组合的值域（转折点分段线性法）",
+        "when_to_use": "用于求 F(x)=c₁|p₁x+q₁|+c₂|p₂x+q₂|+… 的值域，其中 pᵢ≠0。各项可以是和，也可以是差，系数可以不同。定义域可以是全体实数，也可以是任意区间（开、闭、半开或无界）。如果式子里还含有 x 的一次项，或者绝对值里面不是一次式，就不能套用第3步的斜率判断，要改用一般的分段分析。",
+        "procedure": [
+          "标准化：利用 |px+q|=|p|·|x+q/p|，把 F 写成 Σcᵢ|x−aᵢ|，其中 cᵢ 带符号，差就是 cᵢ<0。提出的 |p| 必须乘进 cᵢ。把转折点 aᵢ 从小到大排列。",
+          "F 是连续函数，在相邻两个转折点之间是一次函数。在每个转折点处求出 F(aᵢ)。可以在每段内部代入一个点，核对去掉绝对值后的式子。",
+          "看两侧外段的斜率。设 S=Σcᵢ，则 x 大于最大转折点时斜率为 S，x 小于最小转折点时斜率为 −S。若 S>0，值域为 [min F(aᵢ), +∞)；若 S<0，值域为 (−∞, max F(aᵢ)]；若 S=0，两侧外段都是常数，值域为 [min F(aᵢ), max F(aᵢ)]。由连续性和介值定理，区间内的中间值都能取到。",
+          "定义域是区间 I 时：候选点改为落在 I 内的转折点和 I 的端点。闭端点处的值能取到，开端点处的值只能趋近。I 无界的那一侧，按该侧外段斜率的符号判断 F 趋于 +∞、−∞ 还是保持常数。取候选值中的最小值和最大值，并看它们能否取到，以此确定区间两端的开闭。",
+          "用不等式独立验证。两项系数相同、都为 c>0 时，c(|x−a|+|x−b|) ≥ c|a−b|，等号成立的条件是 (x−a)(b−x)≥0，即 x 在两个转折点之间（含端点）。两项相减时，用反向三角不等式 ||x−a|−|x−b|| ≤ |a−b|，上下界在两个转折点处取到。"
+        ],
+        "pitfall_check": "1）提出系数后，最小值是 c|a−b|，漏掉因子 c 是常见错误。系数不同时不要套这个公式，要在各转折点处求值后比较。2）各段去绝对值的符号要逐项检查。3）外段斜率为 0 时值域是有界的，不能写成 +∞。4）区间两端的开闭，要看极值能否取到：在开端点处趋近的值，如果在别处也能取到，仍然写闭括号。5）若 aᵢ 相同，先把这些项合并再分析。"
+      },
+      "skill_sha256": "8d452f89d5414a8fe2d286f8d53c7f781f6d60bbf9443f395a680124b6da2b7b",
+      "static_audit": {
+        "approved": true,
+        "evidence": "数学正确性：第1步用 c|px+q| = c|p|·|x+q/p| 做标准化，要求 p≠0，并把 |p| 乘进带符号的系数 cᵢ。这样和、差、不同权重都统一成 Σcᵢ|x−aᵢ|，推导正确。第2步：F 连续，在相邻转折点之间是一次函数，成立。第3步：x 大于最大转折点时每项都取 +，斜率为 S=Σcᵢ；x 小于最小转折点时每项都取 −，斜率为 −S，推导正确。S>0 时两侧外段都趋于 +∞。分段线性函数的最小值只能出现在转折点处，因此值域是 [min F(aᵢ), +∞)。S<0 时对称，值域是 (−∞, max F(aᵢ)]。S=0 时两侧外段是常数，值域是 [min, max]。三个分支的结论和端点开闭都正确，介值定理的使用也恰当。第5步：c(|x−a|+|x−b|) ≥ c|a−b|，等号成立当且仅当 (x−a)(b−x)≥0，这是充分且必要的条件，量词准确。反向三角不等式 ||x−a|−|x−b|| ≤ |a−b| 的上下界确实在 x=a 和 x=b 处取到。\n\n反例检查：(1) |x|−|x−2|：S=0，F(0)=−2，F(2)=2，得 [−2,2]，与直接计算一致。(2) 2|x|−|x−1|：S=1，F(0)=−1，F(1)=2，得 [−1,∞)。左外段 −x−1 趋于 +∞，一致。(3) |2x−1|+|x|：标准化为 2|x−1/2|+|x|，S=3，F(1/2)=1/2，F(0)=1，得 [1/2,∞)。若漏乘 |p|=2，会错误地得到 F(1/2)=1/2+... 之类的值，所以第1步强调 |p| 必须乘进 cᵢ 是有效的。(4) 定义域受限：|x|+|x−2| 在 (3,5] 上，区间内没有转折点，候选值为开端点处的 4 和闭端点处的 8，得 (4,8]，正确。(5) 开闭陷阱：|x|−|x−2| 在 (−1,3) 上，开端点 −1 处的值 −2 在 x=0 处也能取到，所以写闭括号；同理 2 在 x=2 处取到。结果是 [−2,2]，与第4条陷阱提示一致。\n\n对来源题的适用：c₁=c₂=1，转折点为 −1 和 5，S=2>0。两个转折点处的函数值都是 6，所以值域为 [6,∞)。第5步给出 |x+1|+|x−5| ≥ 6，等号在两个转折点之间成立，可以独立验证，与已核准解答一致。\n\n跨数值可迁移性：步骤只用符号 cᵢ、aᵢ、S 和区间 I，不依赖具体数字。来源题的 −1、5、6 都没有出现在 skill 中，没有复述题目，也没有泄露答案。\n\n名称、适用范围、步骤三者一致：都限定为“线性绝对值的带权组合”。对“含额外一次项或非一次内式”不能套用第3步的说法是保守的，并不过强，因为额外一次项确实会改变两侧斜率的符号关系。\n\n旧问题已修正：第一，带符号的 cᵢ 覆盖了差的情形，这是第1步和第3步的依据。第二，最小值 c|a−b| 中的因子 c 已经补上，见第5步和第1条陷阱提示。第三，定义域分析保留在第4步。",
+        "issues": [
+          "退化情形没有说明：合并同一转折点的项之后，如果所有 cᵢ 都为 0（没有剩余转折点），F 是常数，值域为单点 {常数}，此时第3步的 min/max F(aᵢ) 没有定义。建议加一句。",
+          "第5步“两项相减”默认两项系数相同（c|x−a|−c|x−b|），没有明说；系数不同时应回到第2、3步，建议写明这个前提。",
+          "允许出现常数项 +d（只是把值域整体平移），但没有说明，属于可选的小补充。"
+        ],
+        "needs_human_review": false
+      },
+      "validation": [
+        {
+          "problem_id": "a787902f08f917bf",
+          "problem": "What is the range of the function $$G(x) = |x+1|-|x-1|~?$$Express your answer in interval notation.",
+          "answer": {
+            "method": "使用给定 skill（线性绝对值组合的值域，转折点分段线性法）。这道题满足适用条件：G(x)=1·|x+1|+(−1)·|x−1|，两个绝对值里都是一次式（p=1≠0），式中没有单独的 x 一次项，定义域为全体实数 ℝ。\n\n来自 skill 的步骤：第1步标准化，得到系数 c₁=1、c₂=−1，转折点 a₁=−1、a₂=1；第2步求转折点处的函数值，并在各段内部代点核对；第3步由 S=Σcᵢ=0 判定两侧外段为常数，值域有界，再用连续性和介值定理补全中间值；第5步用反向三角不等式独立验证。第4步（区间定义域）在本题不适用，因为定义域是 ℝ。\n\n需要自行补充的关键步骤：逐段写出去掉绝对值后的表达式；确认中间段上 G 是严格单调的一次函数，从而 (−2,2) 内每个值都能取到；说明值域两端用闭括号（端点值 ±2 分别在 x≤−1 和 x≥1 时取到）。",
+            "solution": "定义域为 ℝ，没有限制。\n\n第1步（skill 标准化）：G(x)=|x−(−1)|−|x−1|，c₁=1，c₂=−1。提出的系数 |p|=1，不改变 cᵢ。转折点按从小到大排列为 −1、1，两者不相同，无需合并同类项。\n\n第2步（skill，在转折点处求值）：G(−1)=0−2=−2，G(1)=2−0=2。\n\n逐段去绝对值（自行补充）：\n· 当 x<−1 时，x+1<0 且 x−1<0，G=−(x+1)+(x−1)=−2。代入 x=−5 核对：|−4|−|−6|=−2，正确。\n· 当 −1≤x≤1 时，x+1≥0 且 x−1≤0，G=(x+1)+(x−1)=2x。代入 x=0 核对：1−1=0=2·0，正确。\n· 当 x>1 时，两者都为正，G=(x+1)−(x−1)=2。代入 x=5 核对：6−4=2，正确。\n\n第3步（skill，外段斜率）：S=1+(−1)=0。x>1 时斜率为 S=0，x<−1 时斜率为 −S=0，两侧外段都是常数，值域有界，不会趋于 ±∞。按 skill，值域为 [min G(aᵢ), max G(aᵢ)]=[−2,2]。\n\n补充说明中间值都能取到：G 连续，在 [−1,1] 上 G=2x 严格递增，从 −2 增到 2。由介值定理，每个 y∈[−2,2] 都能取到，对应 x=y/2∈[−1,1]。端点 −2 和 2 都能取到，所以两端用闭括号。外段的值是常数 ±2，不会超出这个范围。\n\n因此值域为 [−2,2]。",
+            "verification": "独立方法（skill 第5步）：由反向三角不等式，||x+1|−|x−1||≤|(x+1)−(x−1)|=2，所以对所有 x 有 −2≤G(x)≤2。上下界可以取到：G(−1)=−2，G(1)=2。G 连续，所以 [−2,2] 全部取到。\n\n抽样代回：G(0.3)=1.3−0.7=0.6=2·0.3；G(−10)=9−11=−2；G(10)=11−9=2。这些值都在 [−2,2] 内，并与分段表达式一致。\n\n对照 pitfall 清单：外段斜率为 0，值域有界，没有写成 ∞；两端值都能取到，所以用闭括号；本题是两项相减，不套用 c|a−b| 求最小值的公式；没有增根或漏解问题。本题没有歧义，也不涉及单位。",
+            "final_answer": "\\boxed{[-2,2]}"
+          },
+          "audit": {
+            "skill_applicable": true,
+            "skill_sufficient": true,
+            "followed_skill": true,
+            "answer_correct": true,
+            "reasoning_correct": true,
+            "needs_human_review": false,
+            "first_error": "",
+            "error_type": "none",
+            "evidence": "适用条件：G(x)=1·|x+1|+(−1)·|x−1|。两个绝对值内都是一次式，p=1≠0；式中没有单独的x一次项；定义域为ℝ。全部条件满足。执行情况：第1步标准化正确，c₁=1、c₂=−1，|p|=1不改变系数，转折点−1和1互不相同，无需合并。第2步求值正确，G(−1)=0−2=−2，G(1)=2−0=2，三段内部的代点核对(x=−5、0、5)都正确。第3步正确，S=0，两侧外段为常数，值域取[min,max]=[−2,2]。第4步只针对区间定义域，本题定义域为ℝ，略过是对的。第5步用反向三角不等式||x+1|−|x−1||≤2，上下界在两个转折点处取到，验证正确。是否充分：解题者把三项内容标成“自行补充”，但这三项其实都在skill里。一是逐段写出去绝对值后的式子，这已隐含在第2步“在每段内部代入一个点，核对去掉绝对值后的式子”中。二是中间值都能取到，这已由第3步“由连续性和介值定理，区间内的中间值都能取到”覆盖，中间段严格单调只是多给的佐证，不是必需的方法。三是两端用闭括号，第3步S=0时给出的就是闭区间[min F(aᵢ), max F(aᵢ)]，pitfall第4条也写了按能否取到判断开闭。所以没有自行补充的关键方法，skill_sufficient=true；解题者对“自行补充”的标注偏多，但这不是数学错误。最终答案[−2,2]与参考答案一致，参考解法在x=1处的分段划分与解题者不同，不影响值域。"
+          }
+        }
+      ],
+      "needs_split": false,
+      "passed": true
+    }
+  ],
+  "status": "ready_for_user_review",
+  "finished": true,
+  "rewrites": 1,
+  "skill": {
+    "name": "线性绝对值组合的值域（转折点分段线性法）",
+    "when_to_use": "用于求 F(x)=c₁|p₁x+q₁|+c₂|p₂x+q₂|+… 的值域，其中 pᵢ≠0。各项可以是和，也可以是差，系数可以不同。定义域可以是全体实数，也可以是任意区间（开、闭、半开或无界）。如果式子里还含有 x 的一次项，或者绝对值里面不是一次式，就不能套用第3步的斜率判断，要改用一般的分段分析。",
+    "procedure": [
+      "标准化：利用 |px+q|=|p|·|x+q/p|，把 F 写成 Σcᵢ|x−aᵢ|，其中 cᵢ 带符号，差就是 cᵢ<0。提出的 |p| 必须乘进 cᵢ。把转折点 aᵢ 从小到大排列。",
+      "F 是连续函数，在相邻两个转折点之间是一次函数。在每个转折点处求出 F(aᵢ)。可以在每段内部代入一个点，核对去掉绝对值后的式子。",
+      "看两侧外段的斜率。设 S=Σcᵢ，则 x 大于最大转折点时斜率为 S，x 小于最小转折点时斜率为 −S。若 S>0，值域为 [min F(aᵢ), +∞)；若 S<0，值域为 (−∞, max F(aᵢ)]；若 S=0，两侧外段都是常数，值域为 [min F(aᵢ), max F(aᵢ)]。由连续性和介值定理，区间内的中间值都能取到。",
+      "定义域是区间 I 时：候选点改为落在 I 内的转折点和 I 的端点。闭端点处的值能取到，开端点处的值只能趋近。I 无界的那一侧，按该侧外段斜率的符号判断 F 趋于 +∞、−∞ 还是保持常数。取候选值中的最小值和最大值，并看它们能否取到，以此确定区间两端的开闭。",
+      "用不等式独立验证。两项系数相同、都为 c>0 时，c(|x−a|+|x−b|) ≥ c|a−b|，等号成立的条件是 (x−a)(b−x)≥0，即 x 在两个转折点之间（含端点）。两项相减时，用反向三角不等式 ||x−a|−|x−b|| ≤ |a−b|，上下界在两个转折点处取到。"
+    ],
+    "pitfall_check": "1）提出系数后，最小值是 c|a−b|，漏掉因子 c 是常见错误。系数不同时不要套这个公式，要在各转折点处求值后比较。2）各段去绝对值的符号要逐项检查。3）外段斜率为 0 时值域是有界的，不能写成 +∞。4）区间两端的开闭，要看极值能否取到：在开端点处趋近的值，如果在别处也能取到，仍然写闭括号。5）若 aᵢ 相同，先把这些项合并再分析。"
+  },
+  "completed_at": "2026-12-01T07:56:07.129262+00:00"
+}

@@ -1,0 +1,19 @@
+{
+  "group_id": "C0717-G1",
+  "side": "training",
+  "source_id": "158d32d3ba4580b0",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Rational inequality with a canceling factor",
+    "when_to_use": "Use for inequalities of the form P(x)/Q(x) < 0 (or >, ≤, ≥) where the numerator and denominator share a factor. Any zero of the original denominator must stay excluded from the solution, even if the factor cancels.",
+    "procedure": [
+      "Factor the numerator and the denominator completely.",
+      "List every zero of the original denominator. These values are excluded from the domain.",
+      "For x outside those values, cancel the common factors to get a simpler inequality.",
+      "Solve the simplified inequality. If uncanceled denominator factors remain, use sign analysis on the critical points.",
+      "Remove the excluded points from the solution set and write it in interval notation."
+    ],
+    "pitfall_check": "Make sure you removed every point where the original denominator is zero, including points the simplified form would allow. Test one value from each interval in the original expression, and handle endpoints correctly for strict versus non-strict inequalities."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "group_id": "C0657-G1",
+  "side": "training",
+  "source_id": "43489bcfd1c0a9b8",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Mental squaring by splitting into a round number plus a small offset",
+    "when_to_use": "Use when squaring an integer or decimal that is close to a convenient round number m (a multiple of 10 or 100, for example). It is meant for exact hand or mental computation, and it does not help much if no nearby round number is easy to square.",
+    "procedure": [
+      "Write n = m + d, where m is easy to square and |d| is small. The offset d may be negative.",
+      "Expand with (m+d)^2 = m^2 + 2md + d^2.",
+      "Compute each of the three terms separately. Keep the sign of 2md when d<0.",
+      "Add the three terms."
+    ],
+    "pitfall_check": "Do not drop the cross term 2md. To check the result, recompute with a different split, such as (m'−d')^2 or (n−d)(n+d)+d^2, and confirm the last digit matches the last digit of d^2."
+  }
+}

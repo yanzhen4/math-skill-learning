@@ -1,0 +1,20 @@
+{
+  "request_hash": "e93ab0a00bacefd1911460e25b5bf4161d44369d78d21e5838bcc0eff7aff26b",
+  "completed_at": "2026-12-01T06:02:54.671402+00:00",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4763,
+    "duration_api_ms": 4763,
+    "result": "{\"answer_correct\":true,\"reasoning_correct\":true,\"needs_human_review\":false,\"evidence\":\"The candidate's answer, v=(7,5), matches the reference answer. First condition: u₁=(2,1), u₁·u₁=5. Setting ((2x+y)/5)(2,1)=(38/5,19/5) gives 2x+y=19 from both components. Second condition: u₂=(2,3), u₂·u₂=13. Setting ((2x+3y)/13)(2,3)=(58/13,87/13) gives 2x+3y=29 from both components (2·29=58 and 3·29=87). Subtracting the first equation from the second gives 2y=10, so y=5 and x=7. The determinant is 2·3−1·2=4≠0, so the solution is unique. Substitution check: (7,5)·(2,1)=19, so the projection is (19/5)(2,1)=(38/5,19/5). (7,5)·(2,3)=29, so the projection is (29/13)(2,3)=(58/13,87/13). Both match. The Cramer's rule check also holds: x=(57−29)/4=7 and y=(58−38)/4=5. The reference method gives the same equations. Its first equation, 2(x−38/5)+(y−19/5)=0, simplifies to 2x+y=95/5=19. Its second, 2(x−58/13)+3(y−87/13)=0, simplifies to 2x+3y=377/13=29. The candidate also checks that each given projection is a scalar multiple of its direction vector, so the conditions are consistent. This problem has no domain, branch, or unit issues.\",\"issues\":[]}",
+    "session_id": "3121be8c-78a2-4e56-aaad-903d7a7aac57",
+    "request_id": "dcce6848-16bd-4e46-96c4-d04d3f09599c",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 550,
+      "cacheReadTokens": 10313,
+      "cacheWriteTokens": 12015
+    }
+  }
+}

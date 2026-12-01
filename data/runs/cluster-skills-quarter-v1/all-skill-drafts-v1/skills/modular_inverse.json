@@ -1,0 +1,18 @@
+{
+  "group_id": "modular_inverse",
+  "side": "evaluation",
+  "source_id": "76bb40c6dc565a7c",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Find a modular inverse",
+    "when_to_use": "Use to find a⁻¹ mod m. An inverse exists only when gcd(a,m)=1; if gcd(a,m)>1, there is no inverse. Give the answer as a residue in [0, m−1] unless asked otherwise.",
+    "procedure": [
+      "Check that gcd(a,m)=1.",
+      "For a quick solution, find a multiple of m such that km+1 is divisible by a; the inverse is then x=(km+1)/a. For a=2 and odd m, this gives x=(m+1)/2.",
+      "Otherwise, use the extended Euclidean algorithm to find ax+my=1.",
+      "Reduce x mod m into the range [0, m−1]."
+    ],
+    "pitfall_check": "A negative x from the extended Euclidean algorithm must be shifted into range by adding m. As a check, compute a·x mod m and confirm that it equals 1."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "group_id": "complex_arithmetic",
+  "side": "evaluation",
+  "source_id": "49c414ad27f1e030",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Multiplying complex numbers in a+bi form",
+    "when_to_use": "Use this to simplify a product of complex numbers written as (a+bi)(c+di) with real a, b, c, d, putting the result in the standard form x+yi. It is not for division, which needs the conjugate, or for large powers, where polar form works better.",
+    "procedure": [
+      "Expand all four terms: ac + adi + bci + bdi².",
+      "Replace i² with −1.",
+      "Group the real and imaginary parts: (ac − bd) + (ad + bc)i."
+    ],
+    "pitfall_check": "The most common mistake is the sign of the bd term: i² = −1 turns bd·i² into −bd. To check, compare moduli: |z₁z₂| should equal |z₁|·|z₂|, so (ac−bd)² + (ad+bc)² must equal (a²+b²)(c²+d²)."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "problem_id": "c0364fc64487e4ec",
+  "request_sha256": "c0d45a6c7bf340c0c6a4db76335c3a4e81fbe1b72d1a53d02e1fbd1a891b5abb",
+  "completed_at": "2026-11-30T05:34:30.032426+00:00",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3951,
+    "duration_api_ms": 3951,
+    "result": "{\"problem_id\": \"c0364fc64487e4ec\", \"name\": \"Distance between two points in simplest radical form\", \"when_to_use\": \"Use this when you are given two points (x1, y1) and (x2, y2) in the plane and need the straight-line distance between them, especially when the answer must be an exact or simplest radical.\", \"procedure\": \"1) Compute dx = x2 - x1 and dy = y2 - y1, keeping track of signs. 2) Square both: S = dx^2 + dy^2. Both squares are nonnegative. 3) The distance is d = sqrt(S). 4) To simplify, find the largest perfect square k^2 that divides S, then write d = k*sqrt(S/k^2). 5) Check: squaring the result, k^2*(S/k^2), must give back S, and S/k^2 must have no square factor greater than 1.\"}",
+    "session_id": "440ab993-a384-4ff2-b9b8-4df9250eba55",
+    "request_id": "70dc7b07-71f1-4e7a-b2af-58395f9e88f6",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 284,
+      "cacheReadTokens": 0,
+      "cacheWriteTokens": 20372
+    }
+  }
+}

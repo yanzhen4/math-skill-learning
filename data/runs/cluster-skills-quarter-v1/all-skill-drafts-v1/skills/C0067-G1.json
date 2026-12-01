@@ -1,0 +1,17 @@
+{
+  "group_id": "C0067-G1",
+  "side": "training",
+  "source_id": "5acb95123b663e39",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Acute angle between two lines from their direction vectors",
+    "when_to_use": "Use when you need the angle between two lines given in parametric form (vector equations). The direction vectors must be nonzero. This works for intersecting lines and for skew lines, where it gives the angle between the directions.",
+    "procedure": [
+      "Take the direction vectors u and v from the two parametric equations.",
+      "Compute cosθ = |u·v|/(‖u‖‖v‖).",
+      "Find θ = arccos of that value, which lies in [0°, 90°]."
+    ],
+    "pitfall_check": "Use the absolute value so the angle comes out acute. If u·v < 0 and you skip it, you get the obtuse supplement. Also use only the direction vectors, never the base points."
+  }
+}

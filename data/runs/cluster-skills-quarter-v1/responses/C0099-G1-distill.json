@@ -1,0 +1,20 @@
+{
+  "request_hash": "bca017148b8775b3b83e7f87cd34ded581bfbbbf08f2a5d0c4c47bb3ad19223b",
+  "completed_at": "2026-12-01T06:19:41.164168+00:00",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 15699,
+    "duration_api_ms": 15699,
+    "result": "{\"name\":\"三角有理式的拆分与同角恒等式化简（形如 (A−B)/(A·B) 的结构）\",\"when_to_use\":\"适用于只含同一个角 x 的 sin、cos、tan、cot、sec、csc 构成的分式，尤其是分子为两项之差或之和、分母为这两项之积的形式 (A±B)/(A·B)。前提是在给定 x 处所有分母都不为零：出现 tan 或 sec 时需要 cos x≠0，出现 cot 或 csc 时需要 sin x≠0，并且整个分母 A·B≠0。不适用的情况：式中含多个不同的角，需要先用和差角或倍角公式统一角；某个分母在给定点为零，此时表达式无定义，不能套用恒等式的结论；涉及开方或解方程，需另外讨论符号和增根。\",\"procedure\":[\"第一步检查定义域：列出所有分母（包括 tan、cot、sec、csc 隐含的 cos x 或 sin x），确认它们在给定角处都不为零。若有分母为零，直接判定表达式无定义。\",\"第二步识别结构：若表达式形如 (A−B)/(A·B) 或 (A+B)/(A·B)，按 (A∓B)/(A·B)=1/B∓1/A 拆开，例如 (tan²x−sin²x)/(tan²x·sin²x)=csc²x−cot²x。\",\"第三步套用倒数和毕达哥拉斯恒等式：sin²x+cos²x=1，1+tan²x=sec²x，1+cot²x=csc²x，可推出 sec²x−tan²x=1、csc²x−cot²x=1。如果拆分后恰好是这类差，就直接化为常数。\",\"第四步备选路线：把所有函数统一写成 sin x 和 cos x，分子和分母分别通分并提取公因式（如 sin²x(1−cos²x)=sin⁴x），再用 1−cos²x=sin²x 或 1−sin²x=cos²x 化简后约分。约分前必须确认被约去的因式不为零。\",\"第五步分支处理：如果拆分后不是平方差的恒等结构（例如得到 csc²x+cot²x），结果依赖于 x，就化成只含 sin²x 或 cos²x 的最简形式后代入角度计算，或继续用倍角公式化简。\"],\"pitfall_check\":\"1）符号：拆分时 1/B 与 1/A 的对应关系和正负号容易弄反。检查方法是把拆分结果通分回去，看是否与原式一致。2）不要把 sec²x−tan²x 和 csc²x−cot²x 混淆，也不要误用 sec²x+tan²x 之类并不成立的恒等式。3）约分前要确认约去的量（如 sin⁴x/cos²x）在给定角处非零，否则结论无效。4）只有分子为“差”且恰好构成倒数平方差时，结果才是常数；分子为“和”时一般不是常数，不能套用。5）数值验算：用计算器分别算出分子、分母或化简后的式子在给定角处的值，比较比值是否与解析结果一致（误差应在小数点后约 5 位以内）。\"}",
+    "session_id": "1fed1297-313f-4140-8170-a5b7b2d86afc",
+    "request_id": "fca43996-733e-4f91-a9b2-6aca18b4e8eb",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 1356,
+      "cacheReadTokens": 10313,
+      "cacheWriteTokens": 10656
+    }
+  }
+}

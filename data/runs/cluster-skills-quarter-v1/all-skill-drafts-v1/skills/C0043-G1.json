@@ -1,0 +1,18 @@
+{
+  "group_id": "C0043-G1",
+  "side": "training",
+  "source_id": "2e782ec447f7b04c",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Exact trig values via angle sum or difference of standard angles",
+    "when_to_use": "You need the exact sin, cos, or tan of an angle that can be written as the sum or difference of standard angles: 30°, 45°, 60°, 90°, and their multiples. Examples are 15°, 75°, and 105°.",
+    "procedure": [
+      "Write the angle as α ± β using standard angles, for example 60°−45° or 45°+30°.",
+      "Apply the matching formula: cos(α±β)=cosα cosβ ∓ sinα sinβ, sin(α±β)=sinα cosβ ± cosα sinβ, or tan(α±β)=(tanα±tanβ)/(1∓tanα tanβ).",
+      "Substitute the exact values and multiply out the radicals, for example √3·√2=√6.",
+      "Combine everything over a common denominator."
+    ],
+    "pitfall_check": "The cosine formula flips the sign: cos of a difference uses +. Check the sign against the quadrant, and compare with a decimal value (cos15°≈0.966)."
+  }
+}

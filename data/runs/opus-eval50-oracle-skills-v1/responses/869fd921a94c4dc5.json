@@ -1,0 +1,21 @@
+{
+  "problem_id": "869fd921a94c4dc5",
+  "request_sha256": "a30273a895719ae36cd2cd44625e6a927f329bf50af4e6fdbafeaf12e7c2d9e5",
+  "completed_at": "2026-11-30T05:38:36.482539+00:00",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 5185,
+    "duration_api_ms": 5185,
+    "result": "```json\n{\"problem_id\": \"869fd921a94c4dc5\", \"name\": \"Weighted average price from a count table\", \"when_to_use\": \"Use when a table, possibly given as drawing code with labels, lists item counts by category and group, each category has a unit price, and you need the average price per item for one group.\", \"procedure\": \"1. Match the labels by position: the x-coordinate gives the column (group) and the y-coordinate gives the row (category). 2. For the target group, read the count n_i for each category i. 3. Compute the total cost S = sum of n_i*p_i, where p_i is the unit price, and the total count N = sum of n_i. 4. Average = S/N, rounded as the question asks. Check: the average must lie between min p_i and max p_i, and N must equal the column total.\"}\n```",
+    "session_id": "1d5f2b20-39cc-4e84-8f3c-ecf90ba1437a",
+    "request_id": "2e0f129f-c91f-4901-b1af-14336072faaf",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 391,
+      "cacheReadTokens": 19974,
+      "cacheWriteTokens": 1515
+    }
+  }
+}

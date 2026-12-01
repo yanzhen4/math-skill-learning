@@ -1,0 +1,19 @@
+{
+  "group_id": "C0070-G2",
+  "side": "training",
+  "source_id": "db60bf527d3497e5",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Minimize a quadratic over a linear expression with AM-GM",
+    "when_to_use": "Use to minimize f(x)/(x − a) on the domain x > a, where f is a quadratic with positive leading coefficient. After division it must take the form k(x − a) + m/(x − a) + n with k > 0 and m > 0. This does not work if x − a can be negative or if m ≤ 0.",
+    "procedure": [
+      "Let t = x − a > 0, and rewrite the expression as k·t + m/t + n using division or by adding and subtracting a constant. For example, x²/(x − a) = t + a²/t + 2a.",
+      "Apply AM-GM to the two positive terms: k·t + m/t ≥ 2√(km).",
+      "Conclude that the minimum value is 2√(km) + n.",
+      "Find where equality holds by solving k·t = m/t, which gives t = √(m/k), and then x = a + t.",
+      "Confirm that this x satisfies x > a."
+    ],
+    "pitfall_check": "AM-GM gives a minimum only when the product of the two terms is constant and the equality point lies in the domain. To check, evaluate the original expression at the equality point and confirm that it equals the bound."
+  }
+}

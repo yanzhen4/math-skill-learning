@@ -1,0 +1,18 @@
+{
+  "group_id": "C0022-G2",
+  "side": "training",
+  "source_id": "f4ffde7acb03ee13",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Componentwise dot product of coordinate vectors",
+    "when_to_use": "Use when two vectors are given explicitly in components with the same dimension n, and you need their dot (inner) product. Do not use it when the vectors have different dimensions, when only magnitudes and the angle are known (use |u||v|cos θ instead), or for cross products.",
+    "procedure": [
+      "Check that both vectors have the same number of components, n.",
+      "Pair up corresponding entries: (u1, v1), (u2, v2), …, (un, vn).",
+      "Multiply each pair, keeping track of signs: ui·vi.",
+      "Add the products: u·v = Σ ui vi. The result is a scalar, not a vector."
+    ],
+    "pitfall_check": "Sign errors are the most common mistake, since a negative times a negative is positive. Recompute each product separately before adding. The result must be one number. If u·v = 0, the vectors should be perpendicular; if u = v, the result must equal |u|² ≥ 0."
+  }
+}

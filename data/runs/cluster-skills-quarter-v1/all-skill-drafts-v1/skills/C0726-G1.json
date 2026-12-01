@@ -1,0 +1,18 @@
+{
+  "group_id": "C0726-G1",
+  "side": "training",
+  "source_id": "2726573f00b76be7",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Completing the square into vertex form a(x+b)^2+c",
+    "when_to_use": "Use when a quadratic px^2 + qx + r with p ≠ 0 must be written in the form a(x+b)^2 + c, or when its vertex or extreme value is needed. Check the sign convention inside the square: here it is x + b, not x − h.",
+    "procedure": [
+      "Set a = p.",
+      "Set b = q/(2p).",
+      "Compute c = r − q^2/(4p).",
+      "Apply whatever combination of a, b, and c is asked for."
+    ],
+    "pitfall_check": "Expand a(x+b)^2 + c and make sure it matches the original quadratic term by term. A common error is forgetting to multiply b^2 by a when finding c."
+  }
+}

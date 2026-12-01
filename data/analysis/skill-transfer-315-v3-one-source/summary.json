@@ -1,0 +1,11 @@
+{
+  "clusters": 39,
+  "source_questions": 39,
+  "test_questions": 276,
+  "total_questions": 315,
+  "source_per_cluster": 1,
+  "training_pool_change": "none",
+  "previous_version": "data/analysis/skill-transfer-315-v2-all-covered",
+  "source_sha256": "5c9f0219b2ad52a93e0ffcaa9c79497a7c08b56095d3ee9cbe3d5b57f5a517c7",
+  "test_sha256": "e8b627e5e2059031948f83458ee675b11d8ea84c2d6116dc6ee6e79c734889b4"
+}

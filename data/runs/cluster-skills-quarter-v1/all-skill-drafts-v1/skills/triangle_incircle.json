@@ -1,0 +1,18 @@
+{
+  "group_id": "triangle_incircle",
+  "side": "evaluation",
+  "source_id": "34303a27e74b35bf",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Find the inradius from three side lengths with Heron's formula",
+    "when_to_use": "Use when all three side lengths a, b, c of a triangle are known and the inscribed-circle radius is needed. The sides must satisfy the triangle inequality. For other given data, compute the area another way and still use r = K/s.",
+    "procedure": [
+      "Compute the semiperimeter s = (a + b + c)/2.",
+      "Compute the area with Heron's formula, K = sqrt(s(s − a)(s − b)(s − c)), factoring the product into primes before taking the root.",
+      "Use K = r · s, so r = K/s.",
+      "Simplify to simplest radical form and rationalize the denominator if needed."
+    ],
+    "pitfall_check": "Use s, not the full perimeter, in both Heron's formula and r = K/s. For a right triangle, check that r = (a + b − c)/2, where c is the hypotenuse. Also confirm r is less than half the shortest altitude, 2K/(longest side)/2."
+  }
+}

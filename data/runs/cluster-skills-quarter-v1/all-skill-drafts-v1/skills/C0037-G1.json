@@ -1,0 +1,18 @@
+{
+  "group_id": "C0037-G1",
+  "side": "training",
+  "source_id": "25496840c5ab50a3",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Polynomial remainder by reducing powers with xᵏ ≡ 1",
+    "when_to_use": "Use when you need the remainder of a polynomial divided by a divisor D(x) that divides xᵏ − 1. For example, x²+x+1 divides x³ − 1, and x²+1 divides x⁴ − 1. For a general divisor, use long division or evaluate at the divisor's roots instead.",
+    "procedure": [
+      "Find the smallest k such that D(x) divides xᵏ − 1. This means xᵏ ≡ 1 (mod D).",
+      "Reduce every exponent mod k: x^m ≡ x^(m mod k). You can do this inside each factor before multiplying.",
+      "Multiply out the reduced factors and reduce the exponents again.",
+      "Write the result as a multiple of D plus a polynomial of degree less than deg D. That lower-degree polynomial is the remainder."
+    ],
+    "pitfall_check": "Confirm the final remainder has degree less than deg D. To check it, plug a root of D (for x²+x+1, a primitive cube root of unity ω) into both the original polynomial and the remainder; the two values must be equal."
+  }
+}

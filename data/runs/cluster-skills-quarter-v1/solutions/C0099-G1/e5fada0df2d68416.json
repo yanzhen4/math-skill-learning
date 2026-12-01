@@ -1,0 +1,20 @@
+{
+  "solution": {
+    "method": "恒等变形：把 tan 写成 sin/cos，化简分子和分母，结果只用到 sin²x + cos²x = 1。需要满足的条件是 cos x ≠ 0 且 sin x ≠ 0。x = 20° 时两者都成立，所以分母 tan²20°·sin²20° ≠ 0，表达式有定义。",
+    "solution": "设 x = 20°。\n\n第一步，化简分子：\ntan²x − sin²x = sin²x/cos²x − sin²x = sin²x·(1 − cos²x)/cos²x = sin²x·sin²x/cos²x = sin⁴x/cos²x。\n\n第二步，化简分母：\ntan²x·sin²x = (sin²x/cos²x)·sin²x = sin⁴x/cos²x。\n\n第三步，求比值：分子与分母都等于 sin⁴x/cos²x，而且这个量不为零，所以比值为 1。\n\n另一种写法：原式 = 1/sin²x − 1/tan²x = csc²x − cot²x = 1。\n\n这是一个恒等式，对所有满足 sin x ≠ 0、cos x ≠ 0 的 x 都成立，自然包括 x = 20°。整个过程没有开方，也没有解方程，因此不存在增根或漏解的问题。本题没有单位换算和精度问题，也没有歧义。",
+    "verification": "数值核验：sin20° ≈ 0.342020，所以 sin²20° ≈ 0.116978。tan20° ≈ 0.363970，所以 tan²20° ≈ 0.132474。\n\n分子 ≈ 0.132474 − 0.116978 = 0.015496。\n分母 ≈ 0.132474 × 0.116978 ≈ 0.015496。\n\n两者之比 ≈ 1，与解析结果一致。",
+    "final_answer": "\\boxed{1}"
+  },
+  "audit": {
+    "answer_correct": true,
+    "reasoning_correct": true,
+    "needs_human_review": false,
+    "evidence": "Let x = 20°. Numerator: tan²x − sin²x = sin²x/cos²x − sin²x = sin²x(1 − cos²x)/cos²x = sin⁴x/cos²x. Denominator: tan²x·sin²x = sin⁴x/cos²x. The two are identical, and sin20° ≠ 0 and cos20° ≠ 0, so the denominator is nonzero and the ratio is 1. The candidate's alternative form is also correct: splitting the fraction term by term gives tan²x/(tan²x sin²x) − sin²x/(tan²x sin²x) = csc²x − cot²x = 1. The reference solution multiplies numerator and denominator by cos²20° to get (sin²20° − cos²20° sin²20°)/sin⁴20° = (1 − cos²20°)/sin²20° = 1. That route is equivalent to the candidate's, and both final answers are 1. The candidate's numeric check holds: sin20° ≈ 0.3420201 gives sin² ≈ 0.1169778; tan20° ≈ 0.3639702 gives tan² ≈ 0.1324743; numerator ≈ 0.0154965; denominator ≈ 0.1324743 × 0.1169778 ≈ 0.0154965; ratio ≈ 1. The domain conditions sin x ≠ 0 and cos x ≠ 0 are stated and satisfied at 20°. The problem has no branches, square roots, or units to handle. The reference solution is unambiguous. The automatic check's match:true agrees with this independent verification.",
+    "issues": []
+  },
+  "automatic_check": {
+    "match": true,
+    "status": "parsed"
+  },
+  "approved": true
+}

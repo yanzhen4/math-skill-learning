@@ -1,0 +1,22 @@
+{
+  "solution": {
+    "method": "将已知式两边平方，再用恒等式 \\(\\sin^2\\theta+\\cos^2\\theta=1\\) 和 \\(2\\sin\\theta\\cos\\theta=\\sin 2\\theta\\) 化简。适用条件：\\(\\theta\\) 为实数。由于 \\(|\\cos\\theta+\\sin\\theta|=\\sqrt{2}\\,|\\sin(\\theta+\\pi/4)|\\le\\sqrt{2}\\approx1.414\\)，且 \\(5/4=1.25\\le\\sqrt{2}\\)，所以满足条件的实数 \\(\\theta\\) 存在。",
+    "solution": "已知 \\(\\cos\\theta+\\sin\\theta=\\tfrac54\\)。两边平方得 \\(\\cos^2\\theta+2\\sin\\theta\\cos\\theta+\\sin^2\\theta=\\tfrac{25}{16}\\)。由于 \\(\\cos^2\\theta+\\sin^2\\theta=1\\)，上式化为 \\(1+\\sin2\\theta=\\tfrac{25}{16}\\)，因此 \\(\\sin2\\theta=\\tfrac{25}{16}-1=\\tfrac{9}{16}\\)。关于增根：平方后的方程同时包含 \\(\\cos\\theta+\\sin\\theta=-\\tfrac54\\) 的情形，但所求的 \\(\\sin2\\theta\\) 只依赖于 \\((\\cos\\theta+\\sin\\theta)^2\\)，所以两种符号下结果相同，答案唯一，没有漏解或增根问题。定义域检查：\\(\\tfrac{9}{16}\\in[-1,1]\\)，取值合理。本题无单位，结果为精确值。",
+    "verification": "独立核验：设 \\(s=\\sin\\theta\\)，\\(c=\\cos\\theta\\)，则 \\(s+c=\\tfrac54\\)，\\(sc=\\tfrac{9}{32}\\)。于是 \\(s,c\\) 是方程 \\(t^2-\\tfrac54t+\\tfrac{9}{32}=0\\) 的两根，即 \\(32t^2-40t+9=0\\)。判别式为 \\(1600-1152=448>0\\)，解得 \\(t=\\dfrac{40\\pm\\sqrt{448}}{64}=\\dfrac{5\\pm\\sqrt7}{8}\\)，两根约为 \\(0.956\\) 和 \\(0.294\\)，都在 \\([-1,1]\\) 内。再检查平方和：\\(\\dfrac{(5+\\sqrt7)^2+(5-\\sqrt7)^2}{64}=\\dfrac{64}{64}=1\\)，满足 \\(\\sin^2\\theta+\\cos^2\\theta=1\\)，所以这样的实数 \\(\\theta\\) 确实存在。代回：\\(\\sin2\\theta=2sc=2\\cdot\\dfrac{25-7}{64}=\\dfrac{36}{64}=\\dfrac{9}{16}\\)，与上面的结果一致。",
+    "final_answer": "\\(\\sin 2\\theta=\\boxed{\\dfrac{9}{16}}\\)"
+  },
+  "audit": {
+    "answer_correct": true,
+    "reasoning_correct": true,
+    "needs_human_review": false,
+    "evidence": "Main step: squaring cosθ+sinθ=5/4 gives cos²θ+2sinθcosθ+sin²θ=25/16. Since cos²θ+sin²θ=1, this becomes 1+sin2θ=25/16, so sin2θ=9/16. This matches the reference answer \\boxed{9/16}, and the reference uses the same steps. Existence check: cosθ+sinθ=√2·sin(θ+π/4) takes every value in [−√2,√2], and 5/4=1.25≤√2≈1.414, so a real θ exists. The candidate's independent check also holds. With s+c=5/4 and sc=9/32, s and c are the roots of 32t²−40t+9=0. Its discriminant is 1600−1152=448, and √448=8√7, so t=(40±8√7)/64=(5±√7)/8≈0.956 and 0.294. Both lie in [−1,1]. Their squares sum to (32+10√7+32−10√7)/64=1, and 2sc=2·18/64=9/16. There are no units, and 9/16 is in [−1,1].",
+    "issues": [
+      "Minor wording issue: the candidate says squaring also covers the case cosθ+sinθ=−5/4. That case is not part of the given condition. Since sin2θ depends only on the square of the sum, this does not affect the result."
+    ]
+  },
+  "automatic_check": {
+    "match": true,
+    "status": "parsed"
+  },
+  "approved": true
+}

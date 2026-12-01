@@ -1,0 +1,19 @@
+{
+  "group_id": "polynomial_expansion",
+  "side": "evaluation",
+  "source_id": "66953b35136bbc97",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Expanding a constant times a product of binomials",
+    "when_to_use": "Use to expand k(x+p)(x+q), or more generally a product of linear factors, into standard polynomial form. The factors must be sums or differences; the multiplication is the distributive property.",
+    "procedure": [
+      "Multiply the binomials: (x+p)(x+q) = x² + (p+q)x + pq. For general (ax+b)(cx+d), use acx² + (ad+bc)x + bd.",
+      "Keep the signs of p and q, for example (x-5) means p = -5.",
+      "Combine like terms.",
+      "Multiply every coefficient by the constant k. You can do this first or last.",
+      "Write the result in descending powers of x."
+    ],
+    "pitfall_check": "Common mistakes are dropping a sign in the cross terms and applying k to only one term. Check by substituting a test value such as x = 1 or x = 2 into both the factored form and the expanded form. The values must be equal."
+  }
+}

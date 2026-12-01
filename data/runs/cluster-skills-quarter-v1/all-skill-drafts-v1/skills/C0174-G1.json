@@ -1,0 +1,18 @@
+{
+  "group_id": "C0174-G1",
+  "side": "training",
+  "source_id": "5b53dbe7d151b08d",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Combine equal-exponent fraction powers",
+    "when_to_use": "Use this for products of fractions raised to the same positive integer power n, with nonzero denominators. When the exponents differ, expand each power separately instead.",
+    "procedure": [
+      "Use a^n·c^n = (ac)^n to combine the factors into (a/b · c/d)^n.",
+      "Cancel common factors inside the base first.",
+      "Raise the simplified base to n using (p/q)^n = p^n/q^n.",
+      "Write the result in lowest terms."
+    ],
+    "pitfall_check": "Combining factors this way only works when the exponents are identical. To check, compute the answer again by expanding first and confirm both methods agree."
+  }
+}

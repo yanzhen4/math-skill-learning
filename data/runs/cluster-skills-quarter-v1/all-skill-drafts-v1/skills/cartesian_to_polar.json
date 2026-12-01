@@ -1,0 +1,19 @@
+{
+  "group_id": "cartesian_to_polar",
+  "side": "evaluation",
+  "source_id": "9cffad4dda94a185",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Rectangular to polar conversion with a quadrant-correct angle",
+    "when_to_use": "Use this to convert a point (x,y) ≠ (0,0) to (r,θ) with r > 0 and θ in a specified interval such as [0,2π). At the origin θ is undefined. If the problem allows r < 0 or uses a different interval, adjust the convention to match.",
+    "procedure": [
+      "Compute r = √(x² + y²).",
+      "If a coordinate is 0, the point lies on an axis: (+,0) gives θ = 0, (0,+) gives π/2, (−,0) gives π, and (0,−) gives 3π/2.",
+      "Otherwise, compute the reference angle α = arctan(|y/x|).",
+      "Place θ in the correct quadrant: QI gives α, QII gives π−α, QIII gives π+α, and QIV gives 2π−α.",
+      "Shift θ by multiples of 2π until it lies in the required interval."
+    ],
+    "pitfall_check": "Taking arctan(y/x) directly is only correct in QI and QIV. To check, verify that r·cosθ = x and r·sinθ = y, including the signs."
+  }
+}

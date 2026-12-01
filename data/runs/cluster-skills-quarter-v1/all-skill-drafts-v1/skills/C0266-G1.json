@@ -1,0 +1,18 @@
+{
+  "group_id": "C0266-G1",
+  "side": "training",
+  "source_id": "966868b5de69c5e9",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "LCM by prime factorization",
+    "when_to_use": "Use when you need the least common multiple of two or more positive integers. For the gcd, use the lowest powers instead of the highest.",
+    "procedure": [
+      "Factor each integer into prime powers.",
+      "List every prime that appears in any of the factorizations.",
+      "For each prime, take its highest exponent across the factorizations.",
+      "Multiply those prime powers together to get the LCM."
+    ],
+    "pitfall_check": "Do not just multiply the numbers or add exponents; that overcounts shared factors. Check that the LCM divides evenly by each input, and that removing any one prime factor breaks divisibility for at least one input."
+  }
+}

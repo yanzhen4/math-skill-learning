@@ -1,0 +1,17 @@
+{
+  "group_id": "C0153-G2",
+  "side": "training",
+  "source_id": "2080e8ebe467e856",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Sign rule for division",
+    "when_to_use": "Use this to divide signed real numbers when the divisor is nonzero.",
+    "procedure": [
+      "Find the sign of the result: if the dividend and divisor have the same sign, the result is positive; if their signs differ, it is negative.",
+      "Divide the absolute values: |x| ÷ |y|.",
+      "Attach the sign from the first step, using (-x)÷(-y) = x÷y and (-x)÷y = -(x÷y)."
+    ],
+    "pitfall_check": "Do not carry the negative sign through when both signs are negative. To check, multiply the quotient by the divisor and confirm you get the original dividend, including its sign."
+  }
+}

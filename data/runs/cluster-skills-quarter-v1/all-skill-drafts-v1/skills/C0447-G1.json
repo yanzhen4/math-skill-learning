@@ -1,0 +1,18 @@
+{
+  "group_id": "C0447-G1",
+  "side": "training",
+  "source_id": "c29ad5f53408c6f8",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Transform spherical angles and convert back to rectangular coordinates",
+    "when_to_use": "Use when a point is given in rectangular coordinates (x,y,z) and you need the rectangular coordinates after modifying its spherical coordinates (ρ,θ,φ), for example by doubling φ or shifting θ. Uses the convention that φ∈[0,π] is measured from the +z axis. Requires ρ>0.",
+    "procedure": [
+      "Compute ρ=√(x²+y²+z²), cosφ=z/ρ and sinφ=√(x²+y²)/ρ.",
+      "Compute cosθ=x/√(x²+y²) and sinθ=y/√(x²+y²). Do not find the angles themselves.",
+      "Express the new angle with identities: sin2φ=2sinφcosφ and cos2φ=cos²φ−sin²φ. Use angle-addition formulas for θ+α.",
+      "Convert back with x'=ρ·sinφ'·cosθ', y'=ρ·sinφ'·sinθ', z'=ρ·cosφ'."
+    ],
+    "pitfall_check": "sinφ is always ≥0 for φ∈[0,π], even when cosφ<0. Use sinθ, not cosθ, when computing y'. Check that x'²+y'²+z'²=ρ²."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "group_id": "C0263-G1",
+  "side": "training",
+  "source_id": "6b36a0869697d8d1",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Reduce sin^6 θ + cos^6 θ to a function of sin 2θ",
+    "when_to_use": "Use for equations or expressions that mix sin⁶θ + cos⁶θ (or sin⁴θ + cos⁴θ) with sin 2θ, or that ask for the range of such sums. The identities hold for all real θ.",
+    "procedure": [
+      "Use a³ + b³ = (a + b)³ − 3ab(a + b) with a = sin²θ and b = cos²θ. This gives sin⁶θ + cos⁶θ = 1 − 3sin²θcos²θ. For fourth powers the analogue is sin⁴θ + cos⁴θ = 1 − 2sin²θcos²θ.",
+      "Substitute sin²θcos²θ = (sin²2θ)/4, which gives 1 − (3/4)sin²2θ.",
+      "Set s = sin 2θ and turn the given condition into a polynomial in s, for example 3s² + 4s − 4 = 0 when the expression is required to equal s.",
+      "Solve for s and keep only roots with |s| ≤ 1."
+    ],
+    "pitfall_check": "Reject roots with |s| > 1. Check the expression at θ = 0, where it should equal 1, and at θ = π/4, where it should equal 1/4."
+  }
+}

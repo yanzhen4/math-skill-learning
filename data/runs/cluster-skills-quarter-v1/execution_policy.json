@@ -1,0 +1,7 @@
+{
+  "model": "claude-opus-5-5-medium",
+  "batch": "one cluster per call",
+  "active_run": "/Users/yanzhenshen/Desktop/CS230/final_project/self-derived-skills/data/runs/cluster-skills-quarter-v1/opus-cluster-batch-v1",
+  "grok_stopped": true,
+  "concurrency": 2
+}

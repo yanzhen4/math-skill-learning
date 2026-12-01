@@ -1,0 +1,20 @@
+{
+  "request_hash": "cd7a37b2ed74724688324ccb164eb40956512acdb91a785d5468d0e9507cd49f",
+  "completed_at": "2026-12-01T07:24:59.361997+00:00",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 10375,
+    "duration_api_ms": 10375,
+    "result": "```json\n{\"skill_applicable\":true,\"skill_sufficient\":true,\"followed_skill\":true,\"answer_correct\":true,\"reasoning_correct\":true,\"needs_human_review\":false,\"first_error\":\"\",\"error_type\":\"none\",\"evidence\":\"适用条件逐条成立：方程 x^2/50 - y^2/22 = 2 不含 xy 项；A=1/50，C=-1/22，AC<0；方程已是 (x-h)^2/p - (y-k)^2/q = r 的形式，且 r=2≠1。skill 明确允许这种情况取 A=1/p、C=-1/q、K=r，并从第 2 步开始。skill 明确包含的步骤是：判断 K≠0；两边同除以 K；用 K/A 的符号判断实轴方向；用 c^2=a^2+b^2 求 c；写出焦点；焦距答 2c；完成易错点检查，其中包括取曲线上一点检验距离差的绝对值等于 2a。解题者列为自己补充的内容都不是关键方法：h=k=0 是对给定形式直接读出的结果，第 1 步也明确写了 B=D=0 时中心在原点；算出 K/A 和 K/C 只是执行公式；挑选核验点则是易错点第 5 条已规定的做法。因此 skill 是充分的。执行逐步正确：K/A=2·50=100>0，实轴水平，a^2=100；b^2=|K/C|=|2·(-22)|=44；c^2=144，c=12，且 c>a=10；焦点为 (±12,0)；2c=24。核验也正确：乘回 K 后与原方程一致；顶点 (10,0) 代入标准式得 1；点 (20, 2√33) 满足原方程，因为 8-6=2；该点到两焦点的距离分别为 √196=14 和 √1156=34，差为 20=2a。最终答案 24 与参考解中的 2c=24 等价。\"}\n```",
+    "session_id": "4cf920ce-3499-49a2-9667-a735159fa688",
+    "request_id": "458dcf35-77ab-4d7a-8c28-3c4686bd427e",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 1005,
+      "cacheReadTokens": 0,
+      "cacheWriteTokens": 23047
+    }
+  }
+}

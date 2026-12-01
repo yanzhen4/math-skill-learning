@@ -1,0 +1,19 @@
+{
+  "group_id": "C0745-G1",
+  "side": "training",
+  "source_id": "9e59df0cea3ae23c",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Factor a depressed quartic into two quadratics",
+    "when_to_use": "Use for a quartic x^4 + px^2 + qx + r with no x^3 term, no rational roots, and a sum or product of real roots that is wanted. Writing the factorization (x^2+Ax+B)(x^2−Ax+C) makes the x^3 coefficient zero. If q=0, it is a quadratic in x^2, so use that instead.",
+    "procedure": [
+      "Match coefficients: B + C − A^2 = p, A(C − B) = q, and BC = r.",
+      "Write B + C = A^2 + p and C − B = q/A.",
+      "Use (B+C)^2 − (C−B)^2 = 4BC to get the resolvent (A^2+p)^2 − q^2/A^2 = 4r. This is a cubic in u = A^2.",
+      "Look for a positive rational root u, often a perfect square, by trial or the rational root theorem. Take A = √u, then solve for B and C.",
+      "For each quadratic factor, check the discriminant A^2 − 4B (or A^2 − 4C). Only factors with a nonnegative discriminant contribute real roots, and each such factor's roots sum to −(its x-coefficient)."
+    ],
+    "pitfall_check": "Expand the factorization to confirm it reproduces the original quartic. Count only the real-root factors in the sum, and check the sign of A in each factor."
+  }
+}

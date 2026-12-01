@@ -41,3 +41,19 @@ research_notes/
 .sft-venv/
 
 .llamafactory-venv/
+
+# Credentials and machine-specific live process state
+.env.*
+!.env.example
+*.pem
+*.key
+key.txt
+auth.json
+**/generation.lock
+**/pipeline.lock
+**/worker.lock
+**/local_process.json
+**/active_call.json
+**/active_calls/
+data/runs/cluster-skills-quarter-v1/**/process.json
+data/runs/cluster-skills-quarter-v1/**/*.log

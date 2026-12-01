@@ -1,0 +1,20 @@
+{
+  "request_hash": "85ec2c644889bc46ebc7c7af468aae65c049c9f65c7e6acd0e7f60329af48add",
+  "completed_at": "2026-12-01T07:20:45.186771+00:00",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 11888,
+    "duration_api_ms": 11888,
+    "result": "```json\n{\"skill_applicable\":true,\"skill_sufficient\":true,\"followed_skill\":true,\"answer_correct\":true,\"reasoning_correct\":true,\"needs_human_review\":false,\"first_error\":\"\",\"error_type\":\"none\",\"evidence\":\"适用条件：原方程可写成 x²/50 − y²/22 − 2 = 0，没有 xy 项。A=1/50，C=−1/22，所以 AC<0，是双曲线。B=D=0，E=−2，满足 skill 的全部适用条件。配方后得到 K=2≠0，不是退化情形。\\n\\nskill 是否充分：skill 第 2 步明确写了“若 K≠0，两边同除以 K，整理成标准式”。因此“右边是 2，必须先除以 2”正是 skill 明确包含的步骤，不是解题者自行补充的关键方法。候选解把它说成“自行补充的关键点”，这是对来源的错误归类，但不影响数学推导。其余步骤也都出自 skill：a² 取正号项的分母，用 c²=a²+b² 求 c，焦距取 2c。所以 skill 是充分的。\\n\\n执行情况：第 1 步中，B=D=0，配方为空，h=k=0，得到 A x² + C y² = K，其中 K=2。第 2 步中，K≠0，同除以 2 得 x²/100 − y²/44 = 1。正号在 x 项上，实轴水平，a²=100，b²=44。第 3 步，c²=144，c=12。c=12>a=10，符合双曲线要求。第 4 步，焦点为 (±12,0)，焦距 2c=24。\\n\\n检查项：skill 的 pitfall 1（展开核验）已执行，乘以 2 后与原方程一致。pitfall 2、3、4 都已核对。pitfall 5 的顶点检查是把 (10,0) 代入原方程，得到 100/50=2。这与代入标准式等于 1 等价。\\n\\n额外核验：用焦点定义检查。点 (10,0) 到两焦点的距离为 2 和 22，差为 20=2a。点 (20, ±√132) 到两焦点的距离为 √1156=34 和 √196=14，差为 20=2a。这些计算都正确。\\n\\n结论：最终答案 24 与参考解 2c=24 一致，推导中没有数学错误。\"}\n```",
+    "session_id": "8ccf896b-4c2d-4042-bdf4-baa6464d9c86",
+    "request_id": "c48d4fd9-4387-40c8-9ff2-b1aef45686be",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 1222,
+      "cacheReadTokens": 10313,
+      "cacheWriteTokens": 12212
+    }
+  }
+}

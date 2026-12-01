@@ -1,0 +1,18 @@
+{
+  "group_id": "C0484-G2",
+  "side": "training",
+  "source_id": "cb271ac1e2505c40",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Identical balls into distinct boxes (stars and bars)",
+    "when_to_use": "You are placing n indistinguishable objects into k distinguishable boxes and empty boxes are allowed. This does not apply if the boxes are also indistinguishable, which is a partition problem.",
+    "procedure": [
+      "Note that an arrangement is determined only by the counts (x_1,…,x_k), with x_i ≥ 0 and Σ x_i = n.",
+      "Count the solutions with C(n+k−1, k−1).",
+      "If every box must be nonempty, use C(n−1, k−1) instead.",
+      "For k=2, the count reduces to n+1, since the first box can hold anywhere from 0 to n objects."
+    ],
+    "pitfall_check": "Check whether the boxes can be empty. For small cases, list the count tuples directly and compare with the formula."
+  }
+}

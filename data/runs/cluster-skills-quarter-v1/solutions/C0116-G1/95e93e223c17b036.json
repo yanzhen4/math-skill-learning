@@ -1,0 +1,20 @@
+{
+  "solution": {
+    "method": "Prime factorization: the least common multiple is the product of each prime raised to the highest power it has in any of the numbers. The method applies because 51, 68 and 85 are all positive integers. Check: lcm(a,b) = ab/gcd(a,b).",
+    "solution": "Factor each number: 51 = 3 × 17; 68 = 2^2 × 17; 85 = 5 × 17. The primes that appear are 2, 3, 5 and 17. The highest power of 2 is 2^2 (from 68), of 3 is 3^1 (from 51), of 5 is 5^1 (from 85), and of 17 is 17^1 (shared by all three). So LCM = 2^2 × 3 × 5 × 17 = 4 × 3 × 5 × 17 = 60 × 17 = 1020.",
+    "verification": "Divisibility: 1020/51 = 20, 1020/68 = 15 and 1020/85 = 12, all integers. Minimality: the quotients 20, 15 and 12 have gcd 1, so no smaller common multiple exists. Independent check with the gcd formula: gcd(51,68) = 17, so lcm(51,68) = 51 × 68/17 = 204. Then gcd(204,85) = 17, so lcm(204,85) = 204 × 85/17 = 1020. Both methods agree. There is no ambiguity, and the answer is an exact integer with no units.",
+    "final_answer": "\\boxed{1020}"
+  },
+  "audit": {
+    "answer_correct": true,
+    "reasoning_correct": true,
+    "needs_human_review": false,
+    "evidence": "The factorizations are correct: 51 = 3·17, 68 = 2^2·17 and 85 = 5·17. Taking the highest power of each prime gives LCM = 2^2·3·5·17 = 60·17 = 1020. This matches the reference answer 1020 exactly. Divisibility check: 1020/51 = 20, 1020/68 = 15 and 1020/85 = 12, all integers. The minimality argument is valid: let M = lcm(51, 68, 85) and L = 1020. Since M divides L, write L = kM. Then each quotient L/a_i equals k·(M/a_i), so k divides every quotient. Because gcd(20, 15, 12) = 1, k = 1 and L = M. gcd-formula check: gcd(51, 68) = 17 gives lcm(51, 68) = 51·68/17 = 204. Since 204 = 12·17 and 85 = 5·17, gcd(204, 85) = 17. Then lcm(204, 85) = 204·85/17 = 204·5 = 1020. The method assumptions (positive integers), domain, branches and units are not issues here. The answer is a single exact integer. The reference solution is unambiguous. The automatic match result agrees with this manual check.",
+    "issues": []
+  },
+  "automatic_check": {
+    "match": true,
+    "status": "parsed"
+  },
+  "approved": true
+}

@@ -1,0 +1,139 @@
+{
+  "group_id": "C0316-G1",
+  "side": "training",
+  "solutions": {
+    "282ebc3c788e7b85": {
+      "method": "Use the spherical-coordinate formulas x = ρ sinφ cosθ, y = ρ sinφ sinθ, z = ρ cosφ. Find ρ = √(x²+y²+z²) > 0. Find φ ∈ [0, π] from cosφ = z/ρ; arccos gives a unique value on this interval. Find θ ∈ [0, 2π) from the signs of cosθ = x/(ρ sinφ) and sinθ = y/(ρ sinφ), which fixes the quadrant. This step needs sinφ ≠ 0, meaning the point is off the z-axis.",
+      "solution": "ρ = √(0² + (−3√3)² + 3²) = √(27 + 9) = √36 = 6. cosφ = 3/6 = 1/2, and φ ∈ [0, π], so φ = π/3. Then sinφ = √3/2 and ρ sinφ = 3√3 ≠ 0. cosθ = 0/(3√3) = 0 and sinθ = −3√3/(3√3) = −1. The only θ in [0, 2π) with these values is 3π/2.",
+      "verification": "Substitute back: x = 6·(√3/2)·cos(3π/2) = 0, y = 6·(√3/2)·sin(3π/2) = −3√3, z = 6·cos(π/3) = 3. This matches the original point. All three values lie in the required ranges, so there is no extraneous or missing solution.",
+      "final_answer": "\\boxed{\\left(6,\\ \\frac{3\\pi}{2},\\ \\frac{\\pi}{3}\\right)}"
+    },
+    "26c6c6dda2235117": {
+      "method": "Use the spherical-coordinate formulas x = ρ sinφ cosθ, y = ρ sinφ sinθ, z = ρ cosφ. Find ρ = √(x²+y²+z²) > 0. Find φ ∈ [0, π] from cosφ = z/ρ. Find θ ∈ [0, 2π) from the signs of cosθ and sinθ, which fixes the quadrant.",
+      "solution": "ρ = √((2√3)² + 6² + (−4)²) = √(12 + 36 + 16) = √64 = 8. cosφ = −4/8 = −1/2, and φ ∈ [0, π], so φ = 2π/3. Then sinφ = √3/2 and ρ sinφ = 4√3. cosθ = 2√3/(4√3) = 1/2 and sinθ = 6/(4√3) = √3/2. Both are positive, so θ is in the first quadrant and θ = π/3.",
+      "verification": "Substitute back: x = 8·(√3/2)·(1/2) = 2√3, y = 8·(√3/2)·(√3/2) = 6, z = 8·(−1/2) = −4. This matches the original point. The z-coordinate is negative, which agrees with φ > π/2.",
+      "final_answer": "\\boxed{\\left(8,\\ \\frac{\\pi}{3},\\ \\frac{2\\pi}{3}\\right)}"
+    },
+    "815f3134d038e138": {
+      "method": "Use the spherical-coordinate formulas x = ρ sinφ cosθ, y = ρ sinφ sinθ, z = ρ cosφ. Find ρ = √(x²+y²+z²) > 0. Find φ ∈ [0, π] from cosφ = z/ρ. Find θ ∈ [0, 2π) from the signs of cosθ and sinθ, which fixes the quadrant.",
+      "solution": "ρ = √(4² + 4² + (4√6)²) = √(16 + 16 + 96) = √128 = 8√2. cosφ = 4√6/(8√2) = √3/2, and φ ∈ [0, π], so φ = π/6. Then sinφ = 1/2 and ρ sinφ = 4√2. cosθ = 4/(4√2) = √2/2 and sinθ = 4/(4√2) = √2/2. Both are positive, so θ is in the first quadrant and θ = π/4.",
+      "verification": "Substitute back: x = 8√2·(1/2)·(√2/2) = 4, y = 8√2·(1/2)·(√2/2) = 4, z = 8√2·(√3/2) = 4√6. This matches the original point. All three values lie in the required ranges.",
+      "final_answer": "\\boxed{\\left(8\\sqrt{2},\\ \\frac{\\pi}{4},\\ \\frac{\\pi}{6}\\right)}"
+    }
+  },
+  "solution_audits": {
+    "282ebc3c788e7b85": {
+      "answer_correct": true,
+      "reasoning_correct": true,
+      "needs_human_review": false,
+      "evidence": "Check ρ: ρ = √(0 + 27 + 9) = √36 = 6. Check φ: cosφ = z/ρ = 3/6 = 1/2, and the only φ in [0, π] with this cosine is π/3. Check θ: ρ sinφ = 6·(√3/2) = 3√3, which is not 0, so θ is defined. Then cosθ = 0/(3√3) = 0 and sinθ = −3√3/(3√3) = −1, which gives exactly one value in [0, 2π): θ = 3π/2. Substituting back gives (6·(√3/2)·0, 6·(√3/2)·(−1), 6·(1/2)) = (0, −3√3, 3), which is the original point. All three values are in the required ranges. The answer (6, 3π/2, π/3) matches the reference answer exactly. The reference solution has no ambiguity.",
+      "issues": []
+    },
+    "26c6c6dda2235117": {
+      "answer_correct": true,
+      "reasoning_correct": true,
+      "needs_human_review": false,
+      "evidence": "Check ρ: ρ = √(12 + 36 + 16) = √64 = 8. Check φ: cosφ = −4/8 = −1/2, and the only φ in [0, π] with this cosine is 2π/3. Check θ: sin(2π/3) = √3/2, so ρ sinφ = 4√3, which is not 0. Then cosθ = 2√3/(4√3) = 1/2 and sinθ = 6/(4√3) = √3/2. Both are positive, so θ is in the first quadrant and θ = π/3. Substituting back gives (8·(√3/2)·(1/2), 8·(√3/2)·(√3/2), 8·(−1/2)) = (2√3, 6, −4), which is the original point. The answer (8, π/3, 2π/3) matches the reference answer exactly.",
+      "issues": [
+        "Minor: the method section does not state that sinφ ≠ 0 is needed to find θ. This has no effect here, because ρ sinφ = 4√3 is not 0."
+      ]
+    },
+    "815f3134d038e138": {
+      "answer_correct": true,
+      "reasoning_correct": true,
+      "needs_human_review": false,
+      "evidence": "Check ρ: ρ = √(16 + 16 + 96) = √128 = 8√2. Check φ: cosφ = 4√6/(8√2) = √3/2, and the only φ in [0, π] with this cosine is π/6. Check θ: ρ sinφ = 8√2·(1/2) = 4√2, which is not 0. Then cosθ = sinθ = 4/(4√2) = √2/2, so θ is in the first quadrant and θ = π/4. Substituting back gives x = y = 4√2·(√2/2) = 4 and z = 8√2·(√3/2) = 4√6, which is the original point. The answer (8√2, π/4, π/6) matches the reference answer exactly.",
+      "issues": [
+        "Minor: the method section does not state that sinφ ≠ 0 is needed to find θ. This has no effect here, because ρ sinφ = 4√2 is not 0."
+      ]
+    }
+  },
+  "rounds": [
+    {
+      "version": 0,
+      "skill": {
+        "name": "直角坐标转球坐标（ρ, θ, φ）",
+        "when_to_use": "适用于把直角坐标点 (x, y, z) 转成球坐标的题目，约定为 x = ρ sinφ cosθ，y = ρ sinφ sinθ，z = ρ cosφ，取值范围是 ρ > 0、0 ≤ θ < 2π、0 ≤ φ ≤ π（φ 是与 z 轴正方向的夹角）。有两个不适用的边界。第一，原点 (0,0,0) 的 ρ = 0，θ 和 φ 都不确定。第二，点在 z 轴上（x = y = 0）时 sinφ = 0，θ 不确定，只能按题目约定处理，比如取 θ = 0。如果题目用另一种约定（例如 φ 表示与 xy 平面的夹角，或者 θ 和 φ 的符号互换，或者 θ 取在 (−π, π]），要先换成对应的公式再算。",
+        "procedure": [
+          "求 ρ：ρ = √(x² + y² + z²)。若 ρ = 0，说明是原点，球坐标不唯一，停止。",
+          "求 φ：cosφ = z/ρ，φ = arccos(z/ρ)。arccos 的值域正好是 [0, π]，所以结果唯一。z > 0 时 φ < π/2，z = 0 时 φ = π/2，z < 0 时 φ > π/2。",
+          "算 r = ρ sinφ = √(x² + y²)。若 r = 0，说明点在 z 轴上，θ 不确定，按题目约定处理（常取 θ = 0）。φ 在 z > 0 时为 0，在 z < 0 时为 π。",
+          "求 θ：cosθ = x/r，sinθ = y/r，由 x 和 y 的符号定象限。先算参考角 α = arctan(|y|/|x|)（x = 0 时 α = π/2），再分情况：x > 0 且 y ≥ 0 时 θ = α；x < 0 时 θ = π − α（y ≥ 0）或 π + α（y < 0）；x > 0 且 y < 0 时 θ = 2π − α；x = 0 时 y > 0 取 θ = π/2，y < 0 取 θ = 3π/2。",
+          "检查范围后写成 (ρ, θ, φ)：确认 ρ > 0、θ ∈ [0, 2π)、φ ∈ [0, π]，并按题目要求的分量顺序输出。"
+        ],
+        "pitfall_check": "(1) 不要直接用 θ = arctan(y/x)：x = 0 时它无定义，x < 0 时会差 π，必须结合 x、y 的符号定象限。另外，arctan 给出负角时要加 2π，才能落在 [0, 2π)。(2) φ 一定用 arccos(z/ρ) 求，不要用 arctan(r/z)，后者在 z < 0 或 z = 0 时会出错。(3) 不要把 θ 和 φ 写反，也不要把 φ 当成与 xy 平面的夹角。(4) 代回检查：分别算 ρ sinφ cosθ、ρ sinφ sinθ、ρ cosφ，结果应等于原来的 x、y、z，符号也要一致。再核对 ρ sinφ = √(x² + y²)。(5) 根式化简要核对平方和，例如 (a√b)² = a²b。"
+      },
+      "static_audit": {
+        "approved": true,
+        "evidence": "数学正确性：skill 采用的约定是 x=ρsinφcosθ、y=ρsinφsinθ、z=ρcosφ，取值范围为 ρ>0、θ∈[0,2π)、φ∈[0,π]。这与题目和标准解一致。(1) ρ=√(x²+y²+z²) 正确。ρ=0 只在原点出现，与题目要求的 ρ>0 一致，所以在原点停止的处理是对的。(2) φ=arccos(z/ρ)：arccos 在 [−1,1] 上的值域正好是 [0,π]，结果唯一。z>0、z=0、z<0 分别对应 φ<π/2、φ=π/2、φ>π/2，分支正确。(3) r=ρsinφ=√(x²+y²)：因为 φ∈[0,π] 时 sinφ≥0，这个等式没有符号问题。r=0 当且仅当 x=y=0，这是 θ 不确定的充分必要条件，量词准确。z 轴上 φ 取 0 或 π 的结论也与第 2 步一致。(4) θ 的分段公式覆盖了 r>0 的所有情形，各分支互不重叠，含零值和负号。x>0、y≥0 时 θ=α∈[0,π/2)；x<0、y≥0 时 θ=π−α∈(π/2,π]，其中 y=0 给出 θ=π；x<0、y<0 时 θ=π+α∈(π,3π/2)；x>0、y<0 时 θ=2π−α∈(3π/2,2π)；x=0 时，y>0 取 π/2，y<0 取 3π/2。x=0 时 α 定为 π/2，与这两个值一致。所有分支的结果都落在 [0,2π) 内，也没有遗漏 x=0 或 y=0 的边界。(5) 易错点检查都成立：arctan(y/x) 在 x=0 时无定义，在 x<0 时差 π；arctan(r/z) 在 z<0 时给出负角，在 z=0 时无定义。\n\n方法怎样解决来源题：由平方和求出 ρ。由 cosφ=z/ρ 和 arccos 得到唯一的 φ，结果小于 π/2，因为 z>0。由 r=ρsinφ>0 确认点不在 z 轴上。接着套用 x=0、y<0 的分支得到 θ。最后代回原式验证三个分量。结果与标准答案一致。\n\n反例检查：点 (−1,0,0) 得到 ρ=1、φ=π/2、θ=π，对应 x<0、y=0 的分支，代回正确。点 (1,−1,−√2) 得到 ρ=2、φ=arccos(−√2/2)=3π/4、r=√2、α=π/4、θ=7π/4，代回正确。点 (0,0,−2) 得到 φ=π，θ 按约定处理，skill 也正确地说明这时 θ 不唯一。原点在第 1 步就会停止。这些例子表明方法可以迁移到其他数值和其他象限。\n\n泄露检查：skill 中没有出现来源题的具体坐标，也没有出现答案中的 6、3π/2、π/3。出现的 π/2、2π 等属于常用数学常数，(a√b)²=a²b 是一般恒等式，不构成泄露。\n\n一致性：名称、适用范围（含约定说明和两个不适用的情形）与步骤一致。对不适用情况的断言没有过强：原点和 z 轴上的 θ 确实不确定。泛化边界：只适用于上述约定；如果 φ 表示与 xy 平面的夹角，或者 θ 取在 (−π,π]，需要先换成对应的公式，skill 已提示这一点。",
+        "issues": [
+          "适用条件中的“θ 和 φ 的符号互换”措辞不准，应改为“记号互换”（物理学常用约定中 θ 表示极角、φ 表示方位角）。否则可能被误读为正负号互换。",
+          "易错点 (1) 中的“arctan 给出负角时要加 2π”只在 x>0、y<0 时成立。如果脱离象限判断单独使用（例如 x<0、y>0 时 arctan(y/x)<0，加 2π 会出错），就会得到错误结果。建议写成“在已按 x、y 符号确定象限的前提下”，或者直接删去这一句，以第 4 步的分段公式为准。",
+          "没有阻断性的错误：以上两点都只是措辞问题，不影响来源题，也不影响方法向其他数值的迁移。"
+        ],
+        "needs_human_review": false
+      },
+      "validation": [
+        {
+          "problem_id": "26c6c6dda2235117",
+          "problem": "Convert the point $(2 \\sqrt{3}, 6, -4)$ in rectangular coordinates to spherical coordinates.  Enter your answer in the form $(\\rho,\\theta,\\phi),$ where $\\rho > 0,$ $0 \\le \\theta < 2 \\pi,$ and $0 \\le \\phi \\le \\pi.$",
+          "answer": {
+            "method": "使用给定的 skill，按直角坐标转球坐标的约定：x=ρ sinφ cosθ，y=ρ sinφ sinθ，z=ρ cosφ，且 ρ>0，0≤θ<2π，0≤φ≤π，其中 φ 是与 z 轴正方向的夹角。先求 ρ=√(x²+y²+z²)，再用 φ=arccos(z/ρ) 求 φ，然后由 r=√(x²+y²) 以及 x、y 的符号确定 θ 所在象限，最后代回原式核验。自行补充的方法只有两点：特殊角三角函数值的识别（如 arccos(-1/2)=2π/3），以及用 r=ρ sinφ 做独立交叉核对。",
+            "solution": "已知 (x,y,z)=(2√3, 6, -4)。适用条件：该点不是原点；x、y 不全为 0，所以点不在 z 轴上，θ 有唯一确定值。\n第一步，求 ρ：ρ²=(2√3)²+6²+(-4)²=12+36+16=64，所以 ρ=8>0。\n第二步，求 φ：cosφ=z/ρ=-4/8=-1/2。φ 的取值范围是 [0,π]，在此范围内 arccos 的值唯一，φ=2π/3。z<0 对应 φ>π/2，两者一致。\n第三步，求 r：r=√(x²+y²)=√(12+36)=√48=4√3。另一方面 ρ sinφ=8·(√3/2)=4√3，两种算法结果相同。\n第四步，求 θ：cosθ=x/r=2√3/(4√3)=1/2，sinθ=y/r=6/(4√3)=√3/2。x>0 且 y>0，点在第一象限，参考角 α=arctan(6/(2√3))=arctan(√3)=π/3，所以 θ=π/3。\n第五步，检查范围：ρ=8>0，θ=π/3∈[0,2π)，φ=2π/3∈[0,π]，都满足要求。本题解唯一，不存在增根或漏解。",
+            "verification": "代回原式逐一核验：\nρ sinφ cosθ=8·(√3/2)·(1/2)=2√3，与 x 相同；\nρ sinφ sinθ=8·(√3/2)·(√3/2)=6，与 y 相同；\nρ cosφ=8·(-1/2)=-4，与 z 相同。\n三个分量的数值和符号都一致。另外 ρ sinφ=4√3=√(x²+y²)，也与第三步一致。",
+            "final_answer": "\\boxed{\\left(8,\\ \\frac{\\pi}{3},\\ \\frac{2\\pi}{3}\\right)}"
+          },
+          "audit": {
+            "skill_applicable": true,
+            "skill_sufficient": true,
+            "followed_skill": true,
+            "answer_correct": true,
+            "reasoning_correct": true,
+            "needs_human_review": false,
+            "first_error": "",
+            "error_type": "none",
+            "evidence": "适用条件全部满足：题目约定是 x=ρ sinφ cosθ、y=ρ sinφ sinθ、z=ρ cosφ，范围为 ρ>0、0≤θ<2π、0≤φ≤π，与 skill 一致；点 (2√3,6,-4) 不是原点，x、y 不全为 0，不在 z 轴上。skill 的 5 个步骤都执行了，且都正确。第一步：ρ²=12+36+16=64，ρ=8。第二步：cosφ=-4/8=-1/2，φ=arccos(-1/2)=2π/3；z<0 时 φ>π/2，符合。第三步：r=√48=4√3，且 ρ sinφ=8·(√3/2)=4√3，两者一致。第四步：x>0、y>0，参考角 α=arctan(√3)=π/3，所以 θ=π/3。第五步：范围检查通过。代回检查得到 (2√3,6,-4)，对应 pitfall_check 第(4)条。解题者说自行补充了两点：一是特殊角识别（arccos(-1/2)=2π/3），这只是基础三角取值，不是关键方法；二是用 r=ρ sinφ 交叉核对，这已经写在 skill 第三步和 pitfall(4) 中。因此没有自行补充关键方法，skill 是充分的。最终答案 (8, π/3, 2π/3) 与参考答案完全一致。"
+          }
+        },
+        {
+          "problem_id": "815f3134d038e138",
+          "problem": "Convert the point $(4, 4, 4 \\sqrt{6})$ in rectangular coordinates to spherical coordinates.  Enter your answer in the form $(\\rho,\\theta,\\phi),$ where $\\rho > 0,$ $0 \\le \\theta < 2 \\pi,$ and $0 \\le \\phi \\le \\pi.$",
+          "answer": {
+            "method": "使用给定的 skill，按直角坐标转球坐标的约定：x=ρ sinφ cosθ，y=ρ sinφ sinθ，z=ρ cosφ，且 ρ>0，0≤θ<2π，0≤φ≤π。先求 ρ=√(x²+y²+z²)，再用 φ=arccos(z/ρ) 求 φ，然后由 r=√(x²+y²) 以及 x、y 的符号确定 θ 所在象限，最后代回原式核验。自行补充的方法只有两点：根式化简与特殊角识别（如 4√6/(8√2)=√3/2，对应 φ=π/6），以及用 r=ρ sinφ 做独立交叉核对。",
+            "solution": "已知 (x,y,z)=(4, 4, 4√6)。适用条件：该点不是原点，也不在 z 轴上，所以 θ 有唯一确定值。\n第一步，求 ρ：ρ²=4²+4²+(4√6)²=16+16+96=128，所以 ρ=√128=8√2>0。\n第二步，求 φ：cosφ=z/ρ=4√6/(8√2)=√3/2。在 [0,π] 内 φ 唯一，φ=π/6。z>0 对应 φ<π/2，两者一致。\n第三步，求 r：r=√(16+16)=√32=4√2。另一方面 ρ sinφ=8√2·(1/2)=4√2，两种算法结果相同。\n第四步，求 θ：cosθ=4/(4√2)=√2/2，sinθ=√2/2。x>0 且 y>0，点在第一象限，参考角 α=arctan(1)=π/4，所以 θ=π/4。\n第五步，检查范围：ρ=8√2>0，θ=π/4∈[0,2π)，φ=π/6∈[0,π]，都满足要求。本题解唯一，不存在增根或漏解。",
+            "verification": "代回原式逐一核验：\nρ sinφ cosθ=8√2·(1/2)·(√2/2)=4，与 x 相同；\nρ sinφ sinθ=8√2·(1/2)·(√2/2)=4，与 y 相同；\nρ cosφ=8√2·(√3/2)=4√6，与 z 相同。\n三个分量的数值和符号都一致。另外 ρ sinφ=4√2=√(x²+y²)，也与第三步一致。",
+            "final_answer": "\\boxed{\\left(8\\sqrt{2},\\ \\frac{\\pi}{4},\\ \\frac{\\pi}{6}\\right)}"
+          },
+          "audit": {
+            "skill_applicable": true,
+            "skill_sufficient": true,
+            "followed_skill": true,
+            "answer_correct": true,
+            "reasoning_correct": true,
+            "needs_human_review": false,
+            "first_error": "",
+            "error_type": "none",
+            "evidence": "适用条件全部满足：题目约定与 skill 一致；点 (4,4,4√6) 不是原点，也不在 z 轴上。skill 的 5 个步骤都执行了，且都正确。第一步：ρ²=16+16+96=128，ρ=8√2；其中 (4√6)²=96 的化简符合 pitfall(5)。第二步：cosφ=4√6/(8√2)=√3/2，φ=π/6；z>0 时 φ<π/2，符合。第三步：r=√32=4√2，且 ρ sinφ=8√2·(1/2)=4√2，两者一致。第四步：x>0、y>0，参考角 α=arctan(1)=π/4，所以 θ=π/4。第五步：范围检查通过。代回检查得到 (4,4,4√6)，正确。解题者自行补充的根式化简和特殊角识别都是基础运算；ρ sinφ 交叉核对已在 skill 中写明。因此没有自行补充关键方法，skill 是充分的。最终答案 (8√2, π/4, π/6) 与参考答案完全一致。"
+          }
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "finished": true,
+  "status": "ready_for_user_review",
+  "rewrites": 0,
+  "skill": {
+    "name": "直角坐标转球坐标（ρ, θ, φ）",
+    "when_to_use": "适用于把直角坐标点 (x, y, z) 转成球坐标的题目，约定为 x = ρ sinφ cosθ，y = ρ sinφ sinθ，z = ρ cosφ，取值范围是 ρ > 0、0 ≤ θ < 2π、0 ≤ φ ≤ π（φ 是与 z 轴正方向的夹角）。有两个不适用的边界。第一，原点 (0,0,0) 的 ρ = 0，θ 和 φ 都不确定。第二，点在 z 轴上（x = y = 0）时 sinφ = 0，θ 不确定，只能按题目约定处理，比如取 θ = 0。如果题目用另一种约定（例如 φ 表示与 xy 平面的夹角，或者 θ 和 φ 的符号互换，或者 θ 取在 (−π, π]），要先换成对应的公式再算。",
+    "procedure": [
+      "求 ρ：ρ = √(x² + y² + z²)。若 ρ = 0，说明是原点，球坐标不唯一，停止。",
+      "求 φ：cosφ = z/ρ，φ = arccos(z/ρ)。arccos 的值域正好是 [0, π]，所以结果唯一。z > 0 时 φ < π/2，z = 0 时 φ = π/2，z < 0 时 φ > π/2。",
+      "算 r = ρ sinφ = √(x² + y²)。若 r = 0，说明点在 z 轴上，θ 不确定，按题目约定处理（常取 θ = 0）。φ 在 z > 0 时为 0，在 z < 0 时为 π。",
+      "求 θ：cosθ = x/r，sinθ = y/r，由 x 和 y 的符号定象限。先算参考角 α = arctan(|y|/|x|)（x = 0 时 α = π/2），再分情况：x > 0 且 y ≥ 0 时 θ = α；x < 0 时 θ = π − α（y ≥ 0）或 π + α（y < 0）；x > 0 且 y < 0 时 θ = 2π − α；x = 0 时 y > 0 取 θ = π/2，y < 0 取 θ = 3π/2。",
+      "检查范围后写成 (ρ, θ, φ)：确认 ρ > 0、θ ∈ [0, 2π)、φ ∈ [0, π]，并按题目要求的分量顺序输出。"
+    ],
+    "pitfall_check": "(1) 不要直接用 θ = arctan(y/x)：x = 0 时它无定义，x < 0 时会差 π，必须结合 x、y 的符号定象限。另外，arctan 给出负角时要加 2π，才能落在 [0, 2π)。(2) φ 一定用 arccos(z/ρ) 求，不要用 arctan(r/z)，后者在 z < 0 或 z = 0 时会出错。(3) 不要把 θ 和 φ 写反，也不要把 φ 当成与 xy 平面的夹角。(4) 代回检查：分别算 ρ sinφ cosθ、ρ sinφ sinθ、ρ cosφ，结果应等于原来的 x、y、z，符号也要一致。再核对 ρ sinφ = √(x² + y²)。(5) 根式化简要核对平方和，例如 (a√b)² = a²b。"
+  },
+  "completed_at": "2026-12-01T08:09:08.871826+00:00"
+}

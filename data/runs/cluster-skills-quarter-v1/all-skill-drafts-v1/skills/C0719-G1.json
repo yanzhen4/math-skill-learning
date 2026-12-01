@@ -1,0 +1,18 @@
+{
+  "group_id": "C0719-G1",
+  "side": "training",
+  "source_id": "193ac744b1ec1431",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Evaluating arccos at special values using its principal range",
+    "when_to_use": "Use when computing arccos(a) for a in [−1,1], where a is a standard value such as 0, ±1/2, ±√2/2, ±√3/2, or ±1. The answer must lie in the principal range [0, π]. For values that are not standard, this method does not give an exact answer.",
+    "procedure": [
+      "Find the reference angle α in [0, π/2] with cos α = |a|.",
+      "If a ≥ 0, the answer is α.",
+      "If a < 0, the answer is π − α, using arccos(−x) = π − arccos x.",
+      "Give the result in the units requested, usually radians."
+    ],
+    "pitfall_check": "Confirm the answer is in [0, π] and that taking its cosine gives back exactly a. Do not give a negative angle; that is the convention for arcsin and arctan, not arccos."
+  }
+}

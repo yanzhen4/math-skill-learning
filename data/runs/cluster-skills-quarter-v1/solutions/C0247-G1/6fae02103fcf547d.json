@@ -1,0 +1,22 @@
+{
+  "solution": {
+    "method": "适用条件：\\(\\theta\\) 为实数，并且已知 \\(\\sin 2\\theta=\\frac{21}{25}\\in[-1,1]\\)，所以这样的 \\(\\theta\\) 存在。核心方法：把目标量 \\(x=\\cos\\theta-\\sin\\theta\\) 平方，用 \\(\\sin^2\\theta+\\cos^2\\theta=1\\) 和 \\(\\sin 2\\theta=2\\sin\\theta\\cos\\theta\\) 求出 \\(x^2\\)，再用条件 \\(x>0\\) 确定开方的符号。本题没有单位，结果是精确值。",
+    "solution": "设 \\(x=\\cos\\theta-\\sin\\theta\\)。则 \\(x^2=\\cos^2\\theta-2\\sin\\theta\\cos\\theta+\\sin^2\\theta=1-\\sin 2\\theta=1-\\frac{21}{25}=\\frac{4}{25}\\)，所以 \\(x=\\pm\\frac{2}{5}\\)。\n\n平方可能引入额外的根，需要筛选：题目给定 \\(x>0\\)，所以舍去 \\(-\\frac{2}{5}\\)，得到 \\(x=\\frac{2}{5}\\)。\n\n相容性（这样的 \\(\\theta\\) 存在）：令 \\(s=\\cos\\theta+\\sin\\theta\\)，则 \\(s^2=1+\\sin 2\\theta=\\frac{46}{25}\\)，所以 \\(s=\\pm\\frac{\\sqrt{46}}{5}\\)。与 \\(x=\\frac{2}{5}\\) 联立：\\(\\cos\\theta=\\frac{s+x}{2}\\)，\\(\\sin\\theta=\\frac{s-x}{2}\\)。取 \\(s=\\frac{\\sqrt{46}}{5}\\)，得 \\(\\cos\\theta=\\frac{\\sqrt{46}+2}{10}\\)，\\(\\sin\\theta=\\frac{\\sqrt{46}-2}{10}\\)，这时 \\(\\theta\\) 在第一象限。取 \\(s=-\\frac{\\sqrt{46}}{5}\\)，得 \\(\\cos\\theta=\\frac{2-\\sqrt{46}}{10}\\)，\\(\\sin\\theta=\\frac{-\\sqrt{46}-2}{10}\\)，这时 \\(\\theta\\) 在第三象限。两组都满足题设，而且目标值都是 \\(\\frac{2}{5}\\)，所以答案唯一，题目没有歧义。",
+    "verification": "代入第一组值 \\(\\cos\\theta=\\frac{\\sqrt{46}+2}{10}\\)，\\(\\sin\\theta=\\frac{\\sqrt{46}-2}{10}\\)：\n(1) \\(\\cos^2\\theta+\\sin^2\\theta=\\frac{(50+4\\sqrt{46})+(50-4\\sqrt{46})}{100}=1\\)；\n(2) \\(2\\sin\\theta\\cos\\theta=\\frac{2(46-4)}{100}=\\frac{84}{100}=\\frac{21}{25}\\)；\n(3) \\(\\cos\\theta-\\sin\\theta=\\frac{4}{10}=\\frac{2}{5}>0\\)。\n第二组值的乘积 \\(\\sin\\theta\\cos\\theta\\) 与第一组相同（符号同时反转），差值同样是 \\(\\frac{2}{5}\\)。\n独立方法：设 \\(\\cos\\theta-\\sin\\theta=\\sqrt2\\cos(\\theta+\\frac{\\pi}{4})\\)，则 \\(2\\cos^2(\\theta+\\frac{\\pi}{4})=1+\\cos(2\\theta+\\frac{\\pi}{2})=1-\\sin 2\\theta=\\frac{4}{25}\\)，结合正号条件，同样得到 \\(\\frac{2}{5}\\)。",
+    "final_answer": "\\(\\cos\\theta-\\sin\\theta=\\boxed{\\dfrac{2}{5}}\\)"
+  },
+  "audit": {
+    "answer_correct": true,
+    "reasoning_correct": true,
+    "needs_human_review": false,
+    "evidence": "1) 核心推导：(cosθ−sinθ)² = cos²θ + sin²θ − 2sinθcosθ = 1 − sin2θ = 1 − 21/25 = 4/25，因此 cosθ−sinθ = ±2/5。题设 cosθ−sinθ > 0，排除 −2/5，结果为 2/5。这与参考解答的步骤和最终答案 2/5 完全一致。2) 存在性核验：(cosθ+sinθ)² = 1 + sin2θ = 46/25。第一组取 cosθ = (√46+2)/10，sinθ = (√46−2)/10，代入得 cos²θ + sin²θ = [(50+4√46)+(50−4√46)]/100 = 1；2sinθcosθ = 2(46−4)/100 = 84/100 = 21/25；cosθ−sinθ = 4/10 = 2/5 > 0。第二组取 cosθ = (2−√46)/10，sinθ = (−2−√46)/10，代入得 sinθcosθ = −(2−√46)(2+√46)/100 = 42/100，所以 2sinθcosθ = 21/25；cosθ−sinθ = (2−√46+2+√46)/10 = 2/5。由 √46 ≈ 6.78 可知 cosθ < 0、sinθ < 0，θ 确实在第三象限。两组都满足题设，目标值都是 2/5，答案唯一。3) 独立方法：cosθ−sinθ = √2cos(θ+π/4)，两边平方得 2cos²(θ+π/4) = 1 + cos(2θ+π/2) = 1 − sin2θ = 4/25，再取正号得 2/5，与主方法相互印证。4) 定义域与分支：sin2θ = 21/25 ∈ [−1,1]，θ 存在；开平方后用 x > 0 选正根，分支处理正确。本题无单位，结果为精确值。自动评分 match = true，与人工核验结论一致。",
+    "issues": [
+      "措辞小瑕疵：独立方法中的 cosθ−sinθ = √2cos(θ+π/4) 是恒等式，不是假设，用“设”字不够严谨，但不影响正确性。"
+    ]
+  },
+  "automatic_check": {
+    "match": true,
+    "status": "parsed"
+  },
+  "approved": true
+}

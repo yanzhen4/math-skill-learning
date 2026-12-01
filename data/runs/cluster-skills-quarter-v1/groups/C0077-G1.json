@@ -1,0 +1,110 @@
+{
+  "group_id": "C0077-G1",
+  "side": "training",
+  "pool": "recommended",
+  "method": "直线方向垂直的点积约束",
+  "subject": "precalculus",
+  "source_id": "7ea7c19d7d094138",
+  "problem_ids": [
+    "7ea7c19d7d094138",
+    "0eed05ecc864bfb3",
+    "f3495c6a063686c2"
+  ],
+  "test_ids": [
+    "0eed05ecc864bfb3",
+    "f3495c6a063686c2"
+  ],
+  "status": "ready_for_user_review",
+  "source_question": "Find the value of $a$ so that the lines described by\n\\[\\begin{pmatrix} -1 \\\\ 2 \\\\ 5 \\end{pmatrix} + t \\begin{pmatrix} 2 \\\\ a \\\\ 4 \\end{pmatrix}\\]and\n\\[\\begin{pmatrix} -7 \\\\ -3 \\\\ 11 \\end{pmatrix} + u \\begin{pmatrix} -1 \\\\ 4 \\\\ 2 \\end{pmatrix}\\]are perpendicular.",
+  "source": {
+    "solution": {
+      "method": "Two lines in space are perpendicular when their direction vectors are orthogonal, so the dot product of the direction vectors must be zero. In space, perpendicular lines do not need to intersect (skew lines can be perpendicular), which is the standard textbook convention used here. The only condition needed is that the direction vectors are nonzero, which holds for every real a because the first vector has x-component 2 and the second vector is fixed and nonzero.",
+      "solution": "The direction vectors are d1 = (2, a, 4) and d2 = (-1, 4, 2). Setting their dot product to zero gives d1·d2 = 2(-1) + a(4) + 4(2) = -2 + 4a + 8 = 4a + 6 = 0, so a = -3/2. The equation is linear in a, so this is the only solution: there are no extraneous or missing roots, and a can be any real number. Ambiguity note: if 'perpendicular' were taken to also require the lines to intersect, check whether they meet. That requires -1 + 2t = -7 - u, 2 - (3/2)t = -3 + 4u, and 5 + 4t = 11 + 2u. The first equation gives u = -6 - 2t. Substituting into the third gives 5 + 4t = -1 - 4t, so t = -3/4 and u = -9/2. Then the second equation has left side 2 + 9/8 = 25/8 and right side -3 - 18 = -21, which are not equal. So the lines do not intersect; they are skew and perpendicular. Under the stricter 'must intersect' reading, no value of a would work, but the standard meaning only requires orthogonal directions.",
+      "verification": "Substitute a = -3/2: d1 = (2, -3/2, 4), and d1·d2 = -2 - 6 + 8 = 0, so the direction vectors are orthogonal. Independent check with the angle formula: cos θ = d1·d2 / (|d1||d2|) = 0, so θ = 90°. Both vectors are nonzero, so the angle is well defined. The answer is a dimensionless exact value, so there are no unit or rounding issues.",
+      "final_answer": "\\boxed{a = -\\frac{3}{2}}"
+    },
+    "audit": {
+      "answer_correct": true,
+      "reasoning_correct": true,
+      "needs_human_review": false,
+      "evidence": "The direction vectors are d1=(2,a,4) and d2=(-1,4,2). Their dot product is d1·d2 = 2(-1)+4a+4(2) = 4a+6. Setting 4a+6=0 gives a=-3/2. This matches the reference answer -3/2 exactly. Because the equation is linear in a, -3/2 is the only solution. Check by substitution: (2)(-1)+(-3/2)(4)+(4)(2) = -2-6+8 = 0. d1 is nonzero for every real a because its x-component is 2, and d2 is fixed and nonzero, so the direction condition is well defined. I also recomputed the candidate's optional intersection check. With a=-3/2, line 1 is (-1+2t, 2-(3/2)t, 5+4t) and line 2 is (-7-u, -3+4u, 11+2u). The x-components give u=-6-2t. Substituting into the z-components gives 5+4t = -1-4t, so t=-3/4 and u=-9/2. The y-components then give 2+9/8 = 25/8 on the left and -3-18 = -21 on the right. These are unequal, so the lines are skew. Perpendicularity forces a=-3/2, so the candidate's claim that no value of a works under the 'must intersect' reading is also correct. The reference solution uses the standard convention that only the direction vectors must be orthogonal, and the candidate follows the same convention. The answer has no units, and the automatic check (match=true) agrees with this manual verification.",
+      "issues": [
+        "Minor wording: 'a can be any real number' in the solution means the domain of a is all real numbers, not that every a is a solution. It does not affect correctness.",
+        "The intersection analysis goes beyond what the problem asks. It is computed correctly and does not change the final answer."
+      ]
+    },
+    "automatic_check": {
+      "match": true,
+      "status": "parsed"
+    },
+    "approved": true
+  },
+  "validation": [
+    {
+      "problem_id": "0eed05ecc864bfb3",
+      "problem": "Find the value of $a$ so that the lines described by\n\\[\\begin{pmatrix} 2 \\\\ -1 \\\\ 0 \\end{pmatrix} + t \\begin{pmatrix} a \\\\ -2 \\\\ 1 \\end{pmatrix}\\]and\n\\[\\begin{pmatrix} 1 \\\\ -3/2 \\\\ -5 \\end{pmatrix} + u \\begin{pmatrix} 1 \\\\ 3/2 \\\\ 2 \\end{pmatrix}\\]are perpendicular.",
+      "answer": {
+        "method": "使用所给技能：用方向向量点积为零求参数，使空间两条直线垂直。适用性判断：两条直线都是 P0 + t·d 的参数式；题目只要求“垂直”，没有要求“相交且垂直”；直线不是以平面交线的形式给出；所求也不是平行或其他夹角。所以这个技能适用。按常规约定，空间两直线垂直只要求方向向量正交，异面直线也可以垂直。技能的第 5 步（检验是否相交）只在题目明确要求相交时才用，本题不需要，下面只作为附加说明给出。",
+        "solution": "第 1 步（取方向向量）：只取参数 t、u 前面的系数向量，不取基点 (2,-1,0) 和 (1,-3/2,-5)。得到 d1 = (a, -2, 1)，d2 = (1, 3/2, 2)。\n第 2 步（列垂直条件）：d1·d2 = 0。逐项展开：a·1 = a；(-2)·(3/2) = -3；1·2 = 2。所以 d1·d2 = a - 3 + 2 = a - 1，方程为 a - 1 = 0。\n第 3 步（解方程）：这是关于 a 的一次方程，a 的系数是 1，不为零，所以恰有一个解 a = 1。参数没有以平方等形式出现，不存在漏根的问题。定义域是 a ∈ ℝ，没有其他限制。\n第 4 步（检验方向向量不为零）：a = 1 时 d1 = (1,-2,1) ≠ 0，而 d2 = (1,3/2,2) 本来就不是零向量，所以不需要舍去任何解。\n第 5 步（相交检验）：题目没有要求相交，按技能说明这一步不适用。附加说明：a = 1 时，第一条直线为 (2+t, -1-2t, t)，第二条为 (1+u, -3/2+3u/2, -5+2u)。由 x 分量得 u = t + 1；由 z 分量得 t = -5 + 2u，代入解出 t = 3、u = 4。再看 y 分量：第一条为 -1 - 6 = -7，第二条为 -3/2 + 6 = 9/2，两者不相等。所以两条直线是异面直线，它们垂直但不相交。\n歧义说明：如果题目的本意是“相交且垂直”，那么唯一的候选值 a = 1 也不满足条件，此时无解。按常规理解（只要求方向向量正交），答案是 a = 1。",
+        "verification": "代回检验：a = 1 时，d1·d2 = 1·1 + (-2)(3/2) + 1·2 = 1 - 3 + 2 = 0，正好为零。\n用余弦公式独立核验：|d1| = √6，|d2| = √(1 + 9/4 + 4) = √29/2，两者都不为零，所以 cosθ = 0 / (√6 · √29/2) = 0，θ = 90°。\n逐项检查符号：(-2)(3/2) = -3，符号正确。本题不涉及单位；结果是精确值，不存在精度问题。",
+        "final_answer": "\\boxed{1}"
+      },
+      "audit": {
+        "skill_applicable": true,
+        "skill_sufficient": true,
+        "followed_skill": true,
+        "answer_correct": true,
+        "reasoning_correct": true,
+        "needs_human_review": false,
+        "first_error": "",
+        "error_type": "none",
+        "evidence": "适用条件：两条直线都写成 P0 + t·d 的参数式，题目只要求垂直，没有要求相交，所以该技能适用；技能步骤足以完整求解。是否遵循技能：求解者按技能逐步执行。第 1 步取 d1=(a,-2,1)、d2=(1,3/2,2)，没有误用基点。第 2 步逐项展开点积 a-3+2=a-1=0。第 3 步解一次方程得 a=1。第 4 步检验 d1=(1,-2,1) 不是零向量。第 5 步正确判定为不适用，只作附加说明。数学核验：附加的相交检验也是对的。由 x 分量得 u=t+1，由 z 分量得 t=-5+2u，解出 t=3、u=4；此时 y 分量一边是 -7，一边是 9/2，两者不相等，说明两直线异面，这不影响垂直的结论。代回检验 1-3+2=0 正确；|d2|=√29/2 正确，余弦交叉验证成立。答案核对：最终答案 1 与参考答案 a=1 一致，自动检查也判定匹配。"
+      }
+    },
+    {
+      "problem_id": "f3495c6a063686c2",
+      "problem": "The line described by\n\\[\\begin{pmatrix} 2 \\\\ -1 \\\\ 3 \\end{pmatrix} + t \\begin{pmatrix} k \\\\ 2 \\\\ 1 \\end{pmatrix}\\]is perpendicular to the line described by\n\\[\\begin{pmatrix} 2 \\\\ -1 \\\\ 1 \\end{pmatrix} + u \\begin{pmatrix} 2 \\\\ 1 \\\\ 2 \\end{pmatrix}\\]and passes through the point $(4,a,b).$  Find $a + b + k.$",
+      "answer": {
+        "method": "使用了所给 skill：用方向向量点积为零求参数，使空间两条直线垂直。适用性判断：两条直线都以参数式 P0 + t·d 给出，题目要求两直线垂直，没有要求“相交且垂直”，所以 skill 适用。题目中的点 (4,a,b) 是额外条件，不属于 skill 的范围，用直线的参数方程逐分量求解。skill 的第 1 到第 4 步全部使用。第 5 步是相交检验，只在题目要求相交时才需要，这里不是必做步骤，但为了说明可能的歧义，仍单独检验了一次。",
+        "solution": "【skill 第1步：取方向向量】只取参数前面的系数，不取基点。d1 = (k, 2, 1)，d2 = (2, 1, 2)。基点 (2,-1,3) 和 (2,-1,1) 不参与计算（对应陷阱检查①）。\n【skill 第2步：列垂直条件】d1·d2 = k·2 + 2·1 + 1·2 = 2k + 4 = 0。逐项写出的乘积是 2k、2、2（对应陷阱检查③）。\n【skill 第3步：解方程】这是线性方程，k 的系数 2 ≠ 0，所以恰有一个解：k = -2。方程不是二次或更高次，不存在漏根问题（对应陷阱检查⑤）。\n【skill 第4步：检查方向向量不为零】d1 = (-2, 2, 1) ≠ 0，d2 = (2, 1, 2) ≠ 0，所以 k = -2 保留。\n【过点条件，skill 之外的步骤】第一条直线是 (x, y, z) = (2 - 2t, -1 + 2t, 3 + t)。它经过 (4, a, b)：由 x 分量 2 - 2t = 4 得 t = -1。于是 a = -1 + 2(-1) = -3，b = 3 + (-1) = 2。三个分量都是一次式，t 唯一，所以 a、b 唯一确定，没有增根或漏解。\n【skill 第5步：相交检验，非必需，仅用于说明歧义】令 (2 - 2t, -1 + 2t, 3 + t) = (2 + 2u, -1 + u, 1 + 2u)。由 x 分量得 u = -t，由 y 分量得 u = 2t，所以 t = u = 0。代入 z 分量得 3 ≠ 1，矛盾，说明两直线是异面直线。按常规约定，异面直线只要方向向量正交就算垂直（陷阱检查⑥），所以题意成立。如果有人把“垂直”理解为“相交且垂直”，那么本题无解；这种理解不是常规约定，这里不采用。\n【结果】a + b + k = -3 + 2 + (-2) = -3。本题没有单位，结果是精确整数。",
+        "verification": "1. 代回点积：(-2)(2) + (2)(1) + (1)(2) = -4 + 2 + 2 = 0。\n2. 用余弦公式独立核验：两个模分别是 |d1| = 3、|d2| = 3，都不为零。cosθ = 0/(3·3) = 0，所以 θ = 90°。\n3. 代回过点条件：t = -1 时，(2 - 2(-1), -1 + 2(-1), 3 + (-1)) = (4, -3, 2)，与 (4, a, b) = (4, -3, 2) 一致。\n4. 符号复核：k = -2，a = -3，b = 2，求和为 -3。",
+        "final_answer": "a+b+k=\\boxed{-3}"
+      },
+      "audit": {
+        "skill_applicable": true,
+        "skill_sufficient": false,
+        "followed_skill": true,
+        "answer_correct": true,
+        "reasoning_correct": true,
+        "needs_human_review": false,
+        "first_error": "",
+        "error_type": "none",
+        "evidence": "适用性：两条直线都以参数式 P0 + t·d 给出，题目只要求两直线垂直，没有要求相交，符合 skill 的适用条件。充分性：skill 只能求出 k；求 a、b 需要用到“直线经过点 (4,a,b)”这一条件，这一步不在 skill 范围内，所以单靠 skill 不能解完全题。是否遵循：解答者正确取了方向向量 d1=(k,2,1) 和 d2=(2,1,2)，没有把基点当方向向量。接着列出 d1·d2=2k+2+2=2k+4=0，解得 k=-2，并检查了 d1=(-2,2,1) 不是零向量，skill 第 1 到第 4 步都做到了。第 5 步相交检验是可选步骤，解答者也做了：由 x 分量得 u=-t，由 y 分量得 u=2t，所以 t=u=0；代入 z 分量得 3≠1，说明两直线异面。解答者按常规约定仍判定两直线垂直，这与 skill 的陷阱检查⑥一致。过点条件：第一条直线为 (2-2t, -1+2t, 3+t)，令 2-2t=4 得 t=-1，于是 a=-3，b=2。结果：a+b+k=-3+2-2=-3，与参考答案 -3 一致；代回验证点积为 0、所过点为 (4,-3,2)，都正确。全文没有发现错误。"
+      }
+    }
+  ],
+  "skill": {
+    "name": "用方向向量点积为零求参数，使空间两条直线垂直",
+    "when_to_use": "适用条件：两条直线以参数式 P0 + t·d 给出（也可从点向式、对称式或两点式改写成这种形式）；题目要求选取未知参数，使两直线垂直或夹角为 90°。按常规约定，空间中的垂直只要求两条方向向量正交，不要求两直线相交，异面直线也可以垂直。不适用的情形：①题目明确要求“相交且垂直”，此时还要另外检验两直线是否有交点；②直线以平面交线的形式给出，需要先用两平面法向量的叉积 n1×n2 求出方向向量；③题目要求的是平行、重合或其他非直角的夹角，应改用比例关系或余弦公式。",
+    "procedure": [
+      "写出两条方向向量 d1 = (p1, q1, r1) 和 d2 = (p2, q2, r2)。只取参数 t、u 前面的系数向量，不要取基点 P0。若直线是对称式 (x−x0)/l = (y−y0)/m = (z−z0)/n，方向向量就是 (l, m, n)。",
+      "列出垂直条件 d1·d2 = p1p2 + q1q2 + r1r2 = 0，把它看作关于未知参数的方程。",
+      "解这个方程。若方程是线性的且参数项系数不为零，则恰有一个解；若系数为零，则方程要么恒成立（任意参数都满足），要么恒不成立（无解）。若方程是二次或更高次，要求出全部实根。",
+      "逐个检验每个解对应的方向向量都不是零向量。若某个解使 d1 = 0 或 d2 = 0，那时它已不能确定一条直线，必须舍去。",
+      "只有当题目要求相交时才做这一步：令 P1 + t·d1 = P2 + u·d2，得到三个分量方程。先用其中两个解出 t 和 u，再代入第三个检验。第三个方程成立，说明两直线相交且垂直；不成立，说明两直线异面，在这种严格要求下该参数值不满足条件。"
+    ],
+    "pitfall_check": "①把基点误当成方向向量。检查方法：所用向量必须是参数 t、u 前面的系数。②两条直线的方向向量必须分别取自各自的直线，不要混用参数或系数。③展开点积时注意负号和每个分量的乘积，最好逐项写出后再相加。④把解代回原方程，确认 d1·d2 正好等于 0；也可以用 cosθ = d1·d2/(|d1||d2|) = 0 交叉验证，前提是两个向量的模都不为零。⑤如果参数在方程中以平方等形式出现，必须写出全部实根，不能漏解。⑥不要擅自要求两直线相交：除非题目明确说明，否则异面直线也算垂直。"
+  },
+  "skill_audit": {
+    "approved": true,
+    "evidence": "数学正确性：来源题的方向向量为 d1=(2,a,4)、d2=(-1,4,2)，点积 d1·d2=-2+4a+8=4a+6。令其为 0 得 a=-3/2。代回检验：(2,-3/2,4)·(-1,4,2)=-2-6+8=0，结果成立。题解中的相交性检验也已逐步复核：由第一个分量方程得 u=-6-2t；代入第三个方程得 5+4t=-1-4t，所以 t=-3/4、u=-9/2；第二个分量方程左边为 2+9/8=25/8，右边为 -3-18=-21，两者不相等。因此两直线异面，按常规约定仍属垂直，题解对歧义的说明正确。\n\n关键方法怎样解决来源题：skill 的第 1 步只取参数 t、u 前的系数作为方向向量，第 2 步列出 d1·d2=0，得到关于 a 的线性方程 4a+6=0。第 3 步指出参数项系数 4≠0 时恰有一个解，第 4 步检验零向量：d1 的 x 分量恒为 2，所以 d1 不会是零向量，a=-3/2 有效。题目没有要求相交，所以第 5 步按条件跳过。整个流程完整推出了来源题的答案。\n\n跨数值可迁移性：procedure 全程使用符号 p1…r2，没有写入来源题的具体数值或答案 -3/2，不是复述题目，也没有泄露原题答案。它覆盖了不同的数值、参数出现在任意分量中、参数以二次形式出现（要求写出全部实根）、系数为零导致方程恒成立或无解，以及对称式改写等情况，迁移性良好。\n\n适用条件与泛化边界：when_to_use 明确了三类不适用或需要额外处理的情形，即要求相交且垂直、直线以平面交线给出、求平行或非直角夹角。它还说明了异面直线也可以垂直这一约定，边界划分清楚。pitfall_check 列出了基点误作方向向量、符号展开错误、漏根、擅自要求相交等常见错误，并给出了用余弦公式交叉验证的方法及其前提（两个向量的模都不为零）。",
+    "issues": [
+      "第5步写的是“先用其中两个分量方程解出 t、u”，但没有说明这两个方程可能线性相关或无法唯一解出 t、u 的情况；遇到这种情况应换一组分量方程。这是小遗漏。",
+      "第5步没有提醒：如果未知参数同时出现在基点中，相交条件也会依赖这个参数，此时应把垂直条件和相交条件联立求解，而不是只代入已求出的参数值检验。这种情形不影响来源题。",
+      "when_to_use 把直线以平面交线给出的情形列为“不适用”，但实际上只要先用叉积求出方向向量，就仍然可以使用本方法。更准确的说法是“需要先预处理”，属于措辞问题。"
+    ],
+    "needs_human_review": false
+  },
+  "finished": true,
+  "completed_at": "2026-12-01T06:11:08.319806+00:00"
+}

@@ -1,0 +1,27 @@
+{
+  "original_clusters": 220,
+  "original_questions": 1100,
+  "cluster_decisions": {
+    "完整保留": 80,
+    "二题备用": 41,
+    "不纳入本轮": 25,
+    "部分保留": 68,
+    "输入修订": 6
+  },
+  "recommended_groups": 148,
+  "recommended_questions": 636,
+  "basic_groups": 36,
+  "basic_questions": 168,
+  "nonbasic_questions": 468,
+  "reserve_groups": 71,
+  "reserve_questions": 142,
+  "graph_hold_groups": 8,
+  "graph_hold_questions": 25,
+  "template_duplicate_questions": 10,
+  "within_cluster_semantic_duplicates": 1,
+  "distinct_method_names": 133,
+  "review_scope": "逐组读1100题题干，审核共享方法与单来源覆盖；对条件异常及方法歧义查参考解。非1100题独立数值答案全验；生成SFT轨迹后需验答案和步骤，RL需答案评分器校验。",
+  "threshold": "推荐组至少3题；二题组单独备用；不补题凑5题；图形输入修订后另审。",
+  "training_started": false,
+  "skill_generation_started": false
+}

@@ -1,0 +1,18 @@
+{
+  "group_id": "C0010-G1",
+  "side": "training",
+  "source_id": "0691ad852a980957",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Cross product of linear combinations via bilinearity",
+    "when_to_use": "Use when the cross products of some pairs of 3D vectors are given and you need the cross product of linear combinations of those vectors, without knowing the vectors themselves. The pairs needed after expansion must be given, or must be obtainable from given pairs by reversing the order.",
+    "procedure": [
+      "Expand using bilinearity: u x (αv+βw) = α(u x v) + β(u x w), and likewise in the first argument.",
+      "Remove the self-terms, since u x u = 0.",
+      "Rewrite each remaining term in the order it is given, using anticommutativity: v x u = -(u x v).",
+      "Substitute the given vectors and combine the components, scaling by each coefficient."
+    ],
+    "pitfall_check": "Track every order reversal, because each one flips the sign. List each term with both its coefficient and its sign before substituting. Then check each component of the result separately."
+  }
+}

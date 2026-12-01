@@ -1,0 +1,18 @@
+{
+  "group_id": "C0034-G1",
+  "side": "training",
+  "source_id": "6964e4da0cb6120e",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Recover a 3D vector from its dot and cross product with a known vector",
+    "when_to_use": "Use in R³ when a nonzero vector a is known, along with a·b = d and a×b = c, and b is unknown. A solution exists only if a·c = 0. If a = 0, or only one of the two conditions is given, b is not uniquely determined.",
+    "procedure": [
+      "Check that a·c = 0. If it is not, there is no solution.",
+      "Use the closed form: from a×(a×b) = a(a·b) − b|a|², get b = (d·a + c×a)/|a|².",
+      "Alternatively, let b = (x, y, z). Expand a×b = (a2z − a3y, a3x − a1z, a1y − a2x) and set it equal to c.",
+      "Add the linear equation a1x + a2y + a3z = d, then solve the system. The three cross-product equations alone have rank 2."
+    ],
+    "pitfall_check": "Note the order: c×a, not a×c, and a×b = −b×a. Substitute b back in and confirm that both a·b = d and a×b = c hold exactly."
+  }
+}

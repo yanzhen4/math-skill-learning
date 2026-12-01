@@ -1,0 +1,18 @@
+{
+  "group_id": "C0828-G1",
+  "side": "training",
+  "source_id": "682d8ebd05f2b6c1",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Intersection of two cevian-type lines in barycentric (vector) form",
+    "when_to_use": "Use when the points on the lines of a triangle are given by ratios, including points on extensions of the sides, and the intersection P of two lines must be written as xA + yB + zC with x+y+z=1. The method needs affine combinations, meaning the coefficients sum to 1, and the two lines must not be parallel.",
+    "procedure": [
+      "Write each defined point as an affine combination. If E divides XY with XE:EY = m:n, then E = (nX + mY)/(m+n). For an extension point, use signed ratios, for example D with BD:DC = 3:1 past C gives D = (3C − B)/2.",
+      "Express the shared vertex, such as C, from each relation and set the two expressions equal.",
+      "Rearrange so each side contains points from only one line, such as A and D versus B and E, and scale so each side's coefficients sum to 1. That common point is P.",
+      "Substitute back to express P in terms of A, B and C."
+    ],
+    "pitfall_check": "Check that x+y+z = 1. Negative coefficients are expected when P lies outside the triangle. Check that P satisfies both line relations, or test with coordinates."
+  }
+}

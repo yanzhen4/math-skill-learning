@@ -1,0 +1,18 @@
+{
+  "group_id": "C0161-G1",
+  "side": "training",
+  "source_id": "1abaefe281529653",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Evaluate nested function compositions from the inside out",
+    "when_to_use": "Use when explicit formulas are given for each function and you must find a nested expression such as g(f(a)+c) at a specific number. Each inner value must lie in the domain of the next function. This does not apply when the functions are defined only implicitly, by a functional equation, or by a table with missing entries.",
+    "procedure": [
+      "Find the innermost function call and substitute the number into its formula, for example f(a).",
+      "Do any arithmetic that sits outside that call but inside the next argument, such as adding or subtracting c.",
+      "Substitute the resulting number into the next function's formula.",
+      "Keep working outward until no function calls are left."
+    ],
+    "pitfall_check": "Don't confuse g(f(a)+c) with g(f(a))+c, and don't compose the formulas in the wrong order. As a check, write each intermediate value on its own line and confirm that each argument matches the parentheses in the original expression."
+  }
+}

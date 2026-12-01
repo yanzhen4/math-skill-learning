@@ -1,0 +1,19 @@
+{
+  "group_id": "C0799-G2",
+  "side": "training",
+  "source_id": "ce2ba6efa2d3e88c",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Matrix of orthogonal projection onto a plane through the origin",
+    "when_to_use": "Use when the linear map projecting vectors in R^3 orthogonally onto a plane through the origin, given by a normal vector n, is required. If the plane is given by two spanning vectors, first compute n as their cross product. An offset plane gives an affine map, not a matrix.",
+    "procedure": [
+      "Compute n·n and the outer product nn^T.",
+      "Projection onto the normal is ((v·n)/(n·n))n = (nn^T/(n·n))v.",
+      "Subtract it from v: P = I − nn^T/(n·n).",
+      "Write out the entries: P_ii = 1 − n_i^2/(n·n) and P_ij = −n_i n_j/(n·n).",
+      "Simplify the fractions."
+    ],
+    "pitfall_check": "P should be symmetric with P^2 = P, Pn = 0, and trace 2. Check that Pn = 0 and that the trace equals 2."
+  }
+}

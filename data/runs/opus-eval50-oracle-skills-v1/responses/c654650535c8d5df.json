@@ -1,0 +1,21 @@
+{
+  "problem_id": "c654650535c8d5df",
+  "request_sha256": "198a142dfec57d2e871428a46e15a4c1e368d826c6a814b0f93011c0d2b31663",
+  "completed_at": "2026-11-30T05:39:22.379373+00:00",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4551,
+    "duration_api_ms": 4551,
+    "result": "```json\n{\"problem_id\": \"c654650535c8d5df\", \"name\": \"Rotate a complex number about a center\", \"when_to_use\": \"Use when a point z in the complex plane is rotated by angle θ about a center c, either clockwise or counterclockwise, and you need the image point.\", \"procedure\": \"1) Write the multiplier w = cos θ + i sin θ for a counterclockwise rotation; for clockwise, use θ → −θ. A 90° counterclockwise turn gives w = i, and a 90° clockwise turn gives w = −i. 2) Shift so the center is at the origin: d = z − c. 3) Rotate: d' = w·d, using i² = −1. 4) Shift back: z' = c + d'. Check: |z' − c| must equal |z − c|, and (z' − c)·conj(z − c) must be a positive real multiple of w.\"}\n```",
+    "session_id": "3a30c204-7ddb-46cd-a355-7e8057377214",
+    "request_id": "05e1d21d-2f8f-482b-b1d3-33dc0fa4f7bb",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 408,
+      "cacheReadTokens": 19974,
+      "cacheWriteTokens": 410
+    }
+  }
+}

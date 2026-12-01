@@ -1,0 +1,668 @@
+[
+  {
+    "family": "arithmetic_progression_count",
+    "category": "repeated_source",
+    "source_ids": [
+      "279d855c47005d8a",
+      "1d4dcb314bd51277"
+    ],
+    "test_ids": [
+      "2360a716a7b9432a",
+      "2b37c2e186244a9c",
+      "35edd09d21daeb70",
+      "3fd5115f4a13a7c9",
+      "7d1189c957d60b8e",
+      "97fbbcdc8b188d08",
+      "e2dac8b8901418ba",
+      "f1db506101861793"
+    ],
+    "source_selection": "seed230 first; second maximizes number-normalized question-token distance; semantic diversity review pending"
+  },
+  {
+    "family": "base_addition",
+    "category": "single_source",
+    "source_ids": [
+      "77c7038f01a1dd4a"
+    ],
+    "test_ids": [
+      "3ff2a87100ed9b83",
+      "a64b13111c2cbfe6",
+      "c5946a072a820721",
+      "e5f0d031a8b10722"
+    ],
+    "source_selection": "seed230 first; second maximizes number-normalized question-token distance; semantic diversity review pending"
+  },
+  {
+    "family": "base_multiplication",
+    "category": "single_source",
+    "source_ids": [
+      "dae8c46d21270e51"
+    ],
+    "test_ids": [
+      "28f0bde5896e1f46",
+      "43e4820d4b9ed862",
+      "8b9f55ab6ce5ef29",
+      "fd38c79f1516b5fe"
+    ],
+    "source_selection": "seed230 first; second maximizes number-normalized question-token distance; semantic diversity review pending"
+  },
+  {
+    "family": "binomial_evaluation",
+    "category": "repeated_source",
+    "source_ids": [
+      "24416ee05263b731",
+      "4678b596909881d0"
+    ],
+    "test_ids": [
+      "065278be07deda5c",
+      "181c8a3d6660d062",
+      "1fb4828aec0cbda6",
+      "20f099060f2d232b",
+      "2a806172daa33e98",
+      "34e32fd3c84ad5b3",
+      "4682c221ce078022",
+      "483c2e6cd6aad69e",
+      "49c05b339a4fe94b",
+      "59cd96a80cc83ee2",
+      "5a7f3023b461fd9d",
+      "74a9325cfcebaa8b",
+      "76f620a3042644c2",
+      "7cf83d7e895581eb",
+      "88adf2bc6311bda3",
+      "9038545d46ac8c00",
+      "96654d3a304db1b0",
+      "9930628e46bdf68b",
+      "9be7c737cf2352f6",
+      "9f87b85c286904b9",
+      "a00e1e7b0505fe96",
+      "a42b7fdec10b77bd",
+      "a5e582056d97eaf6",
+      "b518286501f232f0",
+      "b56fef42dc01b4aa",
+      "c42a5c4da017457c",
+      "df9b047b7a495803",
+      "dfb163d8bb309b62",
+      "e02c9ead0ad29ac4",
+      "e760c50863615685",
+      "ea5e3d7b15883ffc",
+      "f0e280dee8b282ca",
+      "fbf48a3b7d64251c"
+    ],
+    "source_selection": "seed230 first; second maximizes number-normalized question-token distance; semantic diversity review pending"
+  },
+  {
+    "family": "cartesian_to_polar",
+    "category": "repeated_source",
+    "source_ids": [
+      "9cffad4dda94a185",
+      "49fb0571641d084d"
+    ],
+    "test_ids": [
+      "292f04c1337f82da",
+      "8fe1b71f75a41406",
+      "cad755a01fa070f0"
+    ],
+    "source_selection": "seed230 first; second maximizes number-normalized question-token distance; semantic diversity review pending"
+  },
+  {
+    "family": "common_base_logarithm",
+    "category": "single_source",
+    "source_ids": [
+      "7df230fd2c35e309"
+    ],
+    "test_ids": [
+      "01cf939f42bde4d1",
+      "1d0eaea6f36acc69",
+      "72cc1040e46e28c6",
+      "743096e5b21d68eb",
+      "7941dcae61ae84bc",
+      "89590d7dfd0c8ca8",
+      "90eb87a071ac0695",
+      "bc3a6c69092a0aab",
+      "d73d542d33297bc0"
+    ],
+    "source_selection": "seed230 first; second maximizes number-normalized question-token distance; semantic diversity review pending"
+  },
+  {
+    "family": "complete_square",
+    "category": "single_source",
+    "source_ids": [
+      "d8e12bb2160f16ef"
+    ],
+    "test_ids": [
+      "0a452f55733c4566",
+      "413ebdb733899952",
+      "63ab3043b5e54abc",
+      "f287738c284bf39e"
+    ],
+    "source_selection": "seed230 first; second maximizes number-normalized question-token distance; semantic diversity review pending"
+  },
+  {
+    "family": "complex_arithmetic",
+    "category": "repeated_source",
+    "source_ids": [
+      "49c414ad27f1e030",
+      "7c256bf2c2fdc845"
+    ],
+    "test_ids": [
+      "2188a811e3bdc91e",
+      "2b7e16a13c09337e",
+      "47538785b5e28c2e",
+      "5b3ed5443b4498e3",
+      "79cd7eebee4d7fdf",
+      "b2d3ebd3d785254b",
+      "d281b18a5e520d0c",
+      "da30b5726cd24b5f"
+    ],
+    "source_selection": "seed230 first; second maximizes number-normalized question-token distance; semantic diversity review pending"
+  },
+  {
+    "family": "complex_power_modulus",
+    "category": "single_source",
+    "source_ids": [
+      "855385ffbd27f96f"
+    ],
+    "test_ids": [
+      "27e54a97673570ef",
+      "311cddb8bc83d2f3",
+      "40f84fa9ef15cfbd",
+      "e10e5fbbd63e725f"
+    ],
+    "source_selection": "seed230 first; second maximizes number-normalized question-token distance; semantic diversity review pending"
+  },
+  {
+    "family": "complex_rotation",
+    "category": "single_source",
+    "source_ids": [
+      "33b0ebd169a2eae8"
+    ],
+    "test_ids": [
+      "19726ea8f33e4801",
+      "7d8d55cc71501176",
+      "af850b2994b61685",
+      "cf2d59cdacce77ac"
+    ],
+    "source_selection": "seed230 first; second maximizes number-normalized question-token distance; semantic diversity review pending"
+  },
+  {
+    "family": "determinant_expansion",
+    "category": "single_source",
+    "source_ids": [
+      "f3a5675bf6abd936"
+    ],
+    "test_ids": [
+      "0130ece30b78e6eb",
+      "5d6782deb221e49e",
+      "ab82b6034d719386",
+      "b86ee9bcb8779c34"
+    ],
+    "source_selection": "seed230 first; second maximizes number-normalized question-token distance; semantic diversity review pending"
+  },
+  {
+    "family": "entrywise_linear_combination",
+    "category": "single_source",
+    "source_ids": [
+      "a9c1797f8bd9b204"
+    ],
+    "test_ids": [
+      "737eee22a789b228",
+      "8e059349260eb11a",
+      "e4e7eb195a093948",
+      "f01dbc526a4d85d6"
+    ],
+    "source_selection": "seed230 first; second maximizes number-normalized question-token distance; semantic diversity review pending"
+  },
+  {
+    "family": "evaluate_defined_function",
+    "category": "repeated_source",
+    "source_ids": [
+      "af7ad481c3e81af7",
+      "0a9ee11ddee8e313"
+    ],
+    "test_ids": [
+      "13bcce299768e9bd",
+      "13f6d3314312d40c",
+      "15d35784173ee5c8",
+      "44f11a17f996e2c4",
+      "5b96b6515bbdd448",
+      "5eaa31805c90a202",
+      "6c3d09ab3690acaa",
+      "906ec9462401b04f",
+      "915aa9cee5b3da06",
+      "927490738d8fa0eb",
+      "98aa49daa6639f73",
+      "bf81545ee800be52",
+      "c26168212b3766cc"
+    ],
+    "source_selection": "seed230 first; second maximizes number-normalized question-token distance; semantic diversity review pending"
+  },
+  {
+    "family": "extract_square_factor",
+    "category": "single_source",
+    "source_ids": [
+      "2c7d7b11f55e9664"
+    ],
+    "test_ids": [
+      "7cf1e08524e8abde",
+      "8aef3dd3121a12fc",
+      "a1457941f45d6893",
+      "d6c55815abfbc016"
+    ],
+    "source_selection": "seed230 first; second maximizes number-normalized question-token distance; semantic diversity review pending"
+  },
+  {
+    "family": "integer_gcd",
+    "category": "repeated_source",
+    "source_ids": [
+      "b521cc2be9cc4017",
+      "0e5ddb5d0120c9a8"
+    ],
+    "test_ids": [
+      "108a51fd9fe4ea3c",
+      "30013b8ea836683d",
+      "3e5431627e7de9bc",
+      "66ebf20d03f41977",
+      "86dafa426d0346e1",
+      "da3a67b954462b2e",
+      "e39ab992a1089c78",
+      "e64c0324f28d512a"
+    ],
+    "source_selection": "seed230 first; second maximizes number-normalized question-token distance; semantic diversity review pending"
+  },
+  {
+    "family": "largest_prime_factor",
+    "category": "single_source",
+    "source_ids": [
+      "d2a1e1a7e4712f26"
+    ],
+    "test_ids": [
+      "34a1c40caf2e0e84",
+      "37b01e1f694b0f54",
+      "3e367f93dcdc2b19",
+      "dac32ff70551cdb6"
+    ],
+    "source_selection": "seed230 first; second maximizes number-normalized question-token distance; semantic diversity review pending"
+  },
+  {
+    "family": "least_nonnegative_residue",
+    "category": "single_source",
+    "source_ids": [
+      "b7fb8d741655e7a9"
+    ],
+    "test_ids": [
+      "1b3ccfa8ed99c771",
+      "22602cbfad1263be",
+      "2fb0b8d03721f78b",
+      "3af89ca1f510308e",
+      "465b50e1f418173f",
+      "4825fbf0ac92268b",
+      "60058c34e3166a67",
+      "a43647737aff1067",
+      "dc4a6ebb16a76f05"
+    ],
+    "source_selection": "seed230 first; second maximizes number-normalized question-token distance; semantic diversity review pending"
+  },
+  {
+    "family": "linear_radical_equation",
+    "category": "single_source",
+    "source_ids": [
+      "1ca88f5ae42fd8d5"
+    ],
+    "test_ids": [
+      "4f29134c2ad8195f",
+      "5c9ed93f78b36848",
+      "9d8599df7ea026fb",
+      "c43225117766262d"
+    ],
+    "source_selection": "seed230 first; second maximizes number-normalized question-token distance; semantic diversity review pending"
+  },
+  {
+    "family": "linear_remainder_theorem",
+    "category": "single_source",
+    "source_ids": [
+      "390f60fe85d9426e"
+    ],
+    "test_ids": [
+      "3c627c6d0d7a8bc0",
+      "a862cde66761d986",
+      "b6f5252f141fc8da",
+      "f161301bc28495d9"
+    ],
+    "source_selection": "seed230 first; second maximizes number-normalized question-token distance; semantic diversity review pending"
+  },
+  {
+    "family": "matrix_product",
+    "category": "repeated_source",
+    "source_ids": [
+      "31bf707d2d5aa640",
+      "0afad4babddf8fc4"
+    ],
+    "test_ids": [
+      "453b51644505297f",
+      "7ee24eb11e80711d",
+      "d2bc7a2ee6eaad57"
+    ],
+    "source_selection": "seed230 first; second maximizes number-normalized question-token distance; semantic diversity review pending"
+  },
+  {
+    "family": "modular_inverse",
+    "category": "single_source",
+    "source_ids": [
+      "76bb40c6dc565a7c"
+    ],
+    "test_ids": [
+      "0bbed4b07f41acfb",
+      "4c8a29fa930d1fe3",
+      "7471e1e043d743bc",
+      "eadbf7d958296d68"
+    ],
+    "source_selection": "seed230 first; second maximizes number-normalized question-token distance; semantic diversity review pending"
+  },
+  {
+    "family": "modular_power_cycle",
+    "category": "repeated_source",
+    "source_ids": [
+      "93869c0ae6a75856",
+      "618b0aa366a5c03f"
+    ],
+    "test_ids": [
+      "0ece71b30cb29410",
+      "3d1243cf11eae509",
+      "a580ba0bffb985ef"
+    ],
+    "source_selection": "seed230 first; second maximizes number-normalized question-token distance; semantic diversity review pending"
+  },
+  {
+    "family": "multiset_permutations",
+    "category": "single_source",
+    "source_ids": [
+      "aab56476fdc316e6"
+    ],
+    "test_ids": [
+      "0d90472d005b786b",
+      "13667f340eb8f8ea",
+      "188b6e9c56b51239",
+      "1b33a20955bd885d",
+      "31b61b245e26e56d",
+      "4ca0ad10d92e8930",
+      "6c213c8f774829f0",
+      "9167d7821214e5ea",
+      "9bb18f2c5d64de79",
+      "9e0b1d33f87ca8ab",
+      "bbb1c039c604fbd3",
+      "bcce82eefc9eed53",
+      "c35a1449ebcaa798",
+      "d1d3951fd1eac637"
+    ],
+    "source_selection": "seed230 first; second maximizes number-normalized question-token distance; semantic diversity review pending"
+  },
+  {
+    "family": "parabola_standard_form",
+    "category": "repeated_source",
+    "source_ids": [
+      "642b2e3de62b1f31",
+      "3a6012fdf7b3046b"
+    ],
+    "test_ids": [
+      "0734147d3d7ad721",
+      "1e032d14712586dc",
+      "1e742b219d855dc6",
+      "54ff62b5b7049f89",
+      "967989b17e721856",
+      "b80ede3b1f49cba0",
+      "d58c6704ec2403e3",
+      "e71066eeb6ae1c34"
+    ],
+    "source_selection": "seed230 first; second maximizes number-normalized question-token distance; semantic diversity review pending"
+  },
+  {
+    "family": "polynomial_common_factor",
+    "category": "single_source",
+    "source_ids": [
+      "4745cb84838eff30"
+    ],
+    "test_ids": [
+      "06de22b862775215",
+      "3a074f10b3d0b348",
+      "4eb7c420991a08dc",
+      "54883ab4e62a60c4"
+    ],
+    "source_selection": "seed230 first; second maximizes number-normalized question-token distance; semantic diversity review pending"
+  },
+  {
+    "family": "polynomial_expansion",
+    "category": "repeated_source",
+    "source_ids": [
+      "66953b35136bbc97",
+      "ab9bdacc2b848914"
+    ],
+    "test_ids": [
+      "0cccddb79659ebf8",
+      "4706dbf73846e73d",
+      "5999f65d03e721fe",
+      "7f55476428968dab",
+      "a29092795089cd31",
+      "ce0aa0b3698d88f7",
+      "ce5cc9f4db78befd",
+      "e4e0559c83893468"
+    ],
+    "source_selection": "seed230 first; second maximizes number-normalized question-token distance; semantic diversity review pending"
+  },
+  {
+    "family": "quadratic_vertex",
+    "category": "single_source",
+    "source_ids": [
+      "0c34e8859fbdac9a"
+    ],
+    "test_ids": [
+      "172bcfdc3614e963",
+      "348553c397ac3ce7",
+      "3c11f575530de3a5",
+      "ecc7688ac1638076"
+    ],
+    "source_selection": "seed230 first; second maximizes number-normalized question-token distance; semantic diversity review pending"
+  },
+  {
+    "family": "rational_equation_linear_reduction",
+    "category": "single_source",
+    "source_ids": [
+      "17332885e5f37887"
+    ],
+    "test_ids": [
+      "59afa57f8fa51215",
+      "6f676923715ab601",
+      "c44316c86dd3c765",
+      "d4bcc4b10866f7ca"
+    ],
+    "source_selection": "seed230 first; second maximizes number-normalized question-token distance; semantic diversity review pending"
+  },
+  {
+    "family": "rational_power",
+    "category": "single_source",
+    "source_ids": [
+      "79d09562becafe30"
+    ],
+    "test_ids": [
+      "10dfee7c2a657b85",
+      "25ebc1e5c6657570",
+      "518d24efe5234524",
+      "73fe9c510b357206"
+    ],
+    "source_selection": "seed230 first; second maximizes number-normalized question-token distance; semantic diversity review pending"
+  },
+  {
+    "family": "reciprocal_sum_cauchy",
+    "category": "repeated_source",
+    "source_ids": [
+      "381b77b087a902ac",
+      "d0919a049a29a338"
+    ],
+    "test_ids": [
+      "0c1a9c2e2f3e1dc8",
+      "73ed6836564a1421",
+      "e0bdc6ab0a2f6677"
+    ],
+    "source_selection": "seed230 first; second maximizes number-normalized question-token distance; semantic diversity review pending"
+  },
+  {
+    "family": "recover_linear_map",
+    "category": "repeated_source",
+    "source_ids": [
+      "19559baa536f0d94",
+      "49bf861be3e98d61"
+    ],
+    "test_ids": [
+      "6210e250bfa0c87d",
+      "bc217473d4974ee9",
+      "c6848423a137300f"
+    ],
+    "source_selection": "seed230 first; second maximizes number-normalized question-token distance; semantic diversity review pending"
+  },
+  {
+    "family": "repeating_decimal_fraction",
+    "category": "repeated_source",
+    "source_ids": [
+      "74febbd925dc0102",
+      "19b966dfe08cbbc1"
+    ],
+    "test_ids": [
+      "766439a240e64cf9",
+      "f22371014cd927ec",
+      "fdce1c423e21c2cd"
+    ],
+    "source_selection": "seed230 first; second maximizes number-normalized question-token distance; semantic diversity review pending"
+  },
+  {
+    "family": "special_angle_trigonometry",
+    "category": "repeated_source",
+    "source_ids": [
+      "1cdb2129d124de30",
+      "03be3ee05ec4d79d"
+    ],
+    "test_ids": [
+      "11e992097e056604",
+      "18a7e7844e3d694e",
+      "28b258f0f472f98c",
+      "2a249bc3c6a6c278",
+      "2d079e6e68f865b8",
+      "31f9af7f181faba0",
+      "3d1d19b6a242b916",
+      "42f8edc1cba4dd62",
+      "4571477a6d63095a",
+      "5388160c8fa3f461",
+      "560a75fdc2aa4351",
+      "57c604eb28376110",
+      "5d9cef564fde5734",
+      "6fcc3c4d48cdf1c0",
+      "801ab2b3215c7a66",
+      "856dd3ae7c3b8c75",
+      "8a504926d7e15707",
+      "99417f8358af44cd",
+      "9cab48833308905c",
+      "9ebf1cb769fe8207",
+      "a2290a1d2cb4e6b2",
+      "b0c65eb2c6aff58a",
+      "b117623b17840fd9",
+      "b6fe66b83d7c46b7",
+      "b9e22a60defc6713",
+      "bc74450ca67b4b33",
+      "cc2ff959a1e2822c",
+      "cfae1b87a7d8f489",
+      "d297ab3d79604138",
+      "d3887caacc5d6260",
+      "d4d1de6f9f16bbd5",
+      "ded5cf8b7020b076",
+      "df445f92f537ebe8",
+      "e0d0c0694ad3c391",
+      "e72bdc9f58107f81",
+      "f42de06132a5326d",
+      "f7fef7589b3f90f2",
+      "ffd81ae6e2b13100"
+    ],
+    "source_selection": "seed230 first; second maximizes number-normalized question-token distance; semantic diversity review pending"
+  },
+  {
+    "family": "spherical_to_cartesian",
+    "category": "single_source",
+    "source_ids": [
+      "29cb597810831c0f"
+    ],
+    "test_ids": [
+      "3431c9d8dcdf1deb",
+      "547784ed79869b72",
+      "6e70f823032afe4b",
+      "c5b8f8c4d634b113"
+    ],
+    "source_selection": "seed230 first; second maximizes number-normalized question-token distance; semantic diversity review pending"
+  },
+  {
+    "family": "terminating_fraction_count",
+    "category": "repeated_source",
+    "source_ids": [
+      "585d01507e7e891e",
+      "0b5906bfb98baf6e"
+    ],
+    "test_ids": [
+      "493954c39f42acda",
+      "90e49d64db669afb",
+      "ec07599fad12b2d8"
+    ],
+    "source_selection": "seed230 first; second maximizes number-normalized question-token distance; semantic diversity review pending"
+  },
+  {
+    "family": "triangle_incircle",
+    "category": "single_source",
+    "source_ids": [
+      "34303a27e74b35bf"
+    ],
+    "test_ids": [
+      "019a74131894a230",
+      "20672310b779ad35",
+      "68bbf82f548a8bf7",
+      "f36d5ba3a9bd772d"
+    ],
+    "source_selection": "seed230 first; second maximizes number-normalized question-token distance; semantic diversity review pending"
+  },
+  {
+    "family": "units_digit_cycle",
+    "category": "single_source",
+    "source_ids": [
+      "3dbf828bf994f76a"
+    ],
+    "test_ids": [
+      "1792d31033cf457d",
+      "bee0dfb24333bc6e",
+      "e209cb3587ea11e3",
+      "fe92ccd08647c3ca"
+    ],
+    "source_selection": "seed230 first; second maximizes number-normalized question-token distance; semantic diversity review pending"
+  },
+  {
+    "family": "vector_angle",
+    "category": "single_source",
+    "source_ids": [
+      "d0dc09106af1b99f"
+    ],
+    "test_ids": [
+      "00dae79b7e58fae2",
+      "047988baa5af80d3",
+      "29e10442bf6a4f51",
+      "fe3d9b1a5abc0e15"
+    ],
+    "source_selection": "seed230 first; second maximizes number-normalized question-token distance; semantic diversity review pending"
+  },
+  {
+    "family": "vector_projection",
+    "category": "single_source",
+    "source_ids": [
+      "045c6828087ac36f"
+    ],
+    "test_ids": [
+      "2469e03a667adc08",
+      "3bc50cdbf0553796",
+      "c6e27c3b64446d2e",
+      "d7081ada8ad276d6"
+    ],
+    "source_selection": "seed230 first; second maximizes number-normalized question-token distance; semantic diversity review pending"
+  }
+]

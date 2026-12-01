@@ -1,0 +1,18 @@
+{
+  "group_id": "C0218-G1",
+  "side": "training",
+  "source_id": "a85b0012ae261b9d",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Minimize a sum of reciprocals under a fixed sum (Cauchy-Schwarz)",
+    "when_to_use": "Use to minimize Σ1/a_i over n variables when every a_i > 0 and Σa_i = S. The same idea extends to Σw_i²/a_i through the Engel form (Titu's lemma) of Cauchy-Schwarz. It is not valid if some variables can be zero or negative, and it does not give a maximum, because the sum is unbounded above.",
+    "procedure": [
+      "Apply Cauchy-Schwarz: (Σa_i)(Σ1/a_i) ≥ (Σ1)² = n².",
+      "Divide by S to get Σ1/a_i ≥ n²/S.",
+      "For weighted sums, use Σw_i²/a_i ≥ (Σw_i)²/S.",
+      "State the equality case, which is a_i proportional to w_i, so a_i = S/n when there are no weights, and verify that it satisfies the constraints."
+    ],
+    "pitfall_check": "Verify the equality case can actually be reached. As a check, set every a_i = S/n and confirm the expression equals n²/S."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "group_id": "C0372-G1",
+  "side": "training",
+  "source_id": "8a1acdd8f247f973",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Reducing a fraction with the GCD",
+    "when_to_use": "Use to write a fraction of integers in lowest terms. The denominator must be nonzero.",
+    "procedure": [
+      "Prime-factor the numerator and the denominator. For large numbers, use the Euclidean algorithm instead.",
+      "Find the GCD by multiplying the shared prime factors, each raised to the smaller of its two exponents.",
+      "Divide the numerator and the denominator by the GCD.",
+      "Put any negative sign in the numerator."
+    ],
+    "pitfall_check": "A common slip is missing a shared prime factor or stopping after one cancellation step. To check, confirm that the GCD of the new numerator and denominator is 1."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "problem_id": "fa8130795d8510ae",
+  "request_sha256": "0d7bdf7c096ca37af290de93d0b54e75979251bee645b1dcf53da41ae543f304",
+  "completed_at": "2026-11-30T05:36:24.329539+00:00",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4449,
+    "duration_api_ms": 4449,
+    "result": "```json\n{\"problem_id\": \"fa8130795d8510ae\", \"name\": \"Median length from side lengths (Apollonius)\", \"when_to_use\": \"Use when all three side lengths of a triangle are known and you need the length of a median, meaning the segment from a vertex to the midpoint of the opposite side. If two sides are equal and the median goes to the third side, this is the isosceles apex case.\", \"procedure\": \"1. Let a be the side the median bisects, and let b and c be the other two sides. 2. Compute m = (1/2)·sqrt(2b² + 2c² − a²). 3. Simplify the radical. 4. Check the isosceles case (b = c): the median is also the altitude, so m must equal sqrt(b² − (a/2)²). Also confirm that 0 < m < (b + c)/2.\"}\n```",
+    "session_id": "ae534222-129a-4b13-8823-e1acd522987d",
+    "request_id": "cbff5dbf-4381-4a5b-b040-ec9b4d48edca",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 374,
+      "cacheReadTokens": 19974,
+      "cacheWriteTokens": 405
+    }
+  }
+}

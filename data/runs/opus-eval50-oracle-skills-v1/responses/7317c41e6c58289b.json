@@ -1,0 +1,21 @@
+{
+  "problem_id": "7317c41e6c58289b",
+  "request_sha256": "690e54989bf5d24bd8729647c1366903303620f783a4c46685ad984d949bdda9",
+  "completed_at": "2026-11-30T05:38:46.875922+00:00",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 2997,
+    "duration_api_ms": 2997,
+    "result": "{\"problem_id\": \"7317c41e6c58289b\", \"name\": \"Adding fractions of one whole\", \"when_to_use\": \"Use this when several people or parts each take a fraction a/b, c/d, ... of the same whole, and you need the combined amount.\", \"procedure\": \"1. Find the least common denominator L, which is the LCM of the denominators. 2. Rewrite each fraction with denominator L: for a/b, multiply a by L/b. 3. Add the new numerators and keep L as the denominator. 4. Simplify by dividing the top and bottom by their GCD. Check: the sum should be larger than each individual fraction and no more than 1 if it comes from a single whole.\"}",
+    "session_id": "50e0608d-e768-40d5-804f-0ae2d73d74ee",
+    "request_id": "beb22309-b827-4722-8a11-49db64ace5d4",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 225,
+      "cacheReadTokens": 19974,
+      "cacheWriteTokens": 437
+    }
+  }
+}

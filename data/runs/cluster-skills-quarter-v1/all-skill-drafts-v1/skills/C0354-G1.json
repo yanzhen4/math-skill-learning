@@ -1,0 +1,18 @@
+{
+  "group_id": "C0354-G1",
+  "side": "training",
+  "source_id": "58b6f9b7b8df165a",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Add fractions via least common denominator",
+    "when_to_use": "Use this to add or subtract rational fractions with different denominators.",
+    "procedure": [
+      "Find L = lcm of the denominators.",
+      "Rewrite each fraction as (numerator·L/denominator)/L.",
+      "Add or subtract the numerators and keep L as the denominator.",
+      "Reduce the result by the gcd of the numerator and L."
+    ],
+    "pitfall_check": "Never add the denominators. Convert the result to a decimal and check it against the sum of the decimal values of the original fractions."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "status": "running",
+  "current_group": "C0416-G1",
+  "active_groups": [
+    "C0416-G1",
+    "C0507-G1"
+  ],
+  "concurrency": 2,
+  "total_groups": 65,
+  "retained_groups": 18,
+  "finished_groups": 21,
+  "counts": {
+    "ready_for_user_review": 3
+  },
+  "run_directory": "/Users/yanzhenshen/Desktop/CS230/final_project/self-derived-skills/data/runs/cluster-skills-quarter-v1/opus-cluster-batch-v1",
+  "updated_at": "2026-12-01T08:19:05.642652+00:00"
+}

@@ -1,0 +1,19 @@
+{
+  "group_id": "C0080-G1",
+  "side": "training",
+  "source_id": "8a653dbe557c701e",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Evaluating a sum of products",
+    "when_to_use": "Use for an integer arithmetic expression that is a sum or difference of products, with no parentheses or exponents. If grouping symbols or powers appear, handle those first using the full order of operations.",
+    "procedure": [
+      "Find each product term, separated by + or −.",
+      "Compute every product before doing any addition.",
+      "Write the expression again using only the computed products.",
+      "Regroup the addends (commutative and associative laws) to make round numbers such as multiples of 10 or 100, then add.",
+      "Apply any subtraction signs to the terms they belong to."
+    ],
+    "pitfall_check": "Do not add before multiplying from left to right. Recompute the total in a different grouping order and confirm it matches."
+  }
+}

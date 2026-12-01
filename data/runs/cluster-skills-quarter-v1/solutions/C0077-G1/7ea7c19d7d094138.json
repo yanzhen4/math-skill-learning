@@ -1,0 +1,23 @@
+{
+  "solution": {
+    "method": "Two lines in space are perpendicular when their direction vectors are orthogonal, so the dot product of the direction vectors must be zero. In space, perpendicular lines do not need to intersect (skew lines can be perpendicular), which is the standard textbook convention used here. The only condition needed is that the direction vectors are nonzero, which holds for every real a because the first vector has x-component 2 and the second vector is fixed and nonzero.",
+    "solution": "The direction vectors are d1 = (2, a, 4) and d2 = (-1, 4, 2). Setting their dot product to zero gives d1·d2 = 2(-1) + a(4) + 4(2) = -2 + 4a + 8 = 4a + 6 = 0, so a = -3/2. The equation is linear in a, so this is the only solution: there are no extraneous or missing roots, and a can be any real number. Ambiguity note: if 'perpendicular' were taken to also require the lines to intersect, check whether they meet. That requires -1 + 2t = -7 - u, 2 - (3/2)t = -3 + 4u, and 5 + 4t = 11 + 2u. The first equation gives u = -6 - 2t. Substituting into the third gives 5 + 4t = -1 - 4t, so t = -3/4 and u = -9/2. Then the second equation has left side 2 + 9/8 = 25/8 and right side -3 - 18 = -21, which are not equal. So the lines do not intersect; they are skew and perpendicular. Under the stricter 'must intersect' reading, no value of a would work, but the standard meaning only requires orthogonal directions.",
+    "verification": "Substitute a = -3/2: d1 = (2, -3/2, 4), and d1·d2 = -2 - 6 + 8 = 0, so the direction vectors are orthogonal. Independent check with the angle formula: cos θ = d1·d2 / (|d1||d2|) = 0, so θ = 90°. Both vectors are nonzero, so the angle is well defined. The answer is a dimensionless exact value, so there are no unit or rounding issues.",
+    "final_answer": "\\boxed{a = -\\frac{3}{2}}"
+  },
+  "audit": {
+    "answer_correct": true,
+    "reasoning_correct": true,
+    "needs_human_review": false,
+    "evidence": "The direction vectors are d1=(2,a,4) and d2=(-1,4,2). Their dot product is d1·d2 = 2(-1)+4a+4(2) = 4a+6. Setting 4a+6=0 gives a=-3/2. This matches the reference answer -3/2 exactly. Because the equation is linear in a, -3/2 is the only solution. Check by substitution: (2)(-1)+(-3/2)(4)+(4)(2) = -2-6+8 = 0. d1 is nonzero for every real a because its x-component is 2, and d2 is fixed and nonzero, so the direction condition is well defined. I also recomputed the candidate's optional intersection check. With a=-3/2, line 1 is (-1+2t, 2-(3/2)t, 5+4t) and line 2 is (-7-u, -3+4u, 11+2u). The x-components give u=-6-2t. Substituting into the z-components gives 5+4t = -1-4t, so t=-3/4 and u=-9/2. The y-components then give 2+9/8 = 25/8 on the left and -3-18 = -21 on the right. These are unequal, so the lines are skew. Perpendicularity forces a=-3/2, so the candidate's claim that no value of a works under the 'must intersect' reading is also correct. The reference solution uses the standard convention that only the direction vectors must be orthogonal, and the candidate follows the same convention. The answer has no units, and the automatic check (match=true) agrees with this manual verification.",
+    "issues": [
+      "Minor wording: 'a can be any real number' in the solution means the domain of a is all real numbers, not that every a is a solution. It does not affect correctness.",
+      "The intersection analysis goes beyond what the problem asks. It is computed correctly and does not change the final answer."
+    ]
+  },
+  "automatic_check": {
+    "match": true,
+    "status": "parsed"
+  },
+  "approved": true
+}

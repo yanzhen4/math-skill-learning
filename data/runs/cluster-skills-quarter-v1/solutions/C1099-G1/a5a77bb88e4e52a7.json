@@ -1,0 +1,20 @@
+{
+  "solution": {
+    "method": "除以一个非零分数等于乘以它的倒数，也就是 \\(a \\div \\frac{p}{q} = a \\cdot \\frac{q}{p}\\)，其中 \\(p,q \\neq 0\\)。",
+    "solution": "除数 \\(\\frac{1}{8} \\neq 0\\)，所以这个除法有定义。\\(\\frac{1}{8}\\) 的倒数是 \\(8\\)。因此 \\(8 \\div \\frac{1}{8} = 8 \\times 8 = 64\\)。题目没有单位，也不需要考虑定义域。表达式只有一种理解方式，结果是精确整数，没有歧义。",
+    "verification": "代回检验：\\(64 \\times \\frac{1}{8} = 8\\)，与被除数相同，结果正确。用另一种方法检验：问 8 里面有多少个 \\(\\frac{1}{8}\\)。每个单位 1 里有 8 个 \\(\\frac{1}{8}\\)，所以 8 里有 \\(8 \\times 8 = 64\\) 个。两种方法结果一致。",
+    "final_answer": "8 \\div \\frac{1}{8} = \\boxed{64}"
+  },
+  "audit": {
+    "answer_correct": true,
+    "reasoning_correct": true,
+    "needs_human_review": false,
+    "evidence": "Candidate 的最终答案是 64，和参考解答的 \\(8 \\div \\frac{1}{8} = 8 \\cdot \\frac{8}{1} = 64\\) 完全一致。第一步检查除数：\\(\\frac{1}{8} \\neq 0\\)，所以除法有定义。第二步取倒数：\\(\\frac{1}{8}\\) 的倒数是 8，因此 \\(8 \\div \\frac{1}{8} = 8 \\times 8 = 64\\)。代回检验也成立：\\(64 \\times \\frac{1}{8} = 8\\)，等于被除数。用计数法再验一次：每个 1 里有 8 个 \\(\\frac{1}{8}\\)，所以 8 里有 \\(8 \\times 8 = 64\\) 个。题目给的是两个具体数字，不涉及定义域、分支或单位，结果是精确整数。参考解答本身没有歧义。自动评分给出 match=true，和人工核验结论相同。",
+    "issues": []
+  },
+  "automatic_check": {
+    "match": true,
+    "status": "parsed"
+  },
+  "approved": true
+}

@@ -1,0 +1,20 @@
+{
+  "request_hash": "5b131b8563ed05e71dd989b7c045b79c675862efb032383cd6c71bb71d2f5a97",
+  "completed_at": "2026-12-01T07:08:42.564731+00:00",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 24934,
+    "duration_api_ms": 24934,
+    "result": "```json\n{\"approved\":true,\"evidence\":\"Mathematical correctness: For u≠0, proj_u v = p holds exactly when two things are true: p = k·u for some scalar k (p is parallel to u), and v·u = k(u·u). The skill therefore turns each condition into one scalar equation, v·u_i = c_i with c_i = p_i·u_i, and checks first that p_i = k_i·u_i with k_i = (p_i·u_i)/(u_i·u_i). This is both necessary and sufficient. Computing k_i from a dot product avoids dividing by a zero component of u_i. Allowing p_i = 0 (so k_i = 0, meaning v ⟂ u_i) is correct. The quantifiers in the solution-set step are correct and follow the Rouché–Capelli theorem: no solution when rank[Uᵀ|c] ≠ r; a unique solution when the ranks are equal and r = n; n−r free parameters when the ranks are equal and r < n. The skill limits det(Uᵀ) ≠ 0 to the case m = n. Even then, det = 0 only means the solution is not unique, and the skill does not claim more than that. The formula coefficients are correct (the denominator u·u is kept), and the ℝ² parallel test p₁u₂ − p₂u₁ = 0 has the right sign. Fixes to the earlier findings: (1) uniqueness now relies on rank(Uᵀ) = n plus consistency of the augmented matrix, not on there being exactly n directions; (2) the determinant is used only for square matrices; (3) k_i comes from a dot product, and p_i = 0 is stated to be legal. All three earlier issues are fixed in the current text. How the method solves the source problem: the first condition gives k₁ = (p₁·u₁)/(u₁·u₁), and p₁ = k₁u₁ checks out, which yields a linear equation in x alone. In the second condition p₂ is parallel to u₂, giving c₂ = p₂·u₂, a linear equation in x and y. The two direction vectors are independent, so r = n = 2 and the solution is unique. Substituting back passes. Counterexample checks: (a) u = (1,0), p = (0,1): k = 0 but k·u = 0 ≠ p, so the skill correctly reports no solution. (b) u₁ = (1,1), u₂ = (2,2), p₁ = (1,1), p₂ = (1,1): c₁ = 2 and c₂ = 4, which is consistent with rank 1, giving a one-parameter family of solutions; replacing p₂ with (3,3) gives c₂ = 12 and an inconsistent augmented matrix, so no solution. Both match the rank rule. (c) Three pairwise non-parallel directions in ℝ² that are consistent give r = 2 and a unique solution, which shows that m > n does not by itself mean no solution. (d) p_i = 0 gives v·u_i = 0, which is handled correctly. Cross-value transfer: the steps never depend on specific numbers and apply to any n, any m, and any nonzero u_i. Leakage: the skill contains no numbers, vectors, or answer specific to the source problem; it only uses symbols. The name, the stated scope (orthogonal projections onto one-dimensional directions), and the steps are consistent with each other.\",\"issues\":[\"Minor: the scope statement says non-standard inner products are not applicable and should be handled with projection matrices or normal equations. That is too strong: replacing every dot product with ⟨·,·⟩ keeps the method fully valid. A better wording is that the method applies after the substitution, and only oblique projections need a different approach.\",\"Minor: in the pitfall checks, (v−p_i)·u_i = 0 is sufficient only together with the requirement that p_i is parallel to u_i. These are listed side by side, but the text does not explicitly say that both must hold.\"],\"needs_human_review\":false}\n```",
+    "session_id": "f928d79b-b036-4fa4-9e33-5a419ecd5cf8",
+    "request_id": "78b10e6a-0a8f-448f-920c-5d28c4e65159",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 2393,
+      "cacheReadTokens": 10313,
+      "cacheWriteTokens": 13060
+    }
+  }
+}

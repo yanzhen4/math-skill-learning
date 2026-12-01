@@ -1,0 +1,19 @@
+{
+  "group_id": "C1150-G1",
+  "side": "training",
+  "source_id": "25502a2ae7667307",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Solve a rational equation with a removable factor",
+    "when_to_use": "Use when an equation contains a rational expression N(c)/(c − r) whose numerator factors with (c − r) as a factor. Canceling that factor is valid only for c ≠ r. If the numerator does not share the factor, clear denominators instead.",
+    "procedure": [
+      "Factor the numerator, for example c² + 6c − 27 = (c − 3)(c + 9).",
+      "Record the excluded value c ≠ r, where r makes the denominator zero.",
+      "Cancel the common factor (c − r).",
+      "Solve the simplified polynomial equation.",
+      "Reject any solution equal to r. If more than one solution remains, choose the one the question asks for, such as the largest."
+    ],
+    "pitfall_check": "Do not accept a solution that makes the original denominator zero. To check, substitute each candidate into the original equation and confirm that the denominator is nonzero and that the equation holds."
+  }
+}

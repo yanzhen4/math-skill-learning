@@ -1,0 +1,18 @@
+{
+  "group_id": "C0520-G1",
+  "side": "training",
+  "source_id": "b9f1928db3207f9d",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Converting a decimal integer to base b and summing its digits",
+    "when_to_use": "Use for a nonnegative integer N in base 10 and an integer base b≥2 when you need the base-b digits or a function of them. For fractions you need a different (multiplication) method.",
+    "procedure": [
+      "Repeatedly divide by b: N=b·q+r with 0≤r<b. Record r and continue with q until the quotient is 0.",
+      "Read the remainders in reverse order to get the digits from most to least significant.",
+      "Equivalently, subtract the largest multiples of descending powers b^k, and record 0 for every skipped power.",
+      "Sum the digits, or apply whatever function of the digits is asked for."
+    ],
+    "pitfall_check": "Every digit must be in 0…b-1, and you must keep zero digits for skipped powers. Check: rebuild Σ d_k·b^k and confirm it equals N. You can also check that the digit sum is congruent to N mod (b-1)."
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "group_id": "C0316-G1",
+  "side": "training",
+  "pool": "recommended",
+  "method": "直角坐标转球坐标",
+  "subject": "precalculus",
+  "source_id": "282ebc3c788e7b85",
+  "problem_ids": [
+    "282ebc3c788e7b85",
+    "26c6c6dda2235117",
+    "815f3134d038e138"
+  ],
+  "test_ids": [
+    "26c6c6dda2235117",
+    "815f3134d038e138"
+  ],
+  "status": "ready_for_user_review",
+  "source_question": "Convert the point $(0, -3 \\sqrt{3}, 3)$ in rectangular coordinates to spherical coordinates.  Enter your answer in the form $(\\rho,\\theta,\\phi),$ where $\\rho > 0,$ $0 \\le \\theta < 2 \\pi,$ and $0 \\le \\phi \\le \\pi.$",
+  "source": {
+    "solution": {
+      "method": "换算公式：\\(\\rho=\\sqrt{x^2+y^2+z^2}\\)，\\(\\cos\\phi=z/\\rho\\)（\\(0\\le\\phi\\le\\pi\\)），\\(x=\\rho\\sin\\phi\\cos\\theta\\)，\\(y=\\rho\\sin\\phi\\sin\\theta\\)。确定 \\(\\theta\\) 时要看点落在哪个象限或哪条轴上，不能直接取 \\(\\arctan(y/x)\\)。",
+      "solution": "已知 \\(x=0\\)，\\(y=-3\\sqrt{3}\\)，\\(z=3\\)。\n第一步，求 \\(\\rho\\)：\\(\\rho=\\sqrt{0+27+9}=\\sqrt{36}=6\\)，满足 \\(\\rho>0\\)。\n第二步，求 \\(\\phi\\)：\\(\\cos\\phi=3/6=1/2\\)。在 \\([0,\\pi]\\) 上只有一个解，即 \\(\\phi=\\pi/3\\)。此时 \\(\\sin\\phi=\\sqrt{3}/2>0\\)。\n第三步，求 \\(\\theta\\)：\\(\\rho\\sin\\phi=6\\cdot\\sqrt{3}/2=3\\sqrt{3}\\)。于是 \\(\\cos\\theta=x/(3\\sqrt{3})=0\\)，\\(\\sin\\theta=y/(3\\sqrt{3})=-1\\)。在 \\([0,2\\pi)\\) 上同时满足这两个条件的只有 \\(\\theta=3\\pi/2\\)。这里 \\(x=0\\)，\\(\\arctan(y/x)\\) 无定义；该点的投影落在负 \\(y\\) 轴上，与 \\(\\theta=3\\pi/2\\) 一致。\n边界检查：点不在 \\(z\\) 轴上（\\(\\sin\\phi\\neq0\\)），所以 \\(\\theta\\) 是唯一确定的，没有歧义。",
+      "verification": "把结果代回原公式：\\(x=6\\cdot\\tfrac{\\sqrt3}{2}\\cdot\\cos\\tfrac{3\\pi}{2}=0\\)，\\(y=6\\cdot\\tfrac{\\sqrt3}{2}\\cdot\\sin\\tfrac{3\\pi}{2}=-3\\sqrt3\\)，\\(z=6\\cos\\tfrac{\\pi}{3}=3\\)，三个分量都与原坐标一致。三个值也都在规定范围内：\\(\\rho=6>0\\)，\\(\\theta=3\\pi/2\\in[0,2\\pi)\\)，\\(\\phi=\\pi/3\\in[0,\\pi]\\)。",
+      "final_answer": "\\boxed{\\left(6,\\ \\frac{3\\pi}{2},\\ \\frac{\\pi}{3}\\right)}"
+    },
+    "audit": {
+      "answer_correct": true,
+      "reasoning_correct": true,
+      "needs_human_review": false,
+      "evidence": "Checked independently. ρ = √(0² + (−3√3)² + 3²) = √(27 + 9) = √36 = 6. cosφ = z/ρ = 3/6 = 1/2, and the only solution in [0, π] is φ = π/3, which gives sinφ = √3/2. Then ρ·sinφ = 3√3, so cosθ = 0/(3√3) = 0 and sinθ = −3√3/(3√3) = −1. The only θ in [0, 2π) satisfying both is 3π/2. Substituting back: x = 6·(√3/2)·cos(3π/2) = 0, y = 6·(√3/2)·sin(3π/2) = −3√3, z = 6·cos(π/3) = 3, all matching the original point. All three values lie in the required ranges: ρ = 6 > 0, θ = 3π/2 ∈ [0, 2π), φ = π/3 ∈ [0, π]. The candidate's final answer (6, 3π/2, π/3) has the same order and values as the reference answer. The candidate correctly avoids arctan(y/x), which is undefined at x = 0, and correctly notes that because sinφ ≠ 0 the point is not on the z-axis, so θ is uniquely determined. The reference solution is clear and has no ambiguity.",
+      "issues": []
+    },
+    "automatic_check": {
+      "match": true,
+      "status": "parsed"
+    },
+    "approved": true
+  },
+  "validation": [
+    {
+      "problem_id": "26c6c6dda2235117",
+      "problem": "Convert the point $(2 \\sqrt{3}, 6, -4)$ in rectangular coordinates to spherical coordinates.  Enter your answer in the form $(\\rho,\\theta,\\phi),$ where $\\rho > 0,$ $0 \\le \\theta < 2 \\pi,$ and $0 \\le \\phi \\le \\pi.$",
+      "answer": {
+        "method": "使用所给 skill：直角坐标转球坐标，并按象限确定方位角。适用性：题目约定 ρ>0，φ 是与正 z 轴的夹角且 φ∈[0,π]，θ 是 xy 平面内从正 x 轴量起的方位角且 θ∈[0,2π)，与 skill 的约定完全一致。点 (2√3,6,-4) 不是原点，也不在 z 轴上（x、y 都不为 0），所以 skill 适用。题目问的不是柱坐标，也没有采用纬度或仰角约定，skill 列出的不适用情形都不出现。核心方法：ρ=√(x²+y²+z²)；φ=arccos(z/ρ)；θ 由 cosθ=x/r 和 sinθ=y/r 共同确定，其中 r=√(x²+y²)。",
+        "solution": "已知 x=2√3，y=6，z=-4。\n\nskill 第 1 步（求 ρ）：ρ²=x²+y²+z²=12+36+16=64，所以 ρ=8>0。点不是原点，角度有定义。\n\nskill 第 2 步（求 φ）：cosφ=z/ρ=-4/8=-1/2。arccos 在 [0,π] 上的取值唯一，得 φ=arccos(-1/2)=2π/3。这里只用 arccos，不用 arctan 或 arcsin，也不需要再判断象限。再算 sinφ=√(x²+y²)/ρ=√48/8=4√3/8=√3/2≥0，与 sin(2π/3)=√3/2 一致。\n\nskill 第 3 步（是否在 z 轴上）：x=2√3≠0，y=6≠0，所以点不在 z 轴上，继续求 θ。\n\nskill 第 4 步（求 θ）：r=ρsinφ=√(x²+y²)=4√3。cosθ=x/r=2√3/(4√3)=1/2，sinθ=y/r=6/(4√3)=√3/2。x>0 且 y>0，点在第一象限。参考角 α=arctan(|y|/|x|)=arctan(6/(2√3))=arctan(√3)=π/3。按第一象限分支，θ=α=π/3。\n\nskill 第 5 步（调整区间）：θ=π/3 已经落在 [0,2π) 内，不需要加减 2π。\n\n结果：(ρ,θ,φ)=(8,π/3,2π/3)。",
+        "verification": "按 skill 的 pitfall_check 逐项检查。\n(1) 象限检查：cos(π/3)=1/2>0，与 x 同号；sin(π/3)=√3/2>0，与 y 同号。\n(2) φ 检查：z<0，求得 φ=2π/3>π/2，符合要求。\n(3) 代回验证：x=ρsinφcosθ=8·(√3/2)·(1/2)=2√3；y=ρsinφsinθ=8·(√3/2)·(√3/2)=6；z=ρcosφ=8·(-1/2)=-4。三个分量都与原坐标一致。\n(4) 范围检查：ρ=8>0；θ=π/3∈[0,2π)；φ=2π/3∈[0,π]。\n(5) 约定与顺序：φ 从正 z 轴量起，答案按题目要求的 (ρ,θ,φ) 顺序给出。\n\n独立方法核验：用 tanθ=y/x=√3，并结合 x>0 判断，得 θ=π/3；用 tanφ=r/z=4√3/(-4)=-√3，并结合 φ∈[0,π] 和 z<0 判断，得 φ=2π/3。两种方法结果一致。\n\n本题没有歧义，没有增根或漏解，也不涉及单位。所有结果都是精确值，没有近似误差。",
+        "final_answer": "\\boxed{\\left(8,\\ \\frac{\\pi}{3},\\ \\frac{2\\pi}{3}\\right)}"
+      },
+      "audit": {
+        "skill_applicable": true,
+        "skill_sufficient": true,
+        "followed_skill": true,
+        "answer_correct": true,
+        "reasoning_correct": true,
+        "needs_human_review": false,
+        "first_error": "",
+        "error_type": "none",
+        "evidence": "适用性：题目的约定是 ρ>0、θ∈[0,2π)、φ∈[0,π]，且 φ 从正 z 轴量起，与 skill 的约定一致。点 (2√3,6,-4) 不是原点，也不在 z 轴上，所以 skill 适用。遵循情况：求解者按第 1 到第 5 步依次完成，并逐项做了 pitfall_check。数学步骤：第 1 步 ρ²=12+36+16=64，ρ=8。第 2 步 cosφ=-4/8=-1/2，φ=arccos(-1/2)=2π/3，sinφ=√48/8=√3/2，前后一致。第 3 步 x、y 都不为 0，不在 z 轴上。第 4 步 r=4√3，cosθ=1/2，sinθ=√3/2，点在第一象限，参考角 α=arctan(√3)=π/3，所以 θ=π/3。第 5 步 θ 已在区间内，无需调整。代回验证得 8·(√3/2)·(1/2)=2√3，8·(√3/2)·(√3/2)=6，8·(-1/2)=-4，三个分量都与原坐标一致。独立核验中 tanφ=4√3/(-4)=-√3，结合 φ∈[0,π] 和 z<0 得 φ=2π/3，同样正确。最终答案：(8, π/3, 2π/3)，与参考答案完全一致。"
+      }
+    },
+    {
+      "problem_id": "815f3134d038e138",
+      "problem": "Convert the point $(4, 4, 4 \\sqrt{6})$ in rectangular coordinates to spherical coordinates.  Enter your answer in the form $(\\rho,\\theta,\\phi),$ where $\\rho > 0,$ $0 \\le \\theta < 2 \\pi,$ and $0 \\le \\phi \\le \\pi.$",
+      "answer": {
+        "method": "使用所给 skill「直角坐标转球坐标（ρ, θ, φ），按象限确定方位角」。先核对适用条件：题目约定 ρ>0、θ∈[0,2π)、φ∈[0,π]，且答案按 (ρ,θ,φ) 排列。从 φ 的取值区间 [0,π] 可以判断 φ 是与正 z 轴的夹角，而不是仰角或纬度；题目也不是柱坐标换算，而且该点不是原点，所以 skill 适用。之后依次执行第 1 到第 5 步，并逐条做 pitfall_check。",
+        "solution": "已知 (x,y,z)=(4,4,4\\sqrt6)。\n第 1 步（求 ρ）：ρ=\\sqrt{x^2+y^2+z^2}=\\sqrt{16+16+96}=\\sqrt{128}=8\\sqrt2>0，不是原点，角度有定义。\n第 2 步（求 φ）：\\cos\\phi=z/\\rho=4\\sqrt6/(8\\sqrt2)=\\sqrt3/2。arccos 在 [0,π] 上给出唯一值，所以 φ=\\arccos(\\sqrt3/2)=π/6，不需要再判断象限。由此 \\sin\\phi=1/2；独立算一次，\\sqrt{x^2+y^2}/\\rho=4\\sqrt2/(8\\sqrt2)=1/2，结果一致，且 sinφ≥0。\n第 3 步（判断是否在 z 轴上）：x=y=4≠0，点不在 z 轴上，θ 唯一确定，继续第 4 步。\n第 4 步（求 θ）：r=\\sqrt{x^2+y^2}=4\\sqrt2，\\cos\\theta=x/r=1/\\sqrt2，\\sin\\theta=y/r=1/\\sqrt2。参考角 α=\\arctan(|y|/|x|)=\\arctan1=π/4。x>0、y>0，点在第一象限，所以 θ=α=π/4。\n第 5 步（调整区间）：π/4∈[0,2π)，不需要加减 2π。\n结果：(ρ,θ,φ)=(8\\sqrt2, π/4, π/6)。",
+        "verification": "pitfall_check 逐条检查：(1) θ 不是直接由 arctan(y/x) 得到的；cos(π/4)>0 与 x>0 同号，sin(π/4)>0 与 y>0 同号。(2) φ 用 arccos 求出；z>0，φ=π/6<π/2，符合预期。(3) 代回原坐标：x=8\\sqrt2·(1/2)·(\\sqrt2/2)=4，y=8\\sqrt2·(1/2)·(\\sqrt2/2)=4，z=8\\sqrt2·(\\sqrt3/2)=4\\sqrt6，三个分量都与原坐标一致。(4) 范围：ρ=8\\sqrt2>0，0≤π/4<2π，0≤π/6≤π，都在规定范围内。(5) 约定：φ 从正 z 轴量起，输出顺序为 (ρ,θ,φ)，没有把 θ 和 φ 写反。本题是精确值，没有近似误差；角度用弧度，没有单位问题，也没有增根或漏解。",
+        "final_answer": "\\boxed{\\left(8\\sqrt{2},\\ \\frac{\\pi}{4},\\ \\frac{\\pi}{6}\\right)}"
+      },
+      "audit": {
+        "skill_applicable": true,
+        "skill_sufficient": true,
+        "followed_skill": true,
+        "answer_correct": true,
+        "reasoning_correct": true,
+        "needs_human_review": false,
+        "first_error": "",
+        "error_type": "none",
+        "evidence": "适用性：题目要求 ρ>0、θ∈[0,2π)、φ∈[0,π]，所以 φ 是与正 z 轴的夹角。题目不是柱坐标换算，该点也不是原点，满足 skill 的前提。执行情况：求解者依次完成了第 1 到第 5 步。第 1 步：ρ=√(16+16+96)=√128=8√2。第 2 步：cosφ=4√6/(8√2)=√3/2，得 φ=π/6；另算 sinφ=√32/(8√2)=4√2/(8√2)=1/2，两者一致。第 3 步：x=y=4≠0，点不在 z 轴上。第 4 步：cosθ=sinθ=1/√2，点在第一象限，θ=π/4。第 5 步：π/4 已在区间内，不需要调整。代回检验：x=8√2·(1/2)·(√2/2)=4，y=4，z=8√2·(√3/2)=4√6，三个分量都与原坐标一致。最终答案 (8√2, π/4, π/6) 与参考答案完全相同，自动检查结果也是 match=true。"
+      }
+    }
+  ],
+  "skill": {
+    "name": "直角坐标转球坐标（ρ, θ, φ），按象限确定方位角",
+    "when_to_use": "适用于把直角坐标点 (x, y, z) 换算成球坐标 (ρ, θ, φ) 的题目，且采用如下约定：ρ>0，φ 是与正 z 轴的夹角并取在 [0, π]，θ 是 xy 平面内从正 x 轴量起的方位角并取在 [0, 2π) 或题目指定的区间。前提是点不是原点（原点处 ρ=0，θ 和 φ 都没有定义）。点在 z 轴上（x=y=0）时 θ 不唯一，只能按题目约定取值（常取 0）。不适用于以下情况：φ 表示与 xy 平面的夹角（即纬度或仰角）的约定，这时要改用 sinφ=z/ρ；把 θ 与 φ 的字母含义互换的约定；还有柱坐标换算，那种情况要求 r=√(x²+y²)，不求 ρ。",
+    "procedure": [
+      "1. 求 ρ：ρ=√(x²+y²+z²)，并确认 ρ>0。如果 ρ=0，说明是原点，角度没有定义。",
+      "2. 求 φ：cosφ=z/ρ，φ=arccos(z/ρ)∈[0,π]。arccos 在这个区间上给出唯一解，不需要再判断象限。随后算出 sinφ=√(x²+y²)/ρ≥0。",
+      "3. 判断是否在 z 轴上：如果 x=y=0，那么 sinφ=0，此时 z>0 对应 φ=0，z<0 对应 φ=π，θ 按题目约定取值（通常取 0），然后结束。",
+      "4. 求 θ：令 r=ρsinφ=√(x²+y²)，由 cosθ=x/r 和 sinθ=y/r 两个条件同时确定 θ。可以先求参考角 α=arctan(|y|/|x|)，再按位置分支：第一象限 θ=α；第二象限 θ=π−α；第三象限 θ=π+α；第四象限 θ=2π−α。点落在坐标轴上时：正 x 轴 θ=0，正 y 轴 θ=π/2，负 x 轴 θ=π，负 y 轴 θ=3π/2。",
+      "5. 把 θ 调整到题目要求的区间（例如 [0,2π)），必要时加或减 2π。"
+    ],
+    "pitfall_check": "(1) 不要直接用 θ=arctan(y/x)：x=0 时它没有定义，而且在第二、第三象限会差 π。求出 θ 后，检查 cosθ 与 x 同号、sinθ 与 y 同号。(2) 不要用 tanφ 或 arcsin 求 φ，否则 z<0 时会把 φ 错算到 [0,π/2] 内。正确做法是用 arccos(z/ρ)；还要确认 z<0 时 φ>π/2。(3) 代回验证：x=ρsinφcosθ，y=ρsinφsinθ，z=ρcosφ，三个分量都必须与原坐标一致。(4) 检查范围：ρ>0，θ 落在规定区间内（例如 θ<2π，不能等于 2π），φ∈[0,π]。(5) 核对题目的约定，确认 φ 是从 z 轴量起，并确认答案的分量顺序（例如 (ρ,θ,φ) 和 (ρ,φ,θ) 不同）。"
+  },
+  "skill_audit": {
+    "approved": true,
+    "evidence": "数学正确性：来源题 (x,y,z)=(0,-3√3,3)。按 skill 的第 1 步，ρ=√(0+27+9)=6>0。第 2 步，cosφ=3/6=1/2，arccos 在 [0,π] 上只有一个解，所以 φ=π/3，sinφ=√3/2。第 3 步，x 和 y 不同时为 0，所以点不在 z 轴上。第 4 步，r=ρsinφ=3√3=√(x²+y²)，cosθ=0，sinθ=-1。x=0 且 y<0，点的投影落在负 y 轴上，按轴上分支取 θ=3π/2。代回得 6·(√3/2)·cos(3π/2)=0，6·(√3/2)·sin(3π/2)=-3√3，6·cos(π/3)=3，三个分量都一致。各值也都在规定范围内，所以 (6,3π/2,π/3) 正确。关键方法的作用：这道题的难点是 x=0，arctan(y/x) 无定义。skill 不直接用 arctan(y/x)，而是用 cosθ=x/r 和 sinθ=y/r 两个条件一起确定 θ，并为坐标轴单独列出分支，因此直接得到 3π/2。φ 用 arccos 求，不需要判断象限。适用条件：skill 写明了 φ 从正 z 轴量起、取值 [0,π]，θ 是方位角，并排除了原点（ρ=0，角度无定义）。点在 z 轴上时 θ 不唯一，skill 说明要按题目约定取值。它还排除了三类容易混淆的情况：φ 表示纬度或仰角的约定（那时应改用 sinφ=z/ρ）、θ 与 φ 字母互换的约定、柱坐标换算。边界说得清楚。步骤完整性：顺序是先求 ρ，再求 φ，再判断是否在 z 轴上，然后按四个象限和四条半轴求 θ，最后调整区间，覆盖了所有情形。α=arctan(|y|/|x|) 只在象限内部使用，坐标轴已单独处理，所以 x=0 时不会出现除以零。跨数值可迁移性：skill 里没有出现来源题的任何具体数值或答案，适用于任意非原点的点。z<0 时用 arccos 自然得到 φ>π/2，第二、第三象限也都有对应分支。pitfall_check 列出了三个典型错误：arctan 差 π、用 arcsin 求 φ 时丢掉钝角、θ=2π 越界。它还要求代回验证并核对分量顺序。是否复述题目或泄露答案：skill 是通用流程，没有出现 3π/2、π/3、6 等来源题的结果，不构成泄露。泛化边界：适用于标准的数学和物理约定，即 φ 是极角、θ 是方位角。对于纬度或仰角约定、字母互换约定、原点或 z 轴上的退化点、θ 取 (-π,π] 等其他区间，skill 都给出了提示或修正方法。",
+    "issues": [
+      "可以补充 atan2(y,x) 作为求 θ 的等价做法，并说明它的值域是 (-π,π]，需要再加 2π 换到 [0,2π)。这一点不影响正确性。",
+      "第 5 步可以举一个非标准区间的例子（如 (-π,π]），说明调整方法，让流程更好操作。属于小问题。"
+    ],
+    "needs_human_review": false
+  },
+  "finished": true,
+  "completed_at": "2026-12-01T06:55:44.592843+00:00"
+}

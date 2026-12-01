@@ -1,0 +1,11 @@
+{
+  "count": 10,
+  "source": "first 10 of existing 480 train sources",
+  "skill_source": "opus-static-480-v1/bank.json; unmodified text",
+  "trajectory_author": "Codex",
+  "opus_attempt": "Provider returned ActionRequiredError: blocked under Anthropic Usage Policy; no Opus trajectories produced",
+  "independent_teacher_review": false,
+  "status": "preview_draft",
+  "none_examples": 2,
+  "instruction": "Choose at most one useful skill from the candidates, or none if none applies. Write Selected skill: S1 (or another ID, or none), then a one-sentence reason. Solve concisely, show the necessary calculations, put the final answer in \\boxed{}, and stop."
+}

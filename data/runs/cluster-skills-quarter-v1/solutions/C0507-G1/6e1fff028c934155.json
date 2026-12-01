@@ -1,0 +1,20 @@
+{
+  "solution": {
+    "method": "把八进制数按位权展开。八进制中每一位必须是 0 到 7 的数字；31 里的 3 和 1 都满足这个条件，所以 31 是合法的八进制数。",
+    "solution": "(31)_8 = 3\\times 8^1 + 1\\times 8^0 = 24 + 1 = 25。",
+    "verification": "用另一种方法验算：把 25 转回八进制，25 \\div 8 = 3 余 1，结果读作 (31)_8，与原数一致。题目没有歧义：已明确 31 是八进制，要求的是十进制。",
+    "final_answer": "\\boxed{25}"
+  },
+  "audit": {
+    "answer_correct": true,
+    "reasoning_correct": true,
+    "needs_human_review": false,
+    "evidence": "按位权展开：(31)_8 = 3×8^1 + 1×8^0 = 24 + 1 = 25，与参考解答的 $3\\cdot8^1+1\\cdot8^0=25$ 一致。逆向验算：25 ÷ 8 = 3 余 1，得 (31)_8，结果吻合。两个数字 3 和 1 都在 0–7 之间，所以 31 是合法的八进制数。题目已说明是八进制转十进制，没有分支、定义域或单位问题，也没有歧义。参考解答清楚无误，自动评分 match=true 与人工核验结论相同。",
+    "issues": []
+  },
+  "automatic_check": {
+    "match": true,
+    "status": "parsed"
+  },
+  "approved": true
+}

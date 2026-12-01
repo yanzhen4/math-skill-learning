@@ -1,0 +1,18 @@
+{
+  "group_id": "linear_remainder_theorem",
+  "side": "evaluation",
+  "source_id": "390f60fe85d9426e",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Remainder Theorem for a linear divisor",
+    "when_to_use": "Use when you need the remainder of a polynomial P(x) divided by a linear divisor ax-b with a≠0. The remainder is a constant. Do not use this shortcut when the divisor has degree 2 or more, because then the remainder is a polynomial of lower degree. It also does not give the quotient by itself.",
+    "procedure": [
+      "Factor the divisor as ax-b = a(x-c), where c = b/a.",
+      "Write P(x) = (ax-b)Q(x) + r, where r is a constant.",
+      "Substitute x = c. The divisor term becomes 0, so r = P(c).",
+      "Evaluate P(c) term by term, keeping track of signs and powers. Do not divide P(c) by a: the leading coefficient a changes the quotient, not the remainder."
+    ],
+    "pitfall_check": "A common mistake is to plug in x = b instead of x = b/a. Another is to divide the remainder by a. Check by running synthetic division with c. The last entry must equal P(c), and the other entries divided by a give the quotient."
+  }
+}

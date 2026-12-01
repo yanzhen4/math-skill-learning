@@ -1,0 +1,21 @@
+{
+  "problem_id": "1b433f190997c8e3",
+  "request_sha256": "f5e3ad7ab75cbc8ca89a420515e0309e8c20e179467766d7793a03dbeb10b00e",
+  "completed_at": "2026-11-30T05:36:18.269456+00:00",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3595,
+    "duration_api_ms": 3595,
+    "result": "{\"problem_id\": \"1b433f190997c8e3\", \"name\": \"Supplementary angle cosine from sine\", \"when_to_use\": \"Use when points S, P, Q lie on one line with P between S and Q, ray PR leaves the line, sin of angle RPQ is given, and cos of the adjacent angle RPS is asked.\", \"procedure\": \"1) Angles RPQ and RPS sum to 180 degrees, so cos(RPS) = -cos(RPQ). 2) Find cos(RPQ) = ±sqrt(1 - sin^2(RPQ)). Take the positive root if the diagram shows RPQ as acute and the negative root if it is obtuse. 3) Negate that value to get cos(RPS). Check: sin^2 + cos^2 = 1, and the cosine of the obtuse angle of the pair is negative.\"}",
+    "session_id": "d5ee5810-557b-405f-b28e-3d42e2663c27",
+    "request_id": "a2842f3f-02ee-4386-a5d9-74f7fef24e42",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 283,
+      "cacheReadTokens": 19974,
+      "cacheWriteTokens": 600
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "group_id": "C0070-G1",
+  "side": "training",
+  "source_id": "662a0e5cb1164142",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "AM-GM with term splitting to minimize a·x + c/x^k",
+    "when_to_use": "Use to minimize f(x) = a·x^m + c·x^(−k) for x > 0, with a, c > 0 and m, k > 0. It requires all terms to be positive. If the equality point is not in the allowed domain, the AM-GM bound is not reached, so use calculus or monotonicity on that domain instead.",
+    "procedure": [
+      "Split the terms into equal pieces so the variable cancels in their product: write a·x^m as k equal pieces (a/k)·x^m and c·x^(−k) as m equal pieces (c/m)·x^(−k).",
+      "Apply AM-GM to the N = k + m pieces: their sum is at least N times the N-th root of their product.",
+      "Simplify the product, which no longer contains x, to get a constant lower bound.",
+      "Solve for the equality point, where all pieces are equal, check it lies in the domain, and report the bound as the minimum."
+    ],
+    "pitfall_check": "If the product of the pieces still contains x, the split is wrong. As a check, set f′(x) = 0 at the claimed equality point and confirm f there equals the bound."
+  }
+}

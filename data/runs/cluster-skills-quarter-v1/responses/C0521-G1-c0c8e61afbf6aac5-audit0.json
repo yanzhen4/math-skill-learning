@@ -1,0 +1,20 @@
+{
+  "request_hash": "77a96115fb9ef10b237a8f7fbdc21b5512d4cac5c78dbb1e9434bd1d54c6f148",
+  "completed_at": "2026-12-01T06:14:45.218529+00:00",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 10628,
+    "duration_api_ms": 10628,
+    "result": "{\"answer_correct\":true,\"reasoning_correct\":true,\"needs_human_review\":false,\"evidence\":\"The candidate matches \\\\(\\\\frac{y^2}{a^2}-\\\\frac{x^2}{b^2}=1\\\\), so \\\\(a^2=18\\\\) and \\\\(b^2=2\\\\); both are positive and the transverse axis is the y-axis. Then \\\\(c^2=a^2+b^2=20\\\\), so \\\\(c=2\\\\sqrt5\\\\) (taking \\\\(c>0\\\\)). The foci are \\\\((0,\\\\pm2\\\\sqrt5)\\\\), and the distance between them is \\\\(2c=4\\\\sqrt5\\\\approx8.944\\\\). This agrees with the reference solution's \\\\(c^2=20\\\\), \\\\(2c=4\\\\sqrt5\\\\). I re-checked the verification steps one by one. (1) Vertex \\\\((0,3\\\\sqrt2)\\\\): since \\\\(2\\\\sqrt5\\\\approx4.472>3\\\\sqrt2\\\\approx4.243\\\\), the distances to the two foci are \\\\(2\\\\sqrt5-3\\\\sqrt2\\\\) and \\\\(2\\\\sqrt5+3\\\\sqrt2\\\\), and their difference is \\\\(6\\\\sqrt2=2a\\\\), with \\\\(a=\\\\sqrt{18}=3\\\\sqrt2\\\\). (2) For \\\\(x=1\\\\): \\\\(y^2=18(1+\\\\tfrac12)=27\\\\), so \\\\(y=3\\\\sqrt3\\\\). Then \\\\(d_1^2=1+27+20-12\\\\sqrt{15}=48-12\\\\sqrt{15}\\\\) and \\\\(d_2^2=48+12\\\\sqrt{15}\\\\). Also \\\\(d_1^2d_2^2=2304-2160=144\\\\), so \\\\((d_2-d_1)^2=96-2\\\\cdot12=72\\\\) and \\\\(d_2-d_1=6\\\\sqrt2\\\\). Both checks are correct. The statement \\\\(|y|\\\\ge3\\\\sqrt2\\\\) on the curve is correct, and the foci lie beyond the vertices on the inner side of the branches, which is consistent with a hyperbola. The problem has no units, and the answer is a positive length. The automatic check result (match=true) agrees with this manual check.\",\"issues\":[]}",
+    "session_id": "4ae1c31a-03cd-467b-b5ea-27d69b344f5f",
+    "request_id": "ab5c9389-1179-40fb-8396-4a60d4841afe",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 1202,
+      "cacheReadTokens": 10313,
+      "cacheWriteTokens": 11175
+    }
+  }
+}

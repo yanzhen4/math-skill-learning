@@ -1,0 +1,19 @@
+{
+  "group_id": "C0154-G1",
+  "side": "training",
+  "source_id": "5231112fc8d10fed",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "GCD by the Euclidean algorithm plus a divisor check",
+    "when_to_use": "Use when you need the GCD of two positive integers, especially large ones that are close together or would be hard to factor completely. It requires integers, not rationals or polynomials, though polynomials have their own Euclidean algorithm.",
+    "procedure": [
+      "Apply gcd(a,b)=gcd(b, a mod b); when a and b are close, a single subtraction gcd(a,b)=gcd(a,b−a) is enough.",
+      "Repeat until one number is small enough to factor easily.",
+      "Factor the small number r into primes.",
+      "Test each prime power of r for divisibility into the other number, using digit-sum rules, long division, or known identities such as sum of cubes, x³+y³=(x+y)(x²−xy+y²).",
+      "The GCD is the product of the prime powers of r that pass the test."
+    ],
+    "pitfall_check": "A failed digit-sum test only rules out 3 or 9; it does not rule out other factors of r. As a check, confirm that the answer d divides both original numbers and that a/d and b/d have no common factor."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "group_id": "C0683-G1",
+  "side": "training",
+  "source_id": "05e14632b800293a",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Periodic iteration of a Möbius (linear fractional) function",
+    "when_to_use": "Use when f(x) = (ax+b)/(cx+d) with ad−bc≠0 is composed with itself many times (f_n = f∘f_{n−1}) and an equation involving a high iterate is to be solved. It works when some iterate f_k is the identity, which happens when the matrix [[a,b],[c,d]] raised to the k-th power is a scalar multiple of I. If no iterate is the identity, use diagonalization instead.",
+    "procedure": [
+      "Write f_1 as one fraction (ax+b)/(cx+d).",
+      "Compute f_2, f_3, and so on by substitution, or by multiplying the matrix [[a,b],[c,d]] by itself, simplifying common factors each time.",
+      "Stop at the first k with f_k(x) = x. Then f_n = f_{n mod k}, where f_0 is the identity.",
+      "Reduce the target index modulo k and substitute that iterate into the given equation.",
+      "Clear denominators and solve the resulting polynomial equation, which is often quadratic."
+    ],
+    "pitfall_check": "Exclude any root that makes a denominator zero in f_1 or in a later iterate. Check the root numerically by applying f_1 repeatedly, the reduced number of times."
+  }
+}

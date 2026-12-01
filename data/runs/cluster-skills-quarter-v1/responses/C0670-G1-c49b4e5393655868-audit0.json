@@ -1,0 +1,20 @@
+{
+  "request_hash": "b7ff5f378f7b3fc9622a2c0635a743aeef161ec82d5abba32c6e864de326ea25",
+  "completed_at": "2026-12-01T06:44:33.302790+00:00",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 8208,
+    "duration_api_ms": 8208,
+    "result": "{\"answer_correct\":true,\"reasoning_correct\":true,\"needs_human_review\":false,\"evidence\":\"候选答案 π/2 与参考答案 π/2 完全一致。核验过程：sin(π/2)=1，且 π/2 ∈ [-π/2, π/2]，因此 π/2 就是 arcsin 1 的主值。sin θ = 1 的全部实数解为 θ = π/2 + 2kπ，其中 k ∈ ℤ。只有 k=0 时 θ 落在 [-π/2, π/2] 内；k=1 得到 5π/2，k=-1 得到 -3π/2，都在主值区间外，候选解对这两个值的排除是正确的。定义域方面，x=1 是 [-1, 1] 的端点，arcsin 在此有定义。候选解还给出了第二种论证：arcsin 在 [-1, 1] 上严格递增，值域为 [-π/2, π/2]，所以 arcsin 1 等于最大值 π/2，这个论证也成立。单位为弧度，符合题目要求；π/2 ≈ 1.5708 rad = 90° 的换算正确。参考解答本身没有歧义，自动判分结果 match=true 与人工核验一致。\",\"issues\":[]}",
+    "session_id": "2c98cd3e-14bb-4a61-b59f-7a8c3b45d6f3",
+    "request_id": "4e609d0c-865c-4562-be70-76707059b1db",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 432,
+      "cacheReadTokens": 10313,
+      "cacheWriteTokens": 10648
+    }
+  }
+}

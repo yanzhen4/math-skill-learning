@@ -1,0 +1,86 @@
+{
+  "group_id": "C0482-G1",
+  "side": "training",
+  "pool": "reserve",
+  "method": "绝对值函数断点分段求值域",
+  "subject": "algebra",
+  "source_id": "e5bd63cf1c1ec58c",
+  "problem_ids": [
+    "e5bd63cf1c1ec58c",
+    "a787902f08f917bf"
+  ],
+  "test_ids": [
+    "a787902f08f917bf"
+  ],
+  "status": "ready_for_user_review",
+  "source_question": "What is the range of the function $$F(x) = |x+1|+|x-5|~?$$Express your answer in interval notation.",
+  "source": {
+    "solution": {
+      "method": "把函数拆成在 x=-1 和 x=5 两个转折点之间的分段线性函数，再用三角不等式作为第二种独立方法。",
+      "solution": "F 的定义域是全体实数，因为对任意实数 x 都有定义。第一种情况：x < -1。此时 x+1 < 0，x-5 < 0，所以 F(x) = -(x+1) - (x-5) = -2x + 4。这是 x 的严格减函数；当 x 从左侧趋近 -1 时，F(x) 趋近 6；当 x 趋于负无穷时，F(x) 趋于正无穷。所以这一段的取值是 (6, ∞)。第二种情况：-1 ≤ x ≤ 5。此时 x+1 ≥ 0，x-5 ≤ 0，所以 F(x) = (x+1) - (x-5) = 6，函数在这一段恒等于 6。第三种情况：x > 5。此时 F(x) = (x+1) + (x-5) = 2x - 4。这是严格增函数；当 x 从右侧趋近 5 时，F(x) 趋近 6；当 x 趋于正无穷时，F(x) 趋于正无穷。所以这一段的取值也是 (6, ∞)。三段取值的并集是 {6} ∪ (6, ∞) = [6, ∞)。由于 F 在全体实数上连续且无上界，F 能取到 6 及以上的每一个值。",
+      "verification": "第一，用三角不等式独立检验：|x+1| + |x-5| = |x+1| + |5-x| ≥ |(x+1) + (5-x)| = 6。当 x+1 与 5-x 同号时取等号，也就是 -1 ≤ x ≤ 5，所以最小值 6 能取到。第二，F 可以取到任意更大的值：对任意 y > 6，令 x = (y+4)/2，则 x > 5，代入得 F(x) = 2x - 4 = y。第三，代入几个点检验：F(0) = 1 + 5 = 6；F(-2) = 1 + 7 = 8，与 -2(-2) + 4 = 8 一致；F(7) = 8 + 2 = 10，与 2(7) - 4 = 10 一致。题目没有歧义，也不涉及单位；结果是精确值，不存在近似误差。",
+      "final_answer": "\\boxed{[6,\\infty)}"
+    },
+    "audit": {
+      "answer_correct": true,
+      "reasoning_correct": true,
+      "needs_human_review": false,
+      "evidence": "The candidate's answer [6,∞) matches the reference answer [6,∞). Each case checks out. For x<-1, both terms are negative, so F=-(x+1)-(x-5)=-2x+4. This is strictly decreasing, tends to 6 as x→-1⁻ and to +∞ as x→-∞, so this piece takes exactly the values (6,∞). For -1≤x≤5, F=(x+1)-(x-5)=6, a constant. For x>5, F=2x-4. This is strictly increasing, tends to 6 as x→5⁺ and to +∞ as x→+∞, so this piece also takes (6,∞). The union is {6}∪(6,∞)=[6,∞). The triangle-inequality check is also correct: |x+1|+|5-x|≥|(x+1)+(5-x)|=6. Equality holds when (x+1)(5-x)≥0, which is -1≤x≤5; the two terms cannot both be negative, so this is the full equality set. The surjectivity check works: for y>6, x=(y+4)/2>5 and 2x-4=y. The spot checks are right: F(0)=1+5=6, F(-2)=1+7=8=-2(-2)+4, F(7)=8+2=10=2·7-4. The domain is all real numbers, there are no units, and the answer is exact. The reference puts x=5 in the third case (-1≤x<5, then x≥5), while the candidate puts it in the middle case (-1≤x≤5, then x>5). Both choices give F(5)=6, so the range is the same. The automatic check result (match=true) agrees with this manual verification.",
+      "issues": []
+    },
+    "automatic_check": {
+      "match": true,
+      "status": "parsed"
+    },
+    "approved": true
+  },
+  "validation": [
+    {
+      "problem_id": "a787902f08f917bf",
+      "problem": "What is the range of the function $$G(x) = |x+1|-|x-1|~?$$Express your answer in interval notation.",
+      "answer": {
+        "method": "给定的 skill 只适用于两个绝对值之和 |x−a|+|x−b|。本题 G(x)=|x+1|−|x−1| 是两个绝对值之差，正好落在 skill 列出的“不适用的情况”里，所以不能套用和的公式 [|a−b|,+∞)。skill 对差的情况给出的提示是值域为 [−|a−b|,|a−b|]，并要求改用一般的分段分析。下面逐步说明 skill 中各步骤的使用情况。第1步“求转折点”可以直接使用：由 x+1=0 和 x−1=0 得 a=−1、b=1，m=−1，M=1。第2步“分段去绝对值”的思路可以用，但 skill 给出的分段表达式是针对和的，不能照搬，必须对差重新推导。第3步“取各段值域的并集”可以用，但 skill 中依赖“无上界”的结论不成立，因为差是有界的。第4步的三角不等式需要改用反向形式 ||u|−|v||≤|u−v|，用它来证明有界。第5步“每个值都能取到”改为在中段用连续性和介值定理说明。第6步不涉及，因为本题没有区间限制，定义域是全体实数。pitfall 中的第1条（逐段检查符号）、第2条（端点开闭）、第5条（不要混淆和与差）、第6条（在转折点和段外取点检验）都实际执行了。",
+        "solution": "定义域：两个绝对值对任意实数 x 都有定义，所以定义域是 ℝ，没有区间端点。\n转折点：x=−1 和 x=1，它们把实数轴分成三段。\n（1）x<−1：此时 x+1<0，x−1<0，所以 G=−(x+1)−[−(x−1)]=−x−1+x−1=−2，是常数。这一段的值域是 {−2}。\n（2）−1≤x≤1：此时 x+1≥0，x−1≤0，所以 G=(x+1)−(1−x)=2x。这一段上 G 连续且严格递增，x=−1 时 G=−2，x=1 时 G=2，所以值域是 [−2,2]，两个端点都能取到。\n（3）x>1：此时两式都为正，G=(x+1)−(x−1)=2，是常数。这一段的值域是 {2}。\n三段取并集：{−2}∪[−2,2]∪{2}=[−2,2]。\n独立证明有界：由三角不等式的反向形式，|G(x)|=||x+1|−|x−1||≤|(x+1)−(x−1)|=2，所以 −2≤G(x)≤2。两个端点能取到：G(−1)=−2，G(1)=2。G 是连续函数，由介值定理，[−2,2] 中的每个值都能取到；具体地，对任意 y∈[−2,2]，取 x=y/2∈[−1,1]，就有 G(x)=y。因此值域正好是 [−2,2]，两端都是闭的。",
+        "verification": "按 pitfall 第1条，在每段内部取点代回原式检查符号：x=−5 时 |−4|−|−6|=4−6=−2，与分段结果 −2 一致；x=0 时 1−1=0，与 2x=0 一致；x=0.5 时 1.5−0.5=1，与 2x=1 一致；x=5 时 6−4=2，与分段结果 2 一致。按 pitfall 第6条检查转折点：G(−1)=0−2=−2，G(1)=2−0=2。用 skill 中关于差的提示交叉核验：|a−b|=|−1−1|=2，所以 [−|a−b|,|a−b|]=[−2,2]，与推导结果一致。最后检查端点开闭：±2 都能取到，所以两端写闭区间。题目没有歧义。",
+        "final_answer": "\\boxed{[-2,2]}"
+      },
+      "audit": {
+        "skill_applicable": false,
+        "skill_sufficient": false,
+        "followed_skill": true,
+        "answer_correct": true,
+        "reasoning_correct": true,
+        "needs_human_review": false,
+        "first_error": "",
+        "error_type": "none",
+        "evidence": "skill 只适用于和 |x−a|+|x−b|。本题 G(x)=|x+1|−|x−1| 是两个绝对值之差，正好在 skill 列出的'不适用的情况'里，所以 skill_applicable=false。skill 的核心公式 [|a−b|,+∞) 和依赖'无上界'的论证都不能用于本题，所以 skill_sufficient=false。求解者识别出了这一点，并按 skill 对不适用情况的要求改用一般分段分析，所以 followed_skill=true；它还执行了 pitfall 第1、2、5、6条。数学步骤逐段核对都正确：x<−1 时 G=−2；−1≤x≤1 时 G=2x，取值为 [−2,2]；x>1 时 G=2。反向三角不等式 ||u|−|v||≤|u−v| 给出 |G|≤2，用 x=y/2 构造出每个值的原像，说明值域端点都能取到，且两端闭合。代点验证 x=−5,0,0.5,5 和转折点 ±1 都与分段结果一致。最终答案 [−2,2] 与参考答案一致。参考解中间段写成 (x+1)+(x−1)，这是笔误（应为 (x+1)−(1−x)），但化简结果 2x 正确，不影响结论。"
+      }
+    }
+  ],
+  "skill": {
+    "name": "两个绝对值之和 |x−a|+|x−b| 的值域（分段线性加三角不等式）",
+    "when_to_use": "适用于实数 x 的函数 F(x)=|x−a|+|x−b|（a、b 为实常数），也适用于可化为这种形式的 F(x)=|px+q|+|rx+s|（p、r≠0），即先提出系数，写成 |p|·|x+q/p|+|r|·|x+s/r|。定义域应为全体实数，或者是已知区间。要精确套用下面的公式，必须是系数相同的两个绝对值之和。不适用的情况：两项是差 |x−a|−|x−b|，这时值域是有界区间 [−|a−b|, |a−b|]；两项系数不同；项数超过两个；带额外的定义域限制。这些情况都要改用一般的分段分析，在每个转折点和定义域端点处求值。",
+    "procedure": [
+      "求转折点：令每个绝对值里面的式子等于 0，得到 x=a 和 x=b。设 m=min(a,b)，M=max(a,b)。",
+      "分段去掉绝对值：x<m 时 F=−2x+(a+b)，严格递减；m≤x≤M 时 F=M−m=|a−b|，是常数；x>M 时 F=2x−(a+b)，严格递增。",
+      "求各段的取值：左段是 (|a−b|, +∞)，中段是 {|a−b|}，右段是 (|a−b|, +∞)。取并集，再利用 F 连续且无上界，得到值域 [|a−b|, +∞)。",
+      "用三角不等式独立验证最小值：|x−a|+|x−b|=|x−a|+|b−x| ≥ |(x−a)+(b−x)|=|b−a|。当 x−a 与 b−x 同号时取等号，即 x∈[m,M]，所以最小值能取到。",
+      "验证无上界并且每个值都能取到：对任意 y>|a−b|，取 x=(y+a+b)/2，此时 x>M，代入右段表达式正好得到 F=y。",
+      "若定义域限制在区间 [s,t] 上：在 s、t 以及落在区间内的转折点处求 F 的值，再结合每段的单调性，取最小值到最大值作为值域。"
+    ],
+    "pitfall_check": "1）去绝对值时每段的符号要逐项检查，比如 x<m 时两项都取相反数。可以代入每段内部的一个点，比较原式和分段表达式的结果。2）端点处的开闭要正确：最小值在中段能取到，所以写 [ 而不是 (。3）若 a=b，中段退化为一点，最小值是 0，在 x=a 处取到，公式仍然成立。4）有系数时，比如 |2x+1|+|x−3|，不能直接套用 |a−b|，最小值要在两个转折点处分别求值后比较。5）不要把两项之和与两项之差的值域混淆。6）最后检查：在两个转折点处 F 都应等于 |a−b|，并在段外各取一点验证 F 大于 |a−b|。"
+  },
+  "skill_audit": {
+    "approved": true,
+    "evidence": "数学正确性：来源题的解答正确。分三段讨论：x<-1 时 F=-2x+4，取值为 (6,∞)；-1≤x≤5 时 F 恒等于 6；x>5 时 F=2x-4，取值为 (6,∞)。三段合并得 [6,∞)。三角不等式 |x+1|+|5-x|≥6 独立验证了最小值 6，且在 [-1,5] 上取到。构造 x=(y+4)/2 说明任意 y>6 都能取到，代入点 F(0)=6、F(-2)=8、F(7)=10 也都正确。skill 的一般公式我逐步核对过：x<m 时 -(x-a)-(x-b)=-2x+(a+b)，x>M 时为 2x-(a+b)，中段为 M-m=|a-b|，都正确。对 y>|a-b| 取 x=(y+a+b)/2，可得 x>(|a-b|+a+b)/2=M，代入右段正好得到 F=y，满射论证成立。a=b 时中段退化为一点，最小值为 0，公式仍成立。差的情形 |x-a|-|x-b| 值域为 [-|a-b|,|a-b|]，正确。系数不同时，F 是凸分段线性函数，两端斜率 ±(|p|+|r|) 非零，最小值必在某个转折点取到，值域为 [min,∞)，这一提醒正确。关键方法如何解决来源题：取 a=-1、b=5，转折点 m=-1、M=5，套用公式得值域 [|a-b|,∞)=[6,∞)，与 approved_solution 一致。可迁移性：skill 全部用参数 a、b 表述，没有写入 6 或 -1、5 等来源题数值，不是复述原题，也没有泄露原题答案。换成任意实数 a、b 都可直接使用，并配有三角不等式和满射构造两种独立校验。泛化边界：只适用于系数相同（同为 1）的两个绝对值之和、定义域为全体实数的情形。差、系数不同、项数超过两个、定义域受限时都要退回到一般分段分析，skill 对这些情况列出了排除条件和替代步骤。",
+    "issues": [
+      "when_to_use 前后矛盾：先说定义域可以是已知区间，后又把带额外定义域限制列为不适用，而 procedure 第 6 步又给出了区间上的处理方法。应统一表述为：区间情形不能套用公式，改用第 6 步的端点和转折点求值。",
+      "when_to_use 说 |px+q|+|rx+s| 可以化为这种形式，但没有说明 |p|=|r| 时值域是 [|p|·|q/p-s/r|, ∞)。只写提出系数，容易让人误以为最小值仍是 |a-b| 而漏乘 |p|。",
+      "三角不等式的取等条件写成同号不严谨，应为 (x-a)(b-x)≥0，也就是允许其中一项为 0。这不影响结论 x∈[m,M]。",
+      "第 6 步在受限区间上求值域时，应注明区间上 F 连续，所以值域是从最小值到最大值的闭区间；若区间开或无界，端点的开闭要另行处理。"
+    ],
+    "needs_human_review": false
+  },
+  "finished": true,
+  "completed_at": "2026-12-01T06:50:05.751396+00:00"
+}

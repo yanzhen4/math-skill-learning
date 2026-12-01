@@ -1,0 +1,19 @@
+{
+  "group_id": "rational_equation_linear_reduction",
+  "side": "evaluation",
+  "source_id": "17332885e5f37887",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Solving a rational equation by clearing the denominator",
+    "when_to_use": "Use for an equation P(x)/D(x) = R(x), where D is a nonzero polynomial. Every root of D is excluded from the solutions. This is often useful when the leading terms cancel after cross-multiplying, so the equation becomes linear.",
+    "procedure": [
+      "Record the excluded values: all x with D(x) = 0.",
+      "Multiply both sides by D(x) to get P(x) = R(x)·D(x).",
+      "Expand the right-hand side completely and move everything to one side. Higher-degree terms often cancel.",
+      "Solve the resulting equation. If it is a contradiction, there is no solution. If it is an identity, every allowed x works.",
+      "Discard any candidate that makes D(x) = 0."
+    ],
+    "pitfall_check": "A common mistake is to accept an extraneous root that makes the denominator zero. Substitute each candidate into the original equation. The denominator must be nonzero and the two sides must be equal."
+  }
+}

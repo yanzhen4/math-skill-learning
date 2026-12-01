@@ -1,0 +1,22 @@
+{
+  "solution": {
+    "method": "Two vectors in \\(\\mathbb{R}^2\\) are orthogonal exactly when their dot product is 0. This condition holds for any real \\(x\\), and neither vector is the zero vector, so the answer is not trivial. Setting the dot product to 0 gives a linear equation in \\(x\\).",
+    "solution": "Let \\(\\mathbf{u}=(2,5)^T\\) and \\(\\mathbf{v}=(x,-3)^T\\). Their dot product is \\(\\mathbf{u}\\cdot\\mathbf{v}=2x+5\\cdot(-3)=2x-15\\). Orthogonality requires \\(2x-15=0\\), so \\(x=\\tfrac{15}{2}\\). Here \\(x\\) can be any real number. The equation is linear with leading coefficient 2, which is not 0, so it has exactly one solution and there are no extraneous roots. The problem uses no units, and the answer is exact, so there is no rounding.",
+    "verification": "Substitute the value back: \\(2\\cdot\\tfrac{15}{2}+5\\cdot(-3)=15-15=0\\), which checks out. As an independent check, the slope of \\(\\mathbf{u}\\) is \\(5/2\\) and the slope of \\(\\mathbf{v}=(7.5,-3)\\) is \\(-3/7.5=-2/5\\). Their product is \\(-1\\), so the vectors are perpendicular. The problem statement is unambiguous.",
+    "final_answer": "\\(\\boxed{x=\\dfrac{15}{2}}\\)"
+  },
+  "audit": {
+    "answer_correct": true,
+    "reasoning_correct": true,
+    "needs_human_review": false,
+    "evidence": "The candidate's dot product is correct: 2·x + 5·(−3) = 2x − 15. Setting 2x − 15 = 0 gives x = 15/2, which matches the reference answer exactly. Substituting back: 2·(15/2) − 15 = 15 − 15 = 0. The slope check also holds: u has slope 5/2 and v = (7.5, −3) has slope −3/7.5 = −2/5, and (5/2)·(−2/5) = −1. The equation is linear with leading coefficient 2 ≠ 0, so the solution is unique and there are no domain or branch issues. Both vectors are nonzero for every real x, since the second component of v is −3, so the zero-vector case cannot arise. The problem has no units, and the answer is exact with no rounding. The reference solution is unambiguous, and the automatic check (match = true) agrees with this manual check.",
+    "issues": [
+      "Minor wording issue: the method section says 'This condition holds for any real x', which reads as if orthogonality held for every x. In context it means the dot-product test applies to any real x. This does not affect correctness."
+    ]
+  },
+  "automatic_check": {
+    "match": true,
+    "status": "parsed"
+  },
+  "approved": true
+}

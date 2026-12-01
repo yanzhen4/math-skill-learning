@@ -1,0 +1,18 @@
+{
+  "group_id": "C0064-G2",
+  "side": "training",
+  "source_id": "da74d047edcf1c89",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Evaluate polynomial expressions modulo n by substituting residues",
+    "when_to_use": "Use when an integer expression is built only from sums, differences and products (including positive integer powers) of variables whose residues mod n are known, and you need its remainder mod n. It does not apply to division unless you use a modular inverse with gcd(divisor, n) = 1. It also does not apply to variable exponents unless you reduce them with Euler or Fermat.",
+    "procedure": [
+      "Replace each variable with its known residue: if x ≡ r (mod n), then f(x) ≡ f(r) (mod n) for any polynomial f with integer coefficients.",
+      "Simplify each inner factor and reduce it mod n, using negative residues such as n−1 ≡ −1 when they are easier.",
+      "Compute powers by repeated squaring, reducing mod n after every multiplication.",
+      "Multiply the reduced factors, reduce again, and give the result as a remainder in [0, n−1]."
+    ],
+    "pitfall_check": "Reduce at every step so the numbers stay small. As a check, redo the whole calculation with negative representatives (for example 12 ≡ −7 mod 19); both routes must give the same remainder in [0, n−1]."
+  }
+}

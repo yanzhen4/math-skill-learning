@@ -1,0 +1,18 @@
+{
+  "group_id": "integer_gcd",
+  "side": "evaluation",
+  "source_id": "b521cc2be9cc4017",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Greatest common divisor by prime factorization",
+    "when_to_use": "Use this to find the gcd of two or more positive integers that are small enough to factor. For large numbers, use the Euclidean algorithm. For the lcm, take the maximum exponents instead of the minimum.",
+    "procedure": [
+      "Factor each number into primes.",
+      "For every prime that appears in all of the numbers, take the minimum exponent.",
+      "Primes that are missing from any of the numbers get exponent 0.",
+      "Multiply together the primes raised to those minimum exponents."
+    ],
+    "pitfall_check": "Check that each factorization multiplies back to the original number. Then confirm with the Euclidean algorithm, gcd(a,b) = gcd(b, a mod b), which should give the same value. The gcd must also divide every input."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "problem_id": "d72f569d1481ef22",
+  "request_sha256": "00c84684df8b4638be2bbf0a55501197aad0eba3738c86bedaa95df5b724b45e",
+  "completed_at": "2026-11-30T05:35:45.036579+00:00",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3890,
+    "duration_api_ms": 3890,
+    "result": "{\"problem_id\": \"d72f569d1481ef22\", \"name\": \"Collinear triples in an n-by-n lattice grid\", \"when_to_use\": \"Use this when k points are picked uniformly at random from a square grid of lattice points and you need the probability that all of them lie on one straight line.\", \"procedure\": \"1) Find the total number of choices: total = C(N, 3), where N is the number of grid points. 2) Count the collinear triples, sorted by direction: rows, columns, the main diagonals, and other slopes. For each line through m grid points, add C(m, 3). 3) The probability is the number of collinear triples divided by total. Simplify the fraction. Check: no triple should be counted on two different lines, and the probability must be between 0 and 1.\"}",
+    "session_id": "b4fbaef1-3566-4239-b763-88843ad524de",
+    "request_id": "e7aab304-64b5-4daa-b214-7b41ae8aa63a",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 247,
+      "cacheReadTokens": 19974,
+      "cacheWriteTokens": 477
+    }
+  }
+}

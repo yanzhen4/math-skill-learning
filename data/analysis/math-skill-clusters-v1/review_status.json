@@ -1,0 +1,9 @@
+{
+  "five_clusters_no_prior480_or475": 235,
+  "of_which_same_numeric_template": 11,
+  "remaining_with_some_template_variation": 224,
+  "reviewed_method_family_examples": 7,
+  "final_skill_applicability_verified_clusters": 0,
+  "split_created": false,
+  "recommended_next_step": "Review method applicability for candidate clusters, freeze one shared skill per accepted cluster, user selects1of5; retain2/3/4-sized clusters for possible semantic merging; do not interpret similarity threshold as correctness probability."
+}

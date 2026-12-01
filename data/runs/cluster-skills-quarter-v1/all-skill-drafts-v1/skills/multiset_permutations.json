@@ -1,0 +1,18 @@
+{
+  "group_id": "multiset_permutations",
+  "side": "evaluation",
+  "source_id": "aab56476fdc316e6",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Count arrangements of a multiset",
+    "when_to_use": "Use when counting distinct linear arrangements of n items, such as the letters of a word, where some items are identical. This does not apply directly to circular arrangements, arrangements with adjacency or position restrictions, or selections that use only some of the items.",
+    "procedure": [
+      "Count the total number of items, n.",
+      "Count the multiplicity of each distinct item: k₁, k₂, …, with Σkᵢ=n.",
+      "Compute n!/(k₁!·k₂!·…).",
+      "Simplify the result."
+    ],
+    "pitfall_check": "Count every repeated letter, including ones that appear in separated positions, and don't divide by 1! for single items as if they were repeats. As a check, confirm that the multiplicities add up to n."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "group_id": "C0132-G1",
+  "side": "training",
+  "source_id": "0d797653298bac64",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Simplifying power quotients and products",
+    "when_to_use": "Use for nested expressions with powers of integers that combine ÷ and · of powers, such as a^m ÷ a^n or matching powers of related bases like 4^k and 2^(2k). Bases must be nonzero.",
+    "procedure": [
+      "Work from the innermost brackets outward.",
+      "Apply the quotient rule: a^m ÷ a^n = a^(m−n).",
+      "Rewrite related bases in a common prime base, for example 4^k = 2^(2k), so terms can cancel.",
+      "Cancel matching factors and evaluate what is left."
+    ],
+    "pitfall_check": "a^m ÷ a^n is not a^(m/n). Check by comparing exponents after rewriting in prime bases: the exponent of each prime in the result must equal (numerator exponent − denominator exponent)."
+  }
+}

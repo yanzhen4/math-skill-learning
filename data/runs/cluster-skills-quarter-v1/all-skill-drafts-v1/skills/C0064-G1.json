@@ -1,0 +1,18 @@
+{
+  "group_id": "C0064-G1",
+  "side": "training",
+  "source_id": "55e4c8dee8a273b9",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Modular inverse after reducing the expression",
+    "when_to_use": "Use when asked for (expression)⁻¹ mod m, where the expression contains powers that reduce simply mod m, for example p^{2n} ≡ 0 mod p² for n ≥ 1. The inverse exists only if gcd(reduced value, m) = 1.",
+    "procedure": [
+      "Reduce each term mod m. Rewrite powers to expose multiples of m, for example 3^{2n} = 9^n.",
+      "Combine the terms into a single residue r with 0 ≤ r < m.",
+      "Check that gcd(r, m) = 1; otherwise no inverse exists.",
+      "Find x with r·x ≡ 1 (mod m), either by small trial or by the extended Euclidean algorithm."
+    ],
+    "pitfall_check": "Check the stated range of the exponent: n = 0 changes the reduction, since p⁰ = 1. Verify the answer by computing r·x mod m and confirming it equals 1."
+  }
+}

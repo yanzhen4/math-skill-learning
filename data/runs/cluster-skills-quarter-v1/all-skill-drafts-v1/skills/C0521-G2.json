@@ -1,0 +1,18 @@
+{
+  "group_id": "C0521-G2",
+  "side": "training",
+  "source_id": "bcb546dd79e6f786",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Ellipse foci distance from the general quadratic form",
+    "when_to_use": "Use for an equation Ax² + Cy² + Dx + Ey + F = 0 with A and C positive and no xy term, where completing the square gives a positive right-hand side. If A and C have opposite signs the curve is a hyperbola, which uses c² = a² + b².",
+    "procedure": [
+      "Group the x-terms and the y-terms, factor out each leading coefficient, and complete the square.",
+      "Rewrite as (x−h)²/P + (y−k)²/Q = 1 by dividing by the constant on the right.",
+      "Set a² = max(P, Q) and b² = min(P, Q). The major axis runs along the variable whose denominator is a².",
+      "Compute c = sqrt(a² − b²). The distance between the foci is 2c."
+    ],
+    "pitfall_check": "Constants added while completing the square must be added to the other side too, multiplied by the factored-out coefficient. Also confirm that a² is the larger denominator, so that a² − b² > 0."
+  }
+}

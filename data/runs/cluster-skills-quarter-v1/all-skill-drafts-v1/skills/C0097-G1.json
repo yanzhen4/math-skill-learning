@@ -1,0 +1,18 @@
+{
+  "group_id": "C0097-G1",
+  "side": "training",
+  "source_id": "cfdc06d929672e81",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Simplifying monomials with exponent rules",
+    "when_to_use": "Use for sums of monomial products and powers, such as (kx)^n + (cx^p)(x^q), with constant coefficients and integer exponents. Only like terms, meaning the same variable powers, can be combined.",
+    "procedure": [
+      "Expand powers of products: (kx)^n = k^n x^n.",
+      "Multiply powers with the same base: x^p · x^q = x^(p+q). Multiply the coefficients separately.",
+      "Rewrite every term as c·x^e.",
+      "Add the coefficients of terms with equal exponents. Leave terms with different exponents separate."
+    ],
+    "pitfall_check": "(kx)^n is not k·x^n, and x^p·x^q is not x^(pq). Check by substituting x = 1 into the original and the simplified expression: both must give the same value."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "problem_id": "2469e03a667adc08",
+  "request_sha256": "f74fe4153a420843cbb1cbd1cb737343a26a46d8e039e42076177bb97905fb9e",
+  "completed_at": "2026-11-30T05:39:52.243709+00:00",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4322,
+    "duration_api_ms": 4322,
+    "result": "{\"problem_id\": \"2469e03a667adc08\", \"name\": \"Solve for an unknown component from a given vector projection\", \"when_to_use\": \"Use when proj of vector v onto nonzero vector u is given as c·u (scalar c known), and v contains one unknown component to find.\", \"procedure\": \"1. Use proj_u(v) = ((v·u)/(u·u))·u, which means (v·u)/(u·u) = c. 2. Compute u·u as the sum of the squared components of u. 3. Write v·u as a linear expression in the unknown. 4. Solve v·u = c·(u·u). 5. Check: substitute the unknown back and confirm that (v·u)/(u·u) equals c.\"}",
+    "session_id": "d62b10e2-57ef-4459-93c0-8deed7cd0f19",
+    "request_id": "0745a8cd-0d8f-4bc4-a401-00bd5945bd6a",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 235,
+      "cacheReadTokens": 19974,
+      "cacheWriteTokens": 508
+    }
+  }
+}

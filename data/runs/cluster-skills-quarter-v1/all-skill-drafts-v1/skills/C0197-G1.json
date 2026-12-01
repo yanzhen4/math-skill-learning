@@ -1,0 +1,18 @@
+{
+  "group_id": "C0197-G1",
+  "side": "training",
+  "source_id": "c4c12522a1f93b8c",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Group 2s and 5s to make powers of 10",
+    "when_to_use": "Use this to evaluate products of prime powers that contain both 2 and 5 as factors.",
+    "procedure": [
+      "Let k = min(exponent of 2, exponent of 5).",
+      "Combine 2^k·5^k into 10^k.",
+      "Multiply the remaining factors, including any leftover 2s or 5s, into one integer m.",
+      "The result is m × 10^k, which is m followed by k zeros."
+    ],
+    "pitfall_check": "Keep the extra powers of 2 or 5 when their exponents are unequal. To check, count the trailing zeros of the result, which should equal k."
+  }
+}

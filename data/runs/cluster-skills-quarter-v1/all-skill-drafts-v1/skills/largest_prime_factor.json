@@ -1,0 +1,19 @@
+{
+  "group_id": "largest_prime_factor",
+  "side": "evaluation",
+  "source_id": "d2a1e1a7e4712f26",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Largest prime factor via trial division and digit patterns",
+    "when_to_use": "Use when you need the prime factorization or the largest prime factor of a moderately sized positive integer n>1. It assumes trial division up to sqrt(n) is practical; for very large n, look for algebraic structure first.",
+    "procedure": [
+      "Look for digit patterns. For example, a four-digit number of the form abab equals ab*101, and repeated blocks factor as block*(10^k+1) or similar.",
+      "Divide n by primes 2, 3, 5, 7, 11, 13, ... in increasing order, using divisibility rules where they help.",
+      "Each time a prime p divides n, divide it out completely and continue with the cofactor.",
+      "Stop when p^2 exceeds the current cofactor. A remaining cofactor greater than 1 is prime.",
+      "The largest prime factor is the maximum of the primes found and that final cofactor."
+    ],
+    "pitfall_check": "Make sure the final cofactor is actually prime: test every prime up to its square root. Check that the product of all the factors, with multiplicity, equals n."
+  }
+}

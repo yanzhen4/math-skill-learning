@@ -1,0 +1,106 @@
+{
+  "reviewed_at": "2026-12-01T06:54:04.157933+00:00",
+  "reviewer": "Codex independent inspection",
+  "scope": "18 saved skill texts and their question mappings; targeted symbolic recomputation, not all solution lines",
+  "reviewed_group_ids": [
+    "C0033-G1",
+    "C0034-G2",
+    "C0042-G1",
+    "C0077-G1",
+    "C0099-G1",
+    "C0102-G1",
+    "C0116-G1",
+    "C0119-G1",
+    "C0247-G1",
+    "C0262-G1",
+    "C0436-G1",
+    "C0482-G1",
+    "C0521-G1",
+    "C0567-G1",
+    "C0641-G1",
+    "C0653-G1",
+    "C0670-G1",
+    "C1099-G1"
+  ],
+  "findings": [
+    {
+      "group_id": "C0034-G2",
+      "category": "数学条件错误",
+      "evidence": "唯一解条件应为方向矩阵秩为n且系统相容；不要求恰好n个方向。非方阵不能取行列式。零投影也合法，不能要求从p的非零分量求系数。",
+      "recommendation": "用rank(U^T)=n和增广矩阵相容性；由u的非零分量或点积求系数。"
+    },
+    {
+      "group_id": "C0033-G1",
+      "category": "覆盖不足",
+      "evidence": "缺少由组合模长反解点积的入口；三个基向量的公式也未写全。",
+      "recommendation": "统一为Gram矩阵建模，先由模长关系求未知内积，再求目标模长或夹角。"
+    },
+    {
+      "group_id": "C0042-G1",
+      "category": "覆盖不足",
+      "evidence": "单参数流程未写多对向量、多参数联立。",
+      "recommendation": "为每对要求正交的向量列点积方程，联立并检验全部约束。"
+    },
+    {
+      "group_id": "C0077-G1",
+      "category": "部分覆盖",
+      "evidence": "点积步骤可求k，但过指定点求a,b需要额外方程；垂直术语按题目约定处理。",
+      "recommendation": "标注核心子步骤覆盖，另列过点方程，避免宣称独立覆盖整题。"
+    },
+    {
+      "group_id": "C0099-G1",
+      "category": "覆盖不足与示例过拟合",
+      "evidence": "未覆盖余角统一和共轭因式配对；示例直接保留来源式结构。",
+      "recommendation": "先统一角、再配对或拆分，检查恒等式类型与定义域。"
+    },
+    {
+      "group_id": "C0247-G1",
+      "category": "数学说明错误与逆向入口缺失",
+      "evidence": "1/sinθ+1/cosθ=p/q依赖p的符号，不能归类为只依赖k²。验证题从sin2θ反求cosθ−sinθ。",
+      "recommendation": "明确双向恒等式和正负分支，并加q≠0。"
+    },
+    {
+      "group_id": "C0262-G1",
+      "category": "错误排除条件",
+      "evidence": "真数为和差就不能得到有理数结果不成立：log₂(2+2)=2；紧邻乘积必全属真数也过于绝对。",
+      "recommendation": "先化简完整真数，再判断是否同底幂；歧义按题意明确括号。"
+    },
+    {
+      "group_id": "C0482-G1",
+      "category": "覆盖不足与系数遗漏",
+      "evidence": "只写绝对值之和而验证题含差；推广相同系数c时最小值应c|a−b|，原步骤漏因子。",
+      "recommendation": "用转折点分段线性统一和、差及权重，保留定义域。"
+    },
+    {
+      "group_id": "C0670-G1",
+      "category": "错误泛化",
+      "evidence": "非所列标准值就没有精确形式过强，sin(π/12)=(√6−√2)/4是反例。",
+      "recommendation": "改成查表未命中则尝试恒等变换，保留精确反函数或近似。"
+    },
+    {
+      "group_id": "C0521-G1",
+      "category": "边界表述",
+      "evidence": "AC=0不总是抛物线，可能为平行线等退化情况；当前AC<0核心流程正确。",
+      "recommendation": "删除无关曲线分类，保留适用域内退化检查。"
+    },
+    {
+      "group_id": "C0653-G1",
+      "category": "范围不一致",
+      "evidence": "适用条件排除高次式，步骤又引入高次有理根流程；有理系数判别式应检查有理平方。",
+      "recommendation": "限定整数系数提公因式后二次，或明确清分母步骤。"
+    },
+    {
+      "group_id": "C1099-G1",
+      "category": "边界缺口",
+      "evidence": "带分数k p/q转换未说明负带分数；商绝对值严格变小需被除数非零。",
+      "recommendation": "补符号约定，删除对当前题型帮助有限的边界扩写。"
+    }
+  ],
+  "symbolic_checks_passed": [
+    "C0102-G1 four polynomial remainders",
+    "C0034-G2 transfer linear system gives (7,5)",
+    "C0521-G1 two transfer focal distances"
+  ],
+  "overall": "Useful core procedures, revise mathematical boundaries and coverage before training release. Opus correct answers alone do not certify standalone skill sufficiency.",
+  "originals_modified": false
+}

@@ -1,0 +1,180 @@
+{
+  "group_id": "C0058-G1",
+  "side": "training",
+  "solutions": {
+    "4ec9db2a66418c74": {
+      "method": "Use the AM-GM inequality, which applies because every term is positive when x>0. Split the expression into equal-weight terms whose product contains no x, then check the equality case.",
+      "solution": "The domain is x>0, so x^5>0 and x^{-4}>0. Write 4x^5+5x^{-4} as the sum of nine positive terms: x^5 four times and x^{-4} five times. By AM-GM, (4x^5+5x^{-4})/9 \\ge \\sqrt[9]{(x^5)^4 (x^{-4})^5}. The product inside the root is x^{20-20}=x^0=1, so the right side equals 1. Therefore 4x^5+5x^{-4}\\ge 9. Equality holds exactly when all nine terms are equal: x^5=x^{-4}, so x^9=1. For x>0 this gives x=1, which is in the domain. At x=1 the value is 4+5=9, so the minimum is attained.",
+      "verification": "Independent check with calculus: let f(x)=4x^5+5x^{-4}. Then f'(x)=20x^4-20x^{-5}=20x^{-5}(x^9-1). On (0,1), f'<0, and on (1,\\infty), f'>0. So x=1 is the only critical point and it is the global minimum, with f(1)=9. At the boundaries, f\\to+\\infty as x\\to0^+ and as x\\to\\infty, so no smaller value exists.",
+      "final_answer": "\\boxed{9}"
+    },
+    "aff15cc1dcbb4085": {
+      "method": "Divide each term by x^3, then apply three-term AM-GM to the positive terms. The split is chosen so the product of the terms contains no x.",
+      "solution": "For x>0, (x^7+32x^2+128)/x^3 = x^4+32/x+128/x^3, and all three terms are positive. By AM-GM, x^4+32/x+128/x^3 \\ge 3\\sqrt[3]{x^4\\cdot 32x^{-1}\\cdot 128x^{-3}}. The product inside the root is 4096x^0=4096, and \\sqrt[3]{4096}=16. So the expression is at least 3\\cdot16=48. Equality requires x^4=32/x=128/x^3. The equation x^4=32/x gives x^5=32, so x=2. Then 128/x^3=128/8=16, which matches x^4=16 and 32/x=16. So x=2 is in the domain and the minimum value is attained.",
+      "verification": "Substitute x=2 into the original expression: (128+128+128)/8=384/8=48. Calculus check: let f(x)=x^4+32x^{-1}+128x^{-3}. Then f'(x)=4x^3-32x^{-2}-384x^{-4}=4x^{-4}(x^7-8x^2-96). Define g(x)=x^7-8x^2-96. Its value at x=2 is 128-32-96=0. Also g'(x)=7x^6-16x, which is negative for 0<x<(16/7)^{1/5} and positive for larger x. Since g(0)=-96<0, g stays negative until it has exactly one positive root, which is x=2. So f decreases on (0,2) and increases on (2,\\infty), making x=2 the global minimum. At the boundaries, f\\to+\\infty as x\\to0^+ and as x\\to\\infty.",
+      "final_answer": "\\boxed{48}"
+    }
+  },
+  "solution_audits": {
+    "4ec9db2a66418c74": {
+      "answer_correct": true,
+      "reasoning_correct": true,
+      "needs_human_review": false,
+      "evidence": "The candidate's final answer is 9, the same as the reference. The domain x>0 makes every term positive, so AM-GM applies. The split uses nine terms: x^5 four times and x^{-4} five times. Their product is (x^5)^4(x^{-4})^5 = x^{20-20} = 1, so 4x^5+5x^{-4} ≥ 9·1 = 9. Equality requires x^5 = x^{-4}, which gives x^9 = 1, and the only positive solution is x = 1. Then f(1) = 4+5 = 9, so the bound is attained. The calculus check also holds: f'(x) = 20x^4-20x^{-5} = 20x^{-5}(x^9-1). This is negative on (0,1) and positive on (1,∞), so x = 1 is the unique global minimum. The function goes to +∞ at both ends of the domain. The steps match the reference AM-GM argument.",
+      "issues": []
+    },
+    "aff15cc1dcbb4085": {
+      "answer_correct": true,
+      "reasoning_correct": true,
+      "needs_human_review": false,
+      "evidence": "The candidate's final answer is 48, the same as the reference. Dividing by x^3 gives x^4+32x^{-1}+128x^{-3}, and all three terms are positive for x>0. Their product is x^4·32x^{-1}·128x^{-3} = 4096x^0, and the cube root of 4096 is 16, so the expression is at least 3·16 = 48. Equality requires x^4 = 32/x, so x^5 = 32 and x = 2. At x = 2, 128/x^3 = 16 = x^4 = 32/x, so all three terms are equal. Substituting x = 2 into the original expression gives (128+128+128)/8 = 48. This is equivalent to the reference step: the cube root of x^7·32x^2·128 = 4096x^9 is 16x^3, giving the bound 48x^3. The calculus check also holds: f'(x) = 4x^3-32x^{-2}-384x^{-4} = 4x^{-4}(x^7-8x^2-96), and expanding confirms this factorization. With g(x) = x^7-8x^2-96, g(2) = 128-32-96 = 0 and g(0) = -96. Since g'(x) = 7x^6-16x, g first decreases and then increases for x>0, so it has exactly one positive root, x = 2. Therefore f decreases and then increases, and x = 2 is the global minimum.",
+      "issues": [
+        "Minor wording issue: the phrase 'g stays negative until it has exactly one positive root' is loose. The underlying logic is still correct: g starts negative, decreases, then increases monotonically, so it has exactly one positive zero. This does not affect correctness."
+      ]
+    }
+  },
+  "rounds": [
+    {
+      "version": 0,
+      "skill": {
+        "name": "加权AM-GM（指数相消拆项）求 a·x^p + b·x^(-q) 在正实数上的最小值",
+        "when_to_use": "适用条件：自变量 x>0，并且定义域是整个 (0,∞)；目标函数是两项和 f(x)=a·x^p+b·x^(-q)，其中 a>0、b>0、p>0、q>0，也就是一项随 x 增大而增大，另一项随 x 增大而减小，且两项在定义域上恒为正。可推广到多项正项之和，只要能选出权重使各项 x 的指数加权和为 0。不适用的情况：(1) 某个系数为负或某项可取非正值，此时 AM-GM 不成立；(2) 两项的 x 指数同号，此时没有正的最小值，只有不可达的下确界 0，或者函数无界；(3) 定义域被限制在区间上，而等号点不在区间内，此时应改用单调性取端点值；(4) 求的是最大值，或者 x 可以取负数。",
+        "procedure": [
+          "核对前提：确认 x>0、a,b>0、p,q>0，从而两项均为正，可以使用 AM-GM。",
+          "拆项使 x 的指数相消：把 a·x^p 拆成 q 个相等的项 (a/q)·x^p，把 b·x^(-q) 拆成 p 个相等的项 (b/p)·x^(-q)，共 p+q 项。这些项的乘积为 (a/q)^q·(b/p)^p·x^(pq-pq)，与 x 无关。若 p、q 是整数并且 a 是 q 的倍数、b 是 p 的倍数，就可以直接拆成整数个形如 x^p、x^(-q) 的项。若 p、q 不是整数，则改用加权 AM-GM，权重取 q/(p+q) 和 p/(p+q)。",
+          "应用 AM-GM：f(x) ≥ (p+q)·[(a/q)^q·(b/p)^p]^(1/(p+q))。",
+          "求等号条件：所有拆出的项相等，即 (a/q)·x^p=(b/p)·x^(-q)，解得 x^(p+q)=bq/(ap)，在 x>0 时 x0=(bq/(ap))^(1/(p+q)) 唯一。确认 x0 在定义域内，若在则最小值可以取到。",
+          "将 x0 代回 f 计算最小值，并与第 3 步得到的下界比对，两者应当一致。"
+        ],
+        "pitfall_check": "(1) 检查拆项后各项乘积中 x 的总指数：拆项方式应满足 p·(a 项份数)=q·(b 项份数)，即 x 的总指数为 0，否则所得下界依赖 x，无效。(2) 拆项后各份系数之和必须等于原系数，例如 q 份 (a/q) 合起来仍为 a。(3) 必须验证等号能取到，并且等号点在定义域内；若不在定义域内，只能说明这是下确界或需要改求端点值。(4) 用求导复核：f'(x)=a·p·x^(p-1)−b·q·x^(-q-1)=x^(-q-1)·(a·p·x^(p+q)−b·q)。导数的零点应与 x0 相同；x<x0 时 f'<0，x>x0 时 f'>0；x→0+ 和 x→∞ 时 f→+∞，由此确认 x0 是全局最小点。(5) 不要把系数直接当作每项的值，例如误写成 (a·b)^(1/2)，从而忽略指数的权重。"
+      },
+      "static_audit": {
+        "approved": true,
+        "evidence": "我先按一般情形推导了一遍核心方法，结果是对的。把 a·x^p 拆成 q 份 (a/q)x^p，把 b·x^(-q) 拆成 p 份 (b/p)x^(-q)，乘积中 x 的指数为 pq−pq=0。由 AM-GM 得 f ≥ (p+q)·[(a/q)^q(b/p)^p]^(1/(p+q))。等号成立时 (a/q)x^p=(b/p)x^(-q)，所以 x0^(p+q)=bq/(ap)，在 x>0 时唯一。求导复核也一致：f'=x^(-q-1)(ap·x^(p+q)−bq)，符号先负后正，x→0+ 和 x→∞ 时 f→+∞，所以 x0 是全局最小点。p、q 不是整数时，用权重 w1=q/(p+q) 和 w2=p/(p+q) 的加权 AM-GM，算出来是同一个下界 (p+q)(a/q)^(q/(p+q))(b/p)^(p/(p+q))，所以第 3 步的公式对任意正实数 p、q 都成立。对来源题的套用：a=4、p=5、b=5、q=4，于是 a/q=1、b/p=1，正好拆成 4 个 x^5 和 5 个 x^(-4)。乘积为 1，下界为 9；x0=(20/20)^(1/9)=1 在定义域内，与已批准的解答一致。可迁移性的反例检查：a=1、p=2、b=1、q=1，即 x^2+1/x。公式给出 3·(1)^(1/3)·(1/2)^(2/3)，约 1.8899；x0=(1/2)^(1/3)，导数为 0 处的取值相同，所以换成其他数值也成立。不适用情形的检查：系数为负时，例如 x^p−x^(-q) 在 x→0+ 时趋于 −∞，没有最小值，所以排除这种情况是正确的。两项指数同号时，例如 x+x^2，下确界 0 取不到，结论也正确。泄露检查：skill 中没有出现来源题的数字 4、5、9，也没有出现答案；名称、适用范围和步骤彼此一致。",
+        "issues": [
+          "适用条件中“可推广到多项正项之和，只要能选出权重使各项 x 的指数加权和为 0”这句话说得太强。指数加权和为 0 只是下界与 x 无关的必要条件，不能保证等号可以取到。三项及以上时，权重还必须选到能让所有加权项在同一个 x 处相等，这需要额外解方程，一般就是几何规划的对偶问题。建议删掉这条推广，或者写明“还需等号条件在同一 x 处同时成立”。",
+          "pitfall_check 第 3 条说等号点不在定义域内时“只能说明这是下确界”，这是错的。当定义域被限制、x0 落在区间外时，AM-GM 给出的界是一个严格的下界，但不是该区间上的下确界；真正的下确界或最小值在离 x0 最近的端点处取得。当定义域是整个 (0,∞) 时，x0 总在定义域内，这一条其实不会触发。",
+          "第 2 步“a 是 q 的倍数、b 是 p 的倍数，就可以直接拆成整数个形如 x^p、x^(-q) 的项”表述不严谨。这样拆出来的项是 (a/q)x^p，只有当 a/q=1 时才“形如 x^p”。这个条件也不是必需的，一般公式本来就可以用于任意正系数。建议删除或改写这句。",
+          "不适用情形第 2 条中“或者函数无界”含义不清。当 a、b>0 且两项指数同号时，下确界总是 0 且取不到；无界只是指没有上界，与求最小值无关。建议删除这几个字。",
+          "不适用情形第 3 条“改用单调性取端点值”只对闭区间成立。区间在 x0 一侧的开端可能取不到最小值，建议补充说明。"
+        ],
+        "needs_human_review": false
+      },
+      "validation": [
+        {
+          "problem_id": "aff15cc1dcbb4085",
+          "problem": "Find the minimum value of\n\\[\\frac{x^7 + 32x^2 + 128}{x^3}\\]for $x > 0.$",
+          "answer": {
+            "method": "我用了给定的加权AM-GM方法：拆分各项，使所有x的幂相互抵消。原式化简后有三项，而该方法原本只针对两项，所以我自行补充了它允许的推广：对多项正项之和做AM-GM，并选取权重使x的指数加权和为0。本题三项的指数是4、-1、-3，取等权重时和恰好为0，因此直接对三项用AM-GM。最后我还自行补充了一步求导检验，确认这个最小值是全局最小值。",
+            "solution": "定义域：题目要求x>0，所以分母x^3>0，表达式有定义。化简得 f(x)=\\frac{x^7+32x^2+128}{x^3}=x^4+\\frac{32}{x}+\\frac{128}{x^3}。\n\n检查适用条件：当x>0时，三项都为正，所以可以用AM-GM。三项的指数分别为4、-1、-3，且4+(-1)+(-3)=0。因此三项的乘积与x无关：x^4\\cdot\\frac{32}{x}\\cdot\\frac{128}{x^3}=32\\cdot128=4096=16^3。\n\n应用三项AM-GM：f(x)\\ge 3\\sqrt[3]{4096}=3\\cdot16=48。\n\n取等条件：三项相等，即 x^4=\\frac{32}{x}=\\frac{128}{x^3}。由 x^4=\\frac{32}{x} 得 x^5=32，所以 x=2，且x=2在定义域(0,\\infty)内。再检查第三项：\\frac{128}{2^3}=16=2^4。三项都等于16，取等条件全部成立，所以下界可以取到。\n\n代回计算：f(2)=\\frac{128+128+128}{8}=48，与下界一致。",
+            "verification": "用求导独立验证：f'(x)=4x^3-\\frac{32}{x^2}-\\frac{384}{x^4}=\\frac{g(x)}{x^4}，其中 g(x)=4x^7-32x^2-384。\n\n先求g的符号：g'(x)=28x^6-64x=4x(7x^5-16)。所以在x>0上，g先减后增；又g(0)=-384<0，且x\\to\\infty时g\\to+\\infty。因此g在(0,\\infty)上只有一个零点。\n\n计算g(2)=512-128-384=0，所以这个唯一零点就是x=2。于是x<2时f'<0，x>2时f'>0。\n\n边界情况：x\\to0^+时f\\to+\\infty，x\\to\\infty时f\\to+\\infty。\n\n所以x=2是全局最小点，最小值f(2)=48。没有增根也没有漏解，题目无歧义，结果为精确值。",
+            "final_answer": "\\boxed{48}"
+          },
+          "audit": {
+            "skill_applicable": true,
+            "skill_sufficient": false,
+            "followed_skill": true,
+            "answer_correct": true,
+            "reasoning_correct": true,
+            "needs_human_review": false,
+            "first_error": "解题者的推导中没有数学错误。缺口在skill本身：这道题化简后是三项和x^4+32/x+128/x^3，而skill的procedure只给出两项a·x^p+b·x^(-q)的具体步骤，即拆成q份和p份、下界公式(p+q)[(a/q)^q(b/p)^p]^(1/(p+q))、以及x0=(bq/(ap))^(1/(p+q))。对于多项的情形，skill只在when_to_use里用一句话提到可以推广，没有给出怎样选权重或拆分份数、多项AM-GM的下界形式、多项取等条件怎样联立求解，也没有给出多项情形下的求导复核。三项等权AM-GM是解题者自行补充的关键方法。",
+            "error_type": "missing_steps",
+            "evidence": "一、适用条件逐条核对：x>0且定义域为整个(0,∞)，满足。化简后三项系数1、32、128都为正，各项恒为正，满足。指数4与-1、-3异号，其中一项随x增大而增大、两项随x增大而减小，满足。求的是最小值，满足。三项指数等权和4-1-3=0，正好落在skill说的'可推广到多项正项之和'。因此skill适用。\n\n二、skill明确包含与解题者自行补充的区分：skill明确包含的是核对前提、拆项使指数相消、应用AM-GM、求取等条件、代回比对，以及pitfall中的求导复核，但这些步骤的具体公式都只针对两项。解题者自行补充的是：把式子化简成三项；判断等权重即可使指数和为0；直接套用三项AM-GM，得到f≥3·∛(32·128)=3·16=48；联立x^4=32/x=128/x^3，解出x=2并检查三项是否一致；对三项函数求导复核。最后这一步需要另构造g(x)=4x^7-32x^2-384，并用g'(x)=4x(7x^5-16)论证g在(0,∞)上只有一个零点，而skill的复核公式f'=x^(-q-1)(a·p·x^(p+q)-b·q)只适用于两项。解题者在method里也自述'自行补充了它允许的推广'。因此skill_sufficient=false。\n\n三、是否遵循skill：解题者的流程与skill一致，依次是核对前提、检查指数相消、AM-GM、取等、代回、求导复核，所以followed_skill=true。\n\n四、数学步骤逐项核对：化简正确。乘积x^4·(32/x)·(128/x^3)=4096=16^3，正确。三项都为16，取等成立，x=2在定义域内。f(2)=384/8=48，正确。f'(x)=4x^3-32/x^2-384/x^4，正确。g(2)=512-128-384=0，正确。g在(0,∞)上先减后增且g(0)<0，所以只有一个零点，论证成立。x→0+和x→∞时f都趋于+∞，正确。\n\n五、答案：解题者得48，参考答案也是48，两者等价。"
+          }
+        }
+      ],
+      "passed": false,
+      "rewrite": {
+        "skill": {
+          "name": "加权AM-GM（指数相消）求正幂项之和在 x>0 上的最小值",
+          "when_to_use": "适用：x>0，目标式可整理成 f(x)=Σc_i·x^(e_i)，所有 c_i>0，且指数中既有正数也有负数（例如分式拆开后各项的指数一正一负）。两项式 a·x^p+b·x^(-q)（a,b,p,q>0）有现成公式，三项及以上走一般分支。不适用：有系数为负，或某项可能取非正值；所有指数同号，这时只有取不到的下确界 0；求最大值；x 可取负数。定义域只是 (0,∞) 的子区间时，按陷阱检查第 3 条处理。",
+          "procedure": [
+            "预处理并核对前提：把分式等形式拆成 Σc_i·x^(e_i)，确认 x>0、每个 c_i>0、指数正负都有。",
+            "两项分支 a·x^p+b·x^(-q)：把第一项拆成 q 份 (a/q)x^p，第二项拆成 p 份 (b/p)x^(-q)，乘积中 x 的指数为 pq−pq=0。由 AM-GM 得 f ≥ (p+q)·(a/q)^(q/(p+q))·(b/p)^(p/(p+q))。p、q 为非整数时，用权重 q/(p+q) 和 p/(p+q) 的加权 AM-GM，得到同一个界。等号成立时 x0^(p+q)=bq/(ap)。",
+            "多项分支：先求等号点 x0，它是方程 Σe_i·c_i·x^(e_i)=0 在 x>0 上的唯一根（若各项指数之和为 0，可先试各项相等的 x）。令 t_i=c_i·x^(e_i)，权重 w_i=t_i(x0)/f(x0)。加权 AM-GM 给出 f=Σw_i·(t_i/w_i) ≥ Π(t_i/w_i)^(w_i)。这时 Σw_i·e_i=0 自动成立，所以右边是常数，并且所有 t_i/w_i 在 x0 处相等，等号同时成立。等权重的情形就是 w_i=1/n：此时要求 Σe_i=0，并且各项能在同一个 x 处相等。",
+            "确认等号：联立“所有加权项相等”这组方程，验证它们在同一个 x0 上全部成立，并且 x0 在定义域内。",
+            "把 x0 代回 f，求得的值应与 AM-GM 给出的下界一致。"
+          ],
+          "pitfall_check": "(1) 拆项后要检查两件事：各份系数之和等于原系数，加权后 x 的总指数为 0。(2) 多项时，指数加权和为 0 只保证下界与 x 无关，不保证这个界取得到，必须验证所有等号条件在同一个 x 处同时成立。(3) 定义域受限且 x0 不在区间内时，AM-GM 的界是严格下界，不能当答案。这时 f 在区间上单调，最小值在离 x0 最近的端点处取得。若该端点是开端点，则没有最小值，只有取不到的下确界。(4) 求导复核：g(x)=x·f'(x)=Σe_i·c_i·x^(e_i)，g'(x)=Σe_i²·c_i·x^(e_i−1)>0，所以 g 严格递增，在 x0 处由负变正。因此 x0 是唯一临界点，也是全局最小点。两项时 f'=x^(-q-1)(ap·x^(p+q)−bq)。(5) 不要忽略指数权重，直接用等权或 √(ab) 去估计。"
+        },
+        "changes": [
+          "删除了“指数加权和为0即可推广到多项”这一过强的说法，改为单独的多项分支：先求 x0，权重取 w_i=t_i(x0)/f(x0)，这样等号必然在同一点成立；同时写明等权重只是它的特例，以及等权重的适用条件。",
+          "补充多项情形下通用的求导复核：x·f'(x) 严格递增，从而临界点唯一，且是全局最小点。",
+          "改正受限定义域的说法：x0 不在区间内时，AM-GM 的界只是严格下界，不是下确界；最小值在最近的端点处取得，开端点时只有下确界、没有最小值。",
+          "删除“a是q的倍数可直接拆成x^p”这句不严谨的表述，第2步对任意正系数统一给出公式。",
+          "删除“或者函数无界”，改为：所有指数同号时只有取不到的下确界 0。",
+          "增加预处理入口：把分式等形式拆成幂项之和；适用条件改为指数正负都有。",
+          "全文不含来源题和验证题的具体数字或答案。"
+        ],
+        "needs_split": false,
+        "split_reason": ""
+      }
+    },
+    {
+      "version": 1,
+      "skill": {
+        "name": "加权AM-GM（指数相消）求正幂项之和在 x>0 上的最小值",
+        "when_to_use": "适用：x>0，目标式可整理成 f(x)=Σc_i·x^(e_i)，所有 c_i>0，且指数中既有正数也有负数（例如分式拆开后各项的指数一正一负）。两项式 a·x^p+b·x^(-q)（a,b,p,q>0）有现成公式，三项及以上走一般分支。不适用：有系数为负，或某项可能取非正值；所有指数同号，这时只有取不到的下确界 0；求最大值；x 可取负数。定义域只是 (0,∞) 的子区间时，按陷阱检查第 3 条处理。",
+        "procedure": [
+          "预处理并核对前提：把分式等形式拆成 Σc_i·x^(e_i)，确认 x>0、每个 c_i>0、指数正负都有。",
+          "两项分支 a·x^p+b·x^(-q)：把第一项拆成 q 份 (a/q)x^p，第二项拆成 p 份 (b/p)x^(-q)，乘积中 x 的指数为 pq−pq=0。由 AM-GM 得 f ≥ (p+q)·(a/q)^(q/(p+q))·(b/p)^(p/(p+q))。p、q 为非整数时，用权重 q/(p+q) 和 p/(p+q) 的加权 AM-GM，得到同一个界。等号成立时 x0^(p+q)=bq/(ap)。",
+          "多项分支：先求等号点 x0，它是方程 Σe_i·c_i·x^(e_i)=0 在 x>0 上的唯一根（若各项指数之和为 0，可先试各项相等的 x）。令 t_i=c_i·x^(e_i)，权重 w_i=t_i(x0)/f(x0)。加权 AM-GM 给出 f=Σw_i·(t_i/w_i) ≥ Π(t_i/w_i)^(w_i)。这时 Σw_i·e_i=0 自动成立，所以右边是常数，并且所有 t_i/w_i 在 x0 处相等，等号同时成立。等权重的情形就是 w_i=1/n：此时要求 Σe_i=0，并且各项能在同一个 x 处相等。",
+          "确认等号：联立“所有加权项相等”这组方程，验证它们在同一个 x0 上全部成立，并且 x0 在定义域内。",
+          "把 x0 代回 f，求得的值应与 AM-GM 给出的下界一致。"
+        ],
+        "pitfall_check": "(1) 拆项后要检查两件事：各份系数之和等于原系数，加权后 x 的总指数为 0。(2) 多项时，指数加权和为 0 只保证下界与 x 无关，不保证这个界取得到，必须验证所有等号条件在同一个 x 处同时成立。(3) 定义域受限且 x0 不在区间内时，AM-GM 的界是严格下界，不能当答案。这时 f 在区间上单调，最小值在离 x0 最近的端点处取得。若该端点是开端点，则没有最小值，只有取不到的下确界。(4) 求导复核：g(x)=x·f'(x)=Σe_i·c_i·x^(e_i)，g'(x)=Σe_i²·c_i·x^(e_i−1)>0，所以 g 严格递增，在 x0 处由负变正。因此 x0 是唯一临界点，也是全局最小点。两项时 f'=x^(-q-1)(ap·x^(p+q)−bq)。(5) 不要忽略指数权重，直接用等权或 √(ab) 去估计。"
+      },
+      "static_audit": {
+        "approved": true,
+        "evidence": "我把这个 skill 的每个公式都推导了一遍，并用若干例子做了反例检查，数学上是正确的。\n\n【如何解决来源题】来源题可写成两项式 a·x^p+b·x^(-q)，其中 a=4、p=5、b=5、q=4。按两项分支，把第一项拆成 q 份 (a/q)x^p，即 4 份 x^5；把第二项拆成 p 份 (b/p)x^(-q)，即 5 份 x^(-4)。乘积中 x 的总指数为 pq−pq=0，所以下界与 x 无关。通用下界公式 (p+q)(a/q)^(q/(p+q))(b/p)^(p/(p+q)) 给出的值与 approved_solution 的答案一致。等号条件 x0^(p+q)=bq/(ap) 得到 x0^9=1，与已批准解法相同。\n\n【两项公式的推导】对 q 份和 p 份做 AM-GM：f/(p+q) ≥ [(a/q)^q·x^(pq)·(b/p)^p·x^(-pq)]^(1/(p+q))，由此可得 skill 中的公式。系数核对无误：q·(a/q)=a，p·(b/p)=b。p、q 不是整数时，改用权重 q/(p+q) 和 p/(p+q) 的加权 AM-GM，得到同一个界。\n\n【多项分支】g(x)=Σe_i·c_i·x^(e_i)=x·f'(x)。当 x→0+ 时，最负指数的项主导，g→−∞；当 x→∞ 时，最大正指数的项主导，g→+∞。又因为 g'(x)=Σe_i²·c_i·x^(e_i−1)>0，所以 g 在 x>0 上恰好有一个根。令 w_i=t_i(x0)/f(x0)，则 Σw_i·e_i=g(x0)/f(x0)=0，所以右边是常数。在 x0 处所有 t_i/w_i 都等于 f(x0)，因此等号成立，下界就是 f(x0)。陷阱检查第 4 条里的单调性论证和两项导数分解 f'=x^(-q-1)(ap·x^(p+q)−bq) 都正确。\n\n【受限定义域】只有一个临界点，所以 f 在不含 x0 的区间上单调。最小值在离 x0 最近的端点处取得；若该端点是开端点，则只有取不到的下确界。这个断言正确。\n\n【反例检查】\n（1）x²+1/x：公式给出 3·2^(-2/3)。用求导验证，x0=2^(-1/3)，f(x0)=2^(-2/3)+2^(1/3)=3·2^(-2/3)，两者一致。\n（2）x^(1/2)+x^(-1/2)，这里 p=q=1/2：公式给出 2，正确。\n（3）x³+x^(-1)+2x^(-2)：指数之和为 0，但 x=1 时三项并不全相等，所以等权重 AM-GM 取不到等号。skill 要求验证所有等号条件在同一个 x 处同时成立，能正确拦下这种情形。\n（4）x²+1：所有项的指数都非负，下确界是 1，而不是 0。这说明“指数同号时下确界为 0”的说法有例外，见 issues。\n\n【名称与范围一致性】名称、适用范围和步骤是一致的。\n\n【泄露检查】skill 中没有出现原题特有的数字（4、5、9）、原题表达式或答案。\n\n【泛化边界】方法适用于 x>0、所有系数为正、实数指数中正负都有的情形。多项时 x0 通常没有闭式解，只能求数值，这时 AM-GM 的作用只是证明 f(x0) 是全局最小值。系数有负、求最大值或 x 可取负数时，这个方法不适用。",
+        "issues": [
+          "适用条件里“所有指数同号，这时只有取不到的下确界 0”说得过强。若含常数项（指数为 0，系数 c0>0），例如 x²+1，下确界是 c0 而不是 0。建议改为：除常数项外所有指数同号时，下确界等于常数项（没有常数项时为 0），且取不到。",
+          "“或某项可能取非正值”在 x>0 且所有 c_i>0 的前提下是多余的，可以删掉。",
+          "步骤 4（确认等号）与多项分支中等号自动成立的结论有重复。多项分支其实就是在求 f'(x)=0 的根，AM-GM 只用来说明这是全局最小，可以考虑写得更短。",
+          "“若各项指数之和为 0，可先试各项相等的 x”只是试探性提示。系数不相等时各项未必能在同一个 x 处全部相等，建议写明“需验证”，或直接删掉。"
+        ],
+        "needs_human_review": false
+      },
+      "validation": [
+        {
+          "problem_id": "aff15cc1dcbb4085",
+          "problem": "Find the minimum value of\n\\[\\frac{x^7 + 32x^2 + 128}{x^3}\\]for $x > 0.$",
+          "answer": {
+            "method": "使用给定的 skill：用多项分支的加权 AM-GM（指数相消）。这里恰好是等权情形 w_i=1/3。题目满足适用条件：x>0；拆开后系数 1、32、128 都为正；指数 4、-1、-3 有正有负；指数和 4-1-3=0。我自行补充的关键步骤有两个：一是在 x>0 上整理 f'(x)=0 得到 x^7-8x^2-96=0，试根得 x=2；二是用 g(x)=x f'(x) 严格递增来独立复核全局最小值。",
+            "solution": "定义域为 x>0。拆分得 f(x)=\\frac{x^7+32x^2+128}{x^3}=x^4+32x^{-1}+128x^{-3}。三项系数都为正，指数为 4、-1、-3，指数和为 0，所以可以先试等权 AM-GM：f(x)\\ge 3\\sqrt[3]{x^4\\cdot\\frac{32}{x}\\cdot\\frac{128}{x^3}}=3\\sqrt[3]{4096}=3\\cdot16=48。等号成立要求三项相等：x^4=\\frac{32}{x}\\Rightarrow x^5=32\\Rightarrow x=2（x>0，取唯一正实根）。再检查第三项：\\frac{128}{x^3}=\\frac{128}{8}=16，且 x^4=16，\\frac{32}{x}=16，三项在同一点 x=2 同时相等。x=2 在定义域内，所以下界 48 可以取到。再从临界点方程出发：x f'(x)=4x^4-32x^{-1}-384x^{-3}=0，两边乘 x^3/4 得 x^7-8x^2-96=0。代入 x=2：128-32-96=0，与 AM-GM 的等号点一致。",
+            "verification": "(1) 代回原式：\\frac{2^7+32\\cdot 4+128}{8}=\\frac{128+128+128}{8}=48。(2) 用导数独立复核：令 g(x)=x f'(x)=4x^4-32x^{-1}-384x^{-3}，则 g'(x)=16x^3+32x^{-2}+1152x^{-4}>0，g 严格递增，所以 x=2 是 x>0 上唯一的临界点。f' 在该点由负变正，因此 x=2 是全局最小点。(3) 数值抽查：f(1)=161，f(3)\\approx 96.41，f(1.9)\\approx 13.03+16.84+18.66=48.53，f(2.1)\\approx 19.45+15.24+13.82=48.51，都大于 48。题目没有歧义，也不涉及单位；没有增根，也没有漏解。",
+            "final_answer": "\\boxed{48}"
+          },
+          "audit": {
+            "skill_applicable": true,
+            "skill_sufficient": true,
+            "followed_skill": true,
+            "answer_correct": true,
+            "reasoning_correct": true,
+            "needs_human_review": false,
+            "first_error": "",
+            "error_type": "none",
+            "evidence": "适用条件检查：x>0 符合；拆项得 f=x^4+32x^{-1}+128x^{-3}，系数 1、32、128 都为正；指数 4、-1、-3 有正有负；题目求最小值，定义域为整个 (0,∞)。各项条件均满足，所以 skill 适用。skill 充分性：skill 的多项分支明确写了“等权情形 w_i=1/n，要求 Σe_i=0，并且各项能在同一个 x 处相等”，还写了“若各项指数之和为 0，可先试各项相等的 x”。确认等号这一步要求联立各项相等的方程，并验证 x0 在定义域内。代回这一步要求核对 f(x0) 与下界一致。陷阱检查第 4 条明确给出 g(x)=x·f'(x)=Σe_i·c_i·x^(e_i)，以及 g'>0，并由此推出唯一临界点和全局最小点。等号点又被定义为 Σe_i·c_i·x^(e_i)=0 的根。解题者声称有两项“自行补充的关键步骤”：一是由 f'=0 推出 x^7-8x^2-96=0 后试根，二是用 g=x·f' 的单调性做复核。这两项其实都已包含在 skill 中，属于解题者对自身方法的错误归类，不是 skill 的缺失。解题主线（等权 AM-GM 加等号验证）完全由 skill 覆盖，所以 skill_sufficient=true。执行情况逐步核对：拆项正确；乘积 x^4·32/x·128/x^3=4096，立方根为 16，下界为 3·16=48；由 x^5=32 得 x=2，此时三项都等于 16，在同一点同时成立，且 x=2 在定义域内；x·f'=4x^4-32x^{-1}-384x^{-3} 正确，两边乘 x^3/4 得 x^7-8x^2-96，代入 x=2 得 0；g'=16x^3+32x^{-2}+1152x^{-4}>0 正确；代回原式 384/8=48；数值抽查 f(1)=161、f(3)≈96.41、f(1.9)≈48.54、f(2.1)≈48.51，全部正确。最终答案 48 与参考解答（对分子用 AM-GM 得 ≥48x^3，等号在 x=2 处成立）一致。未发现错误。"
+          }
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "finished": true,
+  "status": "ready_for_user_review",
+  "rewrites": 1,
+  "skill": {
+    "name": "加权AM-GM（指数相消）求正幂项之和在 x>0 上的最小值",
+    "when_to_use": "适用：x>0，目标式可整理成 f(x)=Σc_i·x^(e_i)，所有 c_i>0，且指数中既有正数也有负数（例如分式拆开后各项的指数一正一负）。两项式 a·x^p+b·x^(-q)（a,b,p,q>0）有现成公式，三项及以上走一般分支。不适用：有系数为负，或某项可能取非正值；所有指数同号，这时只有取不到的下确界 0；求最大值；x 可取负数。定义域只是 (0,∞) 的子区间时，按陷阱检查第 3 条处理。",
+    "procedure": [
+      "预处理并核对前提：把分式等形式拆成 Σc_i·x^(e_i)，确认 x>0、每个 c_i>0、指数正负都有。",
+      "两项分支 a·x^p+b·x^(-q)：把第一项拆成 q 份 (a/q)x^p，第二项拆成 p 份 (b/p)x^(-q)，乘积中 x 的指数为 pq−pq=0。由 AM-GM 得 f ≥ (p+q)·(a/q)^(q/(p+q))·(b/p)^(p/(p+q))。p、q 为非整数时，用权重 q/(p+q) 和 p/(p+q) 的加权 AM-GM，得到同一个界。等号成立时 x0^(p+q)=bq/(ap)。",
+      "多项分支：先求等号点 x0，它是方程 Σe_i·c_i·x^(e_i)=0 在 x>0 上的唯一根（若各项指数之和为 0，可先试各项相等的 x）。令 t_i=c_i·x^(e_i)，权重 w_i=t_i(x0)/f(x0)。加权 AM-GM 给出 f=Σw_i·(t_i/w_i) ≥ Π(t_i/w_i)^(w_i)。这时 Σw_i·e_i=0 自动成立，所以右边是常数，并且所有 t_i/w_i 在 x0 处相等，等号同时成立。等权重的情形就是 w_i=1/n：此时要求 Σe_i=0，并且各项能在同一个 x 处相等。",
+      "确认等号：联立“所有加权项相等”这组方程，验证它们在同一个 x0 上全部成立，并且 x0 在定义域内。",
+      "把 x0 代回 f，求得的值应与 AM-GM 给出的下界一致。"
+    ],
+    "pitfall_check": "(1) 拆项后要检查两件事：各份系数之和等于原系数，加权后 x 的总指数为 0。(2) 多项时，指数加权和为 0 只保证下界与 x 无关，不保证这个界取得到，必须验证所有等号条件在同一个 x 处同时成立。(3) 定义域受限且 x0 不在区间内时，AM-GM 的界是严格下界，不能当答案。这时 f 在区间上单调，最小值在离 x0 最近的端点处取得。若该端点是开端点，则没有最小值，只有取不到的下确界。(4) 求导复核：g(x)=x·f'(x)=Σe_i·c_i·x^(e_i)，g'(x)=Σe_i²·c_i·x^(e_i−1)>0，所以 g 严格递增，在 x0 处由负变正。因此 x0 是唯一临界点，也是全局最小点。两项时 f'=x^(-q-1)(ap·x^(p+q)−bq)。(5) 不要忽略指数权重，直接用等权或 √(ab) 去估计。"
+  },
+  "completed_at": "2026-12-01T08:17:18.522607+00:00"
+}

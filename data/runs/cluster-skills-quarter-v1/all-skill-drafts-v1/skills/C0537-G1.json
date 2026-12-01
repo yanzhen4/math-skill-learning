@@ -1,0 +1,18 @@
+{
+  "group_id": "C0537-G1",
+  "side": "training",
+  "source_id": "16563c14aed6107a",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Midpoint coordinates via endpoint averaging",
+    "when_to_use": "Use when you need the midpoint of a segment whose endpoints are given in Cartesian coordinates (2D or 3D), or a quantity built from it, such as the sum of its coordinates. It does not apply to weighted or ratio division points, which need the section formula, or to polar coordinates, which must be converted first.",
+    "procedure": [
+      "Write the endpoints as (x1,y1) and (x2,y2), adding z-coordinates in 3D.",
+      "Find the midpoint M = ((x1+x2)/2, (y1+y2)/2), averaging each coordinate separately.",
+      "Simplify each coordinate exactly, keeping fractions rather than decimals.",
+      "Compute the requested quantity from M, such as the coordinate sum (x1+x2+y1+y2)/2."
+    ],
+    "pitfall_check": "Do not subtract the endpoints, because that gives half the displacement, not the midpoint. Check that M−P1 equals P2−M for every coordinate."
+  }
+}

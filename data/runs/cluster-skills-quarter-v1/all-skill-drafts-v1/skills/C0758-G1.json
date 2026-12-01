@@ -1,0 +1,18 @@
+{
+  "group_id": "C0758-G1",
+  "side": "training",
+  "source_id": "87e7016e5bf0d3f0",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Probability of a sequence of draws without replacement",
+    "when_to_use": "Use when items are drawn one at a time without replacement and each draw must satisfy a specified condition in a specified order. If order does not matter, either add the probabilities of all orderings or use combinations.",
+    "procedure": [
+      "Compute P(first draw meets its condition) as favorable items divided by total items.",
+      "Update the counts after the first draw. Reduce the total by 1, and reduce a category's count only if the first item drawn belonged to it.",
+      "Compute the conditional probability for the next draw using the updated counts.",
+      "Multiply the probabilities in order and simplify."
+    ],
+    "pitfall_check": "Check whether the categories overlap: for disjoint categories, the second favorable count does not decrease. Confirm with a count of ordered outcomes: (favorable ordered pairs)/(N(N−1))."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "group_id": "C0211-G1",
+  "side": "training",
+  "source_id": "f93d6eea7b5ce2f7",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Telescoping a rational series via partial fractions",
+    "when_to_use": "Use for a sum of P(k)/Q(k) where Q factors into distinct linear factors k+c with integer shifts c, and deg P <= deg Q - 2 so the series converges. It does not apply as written to repeated or irreducible quadratic factors.",
+    "procedure": [
+      "Factor the denominator into linear factors, for example k(k^2-1)=(k-1)k(k+1).",
+      "Write the term as a sum of A_j/(k+c_j). Clear denominators and substitute each root k=-c_j to find each A_j.",
+      "Check that the sum of the A_j is 0; this is what makes the series telescope.",
+      "Write out the first few terms and group them by the denominator value. Each denominator value from some point onward has a coefficient that sums to 0.",
+      "Add up the leftover terms near the start of the sum; the tail goes to 0."
+    ],
+    "pitfall_check": "If the sum of the A_j is not 0, the series diverges like a harmonic series. Compare a partial sum S_N against your closed form for a small N."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "group_id": "C0052-G1",
+  "side": "training",
+  "source_id": "3d4b6f28e17ac1e5",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Vectors with zero projection lie on the orthogonal line",
+    "when_to_use": "You need the set of vectors v whose projection onto a nonzero vector u is the zero vector. This applies in R² (where the set is a line through the origin) or Rⁿ (where it is a hyperplane). It does not apply when the projection equals a nonzero target.",
+    "procedure": [
+      "Let v=(x,y) and u=(a,b), with u≠0.",
+      "Use the projection formula proj_u v = ((v·u)/‖u‖²)·u.",
+      "Because u≠0, the projection is zero exactly when v·u = 0, that is, ax + by = 0.",
+      "Solve for y: y = −(a/b)x with intercept 0. If b=0, the line is x=0 (vertical)."
+    ],
+    "pitfall_check": "The slope must be the negative reciprocal of u's slope b/a, so the two slopes multiply to −1. Plugging v=(b,−a) into the equation should give 0."
+  }
+}

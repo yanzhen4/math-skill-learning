@@ -1,0 +1,18 @@
+{
+  "group_id": "C0789-G1",
+  "side": "training",
+  "source_id": "09073045f293eaaf",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Recover an unknown integer from its LCMs with known integers",
+    "when_to_use": "Use when a positive integer n is unknown and you are given lcm[a_i, n] = L_i for known positive integers a_i and L_i. Every L_i must be a multiple of a_i. It does not apply to gcd-only conditions without extra work, or when n is not required to be an integer.",
+    "procedure": [
+      "Factor every a_i and L_i into primes.",
+      "Work prime by prime. For each prime p, write e = v_p(a_i) and f = v_p(L_i). If e < f, then v_p(n) = f exactly. If e = f, then 0 ≤ v_p(n) ≤ f. If e > f, there is no solution.",
+      "Intersect these exponent constraints over all given conditions for each prime. Any prime that does not divide L_i cannot divide n.",
+      "Build n from the exponents that are forced. List every choice that is still allowed. As a shortcut, n divides gcd(L_i), and it also divides any difference of the L_i."
+    ],
+    "pitfall_check": "Substitute each candidate back in and check that lcm(a_i, n) = L_i for every i. If some exponent was left free, there may be more than one valid n, so report all of them."
+  }
+}

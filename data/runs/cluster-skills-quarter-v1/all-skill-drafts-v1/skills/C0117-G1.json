@@ -1,0 +1,18 @@
+{
+  "group_id": "C0117-G1",
+  "side": "training",
+  "source_id": "b876aa00cee4b84e",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Root of a sum of equal powers",
+    "when_to_use": "Use for √ or an nth root of a sum of k identical terms b^m, where k is a power of b, or for any similar expression that factors into a single power. It requires a positive base.",
+    "procedure": [
+      "Combine the equal terms: k·b^m.",
+      "Write k as b^j if possible, so the sum becomes b^(m+j).",
+      "Apply the root rule: the nth root of b^e is b^(e/n).",
+      "Evaluate the resulting power."
+    ],
+    "pitfall_check": "A sum of powers is not one power with the exponents added: b^m + b^m = 2b^m, not b^(2m). Check that e/n is an integer, or else simplify the radical."
+  }
+}

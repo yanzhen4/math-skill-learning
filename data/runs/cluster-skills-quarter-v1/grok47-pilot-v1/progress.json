@@ -1,0 +1,9 @@
+{
+  "status": "stopped_by_user_for_batch_pipeline",
+  "active_groups": [],
+  "finished_groups": 0,
+  "total_groups": 5,
+  "failures": [],
+  "counts": {},
+  "updated_at": "2026-12-01T08:06:45.747139+00:00"
+}

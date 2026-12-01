@@ -1,0 +1,21 @@
+{
+  "problem_id": "cb1c77331e55a5a0",
+  "request_sha256": "46bea9dc2b80d62225969c2fc9fd7c81fcddf7c88ff4e75c6ecfb33c119e950b",
+  "completed_at": "2026-11-30T05:39:16.209341+00:00",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 5908,
+    "duration_api_ms": 5908,
+    "result": "```json\n{\"problem_id\": \"cb1c77331e55a5a0\", \"name\": \"Difference of squares under a root, divided by a decimal\", \"when_to_use\": \"Use when simplifying sqrt(a^2 - b^2)/d, where a > b >= 0, d is not 0, and a, b, d are decimals or integers.\", \"procedure\": \"1. Factor a^2 - b^2 = (a - b)(a + b) and multiply the two factors. 2. Multiply by 100^k to clear decimals, so the root becomes sqrt(N)/10^k. Find an integer m with m^2 = N, or else write sqrt(N) as p*sqrt(q). 3. Compute d exactly, for example 2.7 - 2.5 is 0.2. 4. Divide the root by d and simplify. Check: square the root value and confirm it equals a^2 - b^2.\"}\n```",
+    "session_id": "ea6a4b5d-b2d9-4b39-a8d8-ccb8fe18a377",
+    "request_id": "062eef45-da6c-400b-8262-b72f2b23545a",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 451,
+      "cacheReadTokens": 19974,
+      "cacheWriteTokens": 396
+    }
+  }
+}

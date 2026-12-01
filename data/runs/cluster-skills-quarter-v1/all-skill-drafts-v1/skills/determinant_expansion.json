@@ -1,0 +1,17 @@
+{
+  "group_id": "determinant_expansion",
+  "side": "evaluation",
+  "source_id": "f3a5675bf6abd936",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Determinant of a 2×2 matrix",
+    "when_to_use": "Use this to compute the determinant of a 2×2 matrix [[a,b],[c,d]] whose entries are numbers or expressions. Square matrices only. For 3×3 or larger, use cofactor expansion or row reduction instead.",
+    "procedure": [
+      "Identify the entries: a is top-left, b is top-right, c is bottom-left, and d is bottom-right.",
+      "Compute det = ad − bc.",
+      "Evaluate carefully when b or c is negative, keeping them in parentheses."
+    ],
+    "pitfall_check": "Subtract the anti-diagonal product bc. Keep negative entries in parentheses so that −(b)(−c) correctly becomes +bc. You can confirm with the identity det = det of the transpose."
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "raw_count": 12500,
+  "unique_count": 12498,
+  "duplicates": 2,
+  "math500_matched": 500,
+  "source_counts": {
+    "test": 4999,
+    "train": 7499
+  },
+  "subject_counts": {
+    "algebra": 2930,
+    "counting_and_probability": 1245,
+    "geometry": 1349,
+    "intermediate_algebra": 2198,
+    "number_theory": 1409,
+    "prealgebra": 2076,
+    "precalculus": 1291
+  },
+  "sensitivity": {
+    "0.35": {
+      "all_clusters": 7760,
+      "size_histogram": {
+        "5": 484,
+        "1": 5378,
+        "4": 229,
+        "3": 446,
+        "2": 1223
+      },
+      "five_question_clusters": 484,
+      "candidate_questions": 2420,
+      "candidate_skill_source": 484,
+      "candidate_transfer_test": 1936,
+      "no_prior480_or475_five_clusters": 399,
+      "no_prior480_or475_questions": 1995
+    },
+    "0.45": {
+      "all_clusters": 8944,
+      "size_histogram": {
+        "5": 295,
+        "4": 138,
+        "3": 393,
+        "2": 1174,
+        "1": 6944
+      },
+      "five_question_clusters": 295,
+      "candidate_questions": 1475,
+      "candidate_skill_source": 295,
+      "candidate_transfer_test": 1180,
+      "no_prior480_or475_five_clusters": 235,
+      "no_prior480_or475_questions": 1175
+    },
+    "0.55": {
+      "all_clusters": 9824,
+      "size_histogram": {
+        "5": 183,
+        "4": 109,
+        "1": 8200,
+        "3": 283,
+        "2": 1049
+      },
+      "five_question_clusters": 183,
+      "candidate_questions": 915,
+      "candidate_skill_source": 183,
+      "candidate_transfer_test": 732,
+      "no_prior480_or475_five_clusters": 140,
+      "no_prior480_or475_questions": 700
+    },
+    "0.65": {
+      "all_clusters": 10498,
+      "size_histogram": {
+        "5": 92,
+        "2": 928,
+        "4": 84,
+        "3": 226,
+        "1": 9168
+      },
+      "five_question_clusters": 92,
+      "candidate_questions": 460,
+      "candidate_skill_source": 92,
+      "candidate_transfer_test": 368,
+      "no_prior480_or475_five_clusters": 73,
+      "no_prior480_or475_questions": 365
+    }
+  },
+  "selected_threshold": 0.45,
+  "method": "Curator-only question(.6)+reference-solution(.4) lexical TF-IDF; greedy complete-link minimum similarity; max5; no forced filling. Semantic and applicability review pending.",
+  "split_status": "No train/test assignment made; user selects 20% after cluster review.",
+  "validity": "Solution text used only for dataset construction, never student prompts. These are in-family transfer candidates, not certified same-skill groups. Numeric-template duplicates flagged. Previously trained questions flagged."
+}

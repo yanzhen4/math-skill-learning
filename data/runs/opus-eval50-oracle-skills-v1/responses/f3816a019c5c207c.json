@@ -1,0 +1,21 @@
+{
+  "problem_id": "f3816a019c5c207c",
+  "request_sha256": "b88c08cb3e32639f795dc00e0828ab4a0795b0bd1d7ca69ec17bbce1ae2890ca",
+  "completed_at": "2026-11-30T05:36:53.390590+00:00",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 5678,
+    "duration_api_ms": 5678,
+    "result": "```json\n{\"problem_id\": \"f3816a019c5c207c\", \"name\": \"Count possible rational roots via the Rational Root Theorem\", \"when_to_use\": \"Use when a polynomial has integer coefficients, a fixed leading coefficient L and a fixed constant term C ≠ 0, and the middle coefficients are free integers. The question asks how many distinct rational roots are possible.\", \"procedure\": \"1) List the positive divisors p of |C| and q of |L|. 2) Form every fraction ±p/q. 3) Reduce each fraction to lowest terms and remove duplicates. 4) Count the distinct values that remain. Check: for each candidate r = s/t, make sure some choice of the free integer coefficients gives a polynomial with the factor (t·x − s). This shows every candidate is actually attainable.\"}\n```",
+    "session_id": "a457ab61-098e-45ed-8fa7-44881ad4aecd",
+    "request_id": "9c0b1e08-1ed7-4d36-8828-cb1e46bc66ab",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 417,
+      "cacheReadTokens": 19974,
+      "cacheWriteTokens": 432
+    }
+  }
+}

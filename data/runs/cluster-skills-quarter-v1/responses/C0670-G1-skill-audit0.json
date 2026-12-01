@@ -1,0 +1,20 @@
+{
+  "request_hash": "3210997e8b026b2642c8474a961a89065cfd80b3707939c9c6155ffc4461730a",
+  "completed_at": "2026-12-01T06:45:03.828514+00:00",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 16245,
+    "duration_api_ms": 16245,
+    "result": "```json\n{\"approved\": true, \"evidence\": \"Mathematical correctness: the principal ranges are right. arcsin covers [-π/2,π/2], arccos covers [0,π], and arctan covers (-π/2,π/2), with arctan's endpoints excluded. The domain conditions are right: arcsin and arccos need [-1,1], and arctan accepts every real number. arcsin and arctan are odd functions, so f(-|x|) = -α. arccos(-|x|) = π−arccos|x|, which lies in (π/2,π] when x<0; this is right because |x|>0 forces α<π/2. The general-solution formulas θ = arcsin x+2kπ and θ = π−arcsin x+2kπ are correct for sin θ = x. Applicability conditions: the skill states when it does not apply. These cases are |x|>1, non-standard values, and requests for all solutions instead of the principal value. How the key method solves the source problem: step 1 checks that -√3/2 is in [-1,1]. Step 2 gives the principal range [-π/2,π/2]. Step 3 takes |x| = √3/2 and finds α = π/3 with sin α = √3/2. Step 4 uses x<0 and the oddness of arcsin to get -π/3. Step 5 confirms that -1.0472 lies in [-1.5708,1.5708]. This matches the approved solution. The pitfall list also rules out the distractors 4π/3 and 5π/3. Transfer to other values: the same steps work directly for other cases. For example, arccos(-1/2) = π−π/3 = 2π/3, arctan(-√3) = -π/3, and arcsin(√2/2) = π/4. The arccos branch is handled separately, which avoids the most common mistake. Leakage and restating: the skill does not copy the source problem or write the final answer -π/3. It mentions √3/2≈0.8660 and π/3≈1.0472 only as entries in a general numerical-check table, alongside other standard values, so this does not count as leaking the answer. Generalization boundary: the skill only produces exact answers when the input is a standard value. For other values the answer must stay as an inverse trig function or a decimal. The skill also does not cover composite expressions like arcsin(sin x), where x may fall outside the principal range.\", \"issues\": [\"The standard-value list in when_to_use is worded ambiguously for arctan. Saying arctan 'also includes' √3/3, 1, √3 suggests that 1/2, √2/2, and √3/2 also give exact arctan values, which they do not. The arctan list should be stated separately as 0, √3/3, 1, √3.\", \"Procedure step 3 says to find α∈[0,π/2] for every function. For arctan, tan is undefined at π/2, so this should be α∈[0,π/2). It is a minor imprecision.\", \"The skill does not cover composite expressions such as arcsin(sin t) or cos(arcsin x), or reducing angles outside the principal range. This is outside its scope, so it does not affect the source problem.\"], \"needs_human_review\": false}\n```",
+    "session_id": "1bd80438-a22a-47b0-bc99-adcd3c289b83",
+    "request_id": "88ea1873-90c0-488a-811a-2772384f9338",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 1575,
+      "cacheReadTokens": 10313,
+      "cacheWriteTokens": 11450
+    }
+  }
+}

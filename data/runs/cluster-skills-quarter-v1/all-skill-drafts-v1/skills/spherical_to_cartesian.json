@@ -1,0 +1,18 @@
+{
+  "group_id": "spherical_to_cartesian",
+  "side": "evaluation",
+  "source_id": "29cb597810831c0f",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Convert spherical coordinates to rectangular coordinates",
+    "when_to_use": "Use for points given as (ρ, θ, φ) in the math convention: ρ ≥ 0 is the distance to the origin, θ is the azimuth in the xy-plane measured from the +x axis, and φ ∈ [0, π] is measured down from the +z axis. If the source uses the physics convention, where θ and φ are swapped, or uses latitude, rewrite the input in this convention first.",
+    "procedure": [
+      "Identify ρ, θ, and φ, and confirm which angle is measured from the +z axis.",
+      "Compute x = ρ sin φ cos θ.",
+      "Compute y = ρ sin φ sin θ.",
+      "Compute z = ρ cos φ, then simplify using exact special-angle values."
+    ],
+    "pitfall_check": "Use the ρ given in the problem. Check that x² + y² + z² = ρ² and that sqrt(x² + y²) = ρ sin φ. Also check signs: z < 0 exactly when φ > π/2, and the point (x, y) must lie in the quadrant that θ indicates."
+  }
+}

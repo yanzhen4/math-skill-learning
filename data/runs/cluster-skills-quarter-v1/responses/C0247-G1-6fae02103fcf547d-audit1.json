@@ -1,0 +1,20 @@
+{
+  "request_hash": "0ece398fe3b5826a1391d4cd069936b24012436447515367f40bc9e76eb7a225",
+  "completed_at": "2026-12-01T06:32:11.190139+00:00",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 12110,
+    "duration_api_ms": 12110,
+    "result": "{\"answer_correct\":true,\"reasoning_correct\":true,\"needs_human_review\":false,\"evidence\":\"1) 核心推导：(cosθ−sinθ)² = cos²θ + sin²θ − 2sinθcosθ = 1 − sin2θ = 1 − 21/25 = 4/25，因此 cosθ−sinθ = ±2/5。题设 cosθ−sinθ > 0，排除 −2/5，结果为 2/5。这与参考解答的步骤和最终答案 2/5 完全一致。2) 存在性核验：(cosθ+sinθ)² = 1 + sin2θ = 46/25。第一组取 cosθ = (√46+2)/10，sinθ = (√46−2)/10，代入得 cos²θ + sin²θ = [(50+4√46)+(50−4√46)]/100 = 1；2sinθcosθ = 2(46−4)/100 = 84/100 = 21/25；cosθ−sinθ = 4/10 = 2/5 > 0。第二组取 cosθ = (2−√46)/10，sinθ = (−2−√46)/10，代入得 sinθcosθ = −(2−√46)(2+√46)/100 = 42/100，所以 2sinθcosθ = 21/25；cosθ−sinθ = (2−√46+2+√46)/10 = 2/5。由 √46 ≈ 6.78 可知 cosθ < 0、sinθ < 0，θ 确实在第三象限。两组都满足题设，目标值都是 2/5，答案唯一。3) 独立方法：cosθ−sinθ = √2cos(θ+π/4)，两边平方得 2cos²(θ+π/4) = 1 + cos(2θ+π/2) = 1 − sin2θ = 4/25，再取正号得 2/5，与主方法相互印证。4) 定义域与分支：sin2θ = 21/25 ∈ [−1,1]，θ 存在；开平方后用 x > 0 选正根，分支处理正确。本题无单位，结果为精确值。自动评分 match = true，与人工核验结论一致。\",\"issues\":[\"措辞小瑕疵：独立方法中的 cosθ−sinθ = √2cos(θ+π/4) 是恒等式，不是假设，用“设”字不够严谨，但不影响正确性。\"]}",
+    "session_id": "c72c039c-c5e9-47de-acb1-bc3b4fcdb918",
+    "request_id": "f487ea9d-cf92-4eaf-a037-5fdd29242b2d",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 1265,
+      "cacheReadTokens": 0,
+      "cacheWriteTokens": 22098
+    }
+  }
+}

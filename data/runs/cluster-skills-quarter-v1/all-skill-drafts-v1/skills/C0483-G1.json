@@ -1,0 +1,18 @@
+{
+  "group_id": "C0483-G1",
+  "side": "training",
+  "source_id": "1234fe7b7f116e43",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Building larger binomial coefficients from given ones with Pascal's identity",
+    "when_to_use": "Use when several values C(n,j) for consecutive j are given and you need C(n+r,k). You need the values C(n,k-r),…,C(n,k), which are the r+1 consecutive entries ending at bottom k. Only addition is needed. If the needed entries aren't given, compute them directly or use symmetry.",
+    "procedure": [
+      "Write the target C(n+r,k) and list the row-n entries it depends on: bottoms k-r through k.",
+      "Apply C(m,j)=C(m-1,j-1)+C(m-1,j) to get each needed entry of row n+1 from neighbouring pairs in row n.",
+      "Repeat row by row, keeping only the entries still needed, until you reach row n+r.",
+      "As an alternative check, use C(n+r,k)=Σ_i C(r,i)·C(n,k-i) (Vandermonde's identity)."
+    ],
+    "pitfall_check": "Pair the row entries correctly: bottoms j-1 and j combine to give bottom j. Check: verify the result with the formula n!/(k!(n-k)!), or with the ratio C(m,j)/C(m-1,j)=m/(m-j)."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "problem_id": "8339ed01e1fdb095",
+  "request_sha256": "f994108eccfed8cff58be87bbbfa324ecaecdf1d2631dc7da13b465209dee774",
+  "completed_at": "2026-11-30T05:38:42.350919+00:00",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 4235,
+    "duration_api_ms": 4235,
+    "result": "{\"problem_id\": \"8339ed01e1fdb095\", \"name\": \"Triangle inside rectangle: base on one side, apex on opposite side\", \"when_to_use\": \"Use when a triangle has one side lying along a side of a rectangle (or between two parallel lines) and its third vertex lies on the opposite parallel side, with the side lengths given by labels.\", \"procedure\": \"1. Take base b as the triangle side that lies on the rectangle side. 2. Take height h as the distance between the parallel sides, which is the rectangle's other dimension. The apex's horizontal position does not matter. 3. Compute Area = b*h/2. 4. Check: the result must equal half the rectangle's area b*h. If coordinates are given, confirm with the shoelace formula |x1(y2-y3)+x2(y3-y1)+x3(y1-y2)|/2.\"}",
+    "session_id": "a87bd82a-7adf-4d88-8b79-2c91e127b2f7",
+    "request_id": "77137f96-c8a6-4761-a503-0e059535b3cd",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 286,
+      "cacheReadTokens": 19974,
+      "cacheWriteTokens": 628
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "source_run": "opus-static-480-v1",
+  "source_questions": 480,
+  "target_questions": 500,
+  "retrieval": "question-only lexical TF-IDF, top5 per source; mathematical manual review of selected examples",
+  "retrieval_candidates": 2400,
+  "reviewed_examples": 12,
+  "scope": "illustrative reviewed pairs, not exhaustive coverage estimate",
+  "split_policy": "test450 examples used for coverage/boundary audit only; no rewritten skills or evaluation prompts created; future tuning on these questions requires development designation",
+  "labels": "6 direct, 3 extensions, 1 related-but-inapplicable, 2 negative contrasts"
+}

@@ -1,0 +1,20 @@
+{
+  "solution": {
+    "method": "Write both the base and the argument as powers of 6, then use \\(\\log_{a^m}(a^n)=n/m\\). The conditions for the logarithm hold: the base \\(\\sqrt6>0\\) and \\(\\sqrt6\\neq1\\), and the argument \\(216\\sqrt6>0\\).",
+    "solution": "The base is \\(\\sqrt6=6^{1/2}\\). The argument is \\(216\\sqrt6=6^3\\cdot6^{1/2}=6^{7/2}\\). Let \\(x=\\log_{\\sqrt6}(216\\sqrt6)\\). Then \\((6^{1/2})^x=6^{7/2}\\), so \\(6^{x/2}=6^{7/2}\\). Because the function \\(6^t\\) is one-to-one, \\(x/2=7/2\\), which gives \\(x=7\\). The expression contains no variable, so domain restrictions, extraneous roots and missed solutions do not apply. The problem is unambiguous.",
+    "verification": "Substitute back: \\((\\sqrt6)^7=(\\sqrt6)^6\\cdot\\sqrt6=6^3\\sqrt6=216\\sqrt6\\), which matches the argument. As an independent check with the change-of-base formula: \\(\\ln(216\\sqrt6)/\\ln(\\sqrt6)=(3.5\\ln6)/(0.5\\ln6)=7\\). The answer is exact and has no units.",
+    "final_answer": "\\boxed{7}"
+  },
+  "audit": {
+    "answer_correct": true,
+    "reasoning_correct": true,
+    "needs_human_review": false,
+    "evidence": "The base is √6 = 6^{1/2}. The argument is 216√6 = 6^3·6^{1/2} = 6^{7/2}. Setting (6^{1/2})^x = 6^{7/2} gives 6^{x/2} = 6^{7/2}. Because 6^t is one-to-one, x/2 = 7/2, so x = 7. Substituting back: (√6)^7 = (√6)^6·√6 = 6^3·√6 = 216√6, which matches the argument. The change-of-base check also holds: ln(216√6)/ln(√6) = (3.5 ln6)/(0.5 ln6) = 7. The logarithm is defined because the base √6 > 0, √6 ≠ 1, and the argument 216√6 > 0. There is no variable, so no branch or extraneous-root issues arise, and the result has no units. The reference solution follows the same steps and also gets 7. The answer matches the reference exactly, and the reference has no ambiguity.",
+    "issues": []
+  },
+  "automatic_check": {
+    "match": true,
+    "status": "parsed"
+  },
+  "approved": true
+}

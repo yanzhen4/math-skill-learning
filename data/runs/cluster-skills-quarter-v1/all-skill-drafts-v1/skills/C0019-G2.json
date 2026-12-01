@@ -1,0 +1,18 @@
+{
+  "group_id": "C0019-G2",
+  "side": "training",
+  "source_id": "a4363ea671d3da39",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Dot product of vectors written in component form",
+    "when_to_use": "Use when computing the dot product of two vectors given by components in the same dimension and the same orthonormal basis. If the vectors have different dimensions, the dot product is undefined. For a dot product written in terms of magnitudes and the angle between the vectors, use |u||v|cos θ instead.",
+    "procedure": [
+      "Check that both vectors have the same number of components.",
+      "Multiply the components pairwise: u1v1, u2v2, …, unvn.",
+      "Add the products: u·v = Σ uivi.",
+      "Report the result as a single number."
+    ],
+    "pitfall_check": "Keep the signs of negative components, and remember that zero components give zero terms. The result must be a single number, not a vector. Recompute each product once and check that the sign of the sum is reasonable."
+  }
+}

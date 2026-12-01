@@ -1,0 +1,21 @@
+{
+  "problem_id": "4ad5306cd6ea3bad",
+  "request_sha256": "fe0a3c757e1bcc3a71190214a299190ebe5aec958e5bdd6b9518ed1d5ffe606b",
+  "completed_at": "2026-11-30T05:38:17.193149+00:00",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 6098,
+    "duration_api_ms": 6098,
+    "result": "```json\n{\"problem_id\": \"4ad5306cd6ea3bad\", \"name\": \"Digit sum of a terminating decimal by scaling to a power of ten\", \"when_to_use\": \"Use when a fraction N/(2^a·5^b) has a positive integer N and you need its decimal digits or their sum.\", \"procedure\": \"Let k = max(a, b). Multiply the numerator and denominator by 2^(k−a)·5^(k−b), so the denominator becomes 10^k. Compute M = N·2^(k−a)·5^(k−b) exactly. The decimal is M with the point moved k places left. Leading zeros and trailing zeros add nothing, so the digit sum is the sum of M's digits. Check: M divided by 10^k should give back the original fraction.\"}\n```",
+    "session_id": "e1825132-05e5-4999-8ff5-ae451435c8d4",
+    "request_id": "c5fa0730-13da-4fdb-9b9c-3095888c3cb7",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 433,
+      "cacheReadTokens": 19974,
+      "cacheWriteTokens": 404
+    }
+  }
+}

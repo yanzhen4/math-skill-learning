@@ -1,0 +1,18 @@
+{
+  "group_id": "matrix_product",
+  "side": "evaluation",
+  "source_id": "31bf707d2d5aa640",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Matrix-vector or matrix-matrix multiplication by row-column dot products",
+    "when_to_use": "Use to compute AB, where A is m×n and B is n×p. The number of columns of A must equal the number of rows of B. If they differ, the product is undefined. Do not assume AB equals BA.",
+    "procedure": [
+      "Check the dimensions: columns of A must equal rows of B. The result is m×p.",
+      "For each entry, compute (AB)_ij = Σ_k A_ik·B_kj, the dot product of row i of A with column j of B.",
+      "For a column vector v, the product Av is the column of the dot products of each row of A with v.",
+      "Write out each term with its sign before summing, especially terms with zeros and negative entries."
+    ],
+    "pitfall_check": "Sign errors with negative entries and mixing up rows and columns are the usual mistakes. Check that the result has m×p entries. Recompute Av another way: as a linear combination Σ v_k·(column k of A). The two results must match."
+  }
+}

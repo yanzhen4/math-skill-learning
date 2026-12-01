@@ -1,0 +1,18 @@
+{
+  "group_id": "C0437-G1",
+  "side": "training",
+  "source_id": "63fb025ed770feb5",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Reduce a trig angle into a target range using periodicity",
+    "when_to_use": "Use when you need an angle in a specified interval whose trig value equals that of a given angle in degrees. Tangent and cotangent have period 180°; sine, cosine, secant and cosecant have period 360°. For sine and cosine, an interval narrower than one period may also require symmetry identities.",
+    "procedure": [
+      "Identify the period T of the function.",
+      "Compute n=θ−kT, choosing the integer k so that n lands in the target interval.",
+      "For tangent with the interval (−90°,90°), take n=θ−180°·round(θ/180°).",
+      "If periodicity alone cannot reach the interval, apply symmetry. For example, sin(180°−x)=sin x and cos(−x)=cos x."
+    ],
+    "pitfall_check": "Confirm that n lies strictly inside any open bounds, and that θ−n is an integer multiple of T. Do not use 360° as the period for tangent, because that can make you miss the solution."
+  }
+}

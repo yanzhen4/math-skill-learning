@@ -1,0 +1,19 @@
+{
+  "group_id": "C0185-G1",
+  "side": "training",
+  "source_id": "a89d5ea34dc375b5",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Add polynomials and write in standard form",
+    "when_to_use": "Use to add, or subtract, polynomials in one variable that are written out explicitly, when the answer is required in descending order of degree. For subtraction, distribute the minus sign to every term of the subtracted polynomial first. Do not use it for multiplying polynomials.",
+    "procedure": [
+      "Remove the parentheses. For a sum this keeps all signs; for a difference, negate every term of the polynomial being subtracted.",
+      "List every exponent that appears in either polynomial.",
+      "For each exponent, add the coefficients of the terms with that exponent.",
+      "Drop any term whose combined coefficient is zero.",
+      "Write the remaining terms from the highest exponent down to the constant term."
+    ],
+    "pitfall_check": "Do not combine terms that have different exponents, and do not skip a term that appears in only one polynomial. To check, confirm that the number of distinct exponents is right, and that the result evaluated at x = 1 equals the sum of all the original coefficients."
+  }
+}

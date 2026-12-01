@@ -1,0 +1,21 @@
+{
+  "problem_id": "07e22408c9d86bf1",
+  "request_sha256": "de149dc4ad1367fafb1e996d59004a8e70dd5006d2b22ace33c3a310b6f05316",
+  "completed_at": "2026-11-30T05:36:39.115972+00:00",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 8316,
+    "duration_api_ms": 8316,
+    "result": "```json\n{\"problem_id\":\"07e22408c9d86bf1\",\"name\":\"Parametric log equation root counting via domain-restricted quadratic\",\"when_to_use\":\"Use when an equation like log(A(x))=c·log(B(x)), with A and B linear in x and a parameter k, must have exactly one real solution, and you need to count the k values that work.\",\"procedure\":\"1) Write the domain: A>0 and B>0. 2) Remove the logs to get A=B^c, which gives a quadratic f(x)=0. 3) Split by the sign of k, since that sign changes the domain interval I. 4) On each case, count the roots of f in I. If f takes opposite signs at the endpoints of I, there is exactly one root. Otherwise use the discriminant and Vieta's formulas, and a double root counts as one solution. 5) Count the integers k in the given range. Check: plug in a sample k from each case and count its solutions.\"}\n```",
+    "session_id": "f24c0c29-1ab0-4549-a41e-97247cb7ba8e",
+    "request_id": "bf28a118-082c-4228-ab36-5179fae1b89c",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 729,
+      "cacheReadTokens": 19974,
+      "cacheWriteTokens": 415
+    }
+  }
+}

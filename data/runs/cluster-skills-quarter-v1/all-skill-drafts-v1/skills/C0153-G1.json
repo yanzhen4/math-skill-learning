@@ -1,0 +1,18 @@
+{
+  "group_id": "C0153-G1",
+  "side": "training",
+  "source_id": "2ec7aa67895bf1ac",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Combine quotients sharing a common divisor",
+    "when_to_use": "Use when an expression is a sum or difference of several quotients with the same nonzero divisor, x÷d ± y÷d, and the individual divisions are awkward but the combined numerator divides cleanly or is round. It does not apply when the divisors differ unless you first rewrite them over a common denominator. It also does not apply to the form d÷x + d÷y, where the variable is in the divisor.",
+    "procedure": [
+      "Check that every term has the identical divisor d and that d ≠ 0.",
+      "Apply x÷d ± y÷d = (x ± y)÷d, keeping each term's sign.",
+      "Add or subtract the numerators first, looking for pairs whose digits complement each other to form round numbers.",
+      "Divide the combined numerator by d once and simplify."
+    ],
+    "pitfall_check": "Do not combine terms whose divisors differ, and do not split d÷(x+y) into d÷x + d÷y. To check, estimate each quotient separately and confirm their sum matches the combined result."
+  }
+}

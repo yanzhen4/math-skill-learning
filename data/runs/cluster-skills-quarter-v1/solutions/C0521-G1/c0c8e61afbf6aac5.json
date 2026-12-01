@@ -1,0 +1,20 @@
+{
+  "solution": {
+    "method": "这是一条标准位置的双曲线，中心在原点，横轴为虚轴，竖轴为实轴（形如 \\(\\frac{y^2}{a^2}-\\frac{x^2}{b^2}=1\\)，其中 \\(a>0,\\ b>0\\)）。双曲线满足关系 \\(c^2=a^2+b^2\\)，两焦点为 \\((0,\\pm c)\\)，焦距为 \\(2c\\)。",
+    "solution": "1. 与标准式对照：\\(a^2=18\\)，\\(b^2=2\\)。两者都为正，所以方程确实表示焦点在 y 轴上的双曲线，不存在歧义。\n2. 求 \\(c\\)：\\(c^2=a^2+b^2=18+2=20\\)。因为 \\(c>0\\)，取 \\(c=\\sqrt{20}=2\\sqrt{5}\\)，舍去负根。\n3. 两焦点为 \\((0,2\\sqrt5)\\) 和 \\((0,-2\\sqrt5)\\)，它们的距离是 \\(2c=4\\sqrt5\\)。\n4. 定义域：曲线上的点满足 \\(y^2=18(1+x^2/2)\\ge 18\\)，即 \\(|y|\\ge 3\\sqrt2\\)，\\(x\\) 可取任意实数。两焦点的 \\(|y|=2\\sqrt5\\approx4.472>3\\sqrt2\\approx4.243\\)，位于两支内侧，这与双曲线的性质一致。题目没有单位，焦距是长度，结果取正值。",
+    "verification": "用焦点的定义独立核验：双曲线上任一点到两焦点的距离之差的绝对值应为 \\(2a=6\\sqrt2\\)。取顶点 \\((0,3\\sqrt2)\\)：到两焦点的距离分别是 \\(2\\sqrt5-3\\sqrt2\\) 和 \\(2\\sqrt5+3\\sqrt2\\)，差为 \\(6\\sqrt2\\)，符合。再取曲线上的点 \\((1,y)\\)：\\(y^2=18\\cdot\\frac{3}{2}=27\\)，\\(y=3\\sqrt3\\)。它到两焦点的距离为 \\(d_1=\\sqrt{1+(3\\sqrt3-2\\sqrt5)^2}=\\sqrt{48-12\\sqrt{15}}\\)，\\(d_2=\\sqrt{48+12\\sqrt{15}}\\)。于是 \\((d_2-d_1)^2=96-2\\sqrt{48^2-144\\cdot15}=96-2\\sqrt{2304-2160}=96-24=72\\)，得 \\(d_2-d_1=6\\sqrt2=2a\\)，符合。数值上 \\(4\\sqrt5\\approx8.944\\)。",
+    "final_answer": "\\(\\boxed{4\\sqrt{5}}\\)"
+  },
+  "audit": {
+    "answer_correct": true,
+    "reasoning_correct": true,
+    "needs_human_review": false,
+    "evidence": "The candidate matches \\(\\frac{y^2}{a^2}-\\frac{x^2}{b^2}=1\\), so \\(a^2=18\\) and \\(b^2=2\\); both are positive and the transverse axis is the y-axis. Then \\(c^2=a^2+b^2=20\\), so \\(c=2\\sqrt5\\) (taking \\(c>0\\)). The foci are \\((0,\\pm2\\sqrt5)\\), and the distance between them is \\(2c=4\\sqrt5\\approx8.944\\). This agrees with the reference solution's \\(c^2=20\\), \\(2c=4\\sqrt5\\). I re-checked the verification steps one by one. (1) Vertex \\((0,3\\sqrt2)\\): since \\(2\\sqrt5\\approx4.472>3\\sqrt2\\approx4.243\\), the distances to the two foci are \\(2\\sqrt5-3\\sqrt2\\) and \\(2\\sqrt5+3\\sqrt2\\), and their difference is \\(6\\sqrt2=2a\\), with \\(a=\\sqrt{18}=3\\sqrt2\\). (2) For \\(x=1\\): \\(y^2=18(1+\\tfrac12)=27\\), so \\(y=3\\sqrt3\\). Then \\(d_1^2=1+27+20-12\\sqrt{15}=48-12\\sqrt{15}\\) and \\(d_2^2=48+12\\sqrt{15}\\). Also \\(d_1^2d_2^2=2304-2160=144\\), so \\((d_2-d_1)^2=96-2\\cdot12=72\\) and \\(d_2-d_1=6\\sqrt2\\). Both checks are correct. The statement \\(|y|\\ge3\\sqrt2\\) on the curve is correct, and the foci lie beyond the vertices on the inner side of the branches, which is consistent with a hyperbola. The problem has no units, and the answer is a positive length. The automatic check result (match=true) agrees with this manual check.",
+    "issues": []
+  },
+  "automatic_check": {
+    "match": true,
+    "status": "parsed"
+  },
+  "approved": true
+}

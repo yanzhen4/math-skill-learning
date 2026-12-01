@@ -1,0 +1,18 @@
+{
+  "group_id": "C0063-G1",
+  "side": "training",
+  "source_id": "551dded5d46919ec",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "AM-GM on a cyclic sum with a telescoping product",
+    "when_to_use": "Use to find the minimum of a sum of n positive terms whose product is a constant, such as cyclic ratios a/b + b/c + c/a. All variables must be positive. Not valid if any term can be negative or zero, or if the product is not constant.",
+    "procedure": [
+      "Check that every term is positive.",
+      "Multiply the terms together and confirm that the product telescopes to a constant P.",
+      "Apply AM-GM: sum ≥ n·P^{1/n}.",
+      "Find when equality holds (all terms equal, often when all variables are equal) and confirm such values are allowed."
+    ],
+    "pitfall_check": "The minimum is only valid if equality can actually be reached. Substitute the equal-terms point and confirm that the sum equals n·P^{1/n}. If coefficients differ, split the terms so the product stays constant."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "solution": {
+    "method": "利用 7 次单位根的性质，即 \\(1+\\omega+\\cdots+\\omega^6=0\\) 和 \\(\\omega^7=1\\)，求出 \\(\\alpha+\\beta\\) 和 \\(\\alpha\\beta\\)，再由韦达定理得到 \\(a=-(\\alpha+\\beta)\\)、\\(b=\\alpha\\beta\\)。",
+    "solution": "适用条件：\\(\\omega^7=1\\) 且 \\(\\omega\\ne1\\)，所以 \\(\\omega\\) 是 7 次本原单位根（7 是素数），满足 \\(1+\\omega+\\omega^2+\\cdots+\\omega^6=0\\)。\n\n(1) 两根之和：\\(\\alpha+\\beta=\\omega+\\omega^2+\\cdots+\\omega^6=-1\\)。\n\n(2) 两根之积：\\(\\alpha\\beta=(\\omega+\\omega^2+\\omega^4)(\\omega^3+\\omega^5+\\omega^6)\\)。展开后共 9 项，各项的指数为：\n1+3=4，1+5=6，1+6=7；\n2+3=5，2+5=7，2+6=8；\n4+3=7，4+5=9，4+6=10。\n利用 \\(\\omega^7=1\\) 化简，得到 \\(\\omega^4+\\omega^6+1+\\omega^5+1+\\omega+1+\\omega^2+\\omega^3=3+(\\omega+\\omega^2+\\cdots+\\omega^6)=3-1=2\\)。\n\n(3) 由韦达定理，\\(x^2+ax+b=0\\) 的两根满足 \\(\\alpha+\\beta=-a\\)、\\(\\alpha\\beta=b\\)，所以 \\(a=1\\)，\\(b=2\\)。方程为 \\(x^2+x+2=0\\)，两根为 \\(\\frac{-1\\pm i\\sqrt7}{2}\\)。\n\n实系数说明：\\(\\alpha\\) 与 \\(\\beta\\) 互为共轭，因为 \\(\\bar\\omega=\\omega^6\\)、\\(\\bar{\\omega^2}=\\omega^5\\)、\\(\\bar{\\omega^4}=\\omega^3\\)，所以 \\(a\\)、\\(b\\) 是实数。\n\n歧义检查：\\(\\omega\\) 可以取 6 个本原根中的任意一个。不同取法只会交换 \\(\\alpha\\) 和 \\(\\beta\\) 或保持不变，而 \\(\\alpha+\\beta\\) 与 \\(\\alpha\\beta\\) 都是对称式，因此结果唯一。本题不涉及增根或漏解。",
+    "verification": "数值核验，取 \\(\\omega=e^{2\\pi i/7}\\)：\n\\(\\operatorname{Re}\\alpha=\\cos\\frac{2\\pi}{7}+\\cos\\frac{4\\pi}{7}+\\cos\\frac{8\\pi}{7}\\approx0.6235-0.2225-0.9010=-0.5\\)；\n\\(\\operatorname{Im}\\alpha=\\sin\\frac{2\\pi}{7}+\\sin\\frac{4\\pi}{7}+\\sin\\frac{8\\pi}{7}\\approx0.7818+0.9749-0.4339=1.3229\\approx\\frac{\\sqrt7}{2}\\)。\n所以 \\(\\alpha\\approx-0.5+1.3229i\\)，与 \\(\\frac{-1+i\\sqrt7}{2}\\) 一致。\n代回方程：\\(\\alpha^2=0.25-1.75-1.3229i=-1.5-1.3229i\\)，于是 \\(\\alpha^2+\\alpha+2=(-1.5-0.5+2)+(-1.3229+1.3229)i=0\\)，核验通过。",
+    "final_answer": "\\boxed{(1,2)}"
+  },
+  "audit": {
+    "answer_correct": true,
+    "reasoning_correct": true,
+    "needs_human_review": false,
+    "evidence": "Sum of the roots: because ω^7=1 and ω≠1, (ω-1)(1+ω+…+ω^6)=0, so 1+ω+…+ω^6=0. That gives α+β=ω+ω^2+…+ω^6=-1. Product of the roots: expanding αβ gives the exponents 4,6,7,5,7,8,7,9,10. Reducing mod 7 gives 4,6,0,5,0,1,0,2,3, so αβ=3+(ω+…+ω^6)=3-1=2. This matches the reference line by line (the reference writes it as 2+(1+ω+…+ω^6)=2). Vieta's formulas give a=-(α+β)=1 and b=αβ=2, so (a,b)=(1,2), which matches the reference answer exactly. Real coefficients: conj(ω)=ω^6, conj(ω^2)=ω^5 and conj(ω^4)=ω^3, so β=conj(α), and α+β and αβ are both real. Choice of ω: replacing ω by ω^k fixes α when k is a quadratic residue mod 7 (k=1,2,4) and swaps α and β when it is not (k=3,5,6). Both α+β and αβ are symmetric, so the answer does not depend on which ω is chosen. Numerical check: cos(2π/7)+cos(4π/7)+cos(8π/7)≈0.62349-0.22252-0.90097=-0.5. sin(2π/7)+sin(4π/7)+sin(8π/7)≈0.78183+0.97493-0.43388=1.32288≈√7/2≈1.32288. α^2=0.25-1.75-1.32288i, and α^2+α+2≈0. The discriminant is 1-8=-7, so the roots are (-1±i√7)/2, consistent with the numbers above. The candidate's key steps, conditions and completeness all hold. The reference solution has no ambiguity, and the automatic check (match=true) agrees with this manual verification.",
+    "issues": []
+  },
+  "automatic_check": {
+    "match": true,
+    "status": "parsed"
+  },
+  "approved": true
+}

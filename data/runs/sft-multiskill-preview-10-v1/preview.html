@@ -1,0 +1,284 @@
+<!doctype html><meta charset="utf-8"><title>CS230 — 10 条多 skill SFT 样本</title><style>body{max-width:1050px;margin:40px auto;padding:0 24px;background:#f6f7fb;color:#172033;font:16px/1.65 system-ui}section{background:white;padding:25px;margin:25px 0;border-radius:12px;border:1px solid #dde3ec}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.65 monospace;background:#f5f7fa;padding:16px}summary{cursor:pointer;color:#2858a5}h1,h2{line-height:1.3}</style><h1>10 条多 skill SFT 样本</h1><p>每条包含完整原题、4 条原始 Opus skill、选择理由与简短解法。8 条选择 skill，2 条选择 none。轨迹由 Codex 编写并对照标准解答自查；Opus 生成请求被提供方拦截，独立审核尚未完成。本文件为待审阅草稿，未用于训练。</p><section><h2>preview-01</h2><p>S1: Base-b subtraction via decimal conversion | S2: Signed base-b expression via decimal conversion | S3: Commuting-composition difference of linear functions | S4: Base-b product digit sum</p><details><summary>展开完整候选 skills（原文）</summary><pre>[S1] Base-b subtraction via decimal conversion
+When to use: Use this when you need to add or subtract integers written in base b and the result must also be given in base b.
+Procedure: Convert each number with Σ d_k·b^k. Use every digit, including the units digit, and place the powers right to left starting at b^0. Combine the decimal values. Convert the result back to base b by dividing by b repeatedly and reading the remainders from last to first. Pitfall: (b−1)(b−1)...(b−1)_b with n digits equals b^n − 1. Check the answer by adding it back in base b, carrying whenever a column sum reaches b.
+
+[S2] Signed base-b expression via decimal conversion
+When to use: You need to evaluate a sum or difference of numbers written in base b and give the result in base b.
+Procedure: 1. Copy each numeral digit by digit. Expand it as Σ d_i·b^i, where the rightmost digit has i=0, and add only the terms with nonzero digits. 2. Keep each term&#x27;s + or − sign and add up the decimal values. 3. To convert back, divide by b over and over. The remainders, read from last to first, are the base-b digits. 4. Check: expanding the base-b answer should give back the decimal total.
+
+[S3] Commuting-composition difference of linear functions
+When to use: Use this when f(x)=ax+b and g(x)=cx+d are linear, a condition on f(g(x)) - g(f(x)) is given, and you need a relation among the coefficients.
+Procedure: Compute f(g(x)) = acx + ad + b and g(f(x)) = acx + cb + d. The x-terms always cancel, so the difference is the constant (ad + b) - (cb + d). Set this equal to the given value, then move every term to one side and simplify carefully. Factor, for example as a difference of squares, and divide out any factor the problem says is nonzero. Pitfall: expand B(Ax+B) as ABx + B², not B²x.
+
+[S4] Base-b product digit sum
+When to use: Two numbers are given in base b, and you need the digit sum of their product written in base b.
+Procedure: 1) Convert each number using d_k·b^k+…+d_1·b+d_0; the rightmost digit has place value b^0. 2) Multiply the two decimal values; never mix a decimal value with a base-b digit string. 3) Divide repeatedly by b until the quotient reaches 0. Read the remainders from last to first. 4) Add the digits, then rewrite the sum in base b if it is at least b.</pre></details><h3>Question（完整原题）</h3><pre>Compute $1011_2 + 101_2 - 1100_2 + 1101_2$.  Express your answer in base 2.</pre><h3>SFT target</h3><pre>Selected skill: S2
+Reason: The expression adds and subtracts binary numbers and requires a binary answer.
+
+Convert to decimal: 1011_2 = 8+2+1 = 11, 101_2 = 4+1 = 5, 1100_2 = 8+4 = 12, and 1101_2 = 8+4+1 = 13.
+The signed total is 11+5-12+13 = 17.
+Repeated division by 2 gives remainders 1,0,0,0,1. Reading them in reverse gives 10001_2.
+Check: 10001_2 = 16+1 = 17.
+The answer is \boxed{10001_2}.</pre><p>可接受选择：S1, S2</p><p>核验点：Convert all four binary numerals, preserving the units digit. / Combine signed values to 17 and convert back to binary.</p></section><section><h2>preview-02</h2><p>S1: Chord of a parabola with a given midpoint | S2: Rational roots via perfect-square discriminant with symmetric coefficients | S3: Signed base-b expression via decimal conversion | S4: Commuting-composition difference of linear functions</p><details><summary>展开完整候选 skills（原文）</summary><pre>[S1] Chord of a parabola with a given midpoint
+When to use: Two points lie on y=ax^2+bx+c, and a given point, often the origin, is the midpoint of the chord joining them. You need the chord length or the endpoints.
+Procedure: Write the endpoints as (t, f(t)) and (-t, f(-t)). Set f(t)+f(-t)=0, which gives 2(at^2+c)=0, so t^2=-c/a. Then f(t)=bt. Compute AB^2=(2t)^2+(2bt)^2=4t^2(1+b^2). Pitfall: the y-coordinates are opposite, not equal, and the vertex or axis of symmetry is irrelevant.
+
+[S2] Rational roots via perfect-square discriminant with symmetric coefficients
+When to use: Use when a quadratic a x^2 + b x + c = 0 has integer coefficients that depend on an integer parameter, and you need the parameter values that give rational roots.
+Procedure: 1. Compute D = b^2 - 4ac, and factor out any square, for example D = 4(N - k^2). 2. The roots are rational exactly when D is a perfect square, so set N - k^2 = m^2 with m &gt;= 0. 3. Require k^2 &lt;= N, then test every k from 1 to sqrt(N). Equivalently, find all ways to write N = k^2 + m^2. 4. Keep m = 0, which gives a repeated root. Pitfall: always square k, and recompute each value of N - k^2 carefully.
+
+[S3] Signed base-b expression via decimal conversion
+When to use: You need to evaluate a sum or difference of numbers written in base b and give the result in base b.
+Procedure: 1. Copy each numeral digit by digit. Expand it as Σ d_i·b^i, where the rightmost digit has i=0, and add only the terms with nonzero digits. 2. Keep each term&#x27;s + or − sign and add up the decimal values. 3. To convert back, divide by b over and over. The remainders, read from last to first, are the base-b digits. 4. Check: expanding the base-b answer should give back the decimal total.
+
+[S4] Commuting-composition difference of linear functions
+When to use: Use this when f(x)=ax+b and g(x)=cx+d are linear, a condition on f(g(x)) - g(f(x)) is given, and you need a relation among the coefficients.
+Procedure: Compute f(g(x)) = acx + ad + b and g(f(x)) = acx + cb + d. The x-terms always cancel, so the difference is the constant (ad + b) - (cb + d). Set this equal to the given value, then move every term to one side and simplify carefully. Factor, for example as a difference of squares, and divide out any factor the problem says is nonzero. Pitfall: expand B(Ax+B) as ABx + B², not B²x.</pre></details><h3>Question（完整原题）</h3><pre>Let $f(x) = Ax + B$ and $g(x) = Bx + A$, where $A \neq B$. If $f(g(x)) - g(f(x)) = B - A$, what is $A + B$?</pre><h3>SFT target</h3><pre>Selected skill: S4
+Reason: The condition compares the two compositions of linear functions.
+
+f(g(x)) = A(Bx+A)+B = ABx+A^2+B.
+g(f(x)) = B(Ax+B)+A = ABx+B^2+A.
+Thus A^2-B^2+B-A = B-A, so A^2-B^2 = 0.
+Factoring gives (A-B)(A+B)=0. Since A differs from B, divide by A-B to obtain \boxed{0} for A+B.</pre><p>可接受选择：S4</p><p>核验点：Expand both compositions and cancel x terms. / Factor and use A != B.</p></section><section><h2>preview-03</h2><p>S1: Circle tangent to both legs of a right angle, with antipodes on the hypotenuse | S2: Signed base-b expression via decimal conversion | S3: Square built outward on an inscribed square&#x27;s side, with two vertices on the circle | S4: Circle sector cut by lines through the center</p><details><summary>展开完整候选 skills（原文）</summary><pre>[S1] Circle tangent to both legs of a right angle, with antipodes on the hypotenuse
+When to use: Use when a right triangle has a circle tangent to both legs, and the points diametrically opposite the two tangency points lie on the hypotenuse. You are asked for the radius or for the area of the circle outside the triangle.
+Procedure: Put the right-angle vertex at the origin with the legs on the axes. The center is (r,r), and the tangency points are (r,0) and (0,r). Their antipodes are (r,2r) and (2r,r). Both lie on the line x+y=3r, so the hypotenuse has this equation, each leg equals 3r, and r=leg/3. The central angle between the antipodes is 90°. The area outside the triangle is the circular segment: r²(π/4−1/2). Pitfall: the center is not the midpoint of the chord XY.
+
+[S2] Signed base-b expression via decimal conversion
+When to use: You need to evaluate a sum or difference of numbers written in base b and give the result in base b.
+Procedure: 1. Copy each numeral digit by digit. Expand it as Σ d_i·b^i, where the rightmost digit has i=0, and add only the terms with nonzero digits. 2. Keep each term&#x27;s + or − sign and add up the decimal values. 3. To convert back, divide by b over and over. The remainders, read from last to first, are the base-b digits. 4. Check: expanding the base-b answer should give back the decimal total.
+
+[S3] Square built outward on an inscribed square&#x27;s side, with two vertices on the circle
+When to use: Use this when a square of side a is inscribed in a circle and a smaller square sits on part of one of its sides, extends outward, and has its two outer vertices on the circle.
+Procedure: Put the center at the origin. Then the radius satisfies r² = a²/2, and the shared side lies on the line y = a/2. The small square shares only a segment of that side, not the whole side. If its side is x, its outer vertices are (±x/2, a/2 + x). Solve (x/2)² + (a/2 + x)² = a²/2 and keep the positive root. The ratio is x²/a², and the percent is 100·x²/a². Check that x &lt; a.
+
+[S4] Circle sector cut by lines through the center
+When to use: Use when you need the area of the part of a circle that lies on given sides of one or more lines, and every line passes through the circle&#x27;s center.
+Procedure: 1) Complete the square: x^2+bx becomes (x+b/2)^2-(b/2)^2, and that constant moves to the other side. Then read off the center and r^2. 2) Check that each line passes through the center. 3) Find each boundary ray&#x27;s angle from its slope; slope -1 gives 135°. 4) Test a point to see which side of each line is kept. 5) Area = (θ/360)πr^2.</pre></details><h3>Question（完整原题）</h3><pre>A square is inscribed in a circle.  A smaller square has one side coinciding with a side of the larger square and has two vertices on the circle, as shown.  What percent of the area of the larger square is the area of the smaller square?
+
+[asy]
+draw(Circle((0,0),1.4142));
+draw((1,1)--(1,-1)--(-1,-1)--(-1,1)--cycle);
+draw((0.2,1)--(0.2,1.4)--(-0.2,1.4)--(-0.2,1));
+[/asy]</pre><h3>SFT target</h3><pre>Selected skill: S3
+Reason: The smaller square extends outward from a side of the inscribed square, with its outer vertices on the circle.
+
+Let the large square have side a and the small square have side x. Center the circle at the origin. Its radius squared is a^2/2, and an outer small-square vertex is (x/2,a/2+x).
+Hence (x/2)^2+(a/2+x)^2=a^2/2.
+Multiplying by 4 and simplifying gives 5x^2+4ax-a^2=0, or (5x-a)(x+a)=0.
+Positive lengths imply x=a/5, which is less than a.
+The area percentage is 100(x/a)^2=100/25=\boxed{4\%}.</pre><p>可接受选择：S3</p><p>核验点：Use the circle equation at the outer vertex. / Choose positive root and compute area percentage.</p></section><section><h2>preview-04</h2><p>S1: Signed base-b expression via decimal conversion | S2: Parallel-line angle pairs with a linear condition | S3: Angle ratio with a known angle sum | S4: Polygon angles in a given ratio</p><details><summary>展开完整候选 skills（原文）</summary><pre>[S1] Signed base-b expression via decimal conversion
+When to use: You need to evaluate a sum or difference of numbers written in base b and give the result in base b.
+Procedure: 1. Copy each numeral digit by digit. Expand it as Σ d_i·b^i, where the rightmost digit has i=0, and add only the terms with nonzero digits. 2. Keep each term&#x27;s + or − sign and add up the decimal values. 3. To convert back, divide by b over and over. The remainders, read from last to first, are the base-b digits. 4. Check: expanding the base-b answer should give back the decimal total.
+
+[S2] Parallel-line angle pairs with a linear condition
+When to use: A transversal crosses two parallel lines. Two named angles are linked by a linear relation such as a = k·b − c, and you need some other angle at an intersection point.
+Procedure: Find the direction of each angle&#x27;s two rays: left or right along a parallel line, and toward or away along the transversal. If the directions match in the same way at both points, the angles are equal (corresponding, alternate, or vertical). Otherwise they add to 180°. Write that equation, substitute the given relation, and solve. Relate the target angle the same way. Check that every angle is between 0° and 180°.
+
+[S3] Angle ratio with a known angle sum
+When to use: A polygon&#x27;s interior angles are given in a ratio a:b:c:..., and you need one particular angle. The angle sum is known: 180° for a triangle, or (n−2)·180° for an n-gon.
+Procedure: Write each angle as its ratio term times k, so the angles are ak, bk, ck, and so on. Set (a+b+c+...)k equal to the angle sum S and solve for k = S/(a+b+...). Multiply k by the ratio term you need, using the largest term for the largest angle. Check that the angles add up to S, and give each term its own coefficient; don&#x27;t write the first one as plain k.
+
+[S4] Polygon angles in a given ratio
+When to use: Use this when the interior angles of an n-gon are in a given ratio a1:a2:...:an and you need one particular angle, such as the largest or smallest.
+Procedure: 1) Find the angle sum: S=(n-2)·180. 2) Write each angle as ai·k, using the same k for every angle. 3) Add every ratio term, counting repeated terms separately, then solve k=S/(sum of the ai). 4) Multiply k by the required ratio term. Pitfall: do not use the ratio numbers themselves as degrees, and add the terms carefully. Check that the angles add up to S.</pre></details><h3>Question（完整原题）</h3><pre>In the diagram below, $\overline{AB}\parallel \overline{CD}$ and $\angle AXE$ is $108^\circ$ less than 3 times $\angle CYX$.  Find $\angle BXY$.
+
+[asy]
+
+unitsize(1inch);
+
+pair A,B,C,D,X,Y,EE,F;
+
+A = (0,0);
+
+B=(1,0);
+
+C = (0,0.8);
+
+D=(1,0.8);
+
+EE = (0.35,-0.3);
+
+F = (0.8,1.1);
+
+draw(EE--F);
+
+draw(A--B);
+
+draw(C--D);
+
+dot(A);
+
+dot(B);
+
+dot(C);
+
+dot(D);
+
+dot(EE);
+
+dot(F);
+
+label(&quot;$E$&quot;,EE,S);
+
+label(&quot;$F$&quot;,F,N);
+
+X = intersectionpoint(A--B,EE--F);
+
+Y = intersectionpoint(C--D,EE--F);
+
+label(&quot;$X$&quot;,X,NNW);
+
+label(&quot;$Y$&quot;,Y,NNW);
+
+label(&quot;$A$&quot;,A,W);
+
+label(&quot;$B$&quot;,B,E);
+
+label(&quot;$C$&quot;,C,W);
+
+label(&quot;$D$&quot;,D,E);
+
+dot(X);
+
+dot(Y);
+
+[/asy]</pre><h3>SFT target</h3><pre>Selected skill: S2
+Reason: A transversal crosses parallel lines, and the corresponding angles satisfy a linear equation.
+
+Angles AXE and CYX are corresponding angles, so let both equal t degrees.
+The given relation gives t=3t-108, hence 2t=108 and t=54.
+Angles BXY and AXE are vertical angles, so they are equal.
+Thus angle BXY is \boxed{54^\circ}, which lies between 0 and 180 degrees.</pre><p>可接受选择：S2</p><p>核验点：Identify corresponding and vertical angles. / Solve t=3t-108.</p></section><section><h2>preview-05</h2><p>S1: Signed base-b expression via decimal conversion | S2: Equal same/different neighbor pairs via run counting | S3: Complement count for some two of a type adjacent in a row | S4: Count distinct sums when each item takes one of three values</p><details><summary>展开完整候选 skills（原文）</summary><pre>[S1] Signed base-b expression via decimal conversion
+When to use: You need to evaluate a sum or difference of numbers written in base b and give the result in base b.
+Procedure: 1. Copy each numeral digit by digit. Expand it as Σ d_i·b^i, where the rightmost digit has i=0, and add only the terms with nonzero digits. 2. Keep each term&#x27;s + or − sign and add up the decimal values. 3. To convert back, divide by b over and over. The remainders, read from last to first, are the base-b digits. 4. Check: expanding the base-b answer should give back the decimal total.
+
+[S2] Equal same/different neighbor pairs via run counting
+When to use: A binary color string with fixed count g of one color must have the number of equal adjacent pairs equal the number of unequal adjacent pairs, and you must maximize the other color&#x27;s count or count such strings.
+Procedure: A string of n terms has n−1 adjacent pairs, so the color changes d satisfy d=(n−1)/2. With g minority items, d≤2g, with equality only when every minority item is a single run and majority runs sit at both ends. Set n−1=4g, so the majority count is m=3g+1. Then count the ways to split m majority items into g+1 nonempty runs: C(m−1,g). Pitfall: do not count pairs per marble as n.
+
+[S3] Complement count for some two of a type adjacent in a row
+When to use: Use this when b distinct people of one type and g distinct people of another type sit in a row of b+g seats and you need the number of arrangements where at least two of the first type are adjacent.
+Procedure: Total arrangements = (b+g)!. Count the arrangements with no two of the first type adjacent: arrange the g people in g! ways, then choose b of the g+1 gaps (C(g+1,b)) and order the b people in b! ways. If b &gt; g+1, no such arrangement exists, so every arrangement qualifies. Answer = (b+g)! − g!·C(g+1,b)·b!. Treat all people as distinct, and do not use stars and bars.
+
+[S4] Count distinct sums when each item takes one of three values
+When to use: Each of N items contributes one of a&lt;b&lt;c, all N are used, and you need the number of distinct totals.
+Procedure: Write total = Na + (b−a)x + (c−a)y, where x,y ≥ 0 and x+y ≤ N. The total is not fixed; do not set it equal to N. Divide the steps by g = gcd(b−a, c−a) to get coprime p&lt;q. Replacing q copies of p with p copies of q keeps the sum and uses fewer items, so every sum has a unique form with 0≤x≤q−1. If N≥q−1, count = Σ_{x=0}^{q−1}(N−x+1).</pre></details><h3>Question（完整原题）</h3><pre>Ed has five identical green marbles, and a large supply of identical red marbles. He arranges the green marbles and some of the red ones in a row and finds that the number of marbles whose right hand neighbor is the same color as themselves is equal to the number of marbles whose right hand neighbor is the other color. An example of such an arrangement is GGRRRGGRG. Let $m$ be the maximum number of red marbles for which such an arrangement is possible, and let $N$ be the number of ways he can arrange the $m+5$ marbles to satisfy the requirement. Find the remainder when $N$ is divided by $1000$.
+</pre><h3>SFT target</h3><pre>Selected skill: S2
+Reason: Equal same-color and different-color adjacent-pair counts constrain the number of color runs.
+
+With five green and m red marbles there are m+4 adjacent pairs. At most 10 pairs change color, since each green marble has at most two neighbors.
+The two counts must be equal, so m+4 is at most 20 and m is at most 16.
+For m=16, isolate each green marble between nonempty red runs. This gives 10 color changes and 10 same-color pairs, attaining the bound.
+The 16 identical red marbles form six nonempty runs. Their number is N = binom(15,5) = 3003.
+The remainder modulo 1000 is \boxed{3}.</pre><p>可接受选择：S2</p><p>核验点：Bound color changes by 10 and show the bound is attained. / Count six nonempty red runs and take remainder.</p></section><section><h2>preview-06</h2><p>S1: Rectilinear polygon area via vertical strips | S2: Area ratio from Asymptote coordinates | S3: Signed base-b expression via decimal conversion | S4: Count shaded unit cells from Asymptote fill commands</p><details><summary>展开完整候选 skills（原文）</summary><pre>[S1] Rectilinear polygon area via vertical strips
+When to use: Use this when you need the area of a polygon whose corners are all right angles and whose side lengths are labeled or given as vertex coordinates.
+Procedure: 1. Write the vertices in order. 2. Cut the shape with vertical lines at each x-coordinate where the boundary turns. 3. Each strip is a rectangle, with area (width) × (top y − bottom y). 4. Add the strip areas. Do not split the shape into triangles. To check, compute the bounding rectangle&#x27;s area and subtract the areas of the missing notches. Use the axis differences to get side lengths, not distances between vertices that are not adjacent.
+
+[S2] Area ratio from Asymptote coordinates
+When to use: Use when a figure is given as Asymptote code with named points, and the question asks for an area ratio between two drawn polygons, such as a tilted shaded square inside a grid square.
+Procedure: Copy each named point&#x27;s coordinates exactly as written in the code, without guessing. Write down the vertices of each fill or draw cycle. For a tilted square, compute side² = Δx² + Δy² between adjacent vertices. For any other polygon, use the shoelace formula. Large square area = (side length)². Divide the two areas and simplify. Pitfall: never invent extra shapes or coordinates.
+
+[S3] Signed base-b expression via decimal conversion
+When to use: You need to evaluate a sum or difference of numbers written in base b and give the result in base b.
+Procedure: 1. Copy each numeral digit by digit. Expand it as Σ d_i·b^i, where the rightmost digit has i=0, and add only the terms with nonzero digits. 2. Keep each term&#x27;s + or − sign and add up the decimal values. 3. To convert back, divide by b over and over. The remainders, read from last to first, are the base-b digits. 4. Check: expanding the base-b answer should give back the decimal total.
+
+[S4] Count shaded unit cells from Asymptote fill commands
+When to use: A diagram is given as Asymptote code: an n-by-n grid of equal square cells, with some cells filled, and you must find what fraction or percent of the grid is shaded.
+Procedure: 1. Each fill(...) command that outlines one grid cell is one shaded cell, so count the fill commands. Ignore draw commands, because they only draw grid lines. 2. Do not rescale coordinates, and do not treat a cell as an n-by-n square. 3. If you need a check, list the shaded cells column by column. 4. Percent shaded = (shaded cells ÷ n²) × 100.</pre></details><h3>Question（完整原题）</h3><pre>What is the ratio of the area of the shaded square to the area of the large square? (The figure is drawn to scale.) [asy]
+/* AMC8 1998 #13P */
+size(1inch,1inch);
+pair r1c1=(0,0), r1c2=(10,0), r1c3=(20,0), r1c4=(30, 0), r1c5=(40, 0);
+pair r2c1=(0,10), r2c2=(10,10), r2c3=(20,10), r2c4=(30, 10), r2c5=(40, 10);
+pair r3c1=(0,20), r3c2=(10,20), r3c3=(20,20), r3c4=(30, 20), r3c5=(40, 20);
+pair r4c1=(0,30), r4c2=(10,30), r4c3=(20,30), r4c4=(30, 30), r4c5=(40, 30);
+pair r5c1=(0,40), r5c2=(10,40), r5c3=(20,40), r5c4=(30, 40), r5c5=(40, 40);
+draw(r1c1--r5c1--r5c5--r1c5--r1c1--r5c5);
+draw(r5c1--r3c3);
+draw(r4c4--r2c4--r3c5);
+fill(r2c2--r3c3--r2c4--r1c3--cycle);
+[/asy]</pre><h3>SFT target</h3><pre>Selected skill: S2
+Reason: The Asymptote fill cycle gives the shaded square&#x27;s vertices directly.
+
+The shaded vertices are (10,10), (20,20), (30,10), and (20,0).
+An adjacent side has differences (10,10), so its squared length and the shaded area are 10^2+10^2=200.
+The large square spans coordinates 0 to 40 on each axis, giving area 40^2=1600.
+The area ratio is 200/1600=\boxed{\frac{1}{8}}.</pre><p>可接受选择：S2</p><p>核验点：Read the four exact fill vertices. / Compute squared side length and divide by large-square area.</p></section><section><h2>preview-07</h2><p>S1: Successive percentage discounts via multipliers | S2: Signed base-b expression via decimal conversion | S3: Arithmetic mean of fractions | S4: Scaling a batch count with a percent change, then rounding up</p><details><summary>展开完整候选 skills（原文）</summary><pre>[S1] Successive percentage discounts via multipliers
+When to use: Use this when a price is reduced (or increased) by several percentages in sequence, and each new percentage applies to the price left after the previous change.
+Procedure: 1. Turn each change into a multiplier: a decrease of p% becomes (1 − p/100), and an increase becomes (1 + p/100). 2. Final price = P × (1 − p1/100) × (1 − p2/100) × … 3. Do not add the percentages together. Every later percentage applies to the current price, not to the original P. 4. Check: the final price should be higher than P(1 − (p1 + p2)/100).
+
+[S2] Signed base-b expression via decimal conversion
+When to use: You need to evaluate a sum or difference of numbers written in base b and give the result in base b.
+Procedure: 1. Copy each numeral digit by digit. Expand it as Σ d_i·b^i, where the rightmost digit has i=0, and add only the terms with nonzero digits. 2. Keep each term&#x27;s + or − sign and add up the decimal values. 3. To convert back, divide by b over and over. The remainders, read from last to first, are the base-b digits. 4. Check: expanding the base-b answer should give back the decimal total.
+
+[S3] Arithmetic mean of fractions
+When to use: Use this to find the arithmetic mean of n rational numbers given as fractions p_i/q_i, with the answer required as a reduced common fraction.
+Procedure: 1. Let L be the least common multiple of the denominators q_i. 2. Rewrite each fraction as (p_i·L/q_i)/L. 3. Add the numerators to get S/L. 4. Divide by the count: the mean is S/(n·L). Do not divide only the numerator. 5. Reduce by gcd(S, n·L). Check that the mean lies between the smallest and largest of the values.
+
+[S4] Scaling a batch count with a percent change, then rounding up
+When to use: Use this when a word problem gives an original headcount N, an amount per person a, a percent change p, and a batch size b, and asks how many whole batches are needed. Ingredient lists in the problem do not affect the count.
+Procedure: 1. Find the new headcount: N&#x27; = N(1 − p/100). 2. Find the total items needed: T = N&#x27;·a. Multiply by the per-person rate a, not by the batch size b. 3. Find the number of batches: T/b, then round up to the next whole batch because partial batches are not allowed. 4. Check that the answer times b is at least T and is a whole number.</pre></details><h3>Question（完整原题）</h3><pre>On Friday, a snowboard originally priced at $\$100$ was discounted $50\%$. On Monday, that sale price was reduced by $30\%$. In dollars, what is the price of the snowboard after the Monday reduction?</pre><h3>SFT target</h3><pre>Selected skill: S1
+Reason: The second discount applies to the price remaining after the first discount.
+
+The multipliers for reductions of 50% and 30% are 1-0.50=0.50 and 1-0.30=0.70.
+The final price is 100 times 0.50 times 0.70 = 35 dollars.
+This exceeds 100(1-0.50-0.30)=20, as expected for successive discounts.
+The answer is \boxed{35}.</pre><p>可接受选择：S1</p><p>核验点：Apply two successive discount multipliers. / Keep the original price factor and check result.</p></section><section><h2>preview-08</h2><p>S1: Common remainder plus divisibility via LCM | S2: Periodic residues of linear recurrences | S3: Solving a^n ≡ n^k (mod prime p) by CRT on cycles | S4: Commuting-composition difference of linear functions</p><details><summary>展开完整候选 skills（原文）</summary><pre>[S1] Common remainder plus divisibility via LCM
+When to use: You need the smallest positive N where N ≡ r (mod each of m1,…,mk) and N ≡ 0 (mod d).
+Procedure: 1. Combine the congruences into one: N ≡ r (mod L), where L = lcm(m1,…,mk). To get L, take the highest power of each prime that appears; do not add exponents. 2. Write N = Lt + r. 3. Solve Lt + r ≡ 0 (mod d) by reducing L and r mod d first, then find the smallest t ≥ 0. 4. Check: N = r itself fails unless d divides r. Keep the roles straight: r is the remainder for the mi, and d must divide N exactly.
+
+[S2] Periodic residues of linear recurrences
+When to use: Use when you need the remainder of a large-index term of a sequence a_n = a_{n-1} + a_{n-2} (or any linear recurrence) when it is divided by a small modulus m.
+Procedure: 1. Keep the problem&#x27;s indexing, so a_1 is the first given term. 2. Reduce the two starting values mod m. 3. Find each next residue as (previous two residues added) mod m, and list each index with its residue. 4. Stop only when the starting pair (a_1, a_2) appears again as a consecutive pair; the gap between the two occurrences is the period P. For m=8, P divides 12. 5. Answer with a_r, where r ≡ N (mod P) and you use r=P when the remainder is 0. Pitfall: a single repeated value does not prove a cycle.
+
+[S3] Solving a^n ≡ n^k (mod prime p) by CRT on cycles
+When to use: You need the smallest positive n with a^n ≡ n^k (mod p), where p is prime and p does not divide a.
+Procedure: Reduce a mod p. List a^n mod p over one cycle of length d, where d is the order of a and divides p−1. Reduce the exponent n mod d, never mod p. Use Fermat to reduce n^k: it depends only on n mod p. Combine the cases (n mod d, n mod p) with CRT modulo lcm(d,p) and keep the matching residues. The smallest positive residue is the answer. Check it by substituting directly.
+
+[S4] Commuting-composition difference of linear functions
+When to use: Use this when f(x)=ax+b and g(x)=cx+d are linear, a condition on f(g(x)) - g(f(x)) is given, and you need a relation among the coefficients.
+Procedure: Compute f(g(x)) = acx + ad + b and g(f(x)) = acx + cb + d. The x-terms always cancel, so the difference is the constant (ad + b) - (cb + d). Set this equal to the given value, then move every term to one side and simplify carefully. Factor, for example as a difference of squares, and divide out any factor the problem says is nonzero. Pitfall: expand B(Ax+B) as ABx + B², not B²x.</pre></details><h3>Question（完整原题）</h3><pre>Determine the smallest positive integer $n$ such that $5^n\equiv n^5\pmod 3$.</pre><h3>SFT target</h3><pre>Selected skill: S3
+Reason: The left side depends on the exponent&#x27;s parity and the right side on its residue modulo 3.
+
+Modulo 3, 5 is 2, whose powers alternate 2,1 with period 2. Also n^5 is congruent to n modulo 3, by checking residues 0,1,2.
+For even n we therefore need n congruent to 1 modulo 3, giving n congruent to 4 modulo 6.
+For odd n we need n congruent to 2 modulo 3, giving n congruent to 5 modulo 6.
+The smallest positive candidate is 4. Check: 5^4 and 4^5 both have remainder 1 modulo 3.
+Thus n=\boxed{4}.</pre><p>可接受选择：S3</p><p>核验点：Use exponent period 2 and n residues modulo 3. / Combine residues modulo 6 and verify minimum.</p></section><section><h2>preview-09</h2><p>S1: Area ratio from Asymptote coordinates | S2: Parallel-line angle pairs with a linear condition | S3: Square built outward on an inscribed square&#x27;s side, with two vertices on the circle | S4: Equal same/different neighbor pairs via run counting</p><details><summary>展开完整候选 skills（原文）</summary><pre>[S1] Area ratio from Asymptote coordinates
+When to use: Use when a figure is given as Asymptote code with named points, and the question asks for an area ratio between two drawn polygons, such as a tilted shaded square inside a grid square.
+Procedure: Copy each named point&#x27;s coordinates exactly as written in the code, without guessing. Write down the vertices of each fill or draw cycle. For a tilted square, compute side² = Δx² + Δy² between adjacent vertices. For any other polygon, use the shoelace formula. Large square area = (side length)². Divide the two areas and simplify. Pitfall: never invent extra shapes or coordinates.
+
+[S2] Parallel-line angle pairs with a linear condition
+When to use: A transversal crosses two parallel lines. Two named angles are linked by a linear relation such as a = k·b − c, and you need some other angle at an intersection point.
+Procedure: Find the direction of each angle&#x27;s two rays: left or right along a parallel line, and toward or away along the transversal. If the directions match in the same way at both points, the angles are equal (corresponding, alternate, or vertical). Otherwise they add to 180°. Write that equation, substitute the given relation, and solve. Relate the target angle the same way. Check that every angle is between 0° and 180°.
+
+[S3] Square built outward on an inscribed square&#x27;s side, with two vertices on the circle
+When to use: Use this when a square of side a is inscribed in a circle and a smaller square sits on part of one of its sides, extends outward, and has its two outer vertices on the circle.
+Procedure: Put the center at the origin. Then the radius satisfies r² = a²/2, and the shared side lies on the line y = a/2. The small square shares only a segment of that side, not the whole side. If its side is x, its outer vertices are (±x/2, a/2 + x). Solve (x/2)² + (a/2 + x)² = a²/2 and keep the positive root. The ratio is x²/a², and the percent is 100·x²/a². Check that x &lt; a.
+
+[S4] Equal same/different neighbor pairs via run counting
+When to use: A binary color string with fixed count g of one color must have the number of equal adjacent pairs equal the number of unequal adjacent pairs, and you must maximize the other color&#x27;s count or count such strings.
+Procedure: A string of n terms has n−1 adjacent pairs, so the color changes d satisfy d=(n−1)/2. With g minority items, d≤2g, with equality only when every minority item is a single run and majority runs sit at both ends. Set n−1=4g, so the majority count is m=3g+1. Then count the ways to split m majority items into g+1 nonempty runs: C(m−1,g). Pitfall: do not count pairs per marble as n.</pre></details><h3>Question（完整原题）</h3><pre>Solve for $x$: $$2^x+6=3\cdot2^x-26$$</pre><h3>SFT target</h3><pre>Selected skill: none
+Reason: The candidates concern geometry and marble arrangements, while this problem is an exponential equation.
+
+Let u=2^x. Then u+6=3u-26.
+Adding 26 and subtracting u gives 32=2u, so u=16.
+Since 2^4=16, x=4. Check: 16+6=3(16)-26=22.
+The answer is \boxed{4}.</pre><p>可接受选择：none</p><p>核验点：Reject all four inapplicable candidates. / Solve directly.</p></section><section><h2>preview-10</h2><p>S1: Parallel-line angle pairs with a linear condition | S2: Equal same/different neighbor pairs via run counting | S3: Area ratio from Asymptote coordinates | S4: Square built outward on an inscribed square&#x27;s side, with two vertices on the circle</p><details><summary>展开完整候选 skills（原文）</summary><pre>[S1] Parallel-line angle pairs with a linear condition
+When to use: A transversal crosses two parallel lines. Two named angles are linked by a linear relation such as a = k·b − c, and you need some other angle at an intersection point.
+Procedure: Find the direction of each angle&#x27;s two rays: left or right along a parallel line, and toward or away along the transversal. If the directions match in the same way at both points, the angles are equal (corresponding, alternate, or vertical). Otherwise they add to 180°. Write that equation, substitute the given relation, and solve. Relate the target angle the same way. Check that every angle is between 0° and 180°.
+
+[S2] Equal same/different neighbor pairs via run counting
+When to use: A binary color string with fixed count g of one color must have the number of equal adjacent pairs equal the number of unequal adjacent pairs, and you must maximize the other color&#x27;s count or count such strings.
+Procedure: A string of n terms has n−1 adjacent pairs, so the color changes d satisfy d=(n−1)/2. With g minority items, d≤2g, with equality only when every minority item is a single run and majority runs sit at both ends. Set n−1=4g, so the majority count is m=3g+1. Then count the ways to split m majority items into g+1 nonempty runs: C(m−1,g). Pitfall: do not count pairs per marble as n.
+
+[S3] Area ratio from Asymptote coordinates
+When to use: Use when a figure is given as Asymptote code with named points, and the question asks for an area ratio between two drawn polygons, such as a tilted shaded square inside a grid square.
+Procedure: Copy each named point&#x27;s coordinates exactly as written in the code, without guessing. Write down the vertices of each fill or draw cycle. For a tilted square, compute side² = Δx² + Δy² between adjacent vertices. For any other polygon, use the shoelace formula. Large square area = (side length)². Divide the two areas and simplify. Pitfall: never invent extra shapes or coordinates.
+
+[S4] Square built outward on an inscribed square&#x27;s side, with two vertices on the circle
+When to use: Use this when a square of side a is inscribed in a circle and a smaller square sits on part of one of its sides, extends outward, and has its two outer vertices on the circle.
+Procedure: Put the center at the origin. Then the radius satisfies r² = a²/2, and the shared side lies on the line y = a/2. The small square shares only a segment of that side, not the whole side. If its side is x, its outer vertices are (±x/2, a/2 + x). Solve (x/2)² + (a/2 + x)² = a²/2 and keep the positive root. The ratio is x²/a², and the percent is 100·x²/a². Check that x &lt; a.</pre></details><h3>Question（完整原题）</h3><pre>Evaluate $\left\lceil3\left(6-\frac12\right)\right\rceil$.</pre><h3>SFT target</h3><pre>Selected skill: none
+Reason: None of the candidates addresses arithmetic evaluation or the ceiling function.
+
+First compute 6-1/2=11/2, then 3(11/2)=33/2=16.5.
+The least integer greater than or equal to 16.5 is \boxed{17}.</pre><p>可接受选择：none</p><p>核验点：Reject all four inapplicable candidates. / Evaluate exact fraction then ceiling.</p></section>

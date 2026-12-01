@@ -1,0 +1,294 @@
+{
+  "group_id": "C0042-G1",
+  "side": "training",
+  "source_id": "2d07be97838ec03a",
+  "source_question": "Find $y$ so that the vectors $\\begin{pmatrix} 1 \\\\ -3 \\\\ -4 \\end{pmatrix}$ and $\\begin{pmatrix} -2 \\\\ y \\\\ -1 \\end{pmatrix}$ are orthogonal.",
+  "development_ids": [
+    "b974c9df44464dde",
+    "525ca68650017058"
+  ],
+  "rounds": [
+    {
+      "version": 0,
+      "skill": {
+        "name": "用点积为零求使两向量正交的未知参数",
+        "when_to_use": "适用条件：两个同维实向量（二维、三维或 n 维），用标准欧氏内积 \\(\\mathbf{a}\\cdot\\mathbf{b}=\\sum a_ib_i\\)，题目要求确定分量中的未知参数，使两向量正交（垂直）。参数可以只出现在一个向量中，也可以同时出现在两个向量中，可以是一次的，也可以是多项式形式。不适用：两向量维数不同；复向量（此时要用 \\(\\sum a_i\\overline{b_i}\\)）；题目给定非标准内积 \\(\\mathbf{a}^T M\\mathbf{b}\\)（要换用该内积，不能直接用分量乘积和）；题目要求平行、给定夹角或给定投影（这些条件不是点积为零）。",
+        "procedure": [
+          "核对两向量维数相同，把含参数的分量逐一对齐写出。",
+          "写出点积 \\(\\sum_{i=1}^n a_ib_i\\)，按参数整理成多项式 \\(f(t)\\)。注意负号要随分量一起相乘。",
+          "令 \\(f(t)=0\\)，按类型求解。线性 \\(kt+c=0\\)：若 \\(k\\neq0\\)，唯一解 \\(t=-c/k\\)；若 \\(k=0\\) 且 \\(c=0\\)，任意 \\(t\\) 都满足；若 \\(k=0\\) 且 \\(c\\neq0\\)，无解。二次及以上：用因式分解或判别式求出全部实根，不要漏根。",
+          "对照题目给出的定义域或附加限制（例如参数为正、为整数），剔除不满足的根。若题目约定正交向量必须非零，检查每个根是否使某个向量成为零向量，若是则按题意说明或剔除。",
+          "把每个保留的根代回原分量重算点积，确认为零。"
+        ],
+        "pitfall_check": "易错点一：负分量相乘时符号出错。检查方法：先逐项写出 \\(a_ib_i\\)，再求和，不要心算合并。易错点二：参数系数为零时误以为一定有唯一解。检查方法：求解前先单独写出参数的系数并判断它是否为零。易错点三：二次方程只取一个根。检查方法：核对实根个数与判别式符号是否一致。独立复核：对每个解计算 \\(|\\mathbf{a}+\\mathbf{b}|^2\\) 和 \\(|\\mathbf{a}|^2+|\\mathbf{b}|^2\\)，两者必须相等（勾股关系），不相等说明点积计算有误。"
+      },
+      "skill_sha256": "5ba118689a4cd341aea5c915255365494744969c54c29ecbaaf3e6a6acc04ca0",
+      "static_audit": {
+        "approved": false,
+        "evidence": "【数学正确性】核心判据是：在标准欧氏内积下，两个实向量正交当且仅当 a·b=Σa_ib_i=0。按通常约定，零向量与任何向量都正交。这个判据本身没有错。第3步对一次方程 kt+c=0 的三个分支都正确：k≠0 时有唯一解 −c/k；k=0 且 c=0 时任意 t 都成立；k=0 且 c≠0 时无解。勾股复核也正确：|a+b|²=|a|²+|b|²+2a·b，所以 |a+b|²=|a|²+|b|² 当且仅当 a·b=0，这个等价是充分且必要的。把复向量排除在外、改用 Σa_i·conj(b_i) 的说法也正确。\n【对来源题的适用性】把题目代入第1到第3步：两向量都是三维。点积 f(y)=(1)(−2)+(−3)y+(−4)(−1)=2−3y，所以 k=−3≠0，属于唯一解分支。题目对 y 没有附加限制。两个向量都不是零向量，因为第二个向量的第一个分量是 −2。第5步代回后点积为零。这个方法能完整解出来源题。\n【泄露检查】skill 里没有出现原题的分量 1、−3、−4、−2、−1，也没有出现答案。skill 不是对题目的复述，泄露检查通过。\n【反例检查】一，(t,1) 与 (t,−4)：f=t²−4，两根 ±2，第3步要求取全部实根，能覆盖。二，(1,0) 与 (0,t)：f≡0，任意 t 都满足，一次方程中 k=0、c=0 的分支能覆盖；但第3步对二次及以上的情形没有写 f 恒为零的退化情况，例如 (t,1) 与 (t,−t²) 的点积 f=t²−t²≡0，所以任意 t 都满足。三，(t,1) 与 (0,1)：f=1，无解，能覆盖。四，(t,0) 与 (1,5)：f=t，根 t=0 会使第一个向量变成零向量，第4步按题意处理，能覆盖。五，多参数情形：a=(1,x,y) 要同时与 b=(2,1,1) 和 c=(0,1,−1) 正交，得到 2+x+y=0 和 x−y=0，解得 x=y=−1。skill 只写了单变量 f(t) 的流程，不能处理这种联立。另外，一对向量含两个参数时只有一个方程，解集是一族（不定），skill 没有说明。\n【已知问题是否修正】之前的独立结论指出单参数流程没有覆盖多对向量和多参数联立。当前版本仍然只有 f(t) 的单参数流程，适用条件也没有明确限定为“一对向量、单一参数”。因此这个问题没有修正，不能沿用旧结论。\n【不适用情况的断言】“给定夹角、给定投影这些条件不是点积为零”说得过强。给定夹角为 90° 就是正交；投影为零（或投影向量为零）也等价于点积为零。应改为“非直角夹角或非零投影”。\n【名称、范围与步骤一致性】名称和适用条件里的“未知参数”没有限定个数，但步骤只处理单参数。适用条件说参数可以是多项式形式，第3步却缺少多项式恒为零的分支。两处不完全一致。\n【泛化边界】在实数域、标准内积、同维向量、单一参数、单个正交条件这个范围内，只要参数取值不受限制，skill 可以迁移到任意数值。超出这个范围（多参数、多个正交条件、非标准内积、复向量）就需要扩展或者明确声明不适用。",
+        "issues": [
+          "之前指出的覆盖不足问题没有修正：适用条件没有限定“一对向量、单一参数”，步骤也没有给出多参数或多对向量时的处理方法（每一对要求正交的向量列一个点积方程，联立求解后检验全部约束；方程数少于未知数时，说明解集是一族）。改法是明确缩小适用范围，或者补上一句联立方程组的步骤。",
+          "不适用情况的断言过强：“给定夹角、给定投影不是点积为零”应改为“给定非直角夹角、给定非零投影”。夹角为 90° 和投影为零都等价于正交。",
+          "第3步对二次及以上的情形缺少 f(t) 恒为零（所有系数都为零，任意 t 都满足）的退化分支。只有一次方程写了这个分支，与适用条件中的“多项式形式”不一致。反例：(t,1) 与 (t,−t²) 的点积恒为零。",
+          "pitfall_check 中的勾股复核本质上与点积为零等价，只能检查计算是否算错，不能检查方程是否列错（例如分量对齐错误）。建议注明这一点，或者删掉这项复核以保持简短。"
+        ],
+        "needs_human_review": false
+      },
+      "validation": [
+        {
+          "problem_id": "b974c9df44464dde",
+          "problem": "Find $x$ so that the vectors $\\begin{pmatrix} 2 \\\\ 5 \\end{pmatrix}$ and $\\begin{pmatrix} x \\\\ -3 \\end{pmatrix}$ are orthogonal.",
+          "answer": {
+            "method": "使用了给定的 skill“用点积为零求使两向量正交的未知参数”。本题适用：两个向量都是二维实向量，使用标准欧氏内积，要求是正交，不涉及平行、给定夹角或投影，所以不属于 skill 列出的不适用情形。来自 skill 的步骤：先核对维数并对齐分量；逐项写出各分量乘积再求和，得到关于参数的多项式；令其为零，判断参数系数是否为零后求解线性方程；检查定义域与零向量；代回原式，并用勾股关系独立复核。需要自行补充的关键内容：本题各项分量乘积的具体计算；确认 x 的系数 2 不为零，因此解唯一；确认题目未限定 x 的范围，取全体实数；确认第一个向量 (2,5) 非零，第二个向量的第二个分量为 -3，对任何 x 都非零，所以“零向量是否算正交”的约定在这里不造成歧义。",
+            "solution": "设 a=(2,5)，b=(x,-3)。两者都是二维实向量，维数相同。逐项写出分量乘积：第一项 2·x=2x，第二项 5·(-3)=-15。求和得点积 a·b=f(x)=2x-15。这是线性形式 kx+c，其中 k=2，c=-15。因为 k≠0，方程有唯一解。正交的条件是 a·b=0，即 2x-15=0，解得 x=15/2。定义域与边界：题目没有附加限制，x 在全体实数中取值；15/2 是实数，保留。零向量检查：a≠0；b=(15/2,-3) 的第二个分量为 -3，所以 b≠0。因此这是两个非零向量之间真正的垂直，没有增根，也没有漏掉的解。本题无单位；答案是精确值 15/2=7.5。",
+            "verification": "代回检验：(2)(15/2)+(5)(-3)=15-15=0，点积确实为零。按 skill 要求用勾股关系独立复核：a+b=(2+15/2, 5-3)=(19/2, 2)，所以 |a+b|^2=361/4+4=377/4。另一方面，|a|^2=4+25=29，|b|^2=225/4+9=261/4，两者之和为 116/4+261/4=377/4。两边相等，满足勾股关系，进一步证实两向量正交。唯一性：x 的系数 2≠0，所以没有其他解。",
+            "final_answer": "\\boxed{x=\\frac{15}{2}}"
+          },
+          "audit": {
+            "skill_applicable": true,
+            "skill_sufficient": true,
+            "followed_skill": true,
+            "answer_correct": true,
+            "reasoning_correct": true,
+            "needs_human_review": false,
+            "first_error": "",
+            "error_type": "none",
+            "evidence": "Applicability: every condition is met. Both vectors are 2D real vectors, the problem uses the standard Euclidean dot product, it asks for orthogonality, and the parameter x appears linearly in one vector. None of the exclusions apply: there is no dimension mismatch, no complex vector, no non-standard inner product, and no parallel, angle or projection condition. Sufficiency: the solver lists several items as its own additions, but each one is just the skill's explicit steps applied to this problem. Computing the specific component products is step 2 (write out each a_i·b_i). Checking that the coefficient 2 is nonzero, so the solution is unique, is the linear case in step 3 (k≠0 gives t=-c/k). Confirming that x ranges over all reals with no extra restriction is the domain check in step 4. Checking that neither vector is the zero vector is also step 4. No key method from outside the skill was added. Following the skill, step by step: step 1 checks the dimensions and aligns a=(2,5) with b=(x,-3). Step 2 writes the products separately, 2·x=2x and 5·(-3)=-15, which also avoids the first pitfall (sign errors with negative components); their sum is f(x)=2x-15. Step 3 identifies k=2≠0 and c=-15, giving x=15/2. Step 4 finds no extra restrictions; a≠0, and b's second component is -3, so b≠0. Step 5 substitutes back: (2)(15/2)+(5)(-3)=15-15=0. Pitfall check (Pythagorean cross-check): a+b=(19/2,2), so |a+b|^2=361/4+16/4=377/4. Also |a|^2=29=116/4 and |b|^2=225/4+36/4=261/4, which sum to 377/4. The two sides are equal and every calculation is correct. Answer: x=15/2 matches the reference solution's 15/2 exactly."
+          }
+        },
+        {
+          "problem_id": "525ca68650017058",
+          "problem": "The vectors $\\begin{pmatrix} 1 \\\\ - 1 \\\\ 2 \\end{pmatrix},$ $\\begin{pmatrix} 2 \\\\ 4 \\\\ 1 \\end{pmatrix},$ and $\\begin{pmatrix} a \\\\ 1 \\\\ c \\end{pmatrix}$ are pairwise orthogonal.  Enter the ordered pair $(a,c).$",
+          "answer": {
+            "method": "使用了给定 skill“用点积为零求使两向量正交的未知参数”。适用条件：三个向量都是三维实向量，使用标准欧氏内积，题目要求两两正交，即每一对向量的点积都为零。没有给出非标准内积，也没有平行、夹角或投影条件，所以 skill 适用。来自 skill 的步骤：(1) 核对维数并对齐分量；(2) 逐项写出 a_i b_i 并求和，写成关于参数的式子；(3) 令点积为零并检查系数，判断解是唯一、无穷多还是无解；(4) 检查定义域和非零限制；(5) 代回检查，并用勾股关系 |u+v|^2=|u|^2+|v|^2 独立复核。需要自行补充的关键步骤：skill 只处理一对向量和一个方程，而本题有三个向量，所以要先确认已知的两个向量本身正交；然后对含参数的向量分别列出两个点积方程，组成关于 a、c 的二元一次方程组，再用消元法求解，并判断系数行列式不为零，从而确定解唯一。",
+            "solution": "设 u=(1,-1,2)^T，v=(2,4,1)^T，w=(a,1,c)^T，a、c 为实数，题目没有其他定义域限制。\n第1步（来自 skill，检查维数）：三个向量都是三维的，分量一一对应。\n第2步（自行补充，检查已知的一对向量）：u·v=1·2+(-1)·4+2·1=2-4+2=0。这一对与参数无关，已经满足正交，题目条件相容。\n第3步（来自 skill，逐项写出乘积）：u·w=1·a+(-1)·1+2·c=a-1+2c；v·w=2·a+4·1+1·c=2a+4+c。\n第4步（自行补充，列方程组）：两两正交要求 u·w=0 且 v·w=0，得到\n  a+2c=1 ……(1)\n  2a+c=-4 ……(2)\n系数行列式为 1·1-2·2=-3≠0，所以方程组有唯一解（对应 skill 中先检查系数是否为零的易错点）。\n第5步（消元求解）：由(1)得 a=1-2c，代入(2)：2(1-2c)+c=-4，即 2-3c=-4，所以 c=2，a=1-4=-3。\n第6步（来自 skill，检查限制）：u、v 是非零向量；w=(-3,1,2)^T 也不是零向量（第二个分量恒为1）。没有其他限制，不需要剔除任何解。方程组是线性的，不存在增根或漏根。本题没有单位，结果是精确整数。",
+            "verification": "代回检查：u·w=-3-1+4=0，v·w=-6+4+2=0，u·v=0，三对向量都正交。\n独立复核（skill 中的勾股关系）：|u|^2=1+1+4=6，|v|^2=4+16+1=21，|w|^2=9+1+4=14。u+w=(-2,0,4)，|u+w|^2=4+0+16=20=6+14；v+w=(-1,5,3)，|v+w|^2=1+25+9=35=21+14。两者都相等，说明点积计算正确。\n另一种独立方法：w 必须同时垂直于 u 和 v，所以 w 与 u×v 平行。u×v=((-1)(1)-2·4, 2·2-1·1, 1·4-(-1)·2)=(-9,3,6)=3(-3,1,2)。要使第二个分量为1，取 w=(-3,1,2)，得到 a=-3、c=2，与前面的结果一致。",
+            "final_answer": "\\boxed{(-3,2)}"
+          },
+          "audit": {
+            "skill_applicable": true,
+            "skill_sufficient": false,
+            "followed_skill": true,
+            "answer_correct": true,
+            "reasoning_correct": true,
+            "needs_human_review": false,
+            "first_error": "",
+            "error_type": "none",
+            "evidence": "适用性：每一对向量都满足 skill 的适用条件。三个向量都是同维（三维）实向量，使用标准欧氏内积；题目要求正交，即点积为零，没有非标准内积、复向量、平行、夹角或投影条件。参数 a、c 是一次的，可以出现在一个向量中，也符合条件。\n\n充分性：skill 不充分。它的步骤只处理一对向量，得到一个关于单个参数 t 的方程 f(t)=0，并按一次方程 kt+c=0 判断唯一解、无穷多解或无解。本题有三个向量，两个未知数 a、c，需要多个方程联立。skill 没有包含以下关键内容，都是解题者自行补充的：(1) 把两两正交拆成三对向量的点积条件，并单独验证不含参数的 u·v=2-4+2=0，确认条件相容；(2) 把 u·w=0 和 v·w=0 联立成二元一次方程组 a+2c=1、2a+c=-4；(3) 用系数行列式 1·1-2·2=-3≠0 判断方程组有唯一解。skill 中只有针对单个方程的系数检查 k≠0，不是行列式判据；(4) 用消元法解方程组；(5) 用叉积 u×v 求同时垂直于两个向量的方向，作为另一种验证。解题者在 method 中也明确把这些步骤标为自行补充。\n\n是否遵循 skill：遵循了。解题者核对了维数并对齐分量；逐项写出 1·a+(-1)·1+2·c 和 2·a+4·1+1·c，负号处理正确；检查了是否有定义域限制或零向量问题，w 的第二个分量恒为 1，所以不是零向量；代回检查了三对点积，都为 0；做了勾股复核：|u+w|²=20=6+14，|v+w|²=35=21+14。\n\n数学步骤：全部正确。由方程组消元得 2-3c=-4，所以 c=2，a=-3。叉积 u×v=(-9,3,6)=3(-3,1,2)，与参考解一致。\n\n最终答案：(-3,2)，与参考答案相同。没有发现错误。"
+          }
+        }
+      ],
+      "needs_split": false,
+      "passed": false,
+      "rewrite": {
+        "skill": {
+          "name": "用点积为零确定使向量正交的未知参数",
+          "when_to_use": "适用于同维实向量，使用标准内积 \\(\\mathbf{a}\\cdot\\mathbf{b}=\\sum a_ib_i\\)。题目要求一对或多对向量正交（也说成垂直、夹角为90°、投影为零），需要求出分量中的一个或多个参数。参数可以是一次的，也可以是多项式形式。不适用的情形有四种：维数不同；复向量（应改用 \\(\\sum a_i\\overline{b_i}\\)）；题目给定非标准内积 \\(\\mathbf{a}^TM\\mathbf{b}\\)（应按该内积列式）；条件是平行、非直角夹角或非零投影。",
+          "procedure": [
+            "列出所有要求正交的向量对。“两两正交”包括每一对，不含参数的那一对也要验证点积为零。若它不为零，条件矛盾，整体无解。然后核对维数，逐一对齐分量。",
+            "对每一对，逐项写出 \\(a_ib_i\\) 再求和，得到方程 \\(f_j=0\\)。",
+            "只有单个方程、单个参数时：一次方程 \\(kt+c=0\\) 分三种情况。\\(k\\neq0\\) 时唯一解 \\(t=-c/k\\)；\\(k=c=0\\) 时任意 \\(t\\) 都成立；\\(k=0\\) 且 \\(c\\neq0\\) 时无解。二次及以上要求出全部实根；若各项系数全为零，则 \\(f\\) 恒为零，任意 \\(t\\) 都成立。",
+            "有多个方程或多个参数时，把方程联立。线性方程组用消元法求解，或用系数行列式判断是唯一解、无穷多解还是无解。方程个数少于未知数时，解集是一族，用自由参数表示。",
+            "按题目限制（如参数为正、为整数，或约定正交向量必须非零）筛选解。再把每个保留的解代回全部点积方程，逐一确认都为零。"
+          ],
+          "pitfall_check": "易错点有四个：负分量相乘时符号出错；一次项系数或行列式为零时，误以为解唯一；高次方程漏根；“两两正交”漏列某一对的方程。勾股复核 \\(|\\mathbf{a}+\\mathbf{b}|^2=|\\mathbf{a}|^2+|\\mathbf{b}|^2\\) 与点积为零等价，只能查出算术错误，查不出分量对齐错误或漏列方程。所以还要对照原题重新核对分量和条件个数。三维中求同时垂直于两个已知向量的向量时，可以用叉积方向交叉验证。"
+        },
+        "changes": [
+          "适用范围从“一对向量、单一参数”扩展到“多对向量、多个参数”，新增联立方程组的步骤：用消元法或行列式判断解是唯一、无穷多还是无解；方程数少于未知数时，解集为一族。",
+          "第1步要求列全所有向量对，不含参数的那一对也要验证，矛盾时整体无解。",
+          "把过强的不适用断言改为“非直角夹角、非零投影”，并说明夹角为90°、投影为零都属于正交。",
+          "为多项式情形补上“系数全为零，f 恒为零，任意参数都成立”的分支，与适用条件中的“多项式形式”保持一致。",
+          "注明勾股复核与点积为零等价，只能检查算术，并补充核对分量与条件个数的要求；新增“漏列向量对”这一易错点；补充三维中可用叉积交叉验证。",
+          "删除所有来源题和验证题的具体数值与答案。"
+        ],
+        "needs_split": false,
+        "split_reason": ""
+      }
+    },
+    {
+      "version": 1,
+      "skill": {
+        "name": "用点积为零确定使向量正交的未知参数",
+        "when_to_use": "适用于同维实向量，使用标准内积 \\(\\mathbf{a}\\cdot\\mathbf{b}=\\sum a_ib_i\\)。题目要求一对或多对向量正交（也说成垂直、夹角为90°、投影为零），需要求出分量中的一个或多个参数。参数可以是一次的，也可以是多项式形式。不适用的情形有四种：维数不同；复向量（应改用 \\(\\sum a_i\\overline{b_i}\\)）；题目给定非标准内积 \\(\\mathbf{a}^TM\\mathbf{b}\\)（应按该内积列式）；条件是平行、非直角夹角或非零投影。",
+        "procedure": [
+          "列出所有要求正交的向量对。“两两正交”包括每一对，不含参数的那一对也要验证点积为零。若它不为零，条件矛盾，整体无解。然后核对维数，逐一对齐分量。",
+          "对每一对，逐项写出 \\(a_ib_i\\) 再求和，得到方程 \\(f_j=0\\)。",
+          "只有单个方程、单个参数时：一次方程 \\(kt+c=0\\) 分三种情况。\\(k\\neq0\\) 时唯一解 \\(t=-c/k\\)；\\(k=c=0\\) 时任意 \\(t\\) 都成立；\\(k=0\\) 且 \\(c\\neq0\\) 时无解。二次及以上要求出全部实根；若各项系数全为零，则 \\(f\\) 恒为零，任意 \\(t\\) 都成立。",
+          "有多个方程或多个参数时，把方程联立。线性方程组用消元法求解，或用系数行列式判断是唯一解、无穷多解还是无解。方程个数少于未知数时，解集是一族，用自由参数表示。",
+          "按题目限制（如参数为正、为整数，或约定正交向量必须非零）筛选解。再把每个保留的解代回全部点积方程，逐一确认都为零。"
+        ],
+        "pitfall_check": "易错点有四个：负分量相乘时符号出错；一次项系数或行列式为零时，误以为解唯一；高次方程漏根；“两两正交”漏列某一对的方程。勾股复核 \\(|\\mathbf{a}+\\mathbf{b}|^2=|\\mathbf{a}|^2+|\\mathbf{b}|^2\\) 与点积为零等价，只能查出算术错误，查不出分量对齐错误或漏列方程。所以还要对照原题重新核对分量和条件个数。三维中求同时垂直于两个已知向量的向量时，可以用叉积方向交叉验证。"
+      },
+      "skill_sha256": "6185b3b059de0d760c4fcb201515153f1457b4db0621d420e504fedd7d97506a",
+      "static_audit": {
+        "approved": false,
+        "evidence": "Solving the source problem: the skill's steps match the approved solution. Step 2 lists the products term by term, which gives 2-3y=0. Step 3, with a nonzero linear coefficient, gives the unique solution t=-c/k. Step 5 substitutes the solution back to check it. The worked example is consistent with the method. The gap in the earlier review, 'the single-parameter procedure does not cover multiple pairs or multiple parameters', has been fixed. Step 1 now requires listing every pair, including pairs without a parameter. Step 4 adds solving a system of equations. That earlier conclusion is now outdated. Checking for leaks: the skill does not contain the source vector entries (1,-3,-4) or (-2,y,-1), and it does not contain the answer 2/3. Only general symbols such as k, c and t appear. Checking applicability: the scope is same-dimension real vectors with the standard inner product. Complex vectors use Σa_i·conj(b_i). A non-standard inner product uses a^T M b. Parallel vectors, non-right angles and nonzero projections are excluded. All of this is correct. The name, the scope and the steps are consistent. Checking formulas: the three linear cases are complete. 'All coefficients zero means f is identically zero' is correct. The Pythagorean check |a+b|^2=|a|^2+|b|^2+2a·b is equivalent to the dot product being zero for real vectors, so 'it only finds arithmetic errors' is accurate. Checking generalization: transferring to other numbers works for the single-equation case. However, step 4 has two quantifier errors that make it fail on counterexamples. Counterexample 1: a=(1,s,t) and b=(1,0,0) give 1·1+s·0+t·0=1, so the equation is 1=0. That is one equation in two unknowns with no solution, so 'when there are fewer equations than unknowns, the solution set is a family' is false. A nonlinear example also fails: a=(1,s,t) and b=(1,s,t) give 1+s^2+t^2=0, which has no real solution. Counterexample 2: a zero determinant cannot tell infinitely many solutions from no solution, and a non-square system has no determinant. Rank must be used instead: compare rank(A) with rank([A|b]). Linear systems with no solution can also appear, so the sentence must not claim too much.",
+        "issues": [
+          "Step 4 says 'use the coefficient determinant to decide between a unique solution, infinitely many solutions, or no solution'. This is too strong. A determinant only applies to square systems, and a zero determinant does not distinguish infinitely many solutions from no solution. Change it to: for linear systems, compare rank(A) with rank([A|b]). If they differ, there is no solution. If they are equal to the number of unknowns, the solution is unique. If they are equal but smaller than the number of unknowns, there are infinitely many solutions.",
+          "Step 4 says 'when there are fewer equations than unknowns, the solution set is a family'. The quantifier is wrong. That is only true when the system is consistent. Counterexample: a=(1,s,t) and b=(1,0,0) is inconsistent. Nonlinear systems may also have no real solution, for example 1+s^2+t^2=0. Change it to: if the system is consistent and has fewer equations than unknowns, the linear case has infinitely many solutions.",
+          "The applicable conditions include 'the angle is 90°' and 'the projection is zero'. Both presuppose the relevant vectors are nonzero: an angle is undefined for a zero vector, and projecting onto a zero vector is undefined. The skill only lists this in step 5 as an optional convention. It should say that when the condition is stated as an angle or a projection, any parameter value that makes the relevant vector zero must be excluded.",
+          "Using the cross product to cross-check is an unrelated extension. It only applies to 3D problems that ask for a direction perpendicular to two known vectors, which is not this skill's core task. Delete it to keep the skill short."
+        ],
+        "needs_human_review": false
+      },
+      "validation": [
+        {
+          "problem_id": "b974c9df44464dde",
+          "problem": "Find $x$ so that the vectors $\\begin{pmatrix} 2 \\\\ 5 \\end{pmatrix}$ and $\\begin{pmatrix} x \\\\ -3 \\end{pmatrix}$ are orthogonal.",
+          "answer": {
+            "method": "使用了给定的 skill：用点积为零确定未知参数。题目中两个向量都是二维实向量，使用标准内积，条件是正交，因此符合适用条件，也不属于四种不适用情形（维数不同、复向量、非标准内积、非正交条件）。来自 skill 的步骤有：列出向量对并核对维数、对齐分量；逐项写出 a_i b_i 后求和得到方程；用一次方程 kt+c=0 的三种情况判断解的个数；按题目限制筛选，再代回验证；最后用勾股关系复核。需要自行补充的关键步骤有：具体分量乘积 5·(−3) 的符号计算，解出线性方程，判断零向量问题，以及处理题意上的歧义。",
+            "solution": "第一步（来自 skill）：只有一对向量 a=(2,5)^T 和 b=(x,−3)^T 要求正交。两者都是二维向量，分量一一对应：第1分量是 2 与 x，第2分量是 5 与 −3。\n第二步（来自 skill，算术自行补充）：点积为 a·b = 2·x + 5·(−3) = 2x − 15。正交条件是 2x − 15 = 0。\n第三步（来自 skill）：这是一次方程 kt+c=0，其中 k=2、c=−15。因为 k≠0，所以有唯一解 x = −c/k = 15/2。\n第四步（来自 skill，判断自行补充）：题目对 x 没有限制，定义域是全体实数。b 的第二分量是 −3，所以对任意 x，b 都不是零向量；a 也不是零向量。因此“正交向量须非零”的约定不影响结果，不需要排除任何解。方程是一次的，不存在增根，也不会漏根。\n歧义说明：题中只说“正交”，没有指定内积，按惯例采用 R^2 上的标准内积。题目不涉及单位；结果是精确值 15/2 = 7.5，没有精度问题。",
+            "verification": "代回验证：取 x=15/2，则 a·b = 2·(15/2) + 5·(−3) = 15 − 15 = 0，满足正交条件。\n用勾股关系独立复核：a+b = (2+7.5, 5−3) = (9.5, 2)，所以 |a+b|^2 = 90.25 + 4 = 94.25。另一方面 |a|^2 + |b|^2 = (4+25) + (56.25+9) = 29 + 65.25 = 94.25，两者相等，说明算术无误。\n对照原题复核：分量对齐正确，题目只要求一对向量正交，因此只有一个条件，没有漏列方程。\n用斜率复核：a 的方向斜率为 5/2，b 的方向斜率为 −3/(15/2) = −2/5，两斜率之积为 −1，两向量垂直，与上面的结论一致。",
+            "final_answer": "\\boxed{x=\\dfrac{15}{2}}"
+          },
+          "audit": {
+            "skill_applicable": true,
+            "skill_sufficient": true,
+            "followed_skill": true,
+            "answer_correct": true,
+            "reasoning_correct": true,
+            "needs_human_review": false,
+            "first_error": "",
+            "error_type": "none",
+            "evidence": "适用条件逐条核对：两个向量都是二维实向量，维数相同；题目没有给出内积，按标准内积处理；条件是正交，不是平行、非直角夹角或非零投影；参数 x 是一次的。四种不适用情形都不成立。步骤逐条核对：第1步，题中只有一对向量，分量对齐为 2↔x、5↔−3，维数一致。第2步，逐项相乘后求和得 2x+5·(−3)=2x−15=0，负分量相乘的符号正确。第3步，这是一次方程，k=2≠0、c=−15，由 skill 给出的公式 t=−c/k 得唯一解 x=15/2。第4步只适用于多个方程，本题不涉及。第5步，题目对 x 没有限制；b 的第二分量是 −3，所以 b 不是零向量，非零约定不排除任何解；代回得 15−15=0。勾股复核正确：|a+b|²=9.5²+2²=94.25，|a|²+|b|²=29+65.25=94.25。斜率复核正确：(5/2)·(−2/5)=−1。skill 是否充分：求解者声称自行补充的关键步骤有四项，但实际上都在 skill 内或不属于关键方法。解一次方程由第3步的 t=−c/k 明确给出；零向量判断由第5步“约定正交向量必须非零”的筛选要求覆盖；符号核对由 pitfall_check 中“负分量相乘时符号出错”覆盖；把 5·(−3) 算成 −15 只是普通算术。只有“处理题意歧义”一项是 skill 没有的，但它只是确认采用标准内积，而 skill 的适用条件已经假定标准内积，所以不算补充了关键方法。因此 skill 是充分的，求解者对自己补充步骤的描述属于高估，并不是数学错误。最终答案 x=15/2 与参考答案 15/2 完全一致。"
+          }
+        },
+        {
+          "problem_id": "525ca68650017058",
+          "problem": "The vectors $\\begin{pmatrix} 1 \\\\ - 1 \\\\ 2 \\end{pmatrix},$ $\\begin{pmatrix} 2 \\\\ 4 \\\\ 1 \\end{pmatrix},$ and $\\begin{pmatrix} a \\\\ 1 \\\\ c \\end{pmatrix}$ are pairwise orthogonal.  Enter the ordered pair $(a,c).$",
+          "answer": {
+            "method": "这道题适合用给定的 skill。三个向量都是三维实向量，使用标准内积；条件是两两正交，未知参数 a 和 c 都是一次的；题目没有给非标准内积，也没有平行或非直角夹角的条件，所以不属于 skill 列出的四种不适用情形。来自 skill 的步骤有五个：(1) 列出全部三对向量，并先验证不含参数的那一对的点积是否为零；(2) 对每一对逐项写出 a_i b_i 再求和，得到方程；(3) 用消元法解两个方程、两个未知数的线性方程组，并用系数行列式判断解是否唯一；(4) 把解代回全部点积方程；(5) 用叉积方向交叉验证。需要自己补充的关键步骤有三个：具体的符号运算和消元过程；计算系数行列式 \\(\\det\\begin{pmatrix}1&2\\\\2&1\\end{pmatrix}=-3\\neq0\\)，以确认解唯一；以及叉积的具体计算，并用第二个分量等于 1 来确定比例系数。",
+            "solution": "设 \\(\\mathbf{u}=(1,-1,2)^T\\)，\\(\\mathbf{v}=(2,4,1)^T\\)，\\(\\mathbf{w}=(a,1,c)^T\\)，其中 a、c 为实数。三个向量都是三维的，分量逐一对应。\n\n“两两正交”包括三对：(u,v)、(u,w)、(v,w)。\n\n第一步，检查不含参数的一对：\\(\\mathbf{u}\\cdot\\mathbf{v}=1\\cdot2+(-1)\\cdot4+2\\cdot1=2-4+2=0\\)。它为零，所以条件不矛盾。\n\n第二步，列出含参数的两个方程：\n\\(\\mathbf{u}\\cdot\\mathbf{w}=1\\cdot a+(-1)\\cdot1+2\\cdot c=a-1+2c=0\\)，即 \\(a+2c=1\\)。\n\\(\\mathbf{v}\\cdot\\mathbf{w}=2a+4\\cdot1+1\\cdot c=2a+4+c=0\\)，即 \\(2a+c=-4\\)。\n\n第三步，判断解的个数。系数行列式为 \\(1\\cdot1-2\\cdot2=-3\\neq0\\)，所以方程组有唯一解。\n\n第四步，消元求解。由第一个方程得 \\(a=1-2c\\)。代入第二个方程：\\(2(1-2c)+c=-4\\)，即 \\(2-3c=-4\\)，所以 \\(c=2\\)，进而 \\(a=1-4=-3\\)。\n\n定义域与边界：a、c 取遍全体实数，题目没有额外限制，不需要筛选。由于 w 的第二个分量为 1，w 必然是非零向量，不会出现零向量带来的退化情形。",
+            "verification": "代回检验三对点积：\n\\(\\mathbf{u}\\cdot\\mathbf{w}=-3-1+4=0\\)；\n\\(\\mathbf{v}\\cdot\\mathbf{w}=-6+4+2=0\\)；\n\\(\\mathbf{u}\\cdot\\mathbf{v}=0\\)（前面已验证）。\n三个点积都为零。\n\n用叉积独立验证：\\(\\mathbf{u}\\times\\mathbf{v}=((-1)(1)-2\\cdot4,\\;2\\cdot2-1\\cdot1,\\;1\\cdot4-(-1)\\cdot2)=(-9,3,6)=3(-3,1,2)\\)。同时垂直于 u 和 v 的向量都是这个方向的倍数；要求第二个分量为 1，得到的向量正好是 \\((-3,1,2)\\)，与上面的结果一致。\n\n最后对照原题，分量对应正确，三对条件都已列出，没有遗漏。",
+            "final_answer": "\\boxed{(-3,\\,2)}"
+          },
+          "audit": {
+            "skill_applicable": true,
+            "skill_sufficient": true,
+            "followed_skill": true,
+            "answer_correct": true,
+            "reasoning_correct": true,
+            "needs_human_review": false,
+            "first_error": "",
+            "error_type": "none",
+            "evidence": "适用条件逐条核对：三个向量都是三维实向量，维数相同，不是复向量；题目使用标准内积，没有给出非标准内积 a^T M b；条件是两两正交，不涉及平行、非直角夹角或非零投影；参数 a、c 都是一次的。四种不适用情形都不满足，所以 skill 适用。步骤逐条核对：(1) 解题者列出了全部三对向量，并先验证了不含参数的一对：u·v=2-4+2=0，条件不矛盾；分量对齐也正确。(2) 逐项写出乘积再求和，得到 a-1+2c=0 和 2a+4+c=0，负分量 (-1)·1 的符号处理正确。(3) 这是多参数线性方程组，解题者计算系数行列式 1·1-2·2=-3≠0，判断解唯一，再用消元法：a=1-2c，代入得 2-3c=-4，所以 c=2、a=-3，计算无误。(4) 题目没有额外限制；w 的第二个分量为 1，所以 w 非零。代回三条点积方程：u·w=-3-1+4=0，v·w=-6+4+2=0，u·v=0，全部成立。(5) pitfall_check 建议的叉积交叉验证也做了：u×v=(-1-8, 4-1, 4+2)=(-9,3,6)=3(-3,1,2)，令第二个分量为 1 得到 (-3,1,2)，与解一致，也和参考解的方法一致。skill 是否充分：解题者声称自行补充了三个关键步骤，但这个说法不成立。消元法和系数行列式判别在 procedure 第 4 步中明确写出，叉积验证在 pitfall_check 中明确写出；具体的算术运算只是执行这些步骤，不算 skill 之外的新方法。所以 skill_sufficient=true。最终答案 (-3,2) 与参考答案 (-3,2) 一致，没有发现错误。"
+          }
+        }
+      ],
+      "needs_split": false,
+      "passed": false,
+      "rewrite": {
+        "skill": {
+          "name": "用点积为零求使向量正交的未知参数",
+          "when_to_use": "适用于同维实向量，使用标准内积 \\(\\mathbf a\\cdot\\mathbf b=\\sum a_ib_i\\)。题目要求一对或多对向量正交，也可能说成垂直、夹角为90°或投影为零，需要求出分量中的一个或多个参数。不适用的情形有四种：维数不同；复向量，应改用 \\(\\sum a_i\\overline{b_i}\\)；题目给定内积 \\(\\mathbf a^TM\\mathbf b\\)，应按该内积列式；条件是平行、非直角夹角或非零投影。",
+          "procedure": [
+            "列出所有要求正交的向量对。“两两正交”包括每一对。不含参数的那一对先算点积，若不为零，条件矛盾，整体无解。然后核对维数，逐一对齐分量。",
+            "对每一对，逐项写出 \\(a_ib_i\\) 再求和，得到方程 \\(f_j=0\\)。",
+            "只有单个方程、单个参数时，一次方程 \\(kt+c=0\\) 分三种情况：\\(k\\neq0\\) 时唯一解 \\(t=-c/k\\)；\\(k=c=0\\) 时任意 \\(t\\) 都成立；\\(k=0\\) 且 \\(c\\neq0\\) 时无解。二次及以上要求出全部实根；若各项系数全为零，则方程恒成立。",
+            "有多个方程或多个参数时，把方程联立。线性方程组 \\(A\\mathbf x=\\mathbf b\\) 用消元法求解，并比较秩：\\(\\operatorname{rank}A\\neq\\operatorname{rank}[A|\\mathbf b]\\) 时无解；两者相等且等于未知数个数时唯一解；相等但小于未知数个数时有无穷多解，用自由参数表示。非线性方程组可能没有实解，必须实际求解后再下结论。",
+            "按题目限制筛选解，如参数为正或为整数。若条件以夹角或投影给出，或题目约定正交向量必须非零，要排除使相关向量为零的参数值：夹角要求两个向量都非零，投影到 \\(\\mathbf b\\) 上要求 \\(\\mathbf b\\neq\\mathbf 0\\)。最后把每个保留的解代回全部点积方程，逐一确认都为零。"
+          ],
+          "pitfall_check": "常见错误有：负分量相乘时符号出错；一次项系数为零或秩不足时，误以为解唯一；方程个数少于未知数时，误以为必然有解；高次方程漏根；“两两正交”漏列某一对；条件以夹角或投影给出时，保留了使向量为零的解。勾股复核 \\(|\\mathbf a+\\mathbf b|^2=|\\mathbf a|^2+|\\mathbf b|^2\\) 与点积为零等价，只能查出算术错误，查不出分量对齐错误或漏列方程，所以还要对照原题重新核对分量和条件个数。"
+        },
+        "changes": [
+          "第4步删去“用系数行列式判断是唯一解、无穷多解还是无解”，改为比较 rank(A) 与 rank([A|b])。这样非方阵方程组也适用，并能区分无解和无穷多解。",
+          "把“方程个数少于未知数时解集是一族”改为只在方程组相容时成立；同时注明非线性方程组可能没有实解，需要实际求解判断。",
+          "第5步补充：条件以夹角或投影表述时，必须排除使相关向量为零的参数值，并分别写明夹角和投影各自的非零要求。",
+          "删除叉积交叉验证，因为它不属于本 skill 的核心方法。",
+          "pitfall_check 新增两条易错点：“方程个数少于未知数时误以为必有解”和“保留零向量解”。",
+          "正文只使用通用符号，不含来源题或验证题的具体分量和答案。"
+        ],
+        "needs_split": false,
+        "split_reason": ""
+      }
+    },
+    {
+      "version": 2,
+      "skill": {
+        "name": "用点积为零求使向量正交的未知参数",
+        "when_to_use": "适用于同维实向量，使用标准内积 \\(\\mathbf a\\cdot\\mathbf b=\\sum a_ib_i\\)。题目要求一对或多对向量正交，也可能说成垂直、夹角为90°或投影为零，需要求出分量中的一个或多个参数。不适用的情形有四种：维数不同；复向量，应改用 \\(\\sum a_i\\overline{b_i}\\)；题目给定内积 \\(\\mathbf a^TM\\mathbf b\\)，应按该内积列式；条件是平行、非直角夹角或非零投影。",
+        "procedure": [
+          "列出所有要求正交的向量对。“两两正交”包括每一对。不含参数的那一对先算点积，若不为零，条件矛盾，整体无解。然后核对维数，逐一对齐分量。",
+          "对每一对，逐项写出 \\(a_ib_i\\) 再求和，得到方程 \\(f_j=0\\)。",
+          "只有单个方程、单个参数时，一次方程 \\(kt+c=0\\) 分三种情况：\\(k\\neq0\\) 时唯一解 \\(t=-c/k\\)；\\(k=c=0\\) 时任意 \\(t\\) 都成立；\\(k=0\\) 且 \\(c\\neq0\\) 时无解。二次及以上要求出全部实根；若各项系数全为零，则方程恒成立。",
+          "有多个方程或多个参数时，把方程联立。线性方程组 \\(A\\mathbf x=\\mathbf b\\) 用消元法求解，并比较秩：\\(\\operatorname{rank}A\\neq\\operatorname{rank}[A|\\mathbf b]\\) 时无解；两者相等且等于未知数个数时唯一解；相等但小于未知数个数时有无穷多解，用自由参数表示。非线性方程组可能没有实解，必须实际求解后再下结论。",
+          "按题目限制筛选解，如参数为正或为整数。若条件以夹角或投影给出，或题目约定正交向量必须非零，要排除使相关向量为零的参数值：夹角要求两个向量都非零，投影到 \\(\\mathbf b\\) 上要求 \\(\\mathbf b\\neq\\mathbf 0\\)。最后把每个保留的解代回全部点积方程，逐一确认都为零。"
+        ],
+        "pitfall_check": "常见错误有：负分量相乘时符号出错；一次项系数为零或秩不足时，误以为解唯一；方程个数少于未知数时，误以为必然有解；高次方程漏根；“两两正交”漏列某一对；条件以夹角或投影给出时，保留了使向量为零的解。勾股复核 \\(|\\mathbf a+\\mathbf b|^2=|\\mathbf a|^2+|\\mathbf b|^2\\) 与点积为零等价，只能查出算术错误，查不出分量对齐错误或漏列方程，所以还要对照原题重新核对分量和条件个数。"
+      },
+      "skill_sha256": "c966f7a8df3a432632622b85c527a09df1d74728cf0967946103290d5ad71bfe",
+      "static_audit": {
+        "approved": true,
+        "evidence": "一、数学正确性：在实向量和标准内积下，“正交”与“a·b=0”互为充要条件，所以 skill 的核心依据是对的。勾股复核也成立，因为 |a+b|²=|a|²+|b|²+2a·b，所以“勾股式成立”与“点积为零”等价。pitfall_check 由此说明，勾股复核只能查出算术错误，查不出分量对齐错误或漏列方程，这个判断是准确的。步骤3对一次方程 kt+c=0 分三种情况：k≠0 时唯一解 t=-c/k；k=c=0 时任意 t 都成立；k=0 且 c≠0 时无解。分支完整，系数和符号正确。步骤4用 Rouché–Capelli 定理判断解的情况：rank A≠rank[A|b] 时无解；两者相等且等于未知数个数时唯一解；相等但小于未知数个数时有无穷多解。量词准确，也覆盖了 A=0、b≠0 的退化情形，此时 rank A=0、rank[A|b]=1，判为无解。skill 对非线性方程组只说“可能没有实解”“必须实际求解后再下结论”，没有断言必有解或必无解，措辞强度合适。步骤5的零向量处理也准确：用夹角给条件时，要求两个向量都非零；投影到 b 上时只要求 b≠0，没有过度要求 a≠0；只有题目约定正交向量必须非零时，才排除零向量。\n\n二、怎样解决来源题：按步骤2逐项写出 a_i b_i 并求和，得到一个关于 y 的一次方程，属于步骤3中 k≠0 的分支，所以有唯一解。题目没有用夹角或投影给条件，第二个向量的首分量是非零常数，因此不存在零向量问题。按步骤5代回点积式即可验证。整个流程能完整解出来源题。skill 中没有出现原题的分量，也没有出现原题答案，只用了一般符号 k、c、t、A、b，不是复述题目。\n\n三、反例检查：(1,t)·(t,1)=2t，k≠0，唯一解 t=0，与步骤3一致。(1,1)·(t,-t)=0 对任意 t 恒成立，属于 k=c=0 分支；若条件改为夹角为90°，按步骤5应排除 t=0，skill 处理正确。(t,1)·(t,1)=t²+1=0 没有实根，对应“高次方程须求全部实根”，结论是无解，符合要求。(0,0,1)·(s,t,0)=0 恒成立，只有一个方程而有两个未知数，rank A=0=rank[A|b]<2，所以有无穷多解，与步骤4一致。三个向量“两两正交”时必须列出三对，其中不含参数的一对若点积不为零，整体无解，步骤1已经覆盖。\n\n四、适用范围与一致性：名称、when_to_use 和各步骤一致。不适用的情形列了四种（维数不同、复向量、给定内积 a^TMb、平行或非直角或非零投影），每种都给出了替代做法，没有过强的否定性断言。\n\n五、已知问题已修正：旧结论是“单参数流程未写多对向量、多参数联立”。现在步骤1要求列出所有要求正交的向量对，包括“两两正交”中的每一对；步骤4给出了联立方程组以及按秩判断解的情况的方法。所以该问题已按建议修正，依据是这两个步骤的实际文本，而不是照抄旧结论。",
+        "issues": [
+          "小问题，不影响通过：步骤3要求“二次及以上要求出全部实根”，但没有说明高次方程可能没有闭式解，这时可以用因式分解或数值方法。",
+          "小问题，不影响通过：when_to_use 只用“同维实向量”隐含参数取实数，最好直接写明参数为实数，避免把复参数代入实向量情形。",
+          "小问题，不影响通过：秩判定和非线性方程组这部分相对来源题偏长，但它是针对旧问题补的覆盖，可以保留。"
+        ],
+        "needs_human_review": false
+      },
+      "validation": [
+        {
+          "problem_id": "b974c9df44464dde",
+          "problem": "Find $x$ so that the vectors $\\begin{pmatrix} 2 \\\\ 5 \\end{pmatrix}$ and $\\begin{pmatrix} x \\\\ -3 \\end{pmatrix}$ are orthogonal.",
+          "answer": {
+            "method": "使用给定的技能，即用标准点积为零求未知参数。适用条件：两个向量都是二维实向量，题目要求正交，没有指定其他内积，也不涉及夹角或投影条件，所以技能适用。来自技能的步骤有：列出需要正交的向量对，核对维数并逐个对齐分量；逐项写出各分量乘积再求和，令其为零；按一次方程 \\(kt+c=0\\) 分情况讨论；按题目限制筛选解，再代回检查。需要自己补充的关键步骤有：具体算出分量乘积，注意负号；判断系数 \\(k=2\\neq0\\)，所以解唯一；说明题目对 \\(x\\) 没有其他限制。还要说明一个可能的歧义：正交是否要求两个向量都非零。由于 \\(\\begin{pmatrix}x\\\\-3\\end{pmatrix}\\) 的第二分量为 \\(-3\\neq0\\)，这个向量对任何 \\(x\\) 都非零，所以这个歧义不影响答案。",
+            "solution": "第一步，列出向量对。只有一对向量 \\(\\mathbf a=(2,5)^T\\) 和 \\(\\mathbf b=(x,-3)^T\\)，两者都是二维，对应分量为 \\(2\\leftrightarrow x\\)、\\(5\\leftrightarrow -3\\)。\n第二步，列方程。\\(\\mathbf a\\cdot\\mathbf b=2\\cdot x+5\\cdot(-3)=2x-15\\)。正交的条件是点积为零，即 \\(2x-15=0\\)。\n第三步，解方程。这是一次方程 \\(kx+c=0\\)，其中 \\(k=2\\)、\\(c=-15\\)。因为 \\(k\\neq0\\)，方程有唯一解 \\(x=-c/k=15/2\\)。\n第四步，确定定义域并筛选。\\(x\\in\\mathbb R\\)，题目没有要求正数或整数等额外限制。\\(\\mathbf a\\) 和 \\(\\mathbf b\\) 始终都是非零向量，所以不需要排除任何值。由于方程是一次的，不存在增根，也不会漏解。",
+            "verification": "代回检验：\\(2\\cdot\\tfrac{15}{2}+5\\cdot(-3)=15-15=0\\)，点积确实为零。\n用勾股关系独立复核：\\(\\mathbf a+\\mathbf b=(\\tfrac{19}{2},2)\\)，所以 \\(|\\mathbf a+\\mathbf b|^2=\\tfrac{361}{4}+4=\\tfrac{377}{4}\\)。另一方面，\\(|\\mathbf a|^2+|\\mathbf b|^2=29+\\left(\\tfrac{225}{4}+9\\right)=29+\\tfrac{261}{4}=\\tfrac{377}{4}\\)。两边相等，说明计算正确。\n对照原题，分量对齐无误，正交条件只有一个，与所列方程个数一致。答案是精确值，不涉及单位。",
+            "final_answer": "\\(\\boxed{x=\\dfrac{15}{2}}\\)"
+          },
+          "audit": {
+            "skill_applicable": true,
+            "skill_sufficient": true,
+            "followed_skill": true,
+            "answer_correct": true,
+            "reasoning_correct": true,
+            "needs_human_review": false,
+            "first_error": "",
+            "error_type": "none",
+            "evidence": "适用条件逐条核对：两个向量都是二维实向量，维数相同；没有给出 a^TMb 形式的自定义内积，也不是复向量；条件是正交，不是平行、非直角夹角或非零投影。四种不适用情形都不成立，所以 skill 适用。充分性：解题者声称三处是自己补充的关键步骤，但这三处 skill 都已明确包含，不是额外的方法。第一处是算出各分量乘积并注意负号，对应 skill 第2步“逐项写出 a_ib_i 再求和”，以及 pitfall_check 中的负号提醒。第二处是判断 k=2≠0 所以解唯一，对应 skill 第3步中 k≠0 时唯一解 t=-c/k 的情形。第三处是说明 x 没有其他限制，对应 skill 第5步“按题目限制筛选解”。因此不存在 skill 之外的关键方法，skill_sufficient=true。解题者把这些步骤标成自行补充，只是自我描述不准确，不影响数学。执行情况：第1步只有一对向量，都含参数，所以不需要做“无参数向量对先验证”这一检查；维数和分量对齐 2↔x、5↔-3 都正确。第2步得到 2x+5·(-3)=2x-15=0，正确。第3步 k=2、c=-15，得 x=15/2，正确。第4步只有一个方程，不适用，跳过合理。第5步：题目没有正数或整数等限制，条件也不是以夹角或投影给出；而且 a=(2,5) 恒非零，b 的第二分量为 -3，对任何 x 都非零，所以不需要排除任何值。代回得 15-15=0，成立。勾股复核：|a+b|^2=(19/2)^2+2^2=361/4+4=377/4；|a|^2+|b|^2=29+225/4+9=116/4+261/4=377/4，两边相等，算术正确。解题者也按 pitfall_check 的要求对照原题，重新核对了分量对齐和条件个数。最终答案 x=15/2 与参考答案 15/2 一致。全程未发现错误。"
+          }
+        },
+        {
+          "problem_id": "525ca68650017058",
+          "problem": "The vectors $\\begin{pmatrix} 1 \\\\ - 1 \\\\ 2 \\end{pmatrix},$ $\\begin{pmatrix} 2 \\\\ 4 \\\\ 1 \\end{pmatrix},$ and $\\begin{pmatrix} a \\\\ 1 \\\\ c \\end{pmatrix}$ are pairwise orthogonal.  Enter the ordered pair $(a,c).$",
+          "answer": {
+            "method": "使用给定 skill“用点积为零求使向量正交的未知参数”。本题适用该 skill：三个向量都是三维实向量，采用标准内积，条件是两两正交，需要求出分量参数 a 和 c，不属于 skill 列出的四种不适用情形。来自 skill 的步骤有：(1) 列出全部 3 对向量，先检查不含参数的那一对点积是否为 0；(2) 对每一对逐项写出分量乘积再求和，得到方程；(3) 两个方程、两个未知数，联立成线性方程组，用消元法求解并比较秩；(4) 按题目限制筛选解，再把解代回全部点积方程。需要自行补充的关键步骤有：具体的消元计算、系数矩阵秩的具体判断，以及用叉积做独立核验。题目没有正负、整数等额外限制，也不涉及夹角或投影，所以不需要排除零向量的情形。",
+            "solution": "设 \\(\\mathbf u=(1,-1,2)^T\\)，\\(\\mathbf v=(2,4,1)^T\\)，\\(\\mathbf w=(a,1,c)^T\\)，其中 \\(a,c\\in\\mathbb R\\)，无其他限制。\n\n两两正交共有三对：\\((\\mathbf u,\\mathbf v)\\)、\\((\\mathbf u,\\mathbf w)\\)、\\((\\mathbf v,\\mathbf w)\\)。\n\n第一对不含参数，先检查：\\(\\mathbf u\\cdot\\mathbf v=1\\cdot2+(-1)\\cdot4+2\\cdot1=2-4+2=0\\)。条件不矛盾。\n\n第二对：\\(\\mathbf u\\cdot\\mathbf w=1\\cdot a+(-1)\\cdot1+2\\cdot c=a-1+2c=0\\)，即 \\(a+2c=1\\)。\n\n第三对：\\(\\mathbf v\\cdot\\mathbf w=2\\cdot a+4\\cdot1+1\\cdot c=2a+4+c=0\\)，即 \\(2a+c=-4\\)。\n\n联立得线性方程组\n\\[\\begin{pmatrix}1&2\\\\2&1\\end{pmatrix}\\begin{pmatrix}a\\\\c\\end{pmatrix}=\\begin{pmatrix}1\\\\-4\\end{pmatrix}.\\]\n系数行列式为 \\(1-4=-3\\neq0\\)，所以系数矩阵的秩等于增广矩阵的秩，都等于 2，与未知数个数相同，方程组有唯一解。\n\n消元：由第一个方程得 \\(a=1-2c\\)。代入第二个方程得 \\(2(1-2c)+c=-4\\)，即 \\(2-3c=-4\\)，所以 \\(c=2\\)，进而 \\(a=1-4=-3\\)。\n\n题目没有额外的符号或整数限制，因此这个解保留。",
+            "verification": "代回全部三个点积方程：\n- \\(\\mathbf u\\cdot\\mathbf w=-3-1+4=0\\)\n- \\(\\mathbf v\\cdot\\mathbf w=-6+4+2=0\\)\n- \\(\\mathbf u\\cdot\\mathbf v=0\\)\n\n三个点积都为零。\n\n独立方法核验：在三维空间中，与 \\(\\mathbf u\\)、\\(\\mathbf v\\) 都正交的向量一定平行于 \\(\\mathbf u\\times\\mathbf v\\)。计算得\n\\[\\mathbf u\\times\\mathbf v=\\big((-1)(1)-2\\cdot4,\\;2\\cdot2-1\\cdot1,\\;1\\cdot4-(-1)\\cdot2\\big)=(-9,3,6)=3(-3,1,2).\\]\n要求第二个分量为 1，得到 \\(\\mathbf w=(-3,1,2)\\)，即 \\(a=-3\\)，\\(c=2\\)，与消元结果一致。\n\n对照原题重新核对：各分量位置对齐正确，三对向量都已列出，没有遗漏的条件。",
+            "final_answer": "\\((a,c)=\\boxed{(-3,2)}\\)"
+          },
+          "audit": {
+            "skill_applicable": true,
+            "skill_sufficient": true,
+            "followed_skill": true,
+            "answer_correct": true,
+            "reasoning_correct": true,
+            "needs_human_review": false,
+            "first_error": "",
+            "error_type": "none",
+            "evidence": "适用条件逐条核对：三个向量都是三维实向量，维数相同；使用标准内积；条件是两两正交，不涉及平行、非直角夹角或投影；需要求的是分量参数 a 和 c。skill 列出的四种不适用情形都不成立，所以 skill 适用。步骤逐条核对：skill 第1步要求列出全部三对向量，并先算不含参数的一对。解题者列出了 (u,v)、(u,w)、(v,w)，并算出 u·v=2-4+2=0，确认条件不矛盾。skill 第2步要求逐项写出乘积再求和。解题者得到 a-1+2c=0 和 2a+4+c=0，符号都对，包括 (-1)·1 这一项。skill 第4步明确包含联立、消元求解和比较秩。解题者写出系数矩阵 [[1,2],[2,1]]，算得行列式 -3≠0，因此 rank A = rank[A|b] = 2，等于未知数个数，有唯一解。消元过程是 a=1-2c，代入得 2-3c=-4，所以 c=2，a=-3，计算正确。skill 第5步要求按题目限制筛选并代回。题目没有正负或整数限制，也不涉及夹角或投影，所以不需要排除零向量。代回后 u·w=-3-1+4=0，v·w=-6+4+2=0，三个点积都为零。是否充分：解题者声称自行补充了消元计算、秩的判断和叉积核验，这个说法不准确。消元和比秩是 skill 第4步明确写出的方法，这里只是具体执行，不算新方法。叉积只是额外的独立核验，解题并不依赖它，所以不构成自行补充的关键方法，skill_sufficient=true。叉积核验本身也正确：u×v=(-1-8, 4-1, 4+2)=(-9,3,6)=3(-3,1,2)。最终答案 (-3,2) 与参考答案一致。"
+          }
+        }
+      ],
+      "needs_split": false,
+      "passed": true
+    }
+  ],
+  "status": "ready_for_user_review",
+  "finished": true,
+  "rewrites": 2,
+  "skill": {
+    "name": "用点积为零求使向量正交的未知参数",
+    "when_to_use": "适用于同维实向量，使用标准内积 \\(\\mathbf a\\cdot\\mathbf b=\\sum a_ib_i\\)。题目要求一对或多对向量正交，也可能说成垂直、夹角为90°或投影为零，需要求出分量中的一个或多个参数。不适用的情形有四种：维数不同；复向量，应改用 \\(\\sum a_i\\overline{b_i}\\)；题目给定内积 \\(\\mathbf a^TM\\mathbf b\\)，应按该内积列式；条件是平行、非直角夹角或非零投影。",
+    "procedure": [
+      "列出所有要求正交的向量对。“两两正交”包括每一对。不含参数的那一对先算点积，若不为零，条件矛盾，整体无解。然后核对维数，逐一对齐分量。",
+      "对每一对，逐项写出 \\(a_ib_i\\) 再求和，得到方程 \\(f_j=0\\)。",
+      "只有单个方程、单个参数时，一次方程 \\(kt+c=0\\) 分三种情况：\\(k\\neq0\\) 时唯一解 \\(t=-c/k\\)；\\(k=c=0\\) 时任意 \\(t\\) 都成立；\\(k=0\\) 且 \\(c\\neq0\\) 时无解。二次及以上要求出全部实根；若各项系数全为零，则方程恒成立。",
+      "有多个方程或多个参数时，把方程联立。线性方程组 \\(A\\mathbf x=\\mathbf b\\) 用消元法求解，并比较秩：\\(\\operatorname{rank}A\\neq\\operatorname{rank}[A|\\mathbf b]\\) 时无解；两者相等且等于未知数个数时唯一解；相等但小于未知数个数时有无穷多解，用自由参数表示。非线性方程组可能没有实解，必须实际求解后再下结论。",
+      "按题目限制筛选解，如参数为正或为整数。若条件以夹角或投影给出，或题目约定正交向量必须非零，要排除使相关向量为零的参数值：夹角要求两个向量都非零，投影到 \\(\\mathbf b\\) 上要求 \\(\\mathbf b\\neq\\mathbf 0\\)。最后把每个保留的解代回全部点积方程，逐一确认都为零。"
+    ],
+    "pitfall_check": "常见错误有：负分量相乘时符号出错；一次项系数为零或秩不足时，误以为解唯一；方程个数少于未知数时，误以为必然有解；高次方程漏根；“两两正交”漏列某一对；条件以夹角或投影给出时，保留了使向量为零的解。勾股复核 \\(|\\mathbf a+\\mathbf b|^2=|\\mathbf a|^2+|\\mathbf b|^2\\) 与点积为零等价，只能查出算术错误，查不出分量对齐错误或漏列方程，所以还要对照原题重新核对分量和条件个数。"
+  },
+  "completed_at": "2026-12-01T07:37:03.916959+00:00"
+}

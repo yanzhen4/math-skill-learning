@@ -1,0 +1,87 @@
+{
+  "group_id": "C0247-G1",
+  "side": "training",
+  "pool": "reserve",
+  "method": "sin加减cos平方与二倍角",
+  "subject": "precalculus",
+  "source_id": "8c51e2adb234a6bd",
+  "problem_ids": [
+    "8c51e2adb234a6bd",
+    "6fae02103fcf547d"
+  ],
+  "test_ids": [
+    "6fae02103fcf547d"
+  ],
+  "status": "ready_for_user_review",
+  "source_question": "If $\\cos \\theta + \\sin \\theta = \\frac{5}{4},$ then find $\\sin 2 \\theta.$",
+  "source": {
+    "solution": {
+      "method": "将已知式两边平方，再用恒等式 \\(\\sin^2\\theta+\\cos^2\\theta=1\\) 和 \\(2\\sin\\theta\\cos\\theta=\\sin 2\\theta\\) 化简。适用条件：\\(\\theta\\) 为实数。由于 \\(|\\cos\\theta+\\sin\\theta|=\\sqrt{2}\\,|\\sin(\\theta+\\pi/4)|\\le\\sqrt{2}\\approx1.414\\)，且 \\(5/4=1.25\\le\\sqrt{2}\\)，所以满足条件的实数 \\(\\theta\\) 存在。",
+      "solution": "已知 \\(\\cos\\theta+\\sin\\theta=\\tfrac54\\)。两边平方得 \\(\\cos^2\\theta+2\\sin\\theta\\cos\\theta+\\sin^2\\theta=\\tfrac{25}{16}\\)。由于 \\(\\cos^2\\theta+\\sin^2\\theta=1\\)，上式化为 \\(1+\\sin2\\theta=\\tfrac{25}{16}\\)，因此 \\(\\sin2\\theta=\\tfrac{25}{16}-1=\\tfrac{9}{16}\\)。关于增根：平方后的方程同时包含 \\(\\cos\\theta+\\sin\\theta=-\\tfrac54\\) 的情形，但所求的 \\(\\sin2\\theta\\) 只依赖于 \\((\\cos\\theta+\\sin\\theta)^2\\)，所以两种符号下结果相同，答案唯一，没有漏解或增根问题。定义域检查：\\(\\tfrac{9}{16}\\in[-1,1]\\)，取值合理。本题无单位，结果为精确值。",
+      "verification": "独立核验：设 \\(s=\\sin\\theta\\)，\\(c=\\cos\\theta\\)，则 \\(s+c=\\tfrac54\\)，\\(sc=\\tfrac{9}{32}\\)。于是 \\(s,c\\) 是方程 \\(t^2-\\tfrac54t+\\tfrac{9}{32}=0\\) 的两根，即 \\(32t^2-40t+9=0\\)。判别式为 \\(1600-1152=448>0\\)，解得 \\(t=\\dfrac{40\\pm\\sqrt{448}}{64}=\\dfrac{5\\pm\\sqrt7}{8}\\)，两根约为 \\(0.956\\) 和 \\(0.294\\)，都在 \\([-1,1]\\) 内。再检查平方和：\\(\\dfrac{(5+\\sqrt7)^2+(5-\\sqrt7)^2}{64}=\\dfrac{64}{64}=1\\)，满足 \\(\\sin^2\\theta+\\cos^2\\theta=1\\)，所以这样的实数 \\(\\theta\\) 确实存在。代回：\\(\\sin2\\theta=2sc=2\\cdot\\dfrac{25-7}{64}=\\dfrac{36}{64}=\\dfrac{9}{16}\\)，与上面的结果一致。",
+      "final_answer": "\\(\\sin 2\\theta=\\boxed{\\dfrac{9}{16}}\\)"
+    },
+    "audit": {
+      "answer_correct": true,
+      "reasoning_correct": true,
+      "needs_human_review": false,
+      "evidence": "Main step: squaring cosθ+sinθ=5/4 gives cos²θ+2sinθcosθ+sin²θ=25/16. Since cos²θ+sin²θ=1, this becomes 1+sin2θ=25/16, so sin2θ=9/16. This matches the reference answer \\boxed{9/16}, and the reference uses the same steps. Existence check: cosθ+sinθ=√2·sin(θ+π/4) takes every value in [−√2,√2], and 5/4=1.25≤√2≈1.414, so a real θ exists. The candidate's independent check also holds. With s+c=5/4 and sc=9/32, s and c are the roots of 32t²−40t+9=0. Its discriminant is 1600−1152=448, and √448=8√7, so t=(40±8√7)/64=(5±√7)/8≈0.956 and 0.294. Both lie in [−1,1]. Their squares sum to (32+10√7+32−10√7)/64=1, and 2sc=2·18/64=9/16. There are no units, and 9/16 is in [−1,1].",
+      "issues": [
+        "Minor wording issue: the candidate says squaring also covers the case cosθ+sinθ=−5/4. That case is not part of the given condition. Since sin2θ depends only on the square of the sum, this does not affect the result."
+      ]
+    },
+    "automatic_check": {
+      "match": true,
+      "status": "parsed"
+    },
+    "approved": true
+  },
+  "validation": [
+    {
+      "problem_id": "6fae02103fcf547d",
+      "problem": "If $\\sin 2 \\theta = \\frac{21}{25}$ and $\\cos \\theta - \\sin \\theta > 0,$ then compute $\\cos \\theta - \\sin \\theta.$",
+      "answer": {
+        "method": "使用所给 skill 中的差式平方恒等式 (sinθ−cosθ)²=1−sin2θ，等价地 (cosθ−sinθ)²=1−sin2θ。用法说明：skill 原本是正向使用，即已知 k=sinθ±cosθ，求 sin2θ。本题是反向使用：已知 sin2θ，求 k=cosθ−sinθ。恒等式本身对任意实数 θ 都成立，所以可以反向用。适用条件：θ 为实数，所求量是 sinθ 与 cosθ 系数相等（只差符号）的线性式。skill 指出，平方会把 k 和 −k 混在一起，所以开方后的符号不能由平方结果决定，必须由题设 cosθ−sinθ>0 确定，这正是题目给出该条件的作用。skill 的第4步（其他对称式）这里用不上，因为本题不要求其他对称式。第5步（用韦达方程求 sinθ、cosθ）只用于核验。",
+        "solution": "第一步，对应 skill 的存在性检查（反向）。实数 θ 存在的条件是 |sin2θ|≤1，也就是 k²=1−sin2θ∈[0,2]。题中 sin2θ=21/25∈[−1,1]，满足条件，所以 θ 存在。\n第二步，对应 skill 的平方展开，逐项核对 ±2sinθcosθ 的符号：(cosθ−sinθ)²=cos²θ−2sinθcosθ+sin²θ=1−sin2θ=1−21/25=4/25。\n第三步，对应 skill 的求解：k²=4/25，所以 cosθ−sinθ=±2/5。\n第四步，对应 skill 的陷阱检查第1条，即定符号：由题设 cosθ−sinθ>0，舍去 −2/5，得 cosθ−sinθ=2/5。\n边界检查：k²=4/25≤2，合法。题设是严格不等号 >0，没有 k=0 的边界情形，而 k=0 本来也不在本题的两个候选值里。本题是纯数，没有单位。结果是精确有理数，没有近似误差。",
+        "verification": "按 skill 的第5步和陷阱检查第3、4条，用独立方法核验。\n设 c=cosθ，s=sinθ。已知 c−s=2/5，cs=sin2θ/2=21/50。\n先求和：(c+s)²=1+sin2θ=46/25，所以 c+s=±√46/5。\n取正号：c=(2+√46)/10≈0.878，s=(√46−2)/10≈0.478。\n取负号：c=(2−√46)/10≈−0.478，s=(−2−√46)/10≈−0.878。\n两组的 c、s 都在 [−1,1] 内。判别式 2−k²=46/25>0，满足要求。\n平方和：c²+s²=[(2+√46)²+(√46−2)²]/100=(50+4√46+50−4√46)/100=1，成立。\n倍角：2cs=2(46−4)/100=84/100=21/25，与题设一致。\n代回原式：两组都有 c−s=4/10=2/5>0，满足题设，所以结果唯一，没有增根，也没有漏解。\n歧义说明：θ 可能在第一象限或第三象限，但两种情形下所求值相同，所以答案没有歧义。",
+        "final_answer": "\\cos\\theta-\\sin\\theta=\\boxed{\\dfrac{2}{5}}"
+      },
+      "audit": {
+        "skill_applicable": true,
+        "skill_sufficient": true,
+        "followed_skill": true,
+        "answer_correct": true,
+        "reasoning_correct": true,
+        "needs_human_review": false,
+        "first_error": "",
+        "error_type": "none",
+        "evidence": "适用性：skill 的 when_to_use 写的是正向用法，即已知 sinθ±cosθ=k，求 sin2θ。本题是反向用法：已知 sin2θ=21/25，求 k=cosθ−sinθ。不过核心恒等式 (cosθ−sinθ)²=1−sin2θ 对任意实数 θ 都成立，参考解法用的也正是这个恒等式。所求量是等系数线性式，不在 skill 列出的不适用情形里。skill 的陷阱检查第1条明确要求平方后回到原式定符号，本题的条件 cosθ−sinθ>0 正好提供符号，所以 skill 适用而且够用。是否遵循：求解者按 skill 的步骤依次做了存在性检查（|sin2θ|≤1，等价于 k²∈[0,2]）、差式平方展开并逐项核对 −2sinθcosθ、求出 k=±2/5，再用陷阱检查第1条按题设舍去 −2/5。随后按第5步和陷阱检查第3、4条做了独立核验。数学核查：1−21/25=4/25，开方得 ±2/5，按 cosθ−sinθ>0 取 2/5，正确。核验部分：(c+s)²=1+21/25=46/25 正确；两组解 c=(2±√46)/10、s=(±√46−2)/10 都满足 c−s=2/5、cs=42/100=21/50、c²+s²=(50+50)/100=1；θ 分别在第一象限和第三象限，所求值相同，没有歧义。最终答案 2/5 与参考答案 \\frac{2}{5} 等价，自动校验 match=true 也一致。"
+      }
+    }
+  ],
+  "skill": {
+    "name": "由 sinθ±cosθ 的已知值经平方求 sin2θ（及 sinθcosθ）",
+    "when_to_use": "适用条件：θ 是实数，已知 sinθ+cosθ=k 或 sinθ−cosθ=k（k 为实常数，也可先把 a·sinθ+a·cosθ=b 这类等系数式化成这一形式），要求的是 sin2θ、sinθcosθ，或只依赖 k² 的对称式（如 sin⁴θ+cos⁴θ、1/sinθ+1/cosθ）。有解的必要条件是 |k|≤√2。不适用的情况：系数不相等（如 a·sinθ+b·cosθ 且 |a|≠|b|），此时平方不会只剩 sin2θ，应改用辅助角公式或联立方程；所求量与 k 的符号或 θ 所在象限有关（如 cos2θ、tanθ、单独的 sinθ），这时只平方不够，必须另外确定符号；θ 为复数时不受 |k|≤√2 的限制，存在性要另行讨论。",
+    "procedure": [
+      "存在性检查：sinθ±cosθ=√2·sin(θ±π/4)，所以要求 |k|≤√2。若 |k|>√2，则实数 θ 不存在，直接判定无解。",
+      "两边平方：(sinθ+cosθ)²=1+2sinθcosθ=1+sin2θ；(sinθ−cosθ)²=1−sin2θ。",
+      "求解：和式得 sin2θ=k²−1，差式得 sin2θ=1−k²；需要时 sinθcosθ=sin2θ/2。",
+      "若要求的是其他对称式，用 p=sinθ+cosθ、q=sinθcosθ 改写后代入。例如 sin²θcos²θ=q²，sin⁴θ+cos⁴θ=1−2q²，sin³θ+cos³θ=p(1−q)。",
+      "若题目需要 sinθ、cosθ 的具体值，或需要 cos2θ 等与符号有关的量：sinθ、cosθ 是方程 t²−pt+q=0 的两根（差式时把 cosθ 换成 −cosθ 再套用）。由 |sinθ−cosθ|=√(2−k²)（差式时对应为 |sinθ+cosθ|=√(2−k²)）以及题设的 θ 范围确定符号；再由 cos2θ=(cosθ−sinθ)(cosθ+sinθ) 求出 cos2θ。"
+    ],
+    "pitfall_check": "1）平方会把 k 和 −k 两种情形混在一起：只依赖 k² 的量不受影响，含奇次 sinθ 或 cosθ、或依赖象限的量必须回到原式定符号，否则会多出增根。2）和式与差式的公式符号相反，平方展开时要逐项核对 ±2sinθcosθ。3）结果检查：sin2θ 必须在 [−1,1] 内，等价于 k²≤2；判别式 p²−4q=2−k² 应 ≥0，两根都在 [−1,1] 内，且两根平方和等于 1。4）把求出的 sinθ、cosθ 代回原式，确认和（或差）确实等于 k，而不是 −k。"
+  },
+  "skill_audit": {
+    "approved": true,
+    "evidence": "数学正确性：sinθ+cosθ=√2·sin(θ+π/4)，sinθ−cosθ=√2·sin(θ−π/4)，所以实数解存在的充要条件是 |k|≤√2。平方后，和式得 1+sin2θ=k²，即 sin2θ=k²−1；差式得 1−sin2θ=k²，即 sin2θ=1−k²。两个符号都正确。其他对称式也核对过：sin⁴θ+cos⁴θ=(s²+c²)²−2q²=1−2q²，sin³θ+cos³θ=(s+c)(s²−sc+c²)=p(1−q)，都正确。和式下 (s−c)²=1−2q=2−k²，差式下 (s+c)²=1+sin2θ=2−k²，所以判别式 p²−4q=k²−2(k²−1)=2−k²，也正确。cos2θ=(cosθ−sinθ)(cosθ+sinθ) 正确，而且 skill 正确指出 cos2θ 的符号取决于 cosθ−sinθ，单靠 k 无法确定，需要额外的范围条件。\n怎样解决来源题：这是和式，k=5/4。第一步检查存在性：5/4=1.25≤√2≈1.414，有解。第二、三步平方后得 sin2θ=k²−1=25/16−1=9/16，与 approved_solution 一致。approved_solution 用韦达定理核验，得到 32t²−40t+9=0，判别式 448=64·7，两根 (5±√7)/8，2sc=36/64=9/16，同样正确。\n可迁移性：skill 只给出关于 k 的通式和流程，没有写入 5/4 或 9/16，不是复述原题，也没有泄露答案。换任意 k（满足 |k|≤√2）、换成差式、或换成等系数式 a·sinθ+a·cosθ=b（取 k=b/a，a≠0）都能直接套用。\n适用边界：skill 写明了几类不适用的情况：|a|≠|b| 时平方后不只剩 sin2θ，要改用辅助角公式；求 sinθ、tanθ、cos2θ 等量时必须另外确定符号；|k|>√2 时无实数解。这些边界划得合理。\n步骤完整性：从存在性检查、平方、求解、推广到其他对称式，再到需要定符号的情形，覆盖完整。pitfall_check 里列出了增根问题、和差两式的符号差别和值域检查，内容实用。\n存在的问题都不影响来源题和 sin2θ 的核心结论，详见 issues。",
+    "issues": [
+      "when_to_use 把 1/sinθ+1/cosθ 归为『只依赖 k² 的对称式』，这是错的。它等于 p/q=2k/(k²−1)，是 k 的奇函数，依赖 k 的符号。同理 sin³θ+cos³θ=p(1−q) 也依赖 k 本身，而不只依赖 k²。建议改成『能用 p、q 表示的对称式』。",
+      "求 1/sinθ+1/cosθ 这类分式时，缺少 sinθcosθ≠0 的前提，也就是 k²≠1（和式）。skill 没有写这个定义域条件。",
+      "pitfall 第 4 条要求『代回确认和等于 k 而不是 −k』，但两根之和由韦达定理恒等于 p=k，这项检查实际上不起作用。真正需要检查的是：sinθ、cosθ 分别取哪一个根，是否符合题设的 θ 范围。",
+      "差式时说『把 cosθ 换成 −cosθ 再套用』，表述偏简略。应明确写出：s 与 (−c) 之和为 k、之积为 −sc=(k²−1)/2，即它们是 t²−kt+(k²−1)/2=0 的两根。"
+    ],
+    "needs_human_review": false
+  },
+  "finished": true,
+  "completed_at": "2026-12-01T06:33:25.703950+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "status": "running",
+  "current_group": "C0316-G1",
+  "finished_groups": 18,
+  "total_groups": 65,
+  "retained_groups": 6,
+  "counts": {
+    "ready_for_user_review": 12,
+    "retained_previous_review": 6
+  },
+  "updated_at": "2026-12-01T08:01:23.327021+00:00",
+  "run_directory": "/Users/yanzhenshen/Desktop/CS230/final_project/self-derived-skills/data/runs/cluster-skills-quarter-v1/dual-review-v2"
+}

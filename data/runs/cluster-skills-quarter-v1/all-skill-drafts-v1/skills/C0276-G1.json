@@ -1,0 +1,19 @@
+{
+  "group_id": "C0276-G1",
+  "side": "training",
+  "source_id": "1f1ef616ad3cb183",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Rationalize a binomial radical denominator with its conjugate",
+    "when_to_use": "Use when the denominator has the form √a ± √b or p ± √b, with nonnegative radicands and a nonzero denominator. For three or more radical terms, rationalize in stages. For cube roots, use the sum or difference of cubes instead.",
+    "procedure": [
+      "Simplify the radicals first, for example √8 = 2√2, so that like terms are easier to see.",
+      "Multiply the numerator and denominator by the conjugate, which flips the middle sign.",
+      "Compute the denominator as (√a)² − (√b)² = a − b.",
+      "Expand the numerator, simplify perfect squares, and combine like radicals.",
+      "Divide through and absorb any negative sign from the denominator."
+    ],
+    "pitfall_check": "Keep the sign when a − b is negative. Check the final form numerically against the original expression."
+  }
+}

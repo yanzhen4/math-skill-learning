@@ -1,0 +1,19 @@
+{
+  "group_id": "C0019-G1",
+  "side": "training",
+  "source_id": "0de6146147ce27a7",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Component formula for a 3D cross product",
+    "when_to_use": "Use when both 3D vectors are given explicitly as components and you need u x v. The cross product is defined only for 3D vectors; for 2D vectors, append a zero third component, after which the result points along the z-axis.",
+    "procedure": [
+      "Write u = (u1,u2,u3) and v = (v1,v2,v3).",
+      "First component: u2v3 - u3v2.",
+      "Second component: u3v1 - u1v3.",
+      "Third component: u1v2 - u2v1.",
+      "Evaluate carefully, with the signs of negative entries kept in parentheses."
+    ],
+    "pitfall_check": "The second component is often sign-flipped. To check, verify that (u x v)·u = 0 and (u x v)·v = 0. If either dot product is nonzero, recompute."
+  }
+}

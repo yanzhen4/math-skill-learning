@@ -1,0 +1,18 @@
+{
+  "group_id": "C0010-G2",
+  "side": "training",
+  "source_id": "44822f192f8463cf",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Linearity of matrix-vector products",
+    "when_to_use": "You know M v_i for some vectors v_i and need M applied to a linear combination Σ c_i v_i. M itself does not need to be known, but the target must be expressible in terms of the given vectors.",
+    "procedure": [
+      "Write the target vector as Σ c_i v_i. If it is given in coordinates, solve for the coefficients c_i first.",
+      "Apply linearity: M(Σ c_i v_i) = Σ c_i (M v_i).",
+      "Substitute the known images M v_i.",
+      "Scale each image and add them component by component."
+    ],
+    "pitfall_check": "Watch for sign errors when distributing a negative scalar to every component. Recompute each component separately as Σ c_i·(component of M v_i)."
+  }
+}

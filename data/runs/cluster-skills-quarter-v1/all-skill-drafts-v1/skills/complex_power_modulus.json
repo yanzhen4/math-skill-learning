@@ -1,0 +1,17 @@
+{
+  "group_id": "complex_power_modulus",
+  "side": "evaluation",
+  "source_id": "855385ffbd27f96f",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Find the modulus of a power of a complex number",
+    "when_to_use": "Use to find |zⁿ| or the modulus of a product or quotient of complex numbers; you don't need to expand the power. It works for any integer n, provided z≠0 when n<0.",
+    "procedure": [
+      "Use multiplicativity: |zⁿ|=|z|ⁿ and |ab|=|a||b|.",
+      "For z=a+bi, compute |z|=√(a²+b²).",
+      "Raise |z| to the power n."
+    ],
+    "pitfall_check": "Square b itself, not bi; for example (√7)²=7, not −7. As a check, |z| must be a nonnegative real number, and the final answer must be too."
+  }
+}

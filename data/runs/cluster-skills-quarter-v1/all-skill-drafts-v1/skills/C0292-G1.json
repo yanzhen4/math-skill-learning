@@ -1,0 +1,19 @@
+{
+  "group_id": "C0292-G1",
+  "side": "training",
+  "source_id": "6686c8c460f4fc9a",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Cross-cancel a product of fractions before you multiply",
+    "when_to_use": "Use this when the expression is a product of rational-number fractions, with no sums inside. You may cancel any numerator factor against any denominator factor, even across different fractions. It does not apply to sums of fractions, and you must not cancel a factor against another factor that is on the same side of the fraction bar.",
+    "procedure": [
+      "Write every factor as a fraction. Make sure the overall form is (n1·n2·…)/(d1·d2·…).",
+      "Pair each numerator with a denominator anywhere in the product. Find their gcd g and divide both by g.",
+      "Repeat on the reduced numbers until gcd(every numerator, every denominator) = 1 for all pairs.",
+      "Multiply the remaining numerators together, then the remaining denominators.",
+      "State the result in lowest terms, and carry along any negative sign."
+    ],
+    "pitfall_check": "Check that the final numerator and denominator have gcd 1. For a second check, multiply the original numerators and denominators in full and reduce. Both routes must give the same fraction."
+  }
+}

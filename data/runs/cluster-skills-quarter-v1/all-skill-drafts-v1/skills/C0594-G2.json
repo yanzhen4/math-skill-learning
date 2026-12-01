@@ -1,0 +1,18 @@
+{
+  "group_id": "C0594-G2",
+  "side": "training",
+  "source_id": "9e81f5c07372b18c",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Solving f(x) = c for a piecewise function",
+    "when_to_use": "Use when f is defined piecewise on disjoint intervals and you need every solution of f(x) = c, or the sum of those solutions. Each candidate counts only if it lies in the interval of the piece that produced it.",
+    "procedure": [
+      "For each piece, solve the equation that piece = c.",
+      "Check whether each solution lies in that piece's interval, paying attention to whether the endpoint is included (≤ versus <).",
+      "Throw out the solutions that fall outside their piece's interval.",
+      "Collect the remaining solutions, then add them or list them as the question asks."
+    ],
+    "pitfall_check": "A common mistake is keeping a root that solves a piece's formula but lies outside that piece's interval. Substitute each kept root back into the correct piece and check that it gives c."
+  }
+}

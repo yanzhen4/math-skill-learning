@@ -1,0 +1,18 @@
+{
+  "group_id": "C0427-G1",
+  "side": "training",
+  "source_id": "194b381ec40b40c8",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Domain of a rational function",
+    "when_to_use": "Use when f(x)=P(x)/Q(x) with polynomial P and Q, and the domain is needed in interval notation. If the expression also contains even roots or logarithms, add the conditions for those parts as well. Do not cancel common factors before finding the excluded points.",
+    "procedure": [
+      "Factor Q(x) completely, or solve Q(x)=0 with the quadratic formula.",
+      "List every real zero of Q. These values are excluded, even if the same factor also appears in P.",
+      "Sort the excluded values in increasing order: r1<r2<…",
+      "Write the domain as the union of open intervals (−∞,r1)∪(r1,r2)∪…∪(rk,∞)."
+    ],
+    "pitfall_check": "Expand the factored denominator and confirm it matches Q. Check that every excluded point appears as an open endpoint. Check that cancelling a common factor did not wrongly put a hole back into the domain. If Q has no real roots, the domain is all real numbers, (−∞,∞)."
+  }
+}

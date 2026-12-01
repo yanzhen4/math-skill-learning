@@ -1,0 +1,21 @@
+{
+  "request_hash": "023188d0168ef8634dca6d20099ff9a48657b89f547b6dc2f01c0e8479cb41f3",
+  "completed_at": "2026-12-01T08:03:52.101677+00:00",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 47589,
+    "duration_api_ms": 47589,
+    "result": "{\"answer_correct\":true,\"reasoning_correct\":true,\"needs_human_review\":false,\"evidence\":\"落地条件 y=0 得 -16t^2+26t+105=0。Δ=26^2-4(-16)(105)=676+6720=7396=86^2。t=[-26±86]/(-32)：(-26+86)/(-32)=-15/8<0 舍去；( -26-86)/(-32)=112/32=7/2=3.5。代回：-16(12.25)+26(3.5)+105=-196+91+105=0。乘 -1 后 (8t+15)(2t-7)=16t^2-26t-105，正根仍为 t=7/2。3.5 已是精确的十分位，单位为秒。参考解答把原式与其相反数连等，写法不严格，但因式 (8t+15)(2t-7)=0 与所框 3.5 无歧义，且与候选答案一致。\",\"issues\":[]}",
+    "session_id": "bf6c457f-1a26-4268-ae2a-cd42b729cf3e",
+    "request_id": "95ca0eee-c65a-4a51-9f4b-81ca2013834c",
+    "usage": {
+      "inputTokens": 9613,
+      "outputTokens": 2941,
+      "cacheReadTokens": 6400,
+      "cacheWriteTokens": 0,
+      "reasoningTokens": 2692
+    }
+  }
+}

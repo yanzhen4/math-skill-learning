@@ -1,0 +1,18 @@
+{
+  "group_id": "C0086-G2",
+  "side": "training",
+  "source_id": "79be70e0c72b0473",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Solve vector equations with the BAC-CAB triple product expansion",
+    "when_to_use": "Use for equations in R^3 involving nested cross products a × (b × c) or (b × c) × a, especially with basis vectors or unit vectors, when you need to solve for an unknown vector v. It requires the vectors to be in three-dimensional space.",
+    "procedure": [
+      "Expand each nested cross product with a × (b × c) = (a·c)b − (a·b)c. For the other order, use (b × c) × a = −a × (b × c).",
+      "Simplify the dot products, for example i·i = 1 and i·j = 0.",
+      "Collect the terms using the decomposition v = (i·v)i + (j·v)j + (k·v)k.",
+      "Reduce the equation to a linear form αv = w and solve v = w/α, provided α ≠ 0."
+    ],
+    "pitfall_check": "Placement errors are the usual mistake: in the expansion, b, the middle vector of the inner cross product, takes the plus sign. Substitute the solved v back into one expanded term to verify."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "request_hash": "0df3f1b351ea540c1cf92286a7b504566b832e86891dcf2c23e4f44688d952f9",
+  "completed_at": "2026-12-01T06:17:10.947881+00:00",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 7701,
+    "duration_api_ms": 7701,
+    "result": "{\"method\":\"提取最大公因式，再判断剩下的二次因式能否继续分解。默认在整数（有理数）系数范围内因式分解。\",\"solution\":\"三项的系数分别为32、-4、20，它们的最大公因数是4。三项都含有x，x的最低次数是1，所以公因式为4x。提取后得到：32x^3-4x^2+20x = 4x(8x^2 - x + 5)。接着检查二次式8x^2 - x + 5，其判别式为\\\\Delta = (-1)^2 - 4\\\\cdot 8\\\\cdot 5 = 1 - 160 = -159 < 0。它没有实根，因此在有理数和实数范围内都不能再分解。另外，8、-1、5的最大公因数是1，括号内已经没有可提取的常数因子。关于歧义：如果允许复数系数，可以继续分解为4x\\\\cdot 8\\\\left(x-\\\\frac{1+i\\\\sqrt{159}}{16}\\\\right)\\\\left(x-\\\\frac{1-i\\\\sqrt{159}}{16}\\\\right)。按通常的整数系数分解约定，结果为4x(8x^2-x+5)。\",\"verification\":\"把结果展开：4x\\\\cdot 8x^2 = 32x^3，4x\\\\cdot(-x) = -4x^2，4x\\\\cdot 5 = 20x，合起来正好是原式。再代入x=1独立检验：原式为32-4+20=48，分解式为4\\\\cdot(8-1+5)=4\\\\cdot 12=48，两者一致。\",\"final_answer\":\"\\\\boxed{4x(8x^2-x+5)}\"}",
+    "session_id": "30a42a8e-0fbf-40d2-b7e2-f8ef34573ad3",
+    "request_id": "14ad0d6b-55c7-43e8-b16d-c2a1729e9f8f",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 666,
+      "cacheReadTokens": 10313,
+      "cacheWriteTokens": 9890
+    }
+  }
+}

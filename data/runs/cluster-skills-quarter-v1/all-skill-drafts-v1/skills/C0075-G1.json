@@ -1,0 +1,18 @@
+{
+  "group_id": "C0075-G1",
+  "side": "training",
+  "source_id": "78c93a8fe9f1c7d3",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Simplify sums of trig products by reducing angles and using product-to-sum",
+    "when_to_use": "Use for a sum of products sin A cos B (or similar) in degrees, where the angles reduce to acute angles whose combinations hit special angles or cancel. It does not apply to products whose resulting sums never simplify.",
+    "procedure": [
+      "Reduce each angle to an acute reference angle with the correct sign, using sin(180°+θ) = −sin θ, cos(360°−θ) = cos θ and sin θ = cos(90°−θ).",
+      "Rewrite every term with the reduced angles.",
+      "Apply product-to-sum: cos A cos B = ½[cos(A−B) + cos(A+B)] and sin A cos A = ½ sin 2A.",
+      "Use cofunctions, for example cos 70° = sin 20°, to cancel terms, then evaluate the special-angle values that remain."
+    ],
+    "pitfall_check": "Check the sign of each reduced term from its quadrant (for example, 260° is in quadrant III, so its sine is negative). Confirm the final answer by evaluating the original expression numerically."
+  }
+}

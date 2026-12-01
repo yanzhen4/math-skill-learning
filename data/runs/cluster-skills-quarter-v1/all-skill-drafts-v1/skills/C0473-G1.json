@@ -1,0 +1,18 @@
+{
+  "group_id": "C0473-G1",
+  "side": "training",
+  "source_id": "7be99e7699d6aa88",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Solving C(n,a)+C(n,a+1)=C(n+1,k) with Pascal and symmetry",
+    "when_to_use": "Use when a sum of two binomial coefficients with the same top n and consecutive bottoms is set equal to C(n+1,k), with k an unknown integer and 0≤k≤n+1. The bottoms must be consecutive, otherwise Pascal's identity does not apply.",
+    "procedure": [
+      "Apply Pascal's identity: C(n,a)+C(n,a+1)=C(n+1,a+1).",
+      "Use the symmetry C(N,j)=C(N,N-j) with N=n+1 to get the second solution k=N-(a+1).",
+      "Use the fact that C(N,k) strictly increases up to k=N/2 and strictly decreases after it. So each value is taken by at most two k values, and these are the two solutions.",
+      "If the two solutions coincide (a+1=N/2), there is only one solution. Otherwise their sum is N=n+1."
+    ],
+    "pitfall_check": "Don't forget the symmetric solution, and don't count it twice when a+1=N/2. Check: the two k values must be in [0,N] and must add up to exactly N."
+  }
+}

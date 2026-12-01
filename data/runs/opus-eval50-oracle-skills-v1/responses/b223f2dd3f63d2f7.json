@@ -1,0 +1,21 @@
+{
+  "problem_id": "b223f2dd3f63d2f7",
+  "request_sha256": "fa05583aa78be5e7c225225c7cbb3657cffb6a8859aacd3fddf47e243c2a2a19",
+  "completed_at": "2026-11-30T05:38:22.267354+00:00",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3406,
+    "duration_api_ms": 3406,
+    "result": "{\"problem_id\": \"b223f2dd3f63d2f7\", \"name\": \"Convert a fraction with only factors of 2 and 5 in the denominator to a terminating decimal\", \"when_to_use\": \"Use when a fraction N/(2^a·5^b) has an integer numerator N and a denominator whose only prime factors are 2 and 5, and you need its exact decimal form.\", \"procedure\": \"1) Let k = max(a, b). 2) Multiply the numerator and denominator by 2^(k−a)·5^(k−b) so the denominator becomes 10^k. 3) Compute the new numerator M = N·2^(k−a)·5^(k−b). 4) Write M, then move the decimal point k places to the left, adding leading zeros if needed. Check: multiplying your decimal by 10^k should give M exactly.\"}",
+    "session_id": "8d489573-1f07-4f9b-ae39-876460ee51cd",
+    "request_id": "0832f0cf-ff50-471c-808f-e7145c6ab93c",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 275,
+      "cacheReadTokens": 19974,
+      "cacheWriteTokens": 392
+    }
+  }
+}

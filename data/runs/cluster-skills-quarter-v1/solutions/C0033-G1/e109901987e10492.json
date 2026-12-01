@@ -1,0 +1,20 @@
+{
+  "solution": {
+    "method": "展开范数的平方：\\|\\mathbf{a}+\\mathbf{b}\\|^2=\\|\\mathbf{a}\\|^2+2\\mathbf{a}\\cdot\\mathbf{b}+\\|\\mathbf{b}\\|^2，再用 \\mathbf{a}\\cdot\\mathbf{b}=\\|\\mathbf{a}\\|\\|\\mathbf{b}\\|\\cos\\theta 求 \\cos\\theta。适用于任意实内积空间，只要两个向量都不是零向量（这里 6 和 8 都不为 0，所以夹角有定义）。",
+    "solution": "由 \\|\\mathbf{a}+\\mathbf{b}\\|^2=\\|\\mathbf{a}\\|^2+2\\mathbf{a}\\cdot\\mathbf{b}+\\|\\mathbf{b}\\|^2 得 121=36+2\\mathbf{a}\\cdot\\mathbf{b}+64，所以 2\\mathbf{a}\\cdot\\mathbf{b}=21，即 \\mathbf{a}\\cdot\\mathbf{b}=\\tfrac{21}{2}。于是 \\cos\\theta=\\dfrac{\\mathbf{a}\\cdot\\mathbf{b}}{\\|\\mathbf{a}\\|\\|\\mathbf{b}\\|}=\\dfrac{21/2}{48}=\\dfrac{21}{96}=\\dfrac{7}{32}。定义域与边界：\\theta\\in[0,\\pi]，所以 \\cos\\theta 必须在 [-1,1] 内，而 7/32\\approx0.21875 符合。数据也满足三角不等式 |8-6|=2\\le 11\\le 14=8+6，所以这样的向量确实存在。答案唯一，没有增根或漏解，也不涉及单位。",
+    "verification": "代回检验：36+64+2\\cdot48\\cdot\\tfrac{7}{32}=100+21=121=11^2，成立。独立方法（余弦定理）：以 \\mathbf{a}、\\mathbf{b} 为邻边作平行四边形，对角线 \\mathbf{a}+\\mathbf{b} 所对的内角是 \\pi-\\theta，因此 11^2=6^2+8^2-2\\cdot6\\cdot8\\cos(\\pi-\\theta)=100+96\\cos\\theta，解得 \\cos\\theta=21/96=7/32，两种方法结果一致。",
+    "final_answer": "\\cos\\theta=\\boxed{\\dfrac{7}{32}}"
+  },
+  "audit": {
+    "answer_correct": true,
+    "reasoning_correct": true,
+    "needs_human_review": false,
+    "evidence": "我重新做了一遍计算。展开得 ‖a+b‖² = ‖a‖² + 2a·b + ‖b‖²，代入数值为 121 = 36 + 64 + 2a·b，所以 2a·b = 21，a·b = 21/2。于是 cosθ = (21/2)/(6·8) = 21/96 = 7/32 ≈ 0.21875，结果与参考答案的 7/32 完全一致。验证部分的余弦定理推导也正确：平行四边形中对角线 a+b 所对的角是 π−θ，由 cos(π−θ) = −cosθ 得 121 = 100 − 96cos(π−θ) = 100 + 96cosθ，同样解出 cosθ = 21/96。代回检验成立：100 + 2·48·(7/32) = 100 + 21 = 121。定义域和存在性也已核查：7/32 落在 [−1,1] 内；三边 6、8、11 满足严格三角不等式 2 < 11 < 14，所以确实存在一个非退化三角形，夹角有定义且唯一。本题不涉及单位，也没有分支问题。参考解答没有歧义；自动评分判定匹配，与我的人工核验结论一致。",
+    "issues": []
+  },
+  "automatic_check": {
+    "match": true,
+    "status": "parsed"
+  },
+  "approved": true
+}

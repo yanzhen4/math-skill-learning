@@ -1,0 +1,18 @@
+{
+  "group_id": "C0022-G1",
+  "side": "training",
+  "source_id": "114d58e30e76f269",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Converting a point-normal line to slope-intercept form",
+    "when_to_use": "Use when a line in the plane is given as n·(X − P) = 0, with normal vector n = (n1, n2) and point P = (p1, p2), and you need y = mx + b. This requires n2 ≠ 0. If n2 = 0, the line is vertical, x = p1, and it has no slope-intercept form.",
+    "procedure": [
+      "Expand the dot product: n1(x − p1) + n2(y − p2) = 0.",
+      "Solve for y: y = −(n1/n2)x + p2 + (n1/n2)p1.",
+      "Read off the slope m = −n1/n2 and the intercept b = p2 + n1p1/n2.",
+      "Report the pair (m, b) in the requested format."
+    ],
+    "pitfall_check": "Substitute P into y = mx + b and confirm that it satisfies the equation. Also confirm that the direction vector (1, m) is perpendicular to n by checking that n1 + n2·m = 0."
+  }
+}

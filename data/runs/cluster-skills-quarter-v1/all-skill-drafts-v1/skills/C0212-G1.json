@@ -1,0 +1,19 @@
+{
+  "group_id": "C0212-G1",
+  "side": "training",
+  "source_id": "9c3ab9a3ef8dea1a",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Combine like terms in a linear expression",
+    "when_to_use": "Use to simplify a sum or difference of single-variable terms and constants that has no parentheses, products of variables, or powers higher than one. If the expression has parentheses, apply distribution first. Different variables or different powers are not like terms and cannot be combined.",
+    "procedure": [
+      "Attach each term's sign, + or −, directly to the term.",
+      "Group the terms that contain the variable separately from the constant terms.",
+      "Add the signed coefficients of the variable terms to get the coefficient of the variable.",
+      "Add the signed constants to get the constant term.",
+      "Write the result as (coefficient)·variable + constant, and omit any part that equals zero."
+    ],
+    "pitfall_check": "A common error is losing a minus sign when moving terms around. To check, substitute an easy value such as t = 1 into both the original and the simplified expressions and confirm that they give the same value."
+  }
+}

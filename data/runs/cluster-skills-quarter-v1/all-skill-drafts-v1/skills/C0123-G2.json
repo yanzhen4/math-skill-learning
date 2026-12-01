@@ -1,0 +1,19 @@
+{
+  "group_id": "C0123-G2",
+  "side": "training",
+  "source_id": "353d166fef9d93ff",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Compare coefficients of non-parallel vectors after expanding a triple product",
+    "when_to_use": "Use when (a × b) × c is set equal to a scalar multiple of a or b, the vectors are nonzero, and they are pairwise non-parallel, and you need the angle between two of them. The comparison of coefficients fails if the vectors are parallel.",
+    "procedure": [
+      "Expand: (a × b) × c = (a·c)b − (b·c)a.",
+      "Move everything to the form αb = βa.",
+      "Since a and b are non-parallel, conclude α = 0 and β = 0.",
+      "Substitute b·c = ‖b‖‖c‖cos θ into the coefficient of a and solve for cos θ.",
+      "Find sin θ = √(1 − cos²θ), which is nonnegative because θ ∈ [0°, 180°]."
+    ],
+    "pitfall_check": "Use the correct sign for this ordering: (a × b) × c = −c × (a × b). Check that |cos θ| ≤ 1 and that sin θ ≥ 0."
+  }
+}

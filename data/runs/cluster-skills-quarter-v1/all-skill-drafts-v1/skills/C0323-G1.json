@@ -1,0 +1,20 @@
+{
+  "group_id": "C0323-G1",
+  "side": "training",
+  "source_id": "7e91dcaf7b7d0512",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Solving rational equations with domain tracking",
+    "when_to_use": "Use for equations made of polynomial fractions that can be factored, where some factors may cancel. Every value that makes any original denominator zero is excluded from the domain, including values whose factor later cancels.",
+    "procedure": [
+      "Factor every numerator and denominator completely.",
+      "List each x that makes any original denominator zero; these values are excluded.",
+      "Cancel common factors, keeping in mind that the excluded values stay excluded.",
+      "Combine fractions that share a denominator, then multiply both sides by the remaining common denominator.",
+      "Move all terms to one side and solve the polynomial by factoring or the quadratic formula.",
+      "Throw out any root that is on the excluded list."
+    ],
+    "pitfall_check": "Canceling a factor removes the visible restriction, which can let an excluded root slip through. Substitute each candidate into the original equation and check that no denominator becomes zero and both sides are equal."
+  }
+}

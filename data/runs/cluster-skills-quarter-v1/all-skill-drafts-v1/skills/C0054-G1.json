@@ -1,0 +1,18 @@
+{
+  "group_id": "C0054-G1",
+  "side": "training",
+  "source_id": "45e60ef57291012d",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Minimize a weighted sum of squares under a linear constraint (Cauchy–Schwarz)",
+    "when_to_use": "Use to minimize Σ wᵢxᵢ² with all wᵢ > 0, subject to Σ cᵢxᵢ = s, where the xᵢ are real and otherwise unrestricted. This fails if some wᵢ ≤ 0, or if extra sign or bound constraints exclude the equality point.",
+    "procedure": [
+      "Apply Cauchy–Schwarz: (Σ cᵢ²/wᵢ)(Σ wᵢxᵢ²) ≥ (Σ cᵢxᵢ)² = s².",
+      "This gives the bound Σ wᵢxᵢ² ≥ s² / Σ(cᵢ²/wᵢ).",
+      "Equality holds when wᵢxᵢ/cᵢ is the same for all i, so xᵢ = λcᵢ/wᵢ.",
+      "Find λ from the constraint: λ = s / Σ(cᵢ²/wᵢ). Then substitute to confirm the minimum is attained."
+    ],
+    "pitfall_check": "Always produce an explicit point where equality holds; otherwise the bound may not be the minimum. Plug that point into both the constraint and the objective."
+  }
+}

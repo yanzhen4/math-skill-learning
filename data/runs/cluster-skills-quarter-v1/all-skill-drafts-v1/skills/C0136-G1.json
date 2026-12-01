@@ -1,0 +1,18 @@
+{
+  "group_id": "C0136-G1",
+  "side": "training",
+  "source_id": "c6d03370ff59418b",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Solve log equations by converting to one base",
+    "when_to_use": "Use this for equations that add logarithms of powers of x whose bases are powers of a common base, such as log_{b^k} x^m. The argument x must be positive. It does not apply directly when x appears inside a log base or when the arguments are unrelated sums.",
+    "procedure": [
+      "Pull exponents out of arguments with log_a(b^c) = c·log_a b, valid for b > 0.",
+      "Rewrite each base as a power of the common base b and use log_{b^k} y = (1/k)·log_b y.",
+      "Combine like terms into C·log_b x = R.",
+      "Solve for log_b x = R/C, then x = b^{R/C}."
+    ],
+    "pitfall_check": "With log x^2 for even exponents, the domain may allow negative x. That gives 2·log|x|, so test whether negative roots also work. Substitute each candidate into the original equation and confirm that all arguments are positive."
+  }
+}

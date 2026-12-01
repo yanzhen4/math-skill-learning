@@ -1,0 +1,18 @@
+{
+  "group_id": "C0687-G1",
+  "side": "training",
+  "source_id": "b962db353a64a914",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Sum the integers in a real interval with the arithmetic series formula",
+    "when_to_use": "Use when asked for the sum of all integers between two real bounds, which may be non-integers or negative. Check whether the bounds are strict or inclusive; this matters only when a bound is itself an integer.",
+    "procedure": [
+      "Find the smallest included integer m: m=⌈lower⌉, raised by 1 if the lower bound is a strict integer bound.",
+      "Find the largest included integer M: M=⌊upper⌋, lowered by 1 if the upper bound is a strict integer bound.",
+      "Count the terms: n=M−m+1.",
+      "Compute the sum as (m+M)/2 · n."
+    ],
+    "pitfall_check": "With negative bounds, ceiling moves toward zero, so ⌈−12.1⌉=−12, not −13. As a check, cancel the symmetric pairs ±k and confirm that the remaining terms add up to the same result."
+  }
+}

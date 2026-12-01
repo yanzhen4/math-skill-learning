@@ -1,0 +1,18 @@
+{
+  "group_id": "C0276-G2",
+  "side": "training",
+  "source_id": "1970cd0965df07c4",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Rationalize a single radical denominator",
+    "when_to_use": "Use for k/√n or k/(m√n) when n > 0 and the denominator is a single radical term. For square roots, multiplying by √n is enough. For cube roots, multiply by ∛(n²) instead.",
+    "procedure": [
+      "Write the radicand as n = s²·r with r squarefree, so that √n = s√r.",
+      "Cancel any common factors between the numerator and the coefficient s.",
+      "Multiply the numerator and denominator by √r, so that the denominator becomes an integer.",
+      "Reduce the resulting fraction to lowest terms."
+    ],
+    "pitfall_check": "The final denominator must contain no radical and the remaining radicand must be squarefree. Check numerically that the result equals the original value."
+  }
+}

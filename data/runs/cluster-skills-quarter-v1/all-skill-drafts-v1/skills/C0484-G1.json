@@ -1,0 +1,18 @@
+{
+  "group_id": "C0484-G1",
+  "side": "training",
+  "source_id": "1274ec9221321d04",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Identical balls into identical boxes as integer partitions",
+    "when_to_use": "Use when both the balls and the boxes are indistinguishable and empty boxes are allowed. The answer is the number of partitions of n into at most k parts. If boxes must be nonempty, count partitions into exactly k parts instead. If balls or boxes are distinguishable, use a different model.",
+    "procedure": [
+      "Translate the problem into finding the number of multisets of box counts that sum to n, using at most k counts. Order does not matter.",
+      "List the partitions in nonincreasing order, a1≥a2≥…≥ak≥0, with Σai=n.",
+      "For k=2, the partitions are (n-j,j) for j=0,…,⌊n/2⌋, which gives ⌊n/2⌋+1 of them.",
+      "For larger k, use the recursion p(n,k)=p(n,k-1)+p(n-k,k), where p(n,k) counts partitions of n into at most k parts."
+    ],
+    "pitfall_check": "Don't count (a,b) and (b,a) as different. Include the all-in-one-box case unless empty boxes are forbidden. Check: list the partitions explicitly in nonincreasing form and confirm there are no duplicates."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "group_id": "C0519-G1",
+  "side": "training",
+  "source_id": "b3d98aed3f863d7c",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Converting cos to sin within a restricted angle interval",
+    "when_to_use": "Use when solving sin n°=cos θ° (or the reverse) for an integer n in a stated interval such as [-90,90], where sine is one-to-one. If the interval is wider, extra solutions can come from sin x=sin(180°-x).",
+    "procedure": [
+      "Reduce θ modulo 360° to get an equivalent angle θ'.",
+      "Apply the cofunction identity cos θ'=sin(90°-θ').",
+      "If 90°-θ' is not in the interval, adjust it using sin x=sin(180°-x) or sin x=sin(x±360°).",
+      "Choose the value in the interval. Over [-90,90] sine is one-to-one, so the solution is unique there."
+    ],
+    "pitfall_check": "Write 90°-θ', not θ'-90°, because the order flips the sign. Check: the cos value and the sin value must have the same sign, and the chosen n must lie inside the interval."
+  }
+}

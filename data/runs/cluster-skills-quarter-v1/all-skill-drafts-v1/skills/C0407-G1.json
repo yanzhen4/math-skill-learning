@@ -1,0 +1,18 @@
+{
+  "group_id": "C0407-G1",
+  "side": "training",
+  "source_id": "a993923dabb17317",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Simplify nested radicals and powers using exponent rules",
+    "when_to_use": "Use when an expression stacks square roots or nth roots with integer powers of a positive base, such as (√((√b)^p))^q. Requires b>0 so that (b^r)^s=b^(rs) holds. Be careful with negative bases or even roots of variables whose sign is unknown, because then √(x²)=|x|.",
+    "procedure": [
+      "Rewrite every root as a fractional exponent: √u=u^(1/2) and the nth root of u is u^(1/n).",
+      "Multiply the exponents from the innermost level outward to get the total exponent e on b.",
+      "Alternatively, cancel pairs where squaring meets a square root: (√u)²=u.",
+      "Evaluate b^e. If e is a half-integer, write the result as an integer times √b."
+    ],
+    "pitfall_check": "Recompute the total exponent as the product of all the layers. Check whether e is an integer. If it is not, the answer still contains a radical and should be simplified, not rounded."
+  }
+}

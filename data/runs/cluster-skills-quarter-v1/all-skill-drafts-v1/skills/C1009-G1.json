@@ -1,0 +1,19 @@
+{
+  "group_id": "C1009-G1",
+  "side": "training",
+  "source_id": "2dec1ccf374d46a8",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Classify a conic with no xy term by completing the square",
+    "when_to_use": "Use for Ax² + Cy² + Dx + Ey + F = 0 with no xy term, when you need to choose among parabola, circle, ellipse, hyperbola, point, line, two lines, or empty.",
+    "procedure": [
+      "Move all constants to one side.",
+      "Complete the square for each variable: A(x + D/(2A))² + C(y + E/(2C))² = K, where K is the new constant on the right.",
+      "If A and C have the same sign, compare with K: if K has that same sign, the graph is an ellipse (a circle when A = C); if K = 0, it is a point; if K has the opposite sign, it is empty.",
+      "If A and C have opposite signs: K ≠ 0 gives a hyperbola, and K = 0 gives two intersecting lines.",
+      "If exactly one of A, C is zero, the graph is a parabola, unless the remaining linear term also vanishes, in which case it is a line, two lines, or empty."
+    ],
+    "pitfall_check": "When completing the square with a leading coefficient A, subtract A·(D/2A)², not just (D/2A)². Then recompute K and check its sign."
+  }
+}

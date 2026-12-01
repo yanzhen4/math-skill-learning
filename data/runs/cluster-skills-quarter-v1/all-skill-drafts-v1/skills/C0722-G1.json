@@ -1,0 +1,18 @@
+{
+  "group_id": "C0722-G1",
+  "side": "training",
+  "source_id": "21147467fd3a71cf",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Two numbers from their sum and difference",
+    "when_to_use": "Use when two unknown numbers are described only by their sum S and their difference D, with the larger minus the smaller. If the condition involves a ratio or a product instead, use a different method.",
+    "procedure": [
+      "Let x be the larger number and y the smaller, so x + y = S and x − y = D.",
+      "Add the two equations to get x = (S + D)/2.",
+      "Subtract them to get y = (S − D)/2.",
+      "Return whichever number the question asks for."
+    ],
+    "pitfall_check": "Confirm that x + y = S, x − y = D, and x ≥ y. If D is negative, the labels for larger and smaller are swapped."
+  }
+}

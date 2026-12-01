@@ -1,0 +1,219 @@
+[
+  {
+    "sample_id": "preview-01",
+    "problem_id": "6a0af2f27f2dec7e",
+    "selected_skill": "S2",
+    "acceptable_skill_ids": [
+      "S1",
+      "S2"
+    ],
+    "reviewer": "Codex author self-review; no independent Opus review",
+    "checks": [
+      "Convert all four binary numerals, preserving the units digit.",
+      "Combine signed values to 17 and convert back to binary."
+    ],
+    "reference_answer": "10001_2",
+    "candidate_skill_ids": {
+      "S1": "b7ea5462b2b42217",
+      "S2": "6a0af2f27f2dec7e",
+      "S3": "bf89b01d728fba02",
+      "S4": "d6a57f38430f4eb9"
+    },
+    "status": "preview_draft",
+    "answer_verifier_passed": true
+  },
+  {
+    "sample_id": "preview-02",
+    "problem_id": "bf89b01d728fba02",
+    "selected_skill": "S4",
+    "acceptable_skill_ids": [
+      "S4"
+    ],
+    "reviewer": "Codex author self-review; no independent Opus review",
+    "checks": [
+      "Expand both compositions and cancel x terms.",
+      "Factor and use A != B."
+    ],
+    "reference_answer": "0",
+    "candidate_skill_ids": {
+      "S1": "8126aace8065626a",
+      "S2": "9aa71c3131178acb",
+      "S3": "6a0af2f27f2dec7e",
+      "S4": "bf89b01d728fba02"
+    },
+    "status": "preview_draft",
+    "answer_verifier_passed": true
+  },
+  {
+    "sample_id": "preview-03",
+    "problem_id": "6b4c76565432d3e1",
+    "selected_skill": "S3",
+    "acceptable_skill_ids": [
+      "S3"
+    ],
+    "reviewer": "Codex author self-review; no independent Opus review",
+    "checks": [
+      "Use the circle equation at the outer vertex.",
+      "Choose positive root and compute area percentage."
+    ],
+    "reference_answer": "4\\%",
+    "candidate_skill_ids": {
+      "S1": "d2015b18bee52006",
+      "S2": "6a0af2f27f2dec7e",
+      "S3": "6b4c76565432d3e1",
+      "S4": "728df9650f645b85"
+    },
+    "status": "preview_draft",
+    "answer_verifier_passed": true
+  },
+  {
+    "sample_id": "preview-04",
+    "problem_id": "06c67656cdaa513b",
+    "selected_skill": "S2",
+    "acceptable_skill_ids": [
+      "S2"
+    ],
+    "reviewer": "Codex author self-review; no independent Opus review",
+    "checks": [
+      "Identify corresponding and vertical angles.",
+      "Solve t=3t-108."
+    ],
+    "reference_answer": "54^\\circ",
+    "candidate_skill_ids": {
+      "S1": "6a0af2f27f2dec7e",
+      "S2": "06c67656cdaa513b",
+      "S3": "1bffcfc97f782fbd",
+      "S4": "e18a91977b910c1b"
+    },
+    "status": "preview_draft",
+    "answer_verifier_passed": true
+  },
+  {
+    "sample_id": "preview-05",
+    "problem_id": "006fa8668936c154",
+    "selected_skill": "S2",
+    "acceptable_skill_ids": [
+      "S2"
+    ],
+    "reviewer": "Codex author self-review; no independent Opus review",
+    "checks": [
+      "Bound color changes by 10 and show the bound is attained.",
+      "Count six nonempty red runs and take remainder."
+    ],
+    "reference_answer": "3",
+    "candidate_skill_ids": {
+      "S1": "6a0af2f27f2dec7e",
+      "S2": "006fa8668936c154",
+      "S3": "428de399bafc02a6",
+      "S4": "ecb81c7d337b5078"
+    },
+    "status": "preview_draft",
+    "answer_verifier_passed": true
+  },
+  {
+    "sample_id": "preview-06",
+    "problem_id": "b6ccf2b9cff4a95f",
+    "selected_skill": "S2",
+    "acceptable_skill_ids": [
+      "S2"
+    ],
+    "reviewer": "Codex author self-review; no independent Opus review",
+    "checks": [
+      "Read the four exact fill vertices.",
+      "Compute squared side length and divide by large-square area."
+    ],
+    "reference_answer": "\\frac{1}{8}",
+    "candidate_skill_ids": {
+      "S1": "f442f0c6ab3fa0ac",
+      "S2": "b6ccf2b9cff4a95f",
+      "S3": "6a0af2f27f2dec7e",
+      "S4": "b9795104d43570ef"
+    },
+    "status": "preview_draft",
+    "answer_verifier_passed": true
+  },
+  {
+    "sample_id": "preview-07",
+    "problem_id": "f3b06ed793844ef2",
+    "selected_skill": "S1",
+    "acceptable_skill_ids": [
+      "S1"
+    ],
+    "reviewer": "Codex author self-review; no independent Opus review",
+    "checks": [
+      "Apply two successive discount multipliers.",
+      "Keep the original price factor and check result."
+    ],
+    "reference_answer": "35",
+    "candidate_skill_ids": {
+      "S1": "f3b06ed793844ef2",
+      "S2": "6a0af2f27f2dec7e",
+      "S3": "40b8be56282967f1",
+      "S4": "e685ffec9dbcbcd6"
+    },
+    "status": "preview_draft",
+    "answer_verifier_passed": true
+  },
+  {
+    "sample_id": "preview-08",
+    "problem_id": "d3f9861bac5c8979",
+    "selected_skill": "S3",
+    "acceptable_skill_ids": [
+      "S3"
+    ],
+    "reviewer": "Codex author self-review; no independent Opus review",
+    "checks": [
+      "Use exponent period 2 and n residues modulo 3.",
+      "Combine residues modulo 6 and verify minimum."
+    ],
+    "reference_answer": "4",
+    "candidate_skill_ids": {
+      "S1": "1e326eada9915569",
+      "S2": "64d167dc4a3a7244",
+      "S3": "d3f9861bac5c8979",
+      "S4": "bf89b01d728fba02"
+    },
+    "status": "preview_draft",
+    "answer_verifier_passed": true
+  },
+  {
+    "sample_id": "preview-09",
+    "problem_id": "a5f773f67e148d21",
+    "selected_skill": "none",
+    "acceptable_skill_ids": [],
+    "reviewer": "Codex author self-review; no independent Opus review",
+    "checks": [
+      "Reject all four inapplicable candidates.",
+      "Solve directly."
+    ],
+    "reference_answer": "4",
+    "candidate_skill_ids": {
+      "S1": "b6ccf2b9cff4a95f",
+      "S2": "06c67656cdaa513b",
+      "S3": "6b4c76565432d3e1",
+      "S4": "006fa8668936c154"
+    },
+    "status": "preview_draft",
+    "answer_verifier_passed": true
+  },
+  {
+    "sample_id": "preview-10",
+    "problem_id": "ff127a5c3a005386",
+    "selected_skill": "none",
+    "acceptable_skill_ids": [],
+    "reviewer": "Codex author self-review; no independent Opus review",
+    "checks": [
+      "Reject all four inapplicable candidates.",
+      "Evaluate exact fraction then ceiling."
+    ],
+    "reference_answer": "17",
+    "candidate_skill_ids": {
+      "S1": "06c67656cdaa513b",
+      "S2": "006fa8668936c154",
+      "S3": "b6ccf2b9cff4a95f",
+      "S4": "6b4c76565432d3e1"
+    },
+    "status": "preview_draft",
+    "answer_verifier_passed": true
+  }
+]

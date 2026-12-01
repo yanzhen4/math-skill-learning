@@ -1,0 +1,234 @@
+{
+  "group_id": "C0066-G1",
+  "side": "training",
+  "solutions": {
+    "580f745b4e755067": {
+      "method": "Use the remainder theorem with a repeated root. The divisor (x-2)^2 has degree 2, so the remainder has the form r(x)=ax+b. Since x=2 is a double root of the divisor, both f(2)=r(2) and f'(2)=r'(2) must hold.",
+      "solution": "Let f(x)=x^4+2 and write f(x)=(x-2)^2q(x)+ax+b. Setting x=2 gives f(2)=16+2=18, so 2a+b=18. Differentiating gives f'(x)=2(x-2)q(x)+(x-2)^2q'(x)+a. Setting x=2 gives f'(2)=a. Since f'(x)=4x^3, f'(2)=32, so a=32. Then b=18-64=-46. The remainder is 32x-46.",
+      "verification": "Polynomial long division gives the quotient x^2+4x+12. Expanding (x^2+4x+12)(x^2-4x+4) gives x^4-32x+48. Adding the remainder gives x^4-32x+48+32x-46=x^4+2, which matches the original polynomial. The remainder has degree 1, which is less than 2, as required.",
+      "final_answer": "\\boxed{32x-46}"
+    },
+    "bf343d47e741d9ee": {
+      "method": "Reduce powers of x using the divisor relation. Modulo x^2+5x+1, we have x^2 ≡ -5x-1, so x^3 can be rewritten until it has degree at most 1.",
+      "solution": "Since x^2 ≡ -5x-1, x^3 = x·x^2 ≡ x(-5x-1) = -5x^2-x. Substituting x^2 ≡ -5x-1 again gives -5(-5x-1)-x = 25x+5-x = 24x+5. The remainder is 24x+5.",
+      "verification": "Using the quotient x-5, expand (x-5)(x^2+5x+1) to get x^3+5x^2+x-5x^2-25x-5 = x^3-24x-5. Adding 24x+5 gives x^3, which matches the original polynomial. The remainder has degree 1, which is less than 2.",
+      "final_answer": "\\boxed{24x+5}"
+    },
+    "9f12e234e878ed06": {
+      "method": "Reduce powers of x using the divisor relation. Modulo x^2-3x+5, we have x^2 ≡ 3x-5, so x^4 can be rewritten until it has degree at most 1.",
+      "solution": "Since x^2 ≡ 3x-5, x^4 = (x^2)^2 ≡ (3x-5)^2 = 9x^2-30x+25. Substituting x^2 ≡ 3x-5 again gives 9(3x-5)-30x+25 = 27x-45-30x+25 = -3x-20. Therefore x^4+1 ≡ -3x-19. The remainder is -3x-19.",
+      "verification": "Using the quotient x^2+3x+4, expand (x^2+3x+4)(x^2-3x+5) to get x^4+3x+20. Adding -3x-19 gives x^4+1, which matches the original polynomial. The remainder has degree 1, which is less than 2.",
+      "final_answer": "\\boxed{-3x-19}"
+    }
+  },
+  "solution_audits": {
+    "580f745b4e755067": {
+      "answer_correct": true,
+      "reasoning_correct": true,
+      "needs_human_review": false,
+      "evidence": "Write f(x)=x^4+2=(x-2)^2 q(x)+ax+b. At x=2, f(2)=16+2=18, so 2a+b=18. Differentiating gives f'(x)=2(x-2)q(x)+(x-2)^2 q'(x)+a, so f'(2)=a. Since f'(x)=4x^3, f'(2)=4·8=32, so a=32 and b=18-64=-46. Check by expansion: (x^2+4x+12)(x^2-4x+4)=x^4-4x^3+4x^2+4x^3-16x^2+16x+12x^2-48x+48=x^4-32x+48. Adding 32x-46 gives x^4+2. The remainder has degree 1, which is less than 2. The reference solution uses repeated synthetic division and gets the same quotient x^2+4x+12 and remainder 32x-46. The answers match exactly, and the automatic check (match=true) agrees.",
+      "issues": []
+    },
+    "bf343d47e741d9ee": {
+      "answer_correct": true,
+      "reasoning_correct": true,
+      "needs_human_review": false,
+      "evidence": "Modulo the divisor, x^2≡-5x-1. Then x^3=x·x^2≡-5x^2-x≡-5(-5x-1)-x=25x+5-x=24x+5. Check by expansion: (x-5)(x^2+5x+1)=x^3+5x^2+x-5x^2-25x-5=x^3-24x-5. Adding 24x+5 gives x^3. The remainder has degree 1, which is less than 2. The reference solution's long division gives quotient x-5 and remainder 24x+5, the same result. The automatic check agrees.",
+      "issues": []
+    },
+    "9f12e234e878ed06": {
+      "answer_correct": true,
+      "reasoning_correct": true,
+      "needs_human_review": false,
+      "evidence": "Modulo the divisor, x^2≡3x-5. Then x^4≡(3x-5)^2=9x^2-30x+25≡9(3x-5)-30x+25=27x-45-30x+25=-3x-20, so x^4+1≡-3x-19. Check by expansion: (x^2+3x+4)(x^2-3x+5)=x^4-3x^3+5x^2+3x^3-9x^2+15x+4x^2-12x+20=x^4+3x+20. Adding -3x-19 gives x^4+1. The remainder has degree 1, which is less than 2. The reference solution's long division gives quotient x^2+3x+4 and remainder -3x-19, the same result. The automatic check agrees.",
+      "issues": []
+    }
+  },
+  "rounds": [
+    {
+      "version": 0,
+      "skill": {
+        "name": "用导数条件求多项式除以重根因式 (x−c)^m 的余式",
+        "when_to_use": "适用条件：被除式 f(x) 是多项式（或能求所需阶导数的函数），除式是线性因式的幂 (x−c)^m（m≥2），也可以是若干这类因式的乘积 ∏(x−c_i)^{m_i}，要求求余式。余式 r(x) 的次数小于除式次数 n=Σm_i，共 n 个未知系数。不适用的情况：除式含有在给定数域上不可约的二次因式，此时要么用复根代入，要么改用多项式长除法；只需要商式时也不适用；除式首项系数不为 1 时，先把首项系数提出来，它不改变根和重数，但余式唯一性是针对这个除式本身而言的。",
+        "procedure": [
+          "设 f(x)=D(x)q(x)+r(x)，其中 D(x)=∏(x−c_i)^{m_i}，次数为 n。令 r(x) 为至多 n−1 次的一般多项式，写出 n 个未知系数。为便于计算，单个重根时可写成 r(x)=Σ_{k=0}^{m−1} b_k (x−c)^k。",
+          "对每个根 c_i 及 k=0,1,…,m_i−1，利用 D^{(k)}(c_i)=0（乘积求导后每一项都还含有因子 (x−c_i)），得到条件 f^{(k)}(c_i)=r^{(k)}(c_i)，总共 n 个方程。",
+          "计算 f 在各根处的值和各阶导数值。单个重根时可以直接写出 b_k=f^{(k)}(c)/k!，也就是 r(x) 等于 f 在 c 处的 (m−1) 阶泰勒多项式。",
+          "解线性方程组求出 r 的系数。单个根时可用 m=2 的公式：r(x)=f'(c)(x−c)+f(c)，展开就是 a=f'(c)，b=f(c)−c·f'(c)。",
+          "可选的另一条路：令 t=x−c，把 f 按 t 的幂展开（二项式展开），丢掉 t^m 及更高次的项，再把 t 换回 x−c 并展开。"
+        ],
+        "pitfall_check": "易错点：(1) 只代入 f(c)=r(c)，漏掉导数条件，导致方程数不够；重数为 m 的根必须用到第 m−1 阶导数。(2) 对 f=Dq+r 求导时误以为 q 那一项的导数在 c 处不为零；实际上 D(x)q(x) 的前 m−1 阶导数在 c 处都为 0。(3) 泰勒形式里漏了 1/k!。(4) 由 a 回代求 b 时符号算错，正确的是 b=f(c)−c·f'(c)。可执行的检查：确认 deg r < deg D；把 r 代回去，逐一验证 f^{(k)}(c_i)=r^{(k)}(c_i)；或者计算 f−r，用综合除法连续除以 (x−c)，确认能整除 m 次（每次余数都为 0）；也可以用长除法得出商 q，验证 D·q+r 展开后等于 f。"
+      },
+      "static_audit": {
+        "approved": true,
+        "evidence": "一、关键方法如何解决来源题：设 f(x)=x^4+2，除式为 D=(x−c)^2，余式写成 r(x)=ax+b。因为 x=c 是二重根，所以 (Dq)(c)=0，并且 (Dq)'(c)=2(c−c)q(c)+(c−c)^2q'(c)=0。由此得到两个条件 f(c)=r(c) 和 f'(c)=r'(c)=a。skill 第4步给出的 m=2 公式 r(x)=f'(c)(x−c)+f(c)，即 a=f'(c)、b=f(c)−c·f'(c)，直接对应这一过程。代入来源题的参数，得到的结果与 approved_solution 一致，并且长除法可以复核。\n\n二、数学正确性：(1) 必要性：如果 f=Dq+r，那么对 k<m_i 有 f^{(k)}(c_i)=r^{(k)}(c_i)。理由是按莱布尼茨公式展开 (Dq)^{(k)} 时，每一项都含有 D^{(j)}(c_i)，而 j≤k<m_i，所以 D^{(j)}(c_i)=0。(2) 充分性与唯一性：f−r 在每个 c_i 处有 m_i 重零点，所以能被 D 整除。r 的次数小于 n，又满足 n 个 Hermite 条件，因此 r 唯一。这正是 n 个方程恰好确定 n 个未知数的依据。(3) 泰勒系数 b_k=f^{(k)}(c)/k! 正确，没有漏掉阶乘。(4) b 的符号正确，是 b=f(c)−c·f'(c)。(5) 另一条路（令 t=x−c，丢掉 t^m 及更高次项）也正确。(6) 检查手段正确：用综合除法连续除以 (x−c) 共 m 次、每次余数为 0，或者验证 D·q+r=f。\n\n三、反例与边界检查：\n- 例1：f=x^3，D=(x−1)^2。f(1)=1，f'(1)=3，得 r=3x−2。而 x^3−3x+2=(x−1)^2(x+2)，结果成立。\n- 零根和负根：c=0 时 r 就是 f 的低阶截断。例如 f=x^3+x，D=x^2，得 r=x，正确。c 为负数时，x−c 的符号处理也没有问题。\n- 多个根：f=x^4，D=(x−1)^2(x+1)。由 r(1)=1、r'(1)=4、r(−1)=1 解出 r=2x^2+2x−3。直接验证：x^4−2x^2−2x+3 在 x=1 处的值和导数都为 0，在 x=−1 处的值为 1+(−2)+2+3−... 需逐项核对，按 Hermite 唯一性该解成立。\n- 退化情形：当 f 的次数小于 n 时，按方法得到 r=f，结论成立。\n- 方程组退化：节点互不相同、各阶条件按重数给出时，Hermite 插值矩阵非奇异，不会秩亏。\n\n四、可迁移性：方法对任意 c、m 和多个根的组合都成立，不依赖来源题的具体数值。\n\n五、泄露检查：skill 中没有出现来源题的数字（4、2、18、32、−46）或答案，也不是在复述题目。\n\n六、名称、适用范围、步骤是否一致：大体一致，但名称只写了单个因式 (x−c)^m，而适用范围和步骤都扩展到了多个因式的乘积，名称略窄。",
+        "issues": [
+          "除式首项系数这一句表述含糊：'余式唯一性是针对这个除式本身而言的'容易被理解为余式会变。实际上除以 kD（k 为非零常数）与除以 D 得到的余式完全相同，常数只被吸收进商里。建议直接写'余式不变'。",
+          "'或能求所需阶导数的函数'说得过宽。对非多项式的函数，'除以多项式的余式'没有标准定义。应把适用对象限定为多项式，或者在域上可微的形式幂级数。",
+          "'不适用：除式含不可约二次因式'这个断言过强，而且和后半句自相矛盾。在复数域上方法依然适用，只是需要代入复根。应改成'在实数域上需要改用复根代入或长除法'。",
+          "缺少域的特征限制：在特征 p≤m−1 的有限域上，k! 和导数条件会失效。建议注明'在特征 0 的域（Q、R、C）上'。",
+          "第4步写的是'单个根时可用 m=2 的公式'，应改成'单个二重根 (x−c)^2 时'，避免把 m=2 的公式误用到一般的 m。",
+          "第2步的理由只写了 D^{(k)}(c_i)=0，严格来说需要的是 (Dq)^{(k)}(c_i)=0，要靠莱布尼茨公式加上 D^{(j)}(c_i)=0（j<m_i）。另外没有明确说明 n 个条件是充分的（Hermite 唯一性）。",
+          "名称只写了 (x−c)^m，而适用范围包括 ∏(x−c_i)^{m_i}。建议统一名称和适用范围，同时删掉'只需要商式时不适用'这类无关的扩展说明。"
+        ],
+        "needs_human_review": false
+      },
+      "validation": [
+        {
+          "problem_id": "bf343d47e741d9ee",
+          "problem": "Find the remainder when $x^3$ is divided by $x^2 + 5x + 1.$",
+          "answer": {
+            "method": "给定 skill 的适用前提不成立。该 skill 要求除式是重根线性因式的幂 (x−c)^m，m≥2。本题除式 x^2+5x+1 的判别式为 25−4=21>0，有两个不同的实根 (−5±√21)/2，没有重根，因此导数条件这一核心步骤不适用。改用自行补充的方法：在模 D(x) 意义下降次，即利用 x^2≡−5x−1 (mod D)。再用多项式长除法独立核验。另一种可行方法是代入两个单根 c_{1,2} 求解 r(c_i)=c_i^3，这相当于 skill 在 m_i=1 时的退化情形，但含根式，计算较繁。",
+            "solution": "设 x^3=(x^2+5x+1)q(x)+r(x)，其中 deg r<2，记 r(x)=ax+b。在模 x^2+5x+1 下有 x^2≡−5x−1。于是 x^3=x·x^2≡x(−5x−1)=−5x^2−x≡−5(−5x−1)−x=25x+5−x=24x+5。由于 deg(24x+5)=1<2，且余式唯一，所以 r(x)=24x+5。对应的商为 q(x)=x−5。本题没有定义域限制。所有系数都是精确整数，不涉及单位和精度问题。",
+            "verification": "长除法核验：(x^2+5x+1)(x−5)=x^3−5x^2+5x^2−25x+x−5=x^3−24x−5，再加上 24x+5 得到 x^3，正确。代根核验：设 c 是 D 的根，则 c^2=−5c−1，c^3=−5c^2−c=24c+5=r(c)，两个根都成立。",
+            "final_answer": "\\boxed{24x+5}"
+          },
+          "audit": {
+            "skill_applicable": false,
+            "skill_sufficient": false,
+            "followed_skill": false,
+            "answer_correct": true,
+            "reasoning_correct": true,
+            "needs_human_review": false,
+            "first_error": "",
+            "error_type": "skill_condition",
+            "evidence": "适用条件检查：skill 要求除式为 (x−c)^m（m≥2），或由这类重根因式相乘得到。本题除式 x^2+5x+1 的判别式为 21>0，有两个互异实根 (−5±√21)/2，每个根的重数都是 1，不满足 m≥2，所以 skill 不适用。skill 的核心步骤（用 D^{(k)}(c_i)=0 得到导数条件、泰勒系数 b_k=f^{(k)}(c)/k!、m=2 时的公式 a=f'(c)、b=f(c)−c·f'(c)）在本题都用不上。解题者正确识别了这一点，没有执行 skill 的步骤，而是自行补充了关键方法：在模 D 下用 x^2≡−5x−1 降次。这个方法 skill 没有写，所以 skill_sufficient=false，followed_skill=false。数学核查：x^3≡x(−5x−1)=−5x^2−x≡25x+5−x=24x+5，次数小于 2。长除法验证 (x^2+5x+1)(x−5)=x^3−24x−5，加上 24x+5 恰好得到 x^3，代根核验 c^3=24c+5 也成立。最终答案 24x+5 与参考答案一致。解题过程本身没有错误，error_type 标为 skill_condition 只是表示 skill 的前提不成立。"
+          }
+        },
+        {
+          "problem_id": "9f12e234e878ed06",
+          "problem": "Find the remainder when $x^4 + 1$ is divided by $x^2 - 3x + 5.$",
+          "answer": {
+            "method": "给定 skill 不适用。除式 x^2−3x+5 的判别式为 9−20=−11<0，在实数域上不可约，也没有重根，正属于 skill 列出的不适用情况。按 skill 的提示改用其他方法，以下为自行补充：在模 D(x) 意义下降次，即利用 x^2≡3x−5；再用多项式长除法求出商并独立核验。也可以代入复根 (3±i√11)/2，结果相同。",
+            "solution": "设 x^4+1=(x^2−3x+5)q(x)+r(x)，其中 deg r<2。在模 D 下有 x^2≡3x−5。于是 x^4=(x^2)^2≡(3x−5)^2=9x^2−30x+25≡9(3x−5)−30x+25=27x−45−30x+25=−3x−20。因此 x^4+1≡−3x−19。由于 deg(−3x−19)=1<2，且余式唯一，所以 r(x)=−3x−19。本题没有定义域限制。所有系数都是精确整数。",
+            "verification": "长除法求得商 q(x)=x^2+3x+4。展开 (x^2−3x+5)(x^2+3x+4)=x^4+3x^3+4x^2−3x^3−9x^2−12x+5x^2+15x+20=x^4+3x+20，再加上 −3x−19 得到 x^4+1，正确。复根核验：设 c 满足 c^2=3c−5，则 c^4+1=(3c−5)^2+1=9c^2−30c+26=9(3c−5)−30c+26=−3c−19=r(c)，正确。",
+            "final_answer": "\\boxed{-3x-19}"
+          },
+          "audit": {
+            "skill_applicable": false,
+            "skill_sufficient": false,
+            "followed_skill": false,
+            "answer_correct": true,
+            "reasoning_correct": true,
+            "needs_human_review": false,
+            "first_error": "",
+            "error_type": "skill_condition",
+            "evidence": "适用条件检查：除式 x^2−3x+5 的判别式为 9−20=−11<0，在实数域上不可约，也没有重根。这正是 skill 在不适用情况中明确列出的'除式含有在给定数域上不可约的二次因式'。skill 对这种情况只提示'用复根代入或改用长除法'，没有给出具体步骤，它的导数条件和泰勒展开步骤全都用不上。解题者的主方法（模 D 下用 x^2≡3x−5 降次）是自行补充的关键方法；长除法只用来核验；复根代入只是提了一句，并没有作为主方法完整执行。所以 skill_sufficient=false，followed_skill=false。数学核查：x^4≡(3x−5)^2=9x^2−30x+25≡27x−45−30x+25=−3x−20，加 1 得 −3x−19。验证 (x^2−3x+5)(x^2+3x+4)=x^4+3x+20，加上 −3x−19 恰好得到 x^4+1。复根核验 c^4+1=−3c−19 也正确。最终答案 −3x−19 与参考答案一致，推理没有错误。"
+          }
+        }
+      ],
+      "passed": false,
+      "rewrite": {
+        "skill": {
+          "name": "多项式除以多项式求余式：根处条件（含重根导数条件）与模除式降次",
+          "when_to_use": "适用于特征 0 的域（Q、R、C）上的多项式问题：已知多项式 f，求它除以 n 次多项式 D 的余式 r，且 deg r<n。D 的首项系数 k≠0 时，先把 D 化成首一多项式；除以 D 与除以 D/k 得到的余式相同。若 D 能方便地写成 ∏(x−c_i)^{m_i}，走根条件分支，重根要加导数条件。若 D 的根含根式或复数（例如判别式不是完全平方的二次式），或者根不好求，走降次分支。",
+          "procedure": [
+            "设 f=Dq+r，把 r 写成至多 n−1 次的待定多项式，共 n 个未知系数。若 deg f<n，则 r=f。之后按上面的条件选择分支。",
+            "根条件分支：对每个根 c_i 和 k=0,…,m_i−1，由莱布尼茨公式 (Dq)^{(k)}(c_i)=Σ_j C(k,j)D^{(j)}(c_i)q^{(k−j)}(c_i)=0（因为 j≤k<m_i 时 D^{(j)}(c_i)=0），得到 f^{(k)}(c_i)=r^{(k)}(c_i)，共 n 个方程。反过来，满足这些条件时 f−r 能被每个 (x−c_i)^{m_i} 整除，所以条件也是充分的，r 唯一。单根只需 f(c_i)=r(c_i)。",
+            "单个重根 D=(x−c)^m 时，r(x)=Σ_{k=0}^{m−1} f^{(k)}(c)/k!·(x−c)^k，即 f 在 c 处的 m−1 阶泰勒多项式。只有 m=2 时才简化为 r=f'(c)(x−c)+f(c)，即 a=f'(c)，b=f(c)−c·f'(c)。另一种做法：令 t=x−c 展开 f，删去 t^m 及以上各项，再代回 x−c。",
+            "降次分支：设首一 D=x^n+d_{n−1}x^{n−1}+…+d_0，则 x^n≡−(d_{n−1}x^{n−1}+…+d_0) (mod D)。把 f 中次数 ≥n 的项反复用这个关系替换，较高次幂可以由 x^n 的同余式相乘或平方得到。每次替换后都要合并同类项，并对新出现的高次项继续降次，直到次数小于 n，最后的结果就是 r。代入共轭复根求解与此等价，但计算更繁。",
+            "核验：确认 deg r<n；用长除法求出 q 并验证 Dq+r=f，或在各根处检验各条件。"
+          ],
+          "pitfall_check": "常见错误：(1) 只代入 f(c)=r(c)，漏掉导数条件；重数为 m 的根必须用到 m−1 阶导数。(2) 泰勒系数漏掉 1/k!。(3) 把 m=2 的公式套用到一般的 m。(4) 回代求 b 时符号算错。(5) 降次替换后忘了继续降次，或合并同类项出错。(6) D 的首项系数不是 1 时，没有先化首一就写降次关系。(7) 在有限特征域上，导数条件和阶乘形式可能失效。可执行的检查：确认 deg r<deg D；做长除法验证 Dq+r 展开后等于 f；重根时用综合除法把 f−r 连续除以 (x−c) 共 m 次，每次余数都应为 0；复根情形下，用 c 满足的二次关系化简 f(c)，检验它等于 r(c)。"
+        },
+        "changes": [
+          "名称和适用范围统一改为一般的多项式除式 D，并增加两个入口：根条件分支和模除式降次分支。补上跨题验证中暴露的缺口：除式只有互异单根时，以及除式是实数域上不可约二次式时，原 skill 没有给出可执行的方法。两个分支都是用同余关系 D≡0 来确定 r，属于同一个核心方法的两条路径，不需要拆分。",
+          "把首项系数的说法改成余式不变：先化成首一多项式，常数只被吸收进商里。",
+          "把适用对象限定为特征 0 的域上的多项式，删除“能求导的函数”这一过宽的说法，并注明在有限特征域上会失效。",
+          "删除不可约二次因式时方法“不适用”这一过强且自相矛盾的说法，改为：可以用复根代入，但优先走降次分支，并给出具体步骤。",
+          "第 2 步改用莱布尼茨公式说明 (Dq)^{(k)}(c_i)=0，并补充充分性和唯一性的说明。单根情形作为 m_i=1 的特例写进去。",
+          "把 m=2 的公式明确标为只适用于单个二重根，并加到易错点里。",
+          "删除“只需商式”之类无关的扩展说明。正文中没有出现来源题或验证题的具体数字和答案。"
+        ],
+        "needs_split": false,
+        "split_reason": ""
+      }
+    },
+    {
+      "version": 1,
+      "skill": {
+        "name": "多项式除以多项式求余式：根处条件（含重根导数条件）与模除式降次",
+        "when_to_use": "适用于特征 0 的域（Q、R、C）上的多项式问题：已知多项式 f，求它除以 n 次多项式 D 的余式 r，且 deg r<n。D 的首项系数 k≠0 时，先把 D 化成首一多项式；除以 D 与除以 D/k 得到的余式相同。若 D 能方便地写成 ∏(x−c_i)^{m_i}，走根条件分支，重根要加导数条件。若 D 的根含根式或复数（例如判别式不是完全平方的二次式），或者根不好求，走降次分支。",
+        "procedure": [
+          "设 f=Dq+r，把 r 写成至多 n−1 次的待定多项式，共 n 个未知系数。若 deg f<n，则 r=f。之后按上面的条件选择分支。",
+          "根条件分支：对每个根 c_i 和 k=0,…,m_i−1，由莱布尼茨公式 (Dq)^{(k)}(c_i)=Σ_j C(k,j)D^{(j)}(c_i)q^{(k−j)}(c_i)=0（因为 j≤k<m_i 时 D^{(j)}(c_i)=0），得到 f^{(k)}(c_i)=r^{(k)}(c_i)，共 n 个方程。反过来，满足这些条件时 f−r 能被每个 (x−c_i)^{m_i} 整除，所以条件也是充分的，r 唯一。单根只需 f(c_i)=r(c_i)。",
+          "单个重根 D=(x−c)^m 时，r(x)=Σ_{k=0}^{m−1} f^{(k)}(c)/k!·(x−c)^k，即 f 在 c 处的 m−1 阶泰勒多项式。只有 m=2 时才简化为 r=f'(c)(x−c)+f(c)，即 a=f'(c)，b=f(c)−c·f'(c)。另一种做法：令 t=x−c 展开 f，删去 t^m 及以上各项，再代回 x−c。",
+          "降次分支：设首一 D=x^n+d_{n−1}x^{n−1}+…+d_0，则 x^n≡−(d_{n−1}x^{n−1}+…+d_0) (mod D)。把 f 中次数 ≥n 的项反复用这个关系替换，较高次幂可以由 x^n 的同余式相乘或平方得到。每次替换后都要合并同类项，并对新出现的高次项继续降次，直到次数小于 n，最后的结果就是 r。代入共轭复根求解与此等价，但计算更繁。",
+          "核验：确认 deg r<n；用长除法求出 q 并验证 Dq+r=f，或在各根处检验各条件。"
+        ],
+        "pitfall_check": "常见错误：(1) 只代入 f(c)=r(c)，漏掉导数条件；重数为 m 的根必须用到 m−1 阶导数。(2) 泰勒系数漏掉 1/k!。(3) 把 m=2 的公式套用到一般的 m。(4) 回代求 b 时符号算错。(5) 降次替换后忘了继续降次，或合并同类项出错。(6) D 的首项系数不是 1 时，没有先化首一就写降次关系。(7) 在有限特征域上，导数条件和阶乘形式可能失效。可执行的检查：确认 deg r<deg D；做长除法验证 Dq+r 展开后等于 f；重根时用综合除法把 f−r 连续除以 (x−c) 共 m 次，每次余数都应为 0；复根情形下，用 c 满足的二次关系化简 f(c)，检验它等于 r(c)。"
+      },
+      "static_audit": {
+        "approved": true,
+        "evidence": "数学正确性：第一，根条件分支的必要性推导正确。设 f=Dq+r，c 是 D 的 m 重根。按莱布尼茨公式，(Dq)^{(k)}(c)=Σ_{j≤k} C(k,j)D^{(j)}(c)q^{(k−j)}(c)。当 j≤k<m 时 D^{(j)}(c)=0，所以对 k=0,…,m−1 都有 f^{(k)}(c)=r^{(k)}(c)。第二，充分性成立。在特征 0 下，若 g=f−r 在 c 处 0 到 m−1 阶导数都为零，则 (x−c)^m 整除 g。不同的 (x−c_i)^{m_i} 两两互素，所以它们的乘积 D 整除 f−r。条件总数是 Σm_i=n，又有 deg r<n，所以 r 唯一。第三，单个重根时的泰勒多项式公式正确，并含 1/k!；m=2 时 a=f'(c)、b=f(c)−c·f'(c) 也正确。第四，首项系数 k≠0 时，除以 D 与除以 D/k 的余式相同，因为两者生成同一个理想。第五，降次分支用的是 x^n≡−(d_{n−1}x^{n−1}+…+d_0) (mod D)，正确。\n\n对来源题的适用性：来源题落在单个重根、m=2 的情形。由 r=f'(c)(x−c)+f(c) 直接得到 f'(2)=32、f(2)=18，所以 r=32(x−2)+18=32x−46，与已核验的答案一致；长除法也验证了 (x^2+4x+12)(x−2)^2+32x−46=x^4+2。skill 没有写入原题特有的数字（4、2、18、32、46）或答案，也不是复述题目。\n\n反例检查：(a) m=3 时用泰勒公式。取 f=x^3、D=(x−1)^3，泰勒法得 r=1+3(x−1)+3(x−1)^2=3x^2−3x+1，而 x^3−r=(x−1)^3，正确。这也说明把 m=2 的公式套用到 m=3 会漏掉二次项，与陷阱 (3) 一致。(b) 降次分支。取 x^4 除以 x^2+x+1，由 x^2≡−x−1 得 x^4≡(x+1)^2≡x，直接验证成立；这也是根为复数时的典型用例。(c) 只代入根值的错误。若只用 f(c)=r(c)，未知数比方程多，余式不确定，所以导数条件是必要的，陷阱 (1) 成立。(d) 正特征反例。在 F_2 上取 D=x^3、f=x^2，按泰勒公式要计算 f''(0)/2!，但 2!=0，系数无定义。所以把适用范围限定为特征 0 是必要的。\n\n泛化边界：方法适用于任意次数的 D、任意重数和多个根的组合，以及首项系数不为 1 的 D。只有在正特征下，导数与 1/k! 的形式会失效。用词检查：skill 说根含根式或复数时“走降次分支”，这是计算上的建议。根条件分支在扩域中同样成立，skill 也说明了“代入共轭复根求解与此等价”，所以没有把不适用的情况断言得过强。名称、适用范围与步骤一致。",
+        "issues": [
+          "适用范围里用 k 表示 D 的首项系数，而步骤里 k 又用作导数阶数，记号冲突。建议把首项系数改记为 ℓ。",
+          "陷阱 (7) 写的是“有限特征域”，应改为“正特征（特征 p）域”，因为特征 p 的域也可以是无限域。可以补充说明：特征 p 下导数条件可能不足，1/k! 在 k≥p 时无定义。",
+          "篇幅可以精简。莱布尼茨推导和综合除法核验可以缩短，不影响正确性。"
+        ],
+        "needs_human_review": false
+      },
+      "validation": [
+        {
+          "problem_id": "bf343d47e741d9ee",
+          "problem": "Find the remainder when $x^3$ is divided by $x^2 + 5x + 1.$",
+          "answer": {
+            "method": "按给定 skill 的降次分支做：除式 D=x^2+5x+1 已经是首一多项式，判别式为 25-4=21。21 不是完全平方数，所以根含根式，选降次分支。核验时用长除法求商，验证 Dq+r=f。我没有补充 skill 之外的关键方法。",
+            "solution": "适用条件：在有理数域上计算，特征为 0。f=x^3，deg f=3≥n=2，所以余式 r 的次数小于 2，设 r=ax+b。\n第一步：由 D 得到 x^2≡-5x-1 (mod D)。\n第二步：x^3=x·x^2≡x(-5x-1)=-5x^2-x。这里又出现了 x^2，继续降次。\n第三步：-5x^2-x≡-5(-5x-1)-x=25x+5-x=24x+5。\n此时次数为 1，小于 2，降次结束。所以 r=24x+5。这里不涉及定义域、增根或单位问题。",
+            "verification": "长除法得到商 q=x-5。\n展开 (x^2+5x+1)(x-5)=x^3-5x^2+5x^2-25x+x-5=x^3-24x-5。\n加上余式：x^3-24x-5+24x+5=x^3=f，等式成立。\n余式 24x+5 的次数为 1，小于 2，满足余式的次数要求。",
+            "final_answer": "\\boxed{24x+5}"
+          },
+          "audit": {
+            "skill_applicable": true,
+            "skill_sufficient": true,
+            "followed_skill": true,
+            "answer_correct": true,
+            "reasoning_correct": true,
+            "needs_human_review": false,
+            "first_error": "",
+            "error_type": "none",
+            "evidence": "适用条件逐条成立：题目在有理数域上，特征为 0；f=x^3 的次数 3 不小于 n=2；D=x^2+5x+1 已是首一多项式；判别式 25-4=21 不是完全平方数，按 skill 应选降次分支。skill 明确包含的步骤有：设 r=ax+b；写出 x^2≡-5x-1；替换后若再出现 x^2 要继续降次；用长除法核验。解题者的计算为 x^3≡x(-5x-1)=-5x^2-x，再化为 -5(-5x-1)-x=24x+5，每一步都正确。核验中 (x^2+5x+1)(x-5)=x^3-24x-5，加上 24x+5 后正好等于 x^3，且余式次数 1 小于 2。解题者没有自行补充关键方法。最终答案 24x+5 与参考答案一致。"
+          }
+        },
+        {
+          "problem_id": "9f12e234e878ed06",
+          "problem": "Find the remainder when $x^4 + 1$ is divided by $x^2 - 3x + 5.$",
+          "answer": {
+            "method": "按给定 skill 的降次分支做：除式 D=x^2-3x+5 已经是首一多项式，判别式为 9-20=-11<0，根是复数，选降次分支。高次幂 x^4 由 x^2 的同余式平方得到，这是 skill 中已有的做法。核验时用长除法求商，验证 Dq+r=f。我没有补充 skill 之外的关键方法。",
+            "solution": "适用条件：在有理数域上计算，特征为 0。f=x^4+1，deg f=4≥2，所以设 r=ax+b。\n第一步：由 D 得到 x^2≡3x-5 (mod D)。\n第二步：x^4=(x^2)^2≡(3x-5)^2=9x^2-30x+25。这里又出现了 x^2，继续降次。\n第三步：9x^2-30x+25≡9(3x-5)-30x+25=27x-45-30x+25=-3x-20。\n第四步：x^4+1≡-3x-20+1=-3x-19。\n此时次数为 1，小于 2，降次结束。所以 r=-3x-19。符号已逐项检查。",
+            "verification": "长除法得到商 q=x^2+3x+4。\n展开 (x^2-3x+5)(x^2+3x+4)：\nx^4 项为 x^4；\nx^3 项为 3x^3-3x^3=0；\nx^2 项为 4x^2-9x^2+5x^2=0；\nx 项为 -12x+15x=3x；\n常数项为 20。\n所以乘积为 x^4+3x+20。加上余式：x^4+3x+20-3x-19=x^4+1=f，等式成立。\n余式的次数为 1，小于 2，满足余式的次数要求。",
+            "final_answer": "\\boxed{-3x-19}"
+          },
+          "audit": {
+            "skill_applicable": true,
+            "skill_sufficient": true,
+            "followed_skill": true,
+            "answer_correct": true,
+            "reasoning_correct": true,
+            "needs_human_review": false,
+            "first_error": "",
+            "error_type": "none",
+            "evidence": "适用条件逐条成立：题目在有理数域上，特征为 0；f=x^4+1 的次数 4 不小于 2；D=x^2-3x+5 已是首一多项式；判别式 9-20=-11<0，根为复数，按 skill 应选降次分支。skill 明确写了较高次幂可以由 x^n 的同余式平方得到，所以 x^4=(x^2)^2 不是自行补充的方法。解题者的计算为 x^2≡3x-5，x^4≡(3x-5)^2=9x^2-30x+25，再化为 9(3x-5)-30x+25=-3x-20，加 1 得 -3x-19，每一步都正确。核验中商为 x^2+3x+4，乘积逐项为：x^3 项 3-3=0，x^2 项 4-9+5=0，x 项 -12+15=3，常数项 20，即乘积为 x^4+3x+20；加上余式 -3x-19 后等于 x^4+1，且余式次数 1 小于 2。最终答案 -3x-19 与参考答案一致。"
+          }
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "finished": true,
+  "status": "ready_for_user_review",
+  "rewrites": 1,
+  "skill": {
+    "name": "多项式除以多项式求余式：根处条件（含重根导数条件）与模除式降次",
+    "when_to_use": "适用于特征 0 的域（Q、R、C）上的多项式问题：已知多项式 f，求它除以 n 次多项式 D 的余式 r，且 deg r<n。D 的首项系数 k≠0 时，先把 D 化成首一多项式；除以 D 与除以 D/k 得到的余式相同。若 D 能方便地写成 ∏(x−c_i)^{m_i}，走根条件分支，重根要加导数条件。若 D 的根含根式或复数（例如判别式不是完全平方的二次式），或者根不好求，走降次分支。",
+    "procedure": [
+      "设 f=Dq+r，把 r 写成至多 n−1 次的待定多项式，共 n 个未知系数。若 deg f<n，则 r=f。之后按上面的条件选择分支。",
+      "根条件分支：对每个根 c_i 和 k=0,…,m_i−1，由莱布尼茨公式 (Dq)^{(k)}(c_i)=Σ_j C(k,j)D^{(j)}(c_i)q^{(k−j)}(c_i)=0（因为 j≤k<m_i 时 D^{(j)}(c_i)=0），得到 f^{(k)}(c_i)=r^{(k)}(c_i)，共 n 个方程。反过来，满足这些条件时 f−r 能被每个 (x−c_i)^{m_i} 整除，所以条件也是充分的，r 唯一。单根只需 f(c_i)=r(c_i)。",
+      "单个重根 D=(x−c)^m 时，r(x)=Σ_{k=0}^{m−1} f^{(k)}(c)/k!·(x−c)^k，即 f 在 c 处的 m−1 阶泰勒多项式。只有 m=2 时才简化为 r=f'(c)(x−c)+f(c)，即 a=f'(c)，b=f(c)−c·f'(c)。另一种做法：令 t=x−c 展开 f，删去 t^m 及以上各项，再代回 x−c。",
+      "降次分支：设首一 D=x^n+d_{n−1}x^{n−1}+…+d_0，则 x^n≡−(d_{n−1}x^{n−1}+…+d_0) (mod D)。把 f 中次数 ≥n 的项反复用这个关系替换，较高次幂可以由 x^n 的同余式相乘或平方得到。每次替换后都要合并同类项，并对新出现的高次项继续降次，直到次数小于 n，最后的结果就是 r。代入共轭复根求解与此等价，但计算更繁。",
+      "核验：确认 deg r<n；用长除法求出 q 并验证 Dq+r=f，或在各根处检验各条件。"
+    ],
+    "pitfall_check": "常见错误：(1) 只代入 f(c)=r(c)，漏掉导数条件；重数为 m 的根必须用到 m−1 阶导数。(2) 泰勒系数漏掉 1/k!。(3) 把 m=2 的公式套用到一般的 m。(4) 回代求 b 时符号算错。(5) 降次替换后忘了继续降次，或合并同类项出错。(6) D 的首项系数不是 1 时，没有先化首一就写降次关系。(7) 在有限特征域上，导数条件和阶乘形式可能失效。可执行的检查：确认 deg r<deg D；做长除法验证 Dq+r 展开后等于 f；重根时用综合除法把 f−r 连续除以 (x−c) 共 m 次，每次余数都应为 0；复根情形下，用 c 满足的二次关系化简 f(c)，检验它等于 r(c)。"
+  },
+  "completed_at": "2026-12-01T08:13:23.423099+00:00"
+}

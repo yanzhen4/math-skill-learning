@@ -1,0 +1,50 @@
+{
+  "framework": "llamafactory",
+  "config": {
+    "model_name_or_path": "Qwen/Qwen3.5-0.8B",
+    "model_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+    "stage": "sft",
+    "do_train": true,
+    "finetuning_type": "lora",
+    "lora_rank": 32,
+    "lora_alpha": 64,
+    "lora_dropout": 0.0,
+    "lora_target": "all",
+    "template": "qwen3_5",
+    "enable_thinking": false,
+    "train_on_prompt": false,
+    "packing": false,
+    "cutoff_len": 4096,
+    "dataset": "cs230_skills",
+    "preprocessing_num_workers": 1,
+    "overwrite_cache": true,
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 16,
+    "learning_rate": 1e-05,
+    "max_steps": 60,
+    "lr_scheduler_type": "cosine",
+    "warmup_ratio": 0.05,
+    "weight_decay": 0.0,
+    "bf16": true,
+    "fp16": false,
+    "gradient_checkpointing": true,
+    "seed": 230,
+    "logging_steps": 1,
+    "report_to": "wandb",
+    "save_strategy": "steps",
+    "save_steps": 20,
+    "save_total_limit": 2,
+    "plot_loss": false
+  },
+  "data_sha256": "9495fed3175e7da4ff6599dcd29f6cf5f3cb2b2e7cbc91b66d53bd1bc097d1f6",
+  "evaluation": {
+    "steps": [
+      0,
+      30,
+      60
+    ],
+    "max_new_tokens": 2048,
+    "do_sample": false,
+    "prompts_sha256": "05f38c291797bfcf80761ee11fbe633e0bea0e461cab6574d2cef49ea6dbd9f7"
+  }
+}

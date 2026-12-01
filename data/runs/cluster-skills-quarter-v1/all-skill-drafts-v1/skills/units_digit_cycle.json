@@ -1,0 +1,19 @@
+{
+  "group_id": "units_digit_cycle",
+  "side": "evaluation",
+  "source_id": "3dbf828bf994f76a",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Units digit of powers via last-digit cycles",
+    "when_to_use": "Use when you need the units digit (the value mod 10) of integer powers a^n with n≥1, or of sums, differences or products of such powers. It does not apply to negative or fractional exponents, or when the problem asks for more than the last digit; for those, work mod 100 or higher.",
+    "procedure": [
+      "Replace each base by its last digit, because a^n ≡ (a mod 10)^n (mod 10).",
+      "List the powers of that digit until the cycle repeats. The cycle length is 1, 2 or 4: digits 0, 1, 5 and 6 are fixed; 4 and 9 alternate with period 2; 2, 3, 7 and 8 have period 4.",
+      "Reduce the exponent n modulo the cycle length to locate its position in the cycle.",
+      "Read off each units digit.",
+      "Combine the digits with the original operation and take the result mod 10."
+    ],
+    "pitfall_check": "If n mod L = 0, use the last entry of the cycle, not position 0. After combining, reduce mod 10 again, because a sum such as 18 contributes only its final digit. To check, compute the first few powers directly."
+  }
+}

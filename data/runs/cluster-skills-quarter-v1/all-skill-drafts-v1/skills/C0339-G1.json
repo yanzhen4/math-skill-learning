@@ -1,0 +1,18 @@
+{
+  "group_id": "C0339-G1",
+  "side": "training",
+  "source_id": "65a1a63c999fff47",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Determinant after column (or row) linear combinations",
+    "when_to_use": "Use this when you know det[[a,b],[c,d]] and need the determinant of a matrix whose rows or columns are linear combinations of the original ones.",
+    "procedure": [
+      "Expand the new determinant with ad − bc, or apply the column properties directly.",
+      "Adding a multiple of another column leaves det unchanged. Scaling one column by k multiplies det by k. Swapping two columns flips the sign.",
+      "For a column replaced by (k·other + m·self), the determinant becomes m·det.",
+      "Substitute the known value of ad − bc."
+    ],
+    "pitfall_check": "Confirm that you multiply by only the coefficient of the column's own original entries, not the coefficient of the added column. Test with the identity matrix, or a=d=1, b=c=0."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "group_id": "base_addition",
+  "side": "evaluation",
+  "source_id": "77c7038f01a1dd4a",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Column addition of several numbers in base b",
+    "when_to_use": "Use when adding two or more integers written in the same base b and the result must stay in that base. If the bases differ, convert first. This method covers addition only.",
+    "procedure": [
+      "Align the numbers on the rightmost digit.",
+      "Starting at the right, add each column's digits plus the incoming carry to get S.",
+      "Write S mod b as the digit and carry floor(S/b) to the next column. With many addends the carry can exceed 1.",
+      "Continue until every column is done and the carry is 0, writing out any final carry digits in base b.",
+      "Optionally, convert each number to base 10, add, and convert back with repeated division by b."
+    ],
+    "pitfall_check": "When three or more numbers are added, a column sum can be at least 2b, so the carry is greater than 1. Check the result by converting everything to decimal and comparing the totals."
+  }
+}

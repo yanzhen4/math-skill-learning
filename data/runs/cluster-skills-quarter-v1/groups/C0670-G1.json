@@ -1,0 +1,153 @@
+{
+  "group_id": "C0670-G1",
+  "side": "training",
+  "pool": "recommended",
+  "method": "反正弦特殊值与主值区间",
+  "subject": "precalculus",
+  "source_id": "818102d20e0bcc1e",
+  "problem_ids": [
+    "818102d20e0bcc1e",
+    "21b63c00bc0a7ef6",
+    "9a66b065c4de3b6a",
+    "82f4b70f8be510c3",
+    "c49b4e5393655868"
+  ],
+  "test_ids": [
+    "21b63c00bc0a7ef6",
+    "9a66b065c4de3b6a",
+    "82f4b70f8be510c3",
+    "c49b4e5393655868"
+  ],
+  "status": "ready_for_user_review",
+  "source_question": "Compute $\\arcsin \\left( -\\frac{\\sqrt{3}}{2} \\right).$  Express your answer in radians.",
+  "source": {
+    "solution": {
+      "method": "Use the definition of the principal value of arcsin. Its domain is [-1,1] and its range is [-π/2, π/2]. Find the unique angle θ in that range with sin θ = -√3/2. Because sine is an odd function, arcsin is odd too, which reduces the problem to the standard value sin(π/3) = √3/2.",
+      "solution": "1. The input x = -√3/2 ≈ -0.866 lies in [-1,1], so arcsin(x) is defined.\n2. We need θ in [-π/2, π/2] with sin θ = -√3/2.\n3. From the standard values, sin(π/3) = √3/2.\n4. Sine is odd, so sin(-π/3) = -sin(π/3) = -√3/2.\n5. -π/3 ≈ -1.0472 lies in [-π/2, π/2] ≈ [-1.5708, 1.5708], so it is in the principal range.\n6. Sine is strictly increasing on [-π/2, π/2], so θ = -π/3 is the only solution there. Other angles with the same sine value, such as 4π/3 and 5π/3, are outside the principal range and must be excluded.\nTherefore arcsin(-√3/2) = -π/3.",
+      "verification": "Substitution: sin(-π/3) = -sin 60° = -√3/2, which matches the input. Range check: -π/2 ≤ -π/3 ≤ π/2 holds. Independent check using the oddness of arcsin: arcsin(-√3/2) = -arcsin(√3/2) = -π/3. Numerical check: sin(-1.0471976) ≈ -0.8660254 and -√3/2 ≈ -0.8660254, so the values agree. Units: the answer is in radians, as required, and equals -60° in degrees. There is no ambiguity because arcsin denotes the principal value.",
+      "final_answer": "\\boxed{-\\dfrac{\\pi}{3}}"
+    },
+    "audit": {
+      "answer_correct": true,
+      "reasoning_correct": true,
+      "needs_human_review": false,
+      "evidence": "The final answer is −π/3. This matches the reference answer exactly, so the two are mathematically equivalent. Checks: (1) The input −√3/2 ≈ −0.8660 lies in [−1,1], so arcsin is defined there. (2) Since sin(π/3)=√3/2 and sine is odd, sin(−π/3)=−sin(π/3)=−√3/2. (3) The range condition holds: −π/2 ≈ −1.5708 ≤ −π/3 ≈ −1.0472 ≤ π/2. (4) Sine is strictly increasing on [−π/2, π/2], so the solution in the principal range is unique. (5) The candidate excludes 4π/3 and 5π/3. Both do satisfy sin = −√3/2, since sin(4π/3) = −sin(π/3) and sin(5π/3) = −sin(π/3), but both lie outside [−π/2, π/2]. This branch handling is correct. (6) As a cross-check, oddness of arcsin gives arcsin(−√3/2) = −arcsin(√3/2) = −π/3, which agrees. Numerically, sin(−1.0471976) ≈ −0.8660254. (7) The answer is given in radians, as the problem requires, and the conversion to −60° is correct. The reference solution has no ambiguity. The automatic check result (match=true) agrees with this manual verification.",
+      "issues": []
+    },
+    "automatic_check": {
+      "match": true,
+      "status": "parsed"
+    },
+    "approved": true
+  },
+  "validation": [
+    {
+      "problem_id": "21b63c00bc0a7ef6",
+      "problem": "Compute $\\arcsin \\left( -\\frac{1}{2} \\right).$  Express your answer in radians.",
+      "answer": {
+        "method": "使用所给 skill 的第1至5步，逐步对应如下。第1步：检查定义域，arcsin 要求 x∈[-1,1]。第2步：写出主值区间 [-π/2, π/2]。第3步：先取绝对值，在标准值表中找出 α∈[0,π/2]，使 sin α=|x|。第4步：x<0，且 arcsin 是奇函数，所以结果为 -α。第5步：确认结果在主值区间内，单位为弧度。最后按 pitfall_check 代回并做数值核验。这道题求的是主值，不是通解，所以 skill 完全适用，不需要改用通解公式。",
+        "solution": "第1步（定义域）：x = -1/2，满足 -1 ≤ -1/2 ≤ 1，所以 arcsin(-1/2) 有实数值。第2步（主值区间）：arcsin 的值域为 [-π/2, π/2]，两个端点都可取到。答案必须在这个区间内取唯一值，不能是 7π/6、11π/6 等同正弦值的角。第3步（取绝对值查表）：|x| = 1/2，在 [0, π/2] 内满足 sin α = 1/2 的唯一角是 α = π/6，因为 sin(π/6) = 1/2，且 sin 在 [0, π/2] 上严格递增。第4步（按符号分支）：x < 0，arcsin 是奇函数，即 arcsin(-y) = -arcsin(y)，所以 arcsin(-1/2) = -arcsin(1/2) = -π/6。这里不涉及 arccos 的 π-α 分支。第5步（区间与单位）：-π/2 ≈ -1.5708 ≤ -π/6 ≈ -0.5236 ≤ π/2，结果在主值区间内。题目要求弧度，答案为 -π/6。另外，sin 在 [-π/2, π/2] 上严格单调，所以解唯一，不存在漏解或增根。",
+        "verification": "1）代回原函数：sin(-π/6) = -sin(π/6) = -1/2，数值和符号都与 x 一致。2）区间检查：-π/6 在 [-π/2, π/2] 内，排除了 7π/6、11π/6（不在主值区间内）和 π/6（符号错误）。3）数值验算：-π/6 ≈ -0.5236，sin(-0.5236) ≈ -0.5000，吻合。4）用另一种方法核验：在单位圆上，纵坐标为 -1/2 且横坐标 ≥ 0 的点是 (√3/2, -1/2)，对应角为 -30°，即 -π/6 弧度（180° = π）。5）单位：弧度，符合题目要求。",
+        "final_answer": "\\boxed{-\\frac{\\pi}{6}}"
+      },
+      "audit": {
+        "skill_applicable": true,
+        "skill_sufficient": true,
+        "followed_skill": true,
+        "answer_correct": true,
+        "reasoning_correct": true,
+        "needs_human_review": false,
+        "first_error": "",
+        "error_type": "none",
+        "evidence": "Skill 适用：题目求 arcsin(-1/2) 的主值，x=-1/2 在 [-1,1] 内，|x|=1/2 是标准值，也没有要求通解。Skill 充分：它的五个步骤足以确定这个值。解答完全按步骤执行。第1步检查定义域，-1≤-1/2≤1。第2步写出主值区间 [-π/2,π/2]。第3步由 sin α=1/2、α∈[0,π/2] 得 α=π/6。第4步因 x<0 且 arcsin 是奇函数，结果为 -α=-π/6。第5步确认 -π/2≈-1.5708≤-0.5236≤π/2，单位为弧度。解答还按 pitfall_check 做了核验：sin(-π/6)=-1/2；排除了 7π/6、11π/6 和 π/6；数值验算吻合；单位圆上对应点为 (√3/2,-1/2)。每一步数学推理都正确。最终答案 -π/6 与参考答案完全一致，自动检查结果也是 match=true。"
+      }
+    },
+    {
+      "problem_id": "9a66b065c4de3b6a",
+      "problem": "Compute $\\arcsin (-1).$  Express your answer in radians.",
+      "answer": {
+        "method": "使用所给 skill：用主值区间和奇偶性求特殊值的反三角函数。本题求 arcsin(−1) 的主值，−1 是标准值，在 arcsin 的定义域内，所以该 skill 适用。题目问的是主值，不是 sin θ = −1 的全部解，因此不用通解公式。",
+        "solution": "第1步（检查定义域）：x = −1，满足 −1 ≤ x ≤ 1，在端点上可以取到，所以 arcsin(−1) 有实数值。\n第2步（写出主值区间）：arcsin 的值域是 [−π/2, π/2]，两端闭合，端点 −π/2 可以取到。\n第3步（取绝对值查标准值表）：|x| = 1。在 [0, π/2] 内找 α 使 sin α = 1，得 α = π/2。\n第4步（按符号和函数分支）：x < 0，而 arcsin 是奇函数，即 arcsin(−x) = −arcsin x，所以 arcsin(−1) = −arcsin 1 = −α = −π/2。这里不需要 arccos 的 π − α 分支。\n第5步（确认区间和单位）：−π/2 是 [−π/2, π/2] 的左端点，在区间内。题目要求弧度，结果 −π/2 已是弧度。\n排除干扰：sin(3π/2) = −1，sin(−π/2 + 2kπ) = −1，但这些角（k ≠ 0 时）都不在主值区间内，不是 arcsin(−1) 的值。在 [−π/2, π/2] 上 sin 严格递增，所以解唯一，不存在漏解或增根。",
+        "verification": "代回：sin(−π/2) = −sin(π/2) = −1，值和符号都与 x = −1 一致。\n区间：−π/2 ∈ [−π/2, π/2]，成立。\n数值验算：−π/2 ≈ −1.5708，sin(−1.5708) ≈ −1.0000，吻合。\n另一种方法核验：arcsin x = π/2 − arccos x，而 arccos(−1) = π，所以 arcsin(−1) = π/2 − π = −π/2，结果一致。\n逐项检查 pitfall：本题不涉及 arccos(−x) 的陷阱；没有给出主值区间外的同值角（如 3π/2）；已代回验证；已做数值验算；单位为弧度。\n歧义：无。",
+        "final_answer": "\\arcsin(-1)=\\boxed{-\\dfrac{\\pi}{2}}"
+      },
+      "audit": {
+        "skill_applicable": true,
+        "skill_sufficient": true,
+        "followed_skill": true,
+        "answer_correct": true,
+        "reasoning_correct": true,
+        "needs_human_review": false,
+        "first_error": "",
+        "error_type": "none",
+        "evidence": "这个 skill 适用于本题：x=−1 在 arcsin 的定义域 [−1,1] 内，|x|=1 是标准值，题目求的是主值而不是通解，满足 when_to_use 的全部条件。skill 本身也足够：它的五个步骤已能完整得出答案。求解者按 skill 的五步逐一执行：第1步检查定义域，−1 是可取到的端点；第2步写出值域 [−π/2,π/2]，两端闭合；第3步由 |x|=1 和 sin α=1 得 α=π/2；第4步因 x<0 且 arcsin 为奇函数，得 −α=−π/2，并说明不需要 arccos 的 π−α 分支；第5步确认 −π/2 是区间左端点且单位为弧度。pitfall 检查也全部做了：代回得 sin(−π/2)=−1，数值验算 −1.5708 对应 sin 值约 −1.0000，排除了 3π/2 等主值区间外的同值角。另外还用 arcsin x=π/2−arccos x 交叉验证，arccos(−1)=π，得 π/2−π=−π/2。每一步数学都正确，sin 在 [−π/2,π/2] 上严格递增，所以解唯一。最终答案 −π/2 与参考答案 −π/2 完全一致，自动检查 match=true。没有发现错误。"
+      }
+    },
+    {
+      "problem_id": "82f4b70f8be510c3",
+      "problem": "Compute $\\arcsin \\frac{1}{\\sqrt{2}}.$  Express your answer in radians.",
+      "answer": {
+        "method": "我用了所给的技能：先用主值区间确定 arcsin 的取值范围，再查标准值表。第1步检查定义域；第2步写出主值区间 [-π/2, π/2]；第3步把 x 化成标准值 √2/2，并在 [0, π/2] 内找出 α 使 sin α = |x|；第4步按符号处理，因为 x > 0，结果就是 α，不需要用奇函数性质 arcsin(-x) = -arcsin x；第5步确认结果在主值区间内，并按要求用弧度表示。题目求的是主值，不是 sin θ = x 的全部解，所以不用通解公式。",
+        "solution": "设 x = 1/√2。第1步，检查定义域：1/√2 ≈ 0.7071，满足 -1 ≤ x ≤ 1，所以 arcsin x 在实数范围内有定义。第2步，写出主值区间：arcsin 的值域是 [-π/2, π/2]，两个端点都能取到。第3步，查标准值：先有理化，1/√2 = √2/2。|x| = √2/2 是标准值，在 [0, π/2] 内满足 sin α = √2/2 的角只有 α = π/4（sin 在这个区间上严格递增，所以唯一）。第4步，按符号分支：x = √2/2 > 0，所以 arcsin x = α = π/4。第5步，确认区间和单位：0 ≤ π/4 ≤ π/2，结果在主值区间内。题目要求弧度，所以答案是 π/4（相当于 45°）。易错点检查：同样满足正弦值为 √2/2 的 3π/4 不在 [-π/2, π/2] 内，必须舍去；本题不涉及 arccos，所以不存在 arccos 的符号问题。题目没有歧义：1/√2 就是 √2/2，所求的是主值。",
+        "verification": "代回检验：sin(π/4) = √2/2 = 1/√2，数值和符号都与原题一致。数值检验：π/4 ≈ 0.7854，sin(0.7854) ≈ 0.7071，而 1/√2 ≈ 0.7071，两者吻合；同时 0 ≤ 0.7854 ≤ 1.5708，结果在主值区间内。独立方法检验：取等腰直角三角形，两条直角边为 1，斜边为 √2，45° 角的对边与斜边之比是 1/√2，45° = π/4，结论相同。单位已按要求用弧度给出。",
+        "final_answer": "\\arcsin \\frac{1}{\\sqrt{2}} = \\boxed{\\frac{\\pi}{4}}"
+      },
+      "audit": {
+        "skill_applicable": true,
+        "skill_sufficient": true,
+        "followed_skill": true,
+        "answer_correct": true,
+        "reasoning_correct": true,
+        "needs_human_review": false,
+        "first_error": "",
+        "error_type": "none",
+        "evidence": "这个 skill 适用于本题：x=1/√2=√2/2 是标准值，且在 [-1,1] 内；题目求的是 arcsin 的主值，不是通解。求解者按 skill 的五步逐一完成。第1步检查定义域，0.7071∈[-1,1]。第2步写出主值区间 [-π/2,π/2]。第3步把 1/√2 有理化为 √2/2，并在 [0,π/2] 内找到 α=π/4；sin 在该区间上严格递增，所以 α 唯一。第4步因 x>0，结果直接取 α。第5步确认 π/4 在主值区间内，并按要求用弧度表示。易错点检查也做了：舍去区间外的 3π/4，代回得 sin(π/4)=√2/2，数值上 π/4≈0.7854、sin≈0.7071 两者吻合，又用等腰直角三角形独立验证。所有数学步骤都正确。最终答案 π/4 与参考答案 π/4 完全一致，自动核对结果也是 match=true。没有发现错误或歧义。"
+      }
+    },
+    {
+      "problem_id": "c49b4e5393655868",
+      "problem": "Compute $\\arcsin 1.$  Express your answer in radians.",
+      "answer": {
+        "method": "本题用的是给定的“主值区间加奇偶性”方法。它适用：x=1 是标准值，而且在 arcsin 的定义域 [-1,1] 里。题目要的是 arcsin 1 这个主值，不是 sin θ=1 的全部解，所以不需要通解公式。按方法的5个步骤逐步做。",
+        "solution": "第1步，检查定义域：arcsin 要求 -1≤x≤1。x=1 是右端点，在定义域内，所以有实数值。第2步，主值区间：arcsin 的值域是 [-π/2, π/2]，两个端点都能取到。第3步，取绝对值查标准值表：|x|=1，要在 [0, π/2] 里找 α 使 sin α=1。sin 在这个区间上严格递增，从 0 增到 1，只有 α=π/2 满足，所以 α=π/2。第4步，看符号：x=1≥0，不需要用奇函数性质改符号，结果就是 α=π/2。本题求的是 arcsin，所以 arccos 那条分支用不上。第5步，确认区间和单位：π/2 是 [-π/2, π/2] 的右端点，在主值区间内（端点能取到）。题目要求弧度，所以答案是 π/2。另外检查常见错误：π/2+2kπ（k≠0）的正弦值也是 1，但它们不在主值区间内，要排除。",
+        "verification": "按方法的易错点检查逐条核验。代回：sin(π/2)=1，值和符号都和 x=1 一致。数值验算：π/2≈1.5708，sin(1.5708)≈1.0000，而且 1.5708 在 [-1.5708, 1.5708] 里。唯一性：sin 在 [-π/2, π/2] 上严格单调，所以这个区间里只有一个角的正弦等于 1。另一种验证方法：在单位圆上，正弦值为 1 的点是 (0,1)，对应角 π/2，它在 arcsin 的值域里。单位是弧度，符合题目要求。题目没有歧义。",
+        "final_answer": "\\arcsin 1=\\boxed{\\dfrac{\\pi}{2}}"
+      },
+      "audit": {
+        "skill_applicable": true,
+        "skill_sufficient": true,
+        "followed_skill": true,
+        "answer_correct": true,
+        "reasoning_correct": true,
+        "needs_human_review": false,
+        "first_error": "",
+        "error_type": "none",
+        "evidence": "这个 skill 适用：x=1 是标准值，在 arcsin 的定义域 [-1,1] 内，题目要的是主值，不是通解。求解者完整走了5个步骤。第1步，确认 x=1 在定义域内（是右端点）。第2步，写出值域 [-π/2,π/2]，端点能取到。第3步，在 [0,π/2] 上找 sin α=1，因为 sin 在该区间严格递增，唯一解是 α=π/2。第4步，x≥0，不用改符号。第5步，π/2 在主值区间内，单位是弧度。易错点检查也做了：代回 sin(π/2)=1；数值上 π/2≈1.5708，落在区间内；并排除了 π/2+2kπ（k≠0）。每一步数学都对。最终答案 π/2 和参考答案 π/2 一致，自动检查结果为 match=true。"
+      }
+    }
+  ],
+  "skill": {
+    "name": "用主值区间和奇偶性求特殊值的反三角函数",
+    "when_to_use": "适用于求 arcsin(x)、arccos(x)、arctan(x) 在特殊值上的精确主值，其中 |x| 化简后是标准三角函数值之一：0、1/2、√2/2、√3/2、1，对于 arctan 还包括 √3/3、1、√3。arcsin、arccos 要求 x∈[-1,1]，arctan 的 x 可取任意实数。不适用的情况：|x|>1 时 arcsin 或 arccos 在实数范围内无定义；x 不是标准值时没有初等精确形式，只能写成反三角函数或数值近似；题目要求 sin θ=x 的全部解（通解）而不是主值时，改用通解公式 θ=arcsin x+2kπ 或 θ=π−arcsin x+2kπ。",
+    "procedure": [
+      "检查定义域：arcsin、arccos 要求 -1≤x≤1，超出则无实数解。arctan 不受限制。",
+      "写出主值区间：arcsin∈[-π/2,π/2]，arccos∈[0,π]，arctan∈(-π/2,π/2)。arcsin 和 arccos 的端点可取到，arctan 的端点取不到。",
+      "先取绝对值，用标准值表找出 α∈[0,π/2]，使对应三角函数值等于 |x|。例如 sin α=|x|。",
+      "按符号和函数分支：x≥0 时结果就是 α。x<0 时，arcsin 和 arctan 是奇函数，结果为 -α；arccos 不是奇函数，要用 arccos(-|x|)=π−arccos(|x|)=π−α，结果落在 (π/2,π]。",
+      "确认结果在第2步的主值区间内，并按题目要求的单位给出（弧度或角度，180°=π）。"
+    ],
+    "pitfall_check": "1）不要把 arccos(-x) 当成 -arccos(x)：结果必须在 [0,π] 内，任何负的 arccos 值都是错的。2）不要给出主值区间外的同值角，例如 arcsin 的结果写成 4π/3、5π/3，或者 arcsin(-y) 写成 2π−α。3）将结果代回原函数，检查值和符号都与 x 一致。4）用数值验算：例如 √3/2≈0.8660、√2/2≈0.7071、π/3≈1.0472、π/2≈1.5708，确认结果在区间内且函数值吻合。5）检查单位是否符合题目要求。"
+  },
+  "skill_audit": {
+    "approved": true,
+    "evidence": "Mathematical correctness: the principal ranges are right. arcsin covers [-π/2,π/2], arccos covers [0,π], and arctan covers (-π/2,π/2), with arctan's endpoints excluded. The domain conditions are right: arcsin and arccos need [-1,1], and arctan accepts every real number. arcsin and arctan are odd functions, so f(-|x|) = -α. arccos(-|x|) = π−arccos|x|, which lies in (π/2,π] when x<0; this is right because |x|>0 forces α<π/2. The general-solution formulas θ = arcsin x+2kπ and θ = π−arcsin x+2kπ are correct for sin θ = x. Applicability conditions: the skill states when it does not apply. These cases are |x|>1, non-standard values, and requests for all solutions instead of the principal value. How the key method solves the source problem: step 1 checks that -√3/2 is in [-1,1]. Step 2 gives the principal range [-π/2,π/2]. Step 3 takes |x| = √3/2 and finds α = π/3 with sin α = √3/2. Step 4 uses x<0 and the oddness of arcsin to get -π/3. Step 5 confirms that -1.0472 lies in [-1.5708,1.5708]. This matches the approved solution. The pitfall list also rules out the distractors 4π/3 and 5π/3. Transfer to other values: the same steps work directly for other cases. For example, arccos(-1/2) = π−π/3 = 2π/3, arctan(-√3) = -π/3, and arcsin(√2/2) = π/4. The arccos branch is handled separately, which avoids the most common mistake. Leakage and restating: the skill does not copy the source problem or write the final answer -π/3. It mentions √3/2≈0.8660 and π/3≈1.0472 only as entries in a general numerical-check table, alongside other standard values, so this does not count as leaking the answer. Generalization boundary: the skill only produces exact answers when the input is a standard value. For other values the answer must stay as an inverse trig function or a decimal. The skill also does not cover composite expressions like arcsin(sin x), where x may fall outside the principal range.",
+    "issues": [
+      "The standard-value list in when_to_use is worded ambiguously for arctan. Saying arctan 'also includes' √3/3, 1, √3 suggests that 1/2, √2/2, and √3/2 also give exact arctan values, which they do not. The arctan list should be stated separately as 0, √3/3, 1, √3.",
+      "Procedure step 3 says to find α∈[0,π/2] for every function. For arctan, tan is undefined at π/2, so this should be α∈[0,π/2). It is a minor imprecision.",
+      "The skill does not cover composite expressions such as arcsin(sin t) or cos(arcsin x), or reducing angles outside the principal range. This is outside its scope, so it does not affect the source problem."
+    ],
+    "needs_human_review": false
+  },
+  "finished": true,
+  "completed_at": "2026-12-01T06:46:18.128171+00:00"
+}

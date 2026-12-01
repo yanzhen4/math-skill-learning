@@ -1,0 +1,17 @@
+{
+  "group_id": "C0231-G1",
+  "side": "training",
+  "source_id": "089e25928bfe6e92",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Solving a linear equation with the variable on both sides",
+    "when_to_use": "Use when the equation is ax+b=cx+d with a≠c. If a=c there is either no solution or every x is a solution.",
+    "procedure": [
+      "Add or subtract terms so every x-term is on one side: (a-c)x = d-b.",
+      "Move the constants to the other side.",
+      "Divide by the coefficient: x=(d-b)/(a-c)."
+    ],
+    "pitfall_check": "Signs are easy to get wrong when moving negative terms. Substitute x back into both original sides and confirm they are equal."
+  }
+}

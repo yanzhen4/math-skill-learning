@@ -1,0 +1,21 @@
+{
+  "problem_id": "324f53c548e3de45",
+  "request_sha256": "aef23faeddcb67c34d6e99f98f7dbb0841bc3d38ba57d0814a5620587f2370da",
+  "completed_at": "2026-11-30T05:36:04.057819+00:00",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 12004,
+    "duration_api_ms": 12004,
+    "result": "```json\n{\"problem_id\": \"324f53c548e3de45\", \"name\": \"Center-versus-vertex region via perpendicular bisectors and quadrant symmetry\", \"when_to_use\": \"Use when a point is chosen uniformly in a rectangle (or parallelogram) with center O, and you need the probability that it is nearer O than every vertex, for any side ratio.\", \"procedure\": \"Split the region along its symmetry axes into four quarter-rectangles. In each quarter, only the vertex V in that quarter can be nearer than O. Draw the perpendicular bisector of OV. It passes through the midpoint of OV, which is the center of that quarter. A line through a rectangle's center cuts it into two equal areas. Favorable area = (sum of half-quarters)/(total area). Check: let O=(0,0), V=(a,b), and the line ax+by=(a²+b²)/2. Integrate to confirm.\"}\n```",
+    "session_id": "48e4a4e3-8725-408f-afc2-e33bdc9d7ee4",
+    "request_id": "7ff9013a-4b87-4596-8b0c-4f317b28af4c",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 1014,
+      "cacheReadTokens": 19974,
+      "cacheWriteTokens": 590
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "request_hash": "26cfe596e2a0ca505438fd7956584b028982d9cc1c5272583fe1bbea07b61943",
+  "completed_at": "2026-12-01T06:44:45.587866+00:00",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 10571,
+    "duration_api_ms": 10571,
+    "result": "{\"name\":\"用主值区间和奇偶性求特殊值的反三角函数\",\"when_to_use\":\"适用于求 arcsin(x)、arccos(x)、arctan(x) 在特殊值上的精确主值，其中 |x| 化简后是标准三角函数值之一：0、1/2、√2/2、√3/2、1，对于 arctan 还包括 √3/3、1、√3。arcsin、arccos 要求 x∈[-1,1]，arctan 的 x 可取任意实数。不适用的情况：|x|>1 时 arcsin 或 arccos 在实数范围内无定义；x 不是标准值时没有初等精确形式，只能写成反三角函数或数值近似；题目要求 sin θ=x 的全部解（通解）而不是主值时，改用通解公式 θ=arcsin x+2kπ 或 θ=π−arcsin x+2kπ。\",\"procedure\":[\"检查定义域：arcsin、arccos 要求 -1≤x≤1，超出则无实数解。arctan 不受限制。\",\"写出主值区间：arcsin∈[-π/2,π/2]，arccos∈[0,π]，arctan∈(-π/2,π/2)。arcsin 和 arccos 的端点可取到，arctan 的端点取不到。\",\"先取绝对值，用标准值表找出 α∈[0,π/2]，使对应三角函数值等于 |x|。例如 sin α=|x|。\",\"按符号和函数分支：x≥0 时结果就是 α。x<0 时，arcsin 和 arctan 是奇函数，结果为 -α；arccos 不是奇函数，要用 arccos(-|x|)=π−arccos(|x|)=π−α，结果落在 (π/2,π]。\",\"确认结果在第2步的主值区间内，并按题目要求的单位给出（弧度或角度，180°=π）。\"],\"pitfall_check\":\"1）不要把 arccos(-x) 当成 -arccos(x)：结果必须在 [0,π] 内，任何负的 arccos 值都是错的。2）不要给出主值区间外的同值角，例如 arcsin 的结果写成 4π/3、5π/3，或者 arcsin(-y) 写成 2π−α。3）将结果代回原函数，检查值和符号都与 x 一致。4）用数值验算：例如 √3/2≈0.8660、√2/2≈0.7071、π/3≈1.0472、π/2≈1.5708，确认结果在区间内且函数值吻合。5）检查单位是否符合题目要求。\"}",
+    "session_id": "835a82ed-6def-49c9-b7d7-4f7b1cd9a72c",
+    "request_id": "96d649cb-791d-4973-9dd0-e3f60902ddb5",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 873,
+      "cacheReadTokens": 0,
+      "cacheWriteTokens": 20937
+    }
+  }
+}

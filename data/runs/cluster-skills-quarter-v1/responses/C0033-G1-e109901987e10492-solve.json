@@ -1,0 +1,20 @@
+{
+  "request_hash": "e06f056cf256ef06f00a45e852aef28d9018fd235ad7306a1c254eb6fc07c4e4",
+  "completed_at": "2026-12-01T06:23:54.458222+00:00",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 8619,
+    "duration_api_ms": 8619,
+    "result": "{\"method\":\"展开范数的平方：\\\\|\\\\mathbf{a}+\\\\mathbf{b}\\\\|^2=\\\\|\\\\mathbf{a}\\\\|^2+2\\\\mathbf{a}\\\\cdot\\\\mathbf{b}+\\\\|\\\\mathbf{b}\\\\|^2，再用 \\\\mathbf{a}\\\\cdot\\\\mathbf{b}=\\\\|\\\\mathbf{a}\\\\|\\\\|\\\\mathbf{b}\\\\|\\\\cos\\\\theta 求 \\\\cos\\\\theta。适用于任意实内积空间，只要两个向量都不是零向量（这里 6 和 8 都不为 0，所以夹角有定义）。\",\"solution\":\"由 \\\\|\\\\mathbf{a}+\\\\mathbf{b}\\\\|^2=\\\\|\\\\mathbf{a}\\\\|^2+2\\\\mathbf{a}\\\\cdot\\\\mathbf{b}+\\\\|\\\\mathbf{b}\\\\|^2 得 121=36+2\\\\mathbf{a}\\\\cdot\\\\mathbf{b}+64，所以 2\\\\mathbf{a}\\\\cdot\\\\mathbf{b}=21，即 \\\\mathbf{a}\\\\cdot\\\\mathbf{b}=\\\\tfrac{21}{2}。于是 \\\\cos\\\\theta=\\\\dfrac{\\\\mathbf{a}\\\\cdot\\\\mathbf{b}}{\\\\|\\\\mathbf{a}\\\\|\\\\|\\\\mathbf{b}\\\\|}=\\\\dfrac{21/2}{48}=\\\\dfrac{21}{96}=\\\\dfrac{7}{32}。定义域与边界：\\\\theta\\\\in[0,\\\\pi]，所以 \\\\cos\\\\theta 必须在 [-1,1] 内，而 7/32\\\\approx0.21875 符合。数据也满足三角不等式 |8-6|=2\\\\le 11\\\\le 14=8+6，所以这样的向量确实存在。答案唯一，没有增根或漏解，也不涉及单位。\",\"verification\":\"代回检验：36+64+2\\\\cdot48\\\\cdot\\\\tfrac{7}{32}=100+21=121=11^2，成立。独立方法（余弦定理）：以 \\\\mathbf{a}、\\\\mathbf{b} 为邻边作平行四边形，对角线 \\\\mathbf{a}+\\\\mathbf{b} 所对的内角是 \\\\pi-\\\\theta，因此 11^2=6^2+8^2-2\\\\cdot6\\\\cdot8\\\\cos(\\\\pi-\\\\theta)=100+96\\\\cos\\\\theta，解得 \\\\cos\\\\theta=21/96=7/32，两种方法结果一致。\",\"final_answer\":\"\\\\cos\\\\theta=\\\\boxed{\\\\dfrac{7}{32}}\"}",
+    "session_id": "7113ccca-5ea3-4f21-93bc-6365a76c55f8",
+    "request_id": "73864ff8-50fb-4577-8cfc-a6a1cd01cc3f",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 938,
+      "cacheReadTokens": 10313,
+      "cacheWriteTokens": 10037
+    }
+  }
+}

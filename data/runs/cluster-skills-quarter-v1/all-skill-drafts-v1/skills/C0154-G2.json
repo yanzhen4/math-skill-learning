@@ -1,0 +1,19 @@
+{
+  "group_id": "C0154-G2",
+  "side": "training",
+  "source_id": "2d476563c8899a86",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "GCD of numbers of the form a^m − 1",
+    "when_to_use": "Use for gcd(a^m − 1, a^n − 1) where a is an integer greater than 1 and m, n are positive integers. The key identity is gcd(a^m − 1, a^n − 1) = a^{gcd(m,n)} − 1. It does not directly cover a^m + 1, bases that differ between the two numbers, or forms like a^m − c with c ≠ 1.",
+    "procedure": [
+      "Assume m > n and write m = qn + r with 0 ≤ r < n.",
+      "Use a^m − 1 = a^r(a^{qn} − 1) + (a^r − 1). Since a^n − 1 divides a^{qn} − 1, this gives gcd(a^m − 1, a^n − 1) = gcd(a^n − 1, a^r − 1).",
+      "Repeat on the exponents exactly as in the Euclidean algorithm until the remainder is 0, which gives g = gcd(m, n).",
+      "Conclude the gcd is a^g − 1, using the fact that a^g − 1 divides a^k − 1 whenever g divides k.",
+      "Evaluate a^g − 1 numerically."
+    ],
+    "pitfall_check": "Run the Euclidean algorithm on the exponents, not on the large numbers. Check that g divides both m and n, and that a^g − 1 is exactly the final nonzero remainder."
+  }
+}

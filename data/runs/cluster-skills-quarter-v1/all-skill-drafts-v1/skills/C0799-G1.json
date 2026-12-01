@@ -1,0 +1,19 @@
+{
+  "group_id": "C0799-G1",
+  "side": "training",
+  "source_id": "23f44e4db13d8021",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Matrix of reflection through a plane through the origin",
+    "when_to_use": "Use when the linear map reflecting vectors in R^3 through a plane that contains the origin, given by a normal vector n, is required. The formula assumes the plane passes through the origin. An offset plane gives an affine map, not a matrix.",
+    "procedure": [
+      "Compute n·n.",
+      "Form the outer product nn^T, the 3×3 matrix with entries n_i n_j.",
+      "Compute the projection onto the plane, p = v − ((v·n)/(n·n))n.",
+      "The reflection is r = 2p − v, so R = I − 2nn^T/(n·n).",
+      "Write out the entries: R_ii = 1 − 2n_i^2/(n·n) and R_ij = −2n_i n_j/(n·n)."
+    ],
+    "pitfall_check": "R should be symmetric, satisfy R^2 = I, and map n to −n. Check that Rn = −n and that R fixes a vector lying in the plane."
+  }
+}

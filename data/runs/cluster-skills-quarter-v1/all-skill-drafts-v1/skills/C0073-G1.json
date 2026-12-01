@@ -1,0 +1,19 @@
+{
+  "group_id": "C0073-G1",
+  "side": "training",
+  "source_id": "70c0fe1dc1e1eeaf",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Angle from equal norms of sum and difference",
+    "when_to_use": "Use when two nonzero vectors in a real inner-product space satisfy ||a+b|| = ||a-b||, or a similar norm equation with a·b as the only unknown. It does not apply if either vector may be zero, since the angle is then undefined, or in complex spaces, where only the real part of the inner product is fixed.",
+    "procedure": [
+      "Square both norms. Both sides are nonnegative, so squaring is reversible.",
+      "Write each squared norm as a dot product: ||u||^2 = u·u.",
+      "Expand: ||a±b||^2 = ||a||^2 ± 2a·b + ||b||^2.",
+      "Cancel the common terms and solve for a·b. Here 4a·b = 0, so a·b = 0.",
+      "Find the angle from cosθ = a·b/(||a|| ||b||), with θ in [0°,180°]. If a·b = 0, θ = 90°."
+    ],
+    "pitfall_check": "Make sure the cross term has the same sign as the ± in a±b. Check with a=(1,0) and b=(0,1): both norms equal √2."
+  }
+}

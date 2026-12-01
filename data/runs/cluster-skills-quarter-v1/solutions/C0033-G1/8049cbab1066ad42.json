@@ -1,0 +1,20 @@
+{
+  "solution": {
+    "method": "Expand the squared norm with the dot product: \\|2\\mathbf{a}+\\mathbf{b}\\|^2=(2\\mathbf{a}+\\mathbf{b})\\cdot(2\\mathbf{a}+\\mathbf{b}). The dot product is bilinear and symmetric, and \\mathbf{a}\\cdot\\mathbf{b}=\\|\\mathbf{a}\\|\\|\\mathbf{b}\\|\\cos\\theta. Both vectors are nonzero, so the angle 135° is well defined. The problem is unambiguous.",
+    "solution": "\\|2\\mathbf{a}+\\mathbf{b}\\|^2=4\\|\\mathbf{a}\\|^2+4\\,\\mathbf{a}\\cdot\\mathbf{b}+\\|\\mathbf{b}\\|^2. Here \\|\\mathbf{a}\\|^2=9 and \\|\\mathbf{b}\\|^2=64. Also \\mathbf{a}\\cdot\\mathbf{b}=3\\cdot 8\\cdot\\cos 135^\\circ=24\\cdot(-\\tfrac{\\sqrt2}{2})=-12\\sqrt2. The cosine is negative because 135° lies in the second quadrant. So \\|2\\mathbf{a}+\\mathbf{b}\\|^2=36-48\\sqrt2+64=100-48\\sqrt2. No equation is being solved, so there are no extraneous or missed roots. The quantity is a squared norm, so it must be nonnegative. Since 48\\sqrt2\\approx 67.88<100, the result is positive.",
+    "verification": "Check with coordinates. Let \\mathbf{a}=(3,0) and \\mathbf{b}=8(\\cos135^\\circ,\\sin135^\\circ)=(-4\\sqrt2,4\\sqrt2). Then \\|\\mathbf{b}\\|^2=32+32=64 and the angle between the vectors is 135°, as required. 2\\mathbf{a}+\\mathbf{b}=(6-4\\sqrt2,\\,4\\sqrt2). Its squared norm is (36-48\\sqrt2+32)+32=100-48\\sqrt2, which matches. Numerically this is about 32.12. Law-of-cosines check: \\|2\\mathbf{a}\\|=6 and \\|\\mathbf{b}\\|=8, so 6^2+8^2+2\\cdot6\\cdot8\\cos135^\\circ=100-48\\sqrt2, which also matches.",
+    "final_answer": "\\boxed{100-48\\sqrt{2}}"
+  },
+  "audit": {
+    "answer_correct": true,
+    "reasoning_correct": true,
+    "needs_human_review": false,
+    "evidence": "The candidate's answer 100-48√2 is identical to the reference's boxed answer. Dot product: a·b=‖a‖‖b‖cos135°=3·8·(-√2/2)=-12√2, the same as the reference's 3·8·(-1/√2). Expansion: ‖2a+b‖²=4‖a‖²+4a·b+‖b‖²=4·9+4·(-12√2)+64=36-48√2+64=100-48√2. Coordinate check: with a=(3,0) and b=(-4√2,4√2), ‖b‖²=32+32=64, and the angle is 135° because cos=a·b/(3·8)=(-12√2)/24=-√2/2. Then 2a+b=(6-4√2,4√2) and (6-4√2)²+(4√2)²=(36-48√2+32)+32=100-48√2. Law-of-cosines check: 2a points the same way as a (positive scale factor), so the angle between 2a and b is still 135°, and 6²+8²+2·6·8·cos135°=100+96·(-√2/2)=100-48√2. Numerically, 48√2≈67.882, so the value ≈32.118>0, which fits a squared norm. Domain: both vectors are nonzero, so the angle is defined. There are no branches or units to check. The candidate's method, all three checks, and its final answer agree with the reference, and the reference is unambiguous.",
+    "issues": []
+  },
+  "automatic_check": {
+    "match": true,
+    "status": "parsed"
+  },
+  "approved": true
+}

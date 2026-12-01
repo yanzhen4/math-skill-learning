@@ -1,0 +1,18 @@
+{
+  "group_id": "C0028-G1",
+  "side": "training",
+  "source_id": "155ec89754c6fb64",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Vector projection with shortcuts for parallel or orthogonal vectors",
+    "when_to_use": "Use to compute proj_w v = ((v·w)/(w·w)) w for vectors in any dimension, provided w ≠ 0. The shortcuts apply when v is a scalar multiple of w (the projection is v itself) or when v·w = 0 (the projection is the zero vector).",
+    "procedure": [
+      "Check whether v = c w for a single scalar c, by comparing the ratios of corresponding components. If so, the projection is v.",
+      "Otherwise, compute the dot products v·w and w·w.",
+      "Form the scalar s = (v·w)/(w·w).",
+      "Return s·w, which points along w and not along v."
+    ],
+    "pitfall_check": "Don't divide by |w| instead of |w|^2, and don't scale v instead of w. To check, confirm that (v - proj)·w = 0 and that the projection is parallel to w."
+  }
+}

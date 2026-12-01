@@ -1,0 +1,19 @@
+{
+  "group_id": "C0570-G1",
+  "side": "training",
+  "source_id": "aa427e4a98dc48e9",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Rational inequality via common denominator and sign chart",
+    "when_to_use": "Use for strict or non-strict inequalities between sums of rational expressions in a real variable. It does not apply if you would multiply both sides by an expression whose sign is unknown; avoid that step.",
+    "procedure": [
+      "Move every term to one side so the inequality reads F(r) > 0, or uses <, ≥ or ≤.",
+      "Combine the terms over a common denominator, then expand and factor the numerator and denominator into linear factors.",
+      "If the leading coefficient is negative, factor out −1 and flip the inequality.",
+      "List the critical points, which are the zeros of the numerator and denominator, then build a sign table over the intervals between them.",
+      "Choose the intervals with the required sign. Include numerator zeros only for ≥ or ≤, and always exclude denominator zeros."
+    ],
+    "pitfall_check": "Do not cross-multiply, and do not forget to flip the inequality when factoring out −1. Test one point from each chosen interval in the original inequality."
+  }
+}

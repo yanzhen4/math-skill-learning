@@ -1,0 +1,19 @@
+{
+  "group_id": "C1188-G1",
+  "side": "training",
+  "source_id": "7169f74e9292f07b",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Summing an infinite geometric series",
+    "when_to_use": "Use when consecutive terms of an infinite series have a constant ratio r, and |r| < 1. If |r| ≥ 1, the series diverges and has no finite sum. Do not use this if the ratios between consecutive terms are not all equal.",
+    "procedure": [
+      "Identify the first term a.",
+      "Compute r = (second term)/(first term), keeping the sign. Alternating signs mean r is negative.",
+      "Confirm that (third term)/(second term) equals the same r.",
+      "Check that |r| < 1.",
+      "Compute S = a / (1 - r) and simplify the fraction."
+    ],
+    "pitfall_check": "When r is negative, 1 - r becomes 1 + |r|, so sign errors are common there. As a sanity check, the sum must lie between the first partial sum and the second partial sum, a and a + ar, for alternating series. For a positive series, the sum must be larger than a."
+  }
+}

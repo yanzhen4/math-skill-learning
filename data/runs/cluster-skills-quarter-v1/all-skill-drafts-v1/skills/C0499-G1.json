@@ -1,0 +1,18 @@
+{
+  "group_id": "C0499-G1",
+  "side": "training",
+  "source_id": "64e6b1b0e88664eb",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Evaluating reciprocal trig functions at special angles",
+    "when_to_use": "Use to find csc, sec, or cot at any angle that reduces to a reference angle of 30°, 45°, or 60° (or a quadrantal angle). The value is undefined when the underlying sin, cos, or tan is 0.",
+    "procedure": [
+      "Rewrite the function as a reciprocal: csc θ=1/sin θ, sec θ=1/cos θ, cot θ=cos θ/sin θ.",
+      "Reduce θ modulo 360°. Use odd/even symmetry: sin(-θ)=-sin θ and cos(-θ)=cos θ.",
+      "Find the quadrant and the reference angle. Apply the sign rule for the quadrant (ASTC: All, Sine, Tangent, Cosine are positive in quadrants I–IV).",
+      "Substitute the exact special value, take the reciprocal, and rationalize the denominator."
+    ],
+    "pitfall_check": "Watch the sign for negative angles and in quadrants III and IV, and remember to rationalize. Check: |csc|≥1 and |sec|≥1, and the sign of csc must match the sign of sin."
+  }
+}

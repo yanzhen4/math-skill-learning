@@ -1,0 +1,18 @@
+{
+  "group_id": "C0203-G1",
+  "side": "training",
+  "source_id": "32da382be80ec393",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Modulus of a complex number in rectangular form",
+    "when_to_use": "Use when you need |z| and z is given as a+bi with real a and b. It does not apply directly to products, quotients or polar forms until they are rewritten; for those, use |zw|=|z||w|, |z/w|=|z|/|w|, or |re^{iθ}|=|r|.",
+    "procedure": [
+      "Write z as a+bi and identify the real part a and the imaginary part b, keeping their signs.",
+      "Compute a^2+b^2; squaring removes the signs.",
+      "Take the nonnegative square root: |z|=sqrt(a^2+b^2).",
+      "Simplify the radical."
+    ],
+    "pitfall_check": "Do not include i when squaring the imaginary part: use b^2, not (bi)^2=-b^2. Check that the result is nonnegative and at least max(|a|,|b|)."
+  }
+}

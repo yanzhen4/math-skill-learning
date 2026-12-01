@@ -1,0 +1,21 @@
+{
+  "problem_id": "7ae13788fcc36e08",
+  "request_sha256": "4b53101877c78899a273994804b83ef686e5ddfb182dec3e9b8bb11e1d6d9797",
+  "completed_at": "2026-11-30T05:35:00.641700+00:00",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 3063,
+    "duration_api_ms": 3063,
+    "result": "{\"problem_id\": \"7ae13788fcc36e08\", \"name\": \"Point-to-line distance via standard form\", \"when_to_use\": \"Use this when you need the shortest (perpendicular) distance from a point (x0, y0) to a straight line in the plane, given in slope-intercept form or general form.\", \"procedure\": \"1. Rewrite the line as Ax + By + C = 0. For y = mx + b, use A = m, B = -1, C = b. 2. Compute d = |A·x0 + B·y0 + C| / sqrt(A^2 + B^2). 3. Simplify the radical and rationalize the denominator by multiplying the numerator and denominator by sqrt(A^2 + B^2). Check: if d = 0, confirm the point satisfies the line equation. Otherwise, find the foot of the perpendicular and confirm that its distance to the point equals d.\"}",
+    "session_id": "510845e9-bce9-4bd8-a898-61b7721b19d6",
+    "request_id": "3dcdb0f1-4f7a-4961-b498-6930bc698765",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 290,
+      "cacheReadTokens": 19974,
+      "cacheWriteTokens": 399
+    }
+  }
+}

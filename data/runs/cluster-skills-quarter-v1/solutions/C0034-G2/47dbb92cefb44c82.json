@@ -1,0 +1,20 @@
+{
+  "solution": {
+    "method": "Let v = (x, y)^T. The projection formula is proj_u v = ((v·u)/(u·u)) u. Each given projection fixes the dot product of v with one direction vector, so each one gives a linear equation. The two direction vectors (2,1) and (2,3) are linearly independent (determinant 2·3 − 1·2 = 4 ≠ 0), so the 2×2 system has exactly one solution.",
+    "solution": "1) For u₁ = (2,1)^T, u₁·u₁ = 4 + 1 = 5. So proj_{u₁} v = ((2x + y)/5)(2,1)^T. Setting this equal to (38/5, 19/5)^T gives (2x + y)/5 · 2 = 38/5 and (2x + y)/5 · 1 = 19/5. Both components give the same equation: 2x + y = 19.\n2) For u₂ = (2,3)^T, u₂·u₂ = 4 + 9 = 13. So proj_{u₂} v = ((2x + 3y)/13)(2,3)^T. Setting this equal to (58/13, 87/13)^T gives (2x + 3y)·2 = 58 and (2x + 3y)·3 = 87. Both components give the same equation: 2x + 3y = 29.\n3) Solve the system: 2x + y = 19 and 2x + 3y = 29. Subtracting the first equation from the second gives 2y = 10, so y = 5. Then 2x = 19 − 5 = 14, so x = 7.\nThe given projection vectors are scalar multiples of their direction vectors: (38/5, 19/5) = (19/5)(2,1) and (58/13, 87/13) = (29/13)(2,3). So the conditions are consistent and there is no ambiguity. There are no extraneous roots and nothing is missed, because the coefficient matrix is invertible and the solution is unique.",
+    "verification": "Substitute v = (7,5).\nFirst projection: v·(2,1) = 14 + 5 = 19, so proj = (19/5)(2,1) = (38/5, 19/5). This matches.\nSecond projection: v·(2,3) = 14 + 15 = 29, so proj = (29/13)(2,3) = (58/13, 87/13). This matches.\nIndependent check with Cramer's rule: det = 2·3 − 1·2 = 4, x = (19·3 − 1·29)/4 = 28/4 = 7, and y = (2·29 − 2·19)/4 = 20/4 = 5. This agrees.",
+    "final_answer": "\\boxed{\\begin{pmatrix} 7 \\\\ 5 \\end{pmatrix}}"
+  },
+  "audit": {
+    "answer_correct": true,
+    "reasoning_correct": true,
+    "needs_human_review": false,
+    "evidence": "The candidate's answer, v=(7,5), matches the reference answer. First condition: u₁=(2,1), u₁·u₁=5. Setting ((2x+y)/5)(2,1)=(38/5,19/5) gives 2x+y=19 from both components. Second condition: u₂=(2,3), u₂·u₂=13. Setting ((2x+3y)/13)(2,3)=(58/13,87/13) gives 2x+3y=29 from both components (2·29=58 and 3·29=87). Subtracting the first equation from the second gives 2y=10, so y=5 and x=7. The determinant is 2·3−1·2=4≠0, so the solution is unique. Substitution check: (7,5)·(2,1)=19, so the projection is (19/5)(2,1)=(38/5,19/5). (7,5)·(2,3)=29, so the projection is (29/13)(2,3)=(58/13,87/13). Both match. The Cramer's rule check also holds: x=(57−29)/4=7 and y=(58−38)/4=5. The reference method gives the same equations. Its first equation, 2(x−38/5)+(y−19/5)=0, simplifies to 2x+y=95/5=19. Its second, 2(x−58/13)+3(y−87/13)=0, simplifies to 2x+3y=377/13=29. The candidate also checks that each given projection is a scalar multiple of its direction vector, so the conditions are consistent. This problem has no domain, branch, or unit issues.",
+    "issues": []
+  },
+  "automatic_check": {
+    "match": true,
+    "status": "parsed"
+  },
+  "approved": true
+}

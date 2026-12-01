@@ -1,0 +1,19 @@
+{
+  "group_id": "C0715-G1",
+  "side": "training",
+  "source_id": "9cf17b510501809e",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Direction of a reflection line from its matrix (eigenvalue-1 eigenvector)",
+    "when_to_use": "Use when you are given the matrix R of a reflection over a line through the origin in R^n and need the line's direction. The vectors on that line are exactly the fixed vectors, Rv = v. If R is a reflection across a plane instead, the plane's normal satisfies Rv = −v.",
+    "procedure": [
+      "Write Rv = v, which is the same as (R − I)v = 0.",
+      "Multiply each equation by a common denominator so all coefficients are integers.",
+      "Eliminate variables to write every component in terms of one free parameter.",
+      "Substitute into the equation you did not use to confirm it also holds.",
+      "Scale to the normalization the problem asks for, such as integer entries, gcd 1, or a required sign on the first entry."
+    ],
+    "pitfall_check": "Use R − I, not R + I. Then multiply R by your vector and confirm it comes back unchanged. Finally, check that the gcd and sign conditions are met."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "request_hash": "8c3074443b7e775e33fdd4194b0173443ec213c5ba9f2f9151ab4bf263c5bb5f",
+  "completed_at": "2026-12-01T06:28:15.353867+00:00",
+  "response": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "duration_ms": 5130,
+    "duration_api_ms": 5130,
+    "result": "{\"answer_correct\":true,\"reasoning_correct\":true,\"needs_human_review\":false,\"evidence\":\"指数用括号写成 2^{(3^2)}，没有优先级歧义：3^2=9，所以 2^9=512。8^3=(2^3)^3=2^9=512。去括号后原式为 317^3+8^3-2^9-317^3，消去 317^3 项后得 8^3-2^9=512-512=0。数值独立复核：317^2=100489，317^3=100489×317=30146700+1708313=31855013。原式=(31855013+512)-(512+31855013)=31855525-31855525=0。参考解答同样利用 -(x+y)=-x-y 和 (2^3)^3=2^9，得到 0。候选答案 \\\\boxed{0} 与参考答案一致。本题只有整数运算，不涉及定义域、分支或单位。\",\"issues\":[]}",
+    "session_id": "8cfc4702-77ea-4a78-9d0b-0c1cad2610ed",
+    "request_id": "09daab5b-0287-4b4d-8389-6252d260143d",
+    "usage": {
+      "inputTokens": 4,
+      "outputTokens": 375,
+      "cacheReadTokens": 10313,
+      "cacheWriteTokens": 10896
+    }
+  }
+}

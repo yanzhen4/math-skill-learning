@@ -1,0 +1,18 @@
+{
+  "group_id": "C0731-G2",
+  "side": "training",
+  "source_id": "c5fbac5eed52855d",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Classify a polar conic r = p/(1 ± e cos θ) or p/(1 ± e sin θ)",
+    "when_to_use": "Use when a polar equation has the form r = k/(m ± n cos θ) or r = k/(m ± n sin θ), with the focus at the origin. It does not directly apply to forms such as r = a cos θ (a circle through the origin) or to equations without this rational structure.",
+    "procedure": [
+      "Divide the numerator and denominator by m to get r = (k/m)/(1 ± e cos θ), where e = n/m.",
+      "Classify by eccentricity: e=0 is a circle, 0<e<1 an ellipse, e=1 a parabola, e>1 a hyperbola.",
+      "To confirm, multiply out to get r = k/m ± e·r cos θ. Replace r cos θ with x, or r sin θ with y, giving r = c + e·x.",
+      "Square both sides and substitute r^2 = x^2 + y^2 to get a Cartesian equation, then check the type with B^2−4AC."
+    ],
+    "pitfall_check": "Normalize the constant term in the denominator to 1 before reading off e. Confirm the Cartesian form: e=1 should cancel x^2 (or y^2) and leave y^2 = linear in x (or x^2 = linear in y)."
+  }
+}

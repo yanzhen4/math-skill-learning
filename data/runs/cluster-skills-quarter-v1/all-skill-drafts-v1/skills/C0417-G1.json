@@ -1,0 +1,19 @@
+{
+  "group_id": "C0417-G1",
+  "side": "training",
+  "source_id": "1af1d61fb5d234cc",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Rationalize a binomial surd denominator using the conjugate",
+    "when_to_use": "Use when a denominator has the form √p − √q or √p + √q, with p and q being positive rationals and p ≠ q. The answer is usually required in the form (A + B√C)/D, with C squarefree, D > 0, and gcd(A, B, D) = 1. It does not apply to cube roots or to denominators with three or more terms.",
+    "procedure": [
+      "Multiply the numerator and the denominator by the conjugate of the denominator.",
+      "Simplify the denominator using (√p − √q)(√p + √q) = p − q.",
+      "Expand the numerator. For example, (√p + √q)² = p + q + 2√(pq).",
+      "Simplify each square root to have a squarefree radicand, for example √(k²m) = k√m.",
+      "Make the denominator positive by changing signs if necessary, divide out gcd(A, B, D), and then compute the combination of A, B, C and D that the question asks for."
+    ],
+    "pitfall_check": "Make sure the radicand C is squarefree and that the coefficients share no common factor. To check, evaluate both the original and the final expression numerically and confirm that they match."
+  }
+}

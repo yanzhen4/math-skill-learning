@@ -1,0 +1,19 @@
+{
+  "group_id": "C0996-G1",
+  "side": "training",
+  "source_id": "1861203a248772b0",
+  "status": "draft_pending_review",
+  "model": "claude-opus-5-5-medium",
+  "skill": {
+    "name": "Classify a conic by simplifying to standard form",
+    "when_to_use": "Use for a polynomial equation of degree ≤ 2 in x and y that may be given in factored or rearranged form, where the task is to identify the conic type.",
+    "procedure": [
+      "Expand all products and move every term to one side.",
+      "Combine like terms to get Ax² + Bxy + Cy² + Dx + Ey + F = 0.",
+      "If B ≠ 0, use the discriminant B² − 4AC: a negative value gives an ellipse or circle, zero gives a parabola, and a positive value gives a hyperbola.",
+      "If B = 0: A = C ≠ 0 suggests a circle; A and C with the same sign suggests an ellipse; exactly one of A, C equal to zero suggests a parabola; opposite signs suggest a hyperbola.",
+      "Complete the squares to rule out degenerate cases such as a point, empty set, or lines."
+    ],
+    "pitfall_check": "Squared terms can cancel after expansion, so classify only from the simplified coefficients. Also confirm the right-hand side is positive before concluding the curve is non-degenerate."
+  }
+}
