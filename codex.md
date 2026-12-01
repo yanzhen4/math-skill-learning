@@ -28,6 +28,20 @@
 | Skill 构造与训练 prompt | [prompt 索引](prompts/README.md) 及 [文本快照](prompts/cluster_skill_prompts.json)。实际执行文本以对应脚本和运行配置为准。 |
 | 代码入口 | 聚类和划分用 [cluster_math_methods.py](scripts/cluster_math_methods.py)、[prepare_skill_transfer_split.py](scripts/prepare_skill_transfer_split.py)。批量构造用 [run_cluster_skill_batches.py](scripts/run_cluster_skill_batches.py)，审核与重写用 [review_cluster_skills_pilot.py](scripts/review_cluster_skills_pilot.py)，轨迹预览用 [build_sft_preview.py](scripts/build_sft_preview.py)。 |
 
+### 数据边界与历史重叠
+
+已按 `problem_id` 核对实际 JSONL，而非仅引用计划里的数量。
+
+| 划分 | 用途与边界 |
+| --- | --- |
+| 新训练侧（219 个聚类、778 道唯一题） | 219 道来源题用于提炼训练侧 skill，559 道应用题用于检验 skill 和构造 SFT／RL 轨迹。与新评估侧 315 题的 ID 交集为 0。778 是题池规模，最终训练轨迹另以生成清单为准。 |
+| 新评估侧（39 个聚类、315 题） | 39 道来源题用于生成评估侧的 39 条 skill，276 道为迁移候选，与来源题的 ID 交集为 0。评估侧 skill 用于推理条件，训练侧 skill 用于训练数据构建。 |
+| 开发审核与最终题池 | 双审核配置中的开发 ID 有 10 个属于上述 276 题。去掉这 10 题后，剩 266 个候选 ID，仍覆盖 39 个聚类。配置的 `untouched_final_test_ids` 列出该审核批次的 50 题子集。最终主对照按每个聚类选 1 题，共 39 题，跑前冻结并记录具体 ID。 |
+| 历史 AWS SFT／GRPO | 用旧冻结 475 条训练，评估用旧 oracle50。历史 475 与新训练侧重叠 44 道，与新评估侧重叠 13 道（1 道来源题、12 道迁移候选）。若把旧 checkpoint 用于新迁移对照，先按其训练 ID 筛题，并记录排除和实际分母。 |
+| 历史 MATH500 划分 | 旧 eval50 和旧 test450 是同一历史协议的两个集合。旧 eval50 与新迁移候选重叠 2 道。旧 test450 与新训练侧重叠 29 道，与新评估侧重叠 7 道（1 道来源题、6 道迁移候选）。报告中注明使用哪套划分。 |
+
+对每个待评估 checkpoint，先把训练和开发使用过的题 ID 跟测试清单做交集检查，再发布结果。多候选对照中的题目及参考答案用于独立评分，模型输入只含题目与该条件提供的 skill。
+
 构造流程为独立解题、对照标准答案、从正确推导提炼 skill，随后做静态审核和跨题验证。重写最多两轮，每轮重新做两项审核。全量 v1／v2 的实际生成与审核过程见 [版本说明](data/runs/cluster-skills-quarter-v1/README.md)。
 
 ## 3. 实验配置与结果
