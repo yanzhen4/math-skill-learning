@@ -45,7 +45,7 @@ skills in GRPO training prompts. Evaluation omits skills.
 ```bash
 gh auth login
 gh auth setup-git
-gh repo clone yanzhen4/cs230-self-derived-skills
+gh repo clone yanzhen4/small-lm-math-skills
 cd cs230-self-derived-skills
 ```
 
@@ -142,16 +142,16 @@ by someone else, or by a browser notebook, appear on your computer after `git pu
 
 Open a notebook while signed into the GitHub account that has access to this private repository.
 Select a GPU runtime and add a Colab Secret named `GH_TOKEN` with **Contents: read and write**
-permission for `yanzhen4/cs230-self-derived-skills`. Tokens stay in memory, outside notebook
+permission for `yanzhen4/small-lm-math-skills`. Tokens stay in memory, outside notebook
 outputs and Git URLs.
 
 | Notebook | Workflow |
 | --- | --- |
-| [Baseline inference](https://colab.research.google.com/github/yanzhen4/cs230-self-derived-skills/blob/main/notebooks/baseline_inference.ipynb) | Initial model on dev and MATH-500 |
-| [Baseline GRPO](https://colab.research.google.com/github/yanzhen4/cs230-self-derived-skills/blob/main/notebooks/baseline_grpo.ipynb) | GRPO without skills and checkpoint evaluation |
-| [Skill pipeline](https://colab.research.google.com/github/yanzhen4/cs230-self-derived-skills/blob/main/notebooks/skill_pipeline.ipynb) | Rollouts, global bank and pilot |
-| [Skill GRPO](https://colab.research.google.com/github/yanzhen4/cs230-self-derived-skills/blob/main/notebooks/skill_grpo.ipynb) | Pilot-gated GRPO with skills, evaluated without them |
-| [GPU probe](https://colab.research.google.com/github/yanzhen4/cs230-self-derived-skills/blob/main/notebooks/colab_runner.ipynb) | Model checks and step timing |
+| [Baseline inference](https://colab.research.google.com/github/yanzhen4/small-lm-math-skills/blob/main/notebooks/baseline_inference.ipynb) | Initial model on dev and MATH-500 |
+| [Baseline GRPO](https://colab.research.google.com/github/yanzhen4/small-lm-math-skills/blob/main/notebooks/baseline_grpo.ipynb) | GRPO without skills and checkpoint evaluation |
+| [Skill pipeline](https://colab.research.google.com/github/yanzhen4/small-lm-math-skills/blob/main/notebooks/skill_pipeline.ipynb) | Rollouts, global bank and pilot |
+| [Skill GRPO](https://colab.research.google.com/github/yanzhen4/small-lm-math-skills/blob/main/notebooks/skill_grpo.ipynb) | Pilot-gated GRPO with skills, evaluated without them |
+| [GPU probe](https://colab.research.google.com/github/yanzhen4/small-lm-math-skills/blob/main/notebooks/colab_runner.ipynb) | Model checks and step timing |
 
 Run all cells. Change `RUN_NAME` for a new experiment; existing names resume or reuse saved
 results. Text artifacts are committed to `data/runs/<RUN_NAME>/` and pushed every 60 seconds

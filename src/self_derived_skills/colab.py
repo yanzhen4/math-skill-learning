@@ -6,7 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-REPO = "yanzhen4/cs230-self-derived-skills"
+REPO = "yanzhen4/small-lm-math-skills"
 DRIVE_FOLDER = "CS230-self-derived-skills-checkpoints"
 CREDENTIAL_HELPER = (
     "credential.helper=!f() { echo username=x-access-token; echo password=$GH_TOKEN; }; f"

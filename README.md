@@ -1,4 +1,4 @@
-# CS230: Self-Derived Skills
+# Small LM Math Skills
 
 研究如何让小语言模型正确选择、执行可迁移的数学 skill，并降低无关候选的干扰。训练方法包括 SFT 与 GRPO，主要模型为 Qwen3.5-0.8B。
 

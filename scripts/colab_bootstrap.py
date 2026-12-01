@@ -5,7 +5,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-REPO = "yanzhen4/cs230-self-derived-skills"
+REPO = "yanzhen4/small-lm-math-skills"
 REPO_DIR = Path("/content/cs230-self-derived-skills")
 HELPER = "credential.helper=!f() { echo username=x-access-token; echo password=$GH_TOKEN; }; f"
 
