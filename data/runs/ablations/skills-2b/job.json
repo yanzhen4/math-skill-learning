@@ -1,0 +1,19 @@
+{
+  "evals": [
+    {
+      "name": "test_relevant",
+      "model": "2B",
+      "prompts": "test_relevant"
+    },
+    {
+      "name": "test_relevant_3",
+      "model": "2B",
+      "prompts": "test_relevant_3"
+    },
+    {
+      "name": "test_all_skills",
+      "model": "2B",
+      "prompts": "test_all_skills"
+    }
+  ]
+}
