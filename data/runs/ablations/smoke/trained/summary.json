@@ -28,10 +28,5 @@
   "template_kwargs": {
     "enable_thinking": false
   },
-  "truncated_frac": 1.0,
-  "unseen_by_phase1_grpo": {
-    "accuracy": 0.0,
-    "n": 8,
-    "standard_error": 0.0
-  }
+  "truncated_frac": 1.0
 }

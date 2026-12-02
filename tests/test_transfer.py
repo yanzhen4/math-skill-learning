@@ -58,23 +58,15 @@ def test_frozen_prompt_files_match_their_manifest_and_the_current_data():
         assert read_jsonl(path) == rows
 
 
-def test_summarize_transfer_reports_overall_unseen_and_cluster_average():
-    """A hand-computed example: clusters weigh equally and seen questions drop out of unseen."""
+def test_summarize_transfer_reports_overall_and_cluster_average():
+    """A hand-computed example: the cluster average weighs each cluster equally."""
 
-    def result(cluster, correct, seen=False):
+    def result(cluster, correct):
         """Build one result."""
-        return {
-            "cluster": cluster,
-            "correct": correct,
-            "seen_phase1_grpo": seen,
-            "truncated": False,
-            "completion_tokens": 10,
-        }
+        return {"cluster": cluster, "correct": correct, "truncated": False, "completion_tokens": 10}
 
     summary = summarize_transfer(
-        [result("a", True, seen=True), result("a", True), result("a", False), result("b", False)]
+        [result("a", True), result("a", True), result("a", False), result("b", False)]
     )
     assert summary["accuracy"] == pytest.approx(2 / 4)
     assert summary["cluster_macro_accuracy"] == pytest.approx((2 / 3 + 0) / 2)
-    assert summary["unseen_by_phase1_grpo"]["n"] == 3
-    assert summary["unseen_by_phase1_grpo"]["accuracy"] == pytest.approx(1 / 3)

@@ -39,5 +39,5 @@ git pull
 python scripts/ablation_table.py
 ```
 
-Each evaluation folder also has `summary.md`, readable on GitHub. "Unseen" accuracy excludes the 13
-test questions that phase 1 GRPO trained on; "cluster avg" weights the 39 clusters equally.
+Each evaluation folder also has `summary.md`, readable on GitHub. "Cluster avg" weights the 39
+clusters equally.

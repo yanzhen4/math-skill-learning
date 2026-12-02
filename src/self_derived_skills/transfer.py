@@ -116,7 +116,7 @@ def no_skill_prompt_rows(questions: Sequence[dict[str, Any]]) -> list[dict[str, 
 
 
 def summarize_transfer(results: Sequence[dict[str, Any]]) -> dict[str, Any]:
-    """Summarize accuracy overall, on questions phase 1 GRPO never saw, and averaged per cluster.
+    """Summarize accuracy overall and averaged per cluster.
 
     The cluster average weights each cluster equally, because two clusters hold 27% of the test.
     """
@@ -124,10 +124,8 @@ def summarize_transfer(results: Sequence[dict[str, Any]]) -> dict[str, Any]:
     for result in results:
         by_cluster[result["cluster"]].append(result)
     per_cluster = {name: accuracy_summary(rows) for name, rows in sorted(by_cluster.items())}
-    unseen = [result for result in results if not result["seen_phase1_grpo"]]
     return {
         **accuracy_summary(results),
-        "unseen_by_phase1_grpo": accuracy_summary(unseen),
         "cluster_macro_accuracy": sum(c["accuracy"] for c in per_cluster.values())
         / len(per_cluster),
         "num_clusters": len(per_cluster),

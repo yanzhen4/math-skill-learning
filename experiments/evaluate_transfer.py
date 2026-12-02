@@ -69,13 +69,11 @@ def write_summary(output_dir: Path, settings: dict[str, Any], summary: dict[str,
     (output_dir / "summary.json").write_text(
         json.dumps({**settings, **summary}, indent=2, sort_keys=True) + "\n"
     )
-    unseen = summary["unseen_by_phase1_grpo"]
     lines = [
         f"# {output_dir.parent.name} / {output_dir.name}",
         "",
         f"- Model: {settings['model']} (adapter: {settings['adapter_name'] or 'none'})",
         f"- Accuracy: {summary['accuracy']:.1%} of {summary['n']}",
-        f"- Accuracy without phase 1 GRPO's questions: {unseen['accuracy']:.1%} of {unseen['n']}",
         f"- Cluster-average accuracy: {summary['cluster_macro_accuracy']:.1%}",
         f"- Truncated: {summary['truncated_frac']:.1%}; "
         f"mean tokens: {summary['mean_completion_tokens']:.0f}",

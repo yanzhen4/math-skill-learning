@@ -218,10 +218,5 @@
   "template_kwargs": {
     "enable_thinking": false
   },
-  "truncated_frac": 0.15789473684210525,
-  "unseen_by_phase1_grpo": {
-    "accuracy": 0.7035573122529645,
-    "n": 253,
-    "standard_error": 0.028711762379315574
-  }
+  "truncated_frac": 0.15789473684210525
 }
