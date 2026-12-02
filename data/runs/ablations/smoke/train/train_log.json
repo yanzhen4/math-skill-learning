@@ -60,5 +60,14 @@
   "step_time": 12.903895500000004,
   "epoch": 0.007168458781362007,
   "step": 2
+ },
+ {
+  "train_runtime": 197.7524,
+  "train_samples_per_second": 0.081,
+  "train_steps_per_second": 0.01,
+  "total_flos": 0.0,
+  "train_loss": 0.0,
+  "epoch": 0.007168458781362007,
+  "step": 2
  }
 ]
