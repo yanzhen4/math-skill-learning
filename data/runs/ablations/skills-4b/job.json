@@ -14,7 +14,7 @@
       "name": "test_all_skills",
       "model": "4B",
       "prompts": "test_all_skills",
-      "batch_size": 8
+      "batch_size": 4
     }
   ]
 }
