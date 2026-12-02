@@ -8,6 +8,7 @@ import argparse
 import json
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import yaml
@@ -71,6 +72,19 @@ JOBS = {
 }
 
 
+def push(branch: str, attempts: int = 3) -> None:
+    """Rebase onto the remote branch and push, retrying when another job pushes in between."""
+    for attempt in range(1, attempts + 1):
+        try:
+            git("pull", "-q", "--rebase", "--autostash", "origin", branch, cwd=ROOT)
+            git("push", "-q", "origin", f"HEAD:{branch}", cwd=ROOT)
+            return
+        except subprocess.CalledProcessError:
+            if attempt == attempts:
+                raise
+            time.sleep(10)
+
+
 def sync(job_dir: Path, strict: bool) -> None:
     """Commit this job's folder, rebase onto other jobs' pushes, and push.
 
@@ -86,8 +100,7 @@ def sync(job_dir: Path, strict: bool) -> None:
         if staged.strip():
             git("commit", "-q", "-m", f"Record ablation job {job_dir.name}", cwd=ROOT)
         branch = git("rev-parse", "--abbrev-ref", "HEAD", cwd=ROOT, capture=True).stdout.strip()
-        git("pull", "-q", "--rebase", "--autostash", "origin", branch, cwd=ROOT)
-        git("push", "-q", "origin", f"HEAD:{branch}", cwd=ROOT)
+        push(branch)
     except (subprocess.CalledProcessError, ValueError) as error:
         if strict:
             raise
