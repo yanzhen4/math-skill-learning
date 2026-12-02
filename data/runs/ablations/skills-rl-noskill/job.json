@@ -1,0 +1,22 @@
+{
+  "evals": [
+    {
+      "name": "test_relevant",
+      "model": "0.8B",
+      "prompts": "test_relevant",
+      "adapter": "rl-noskill--final_adapter.tar"
+    },
+    {
+      "name": "test_relevant_3",
+      "model": "0.8B",
+      "prompts": "test_relevant_3",
+      "adapter": "rl-noskill--final_adapter.tar"
+    },
+    {
+      "name": "test_all_skills",
+      "model": "0.8B",
+      "prompts": "test_all_skills",
+      "adapter": "rl-noskill--final_adapter.tar"
+    }
+  ]
+}
