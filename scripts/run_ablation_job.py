@@ -93,8 +93,8 @@ JOBS = {
     "skills-4b": {
         "evals": [
             *evals("4B", SKILL_CONDITIONS[:2]),
-            # At batch 16, 9.7k-token prompts would need more than the L4's 24 GB with 4B.
-            {**evals("4B", SKILL_CONDITIONS[2:])[0], "batch_size": 8},
+            # 4B ran out of the L4's memory on these 9.7k-token prompts at batch 8 (prefill).
+            {**evals("4B", SKILL_CONDITIONS[2:])[0], "batch_size": 4},
         ]
     },
     "skills-rl-noskill": {

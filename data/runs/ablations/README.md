@@ -29,7 +29,7 @@ problem, then `S1`, `S2`, ...). Distractors and order are drawn per question wit
 skills only; 21 of them are written in Chinese in both v1 and v2 and are used as they are.
 
 All evaluations use greedy decoding, 2,048 new tokens, thinking off, bf16, and batch size 16, on a
-Modal L4. The one exception is 4B with all 39 skills, at batch size 8 to fit in memory. Jobs are
+Modal L4. The one exception is 4B with all 39 skills, at batch size 4 to fit in memory. Jobs are
 defined in `scripts/run_ablation_job.py`.
 
 ## Running a job on Modal
