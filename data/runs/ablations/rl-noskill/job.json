@@ -1,0 +1,14 @@
+{
+  "train": {
+    "prompts": "train_no_skill",
+    "max_steps": 60
+  },
+  "evals": [
+    {
+      "name": "test_no_skill",
+      "model": "0.8B",
+      "adapter": "trained",
+      "prompts": "test_no_skill"
+    }
+  ]
+}
