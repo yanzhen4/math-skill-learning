@@ -10,6 +10,7 @@
 | 训练／评估题目与聚类 | [data/analysis/](data/analysis/) |
 | Skill原稿和修订版 | [data/runs/cluster-skills-quarter-v1/README.md](data/runs/cluster-skills-quarter-v1/README.md) |
 | AWS运行说明 | [scripts/aws/README.md](scripts/aws/README.md) |
+| 迁移消融：较大模型与RL（Colab任务与结果） | [data/runs/ablations/README.md](data/runs/ablations/README.md) |
 | 历史设置与结果文档 | [Google Doc快照](docs/archive/research-settings-results-google-doc.md) |
 | 旧版Colab流程 | [历史README](docs/archive/legacy-repository-readme.md) |
 

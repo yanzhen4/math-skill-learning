@@ -1,0 +1,216 @@
+"""Run one named ablation job on a GPU and push its text results to GitHub every minute.
+
+Model files live in the GitHub release (github_release.py), and evaluations resume from their
+pushed results, so a job interrupted in one Colab account continues when run again in any other.
+"""
+
+import argparse
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import yaml
+
+from self_derived_skills.colab import git
+
+ROOT = Path(__file__).resolve().parents[1]
+RUNS = ROOT / "data/runs/ablations"
+PROMPTS = RUNS / "prompts"
+GRPO_CONFIG = ROOT / "configs/grpo_transfer.yaml"
+SYNC_SECONDS = 60
+EVAL_BATCH_SIZE = 16
+MAX_COMMITTED_BYTES = 20_000_000
+# Uploaded once from the shared Drive folder after checking the SHA-256 in
+# data/runs/baseline-grpo-60steps-math500-l4-v2/adapter_source.json.
+PHASE1_ADAPTER = "grpo-lr1e-5-60steps-seed230--final_adapter.tar"
+
+# An eval's "adapter" is a release asset name, or "trained" for the adapter this job trains.
+JOBS = {
+    # Two short GRPO steps and eight short answers: every code path in a few minutes.
+    "smoke": {
+        "train": {
+            "prompts": "train_no_skill",
+            "max_steps": 2,
+            "overrides": {
+                "save_steps": 1,
+                "gradient_accumulation_steps": 2,
+                "max_completion_length": 128,
+            },
+        },
+        "evals": [
+            {
+                "name": "base",
+                "model": "0.8B",
+                "prompts": "test_no_skill",
+                "limit": 8,
+                "max_new_tokens": 256,
+            },
+            {
+                "name": "trained",
+                "model": "0.8B",
+                "adapter": "trained",
+                "prompts": "test_no_skill",
+                "limit": 8,
+                "max_new_tokens": 256,
+            },
+        ],
+    },
+    "eval-0.8b": {
+        "evals": [{"name": "test_no_skill", "model": "0.8B", "prompts": "test_no_skill"}]
+    },
+    "eval-4b": {"evals": [{"name": "test_no_skill", "model": "4B", "prompts": "test_no_skill"}]},
+    "eval-rl-phase1": {
+        "evals": [
+            {
+                "name": "test_no_skill",
+                "model": "0.8B",
+                "adapter": PHASE1_ADAPTER,
+                "prompts": "test_no_skill",
+            },
+        ]
+    },
+    "rl-noskill": {
+        "train": {"prompts": "train_no_skill", "max_steps": 60},
+        "evals": [
+            {
+                "name": "test_no_skill",
+                "model": "0.8B",
+                "adapter": "trained",
+                "prompts": "test_no_skill",
+            },
+        ],
+    },
+}
+
+
+def sync(job_dir: Path, strict: bool) -> None:
+    """Commit this job's folder, rebase onto other jobs' pushes, and push.
+
+    Failures are only reported unless strict, so a network blip never stops a running job.
+    """
+    try:
+        for path in job_dir.rglob("*"):
+            if path.is_file() and path.stat().st_size > MAX_COMMITTED_BYTES:
+                raise ValueError(f"Refusing to commit a large file: {path}")
+        relative = str(job_dir.relative_to(ROOT))
+        git("add", "--", relative, cwd=ROOT)
+        staged = git("diff", "--cached", "--name-only", cwd=ROOT, capture=True).stdout
+        if staged.strip():
+            git("commit", "-q", "-m", f"Record ablation job {job_dir.name}", cwd=ROOT)
+        branch = git("rev-parse", "--abbrev-ref", "HEAD", cwd=ROOT, capture=True).stdout.strip()
+        git("pull", "-q", "--rebase", "--autostash", "origin", branch, cwd=ROOT)
+        git("push", "-q", "origin", f"HEAD:{branch}", cwd=ROOT)
+    except (subprocess.CalledProcessError, ValueError) as error:
+        if strict:
+            raise
+        print(f"Sync pending, files kept locally: {type(error).__name__}: {error}", flush=True)
+
+
+def run(command: list[object], job_dir: Path, push: bool) -> None:
+    """Run a step as a subprocess, syncing results every minute while it runs."""
+    command = [str(part) for part in command]
+    print("$", " ".join(command), flush=True)
+    process = subprocess.Popen(command, cwd=ROOT)
+    try:
+        while True:
+            try:
+                code = process.wait(timeout=SYNC_SECONDS)
+                break
+            except subprocess.TimeoutExpired:
+                if push:
+                    sync(job_dir, strict=False)
+    except BaseException:
+        process.terminate()
+        process.wait()
+        raise
+    finally:
+        if push:
+            sync(job_dir, strict=False)
+    if code:
+        raise subprocess.CalledProcessError(code, command)
+
+
+def train(name: str, spec: dict, job_dir: Path, model_dir: Path, push: bool) -> None:
+    """Train GRPO with the job's prompts, mirroring checkpoints to the release."""
+    config = yaml.safe_load(GRPO_CONFIG.read_text())
+    config["trainer"].update(spec.get("overrides", {}))
+    train_dir = job_dir / "train"
+    train_dir.mkdir(parents=True, exist_ok=True)
+    config_path = train_dir / "grpo_config.yaml"
+    config_path.write_text(yaml.safe_dump(config, sort_keys=False))
+    run(
+        [
+            sys.executable,
+            "experiments/train_grpo.py",
+            "--config",
+            config_path,
+            "--output-dir",
+            train_dir,
+            "--max-steps",
+            spec["max_steps"],
+            "--checkpoint-root",
+            model_dir / name,
+            "--prompts",
+            PROMPTS / f"{spec['prompts']}.jsonl",
+            "--release-prefix",
+            name,
+        ],
+        job_dir,
+        push,
+    )
+
+
+def evaluate(name: str, spec: dict, job_dir: Path, model_dir: Path, push: bool) -> None:
+    """Evaluate one model and prompt file, fetching its adapter from the release if it has one."""
+    command = [
+        sys.executable,
+        "experiments/evaluate_transfer.py",
+        "--prompts",
+        PROMPTS / f"{spec['prompts']}.jsonl",
+        "--model",
+        spec["model"],
+        "--output-dir",
+        job_dir / spec["name"],
+        "--batch-size",
+        EVAL_BATCH_SIZE,
+    ]
+    for option in ("limit", "max_new_tokens"):
+        if option in spec:
+            command += [f"--{option.replace('_', '-')}", spec[option]]
+    if "adapter" in spec:
+        from self_derived_skills import github_release
+
+        asset = f"{name}--final_adapter.tar" if spec["adapter"] == "trained" else spec["adapter"]
+        parent = model_dir / "downloaded" / asset.removesuffix(".tar")
+        if not (parent / "final_adapter").exists():
+            parent.mkdir(parents=True, exist_ok=True)
+            if not github_release.download_directory(asset, parent, parent):
+                raise FileNotFoundError(f"Release asset {asset} does not exist")
+        command += ["--adapter", parent / "final_adapter", "--adapter-name", asset]
+    run(command, job_dir, push)
+
+
+def main() -> None:
+    """Run every step of one job, then push its final results."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("job", choices=sorted(JOBS))
+    parser.add_argument("--model-dir", type=Path, default=Path("/content/ablation-models"))
+    parser.add_argument("--no-push", action="store_true", help="Keep results local")
+    args = parser.parse_args()
+
+    job = JOBS[args.job]
+    job_dir = RUNS / args.job
+    job_dir.mkdir(parents=True, exist_ok=True)
+    (job_dir / "job.json").write_text(json.dumps(job, indent=2) + "\n")
+    if "train" in job:
+        train(args.job, job["train"], job_dir, args.model_dir, not args.no_push)
+    for spec in job["evals"]:
+        evaluate(args.job, spec, job_dir, args.model_dir, not args.no_push)
+    if not args.no_push:
+        sync(job_dir, strict=True)
+    print(f"Job {args.job} finished; results are in {job_dir.relative_to(ROOT)}", flush=True)
+
+
+if __name__ == "__main__":
+    main()

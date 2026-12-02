@@ -6,7 +6,7 @@ pytest.importorskip("trl")
 
 from self_derived_skills.data import MathProblem  # noqa: E402
 from self_derived_skills.prompts import build_math_messages  # noqa: E402
-from self_derived_skills.train import make_train_dataset  # noqa: E402
+from self_derived_skills.train import make_prompt_dataset, make_train_dataset  # noqa: E402
 
 PROBLEMS = [
     MathProblem(problem_id="a", problem="Find x.", solution="", answer="5", level=1, subject="s"),
@@ -25,3 +25,18 @@ def test_train_dataset_adds_skills_without_changing_the_rows():
     dataset = make_train_dataset(PROBLEMS, skills=["Check your work."])
     assert dataset["problem_id"] == ["a", "b"]
     assert all("Check your work." in prompt[0]["content"] for prompt in dataset["prompt"])
+
+
+def test_prompt_dataset_keeps_the_frozen_messages_and_reward_columns():
+    """Frozen prompt rows reach TRL unchanged, with only the columns the reward reads."""
+    rows = [
+        {
+            "problem_id": "a",
+            "cluster": "c",
+            "answer": "5",
+            "messages": [{"role": "user", "content": "Find x."}],
+        }
+    ]
+    dataset = make_prompt_dataset(rows)
+    assert dataset["prompt"][0] == rows[0]["messages"]
+    assert sorted(dataset.column_names) == ["answer", "problem_id", "prompt"]

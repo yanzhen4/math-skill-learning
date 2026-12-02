@@ -1,0 +1,13 @@
+{
+  "test_no_skill": {
+    "rows": 266,
+    "sha256": "7194b7a565abcbaa89df0d2bc87c12d87b464db0add6cb8cb74da1e8ffe1aebb"
+  },
+  "train_no_skill": {
+    "rows": 558,
+    "sha256": "e20b01967e6afb290f78d5711e080576125fc0d3d61ee7e2dd2d0fac270144d7"
+  },
+  "excluded_training_ids": [
+    "1d0b0f359e9e7ebe"
+  ]
+}

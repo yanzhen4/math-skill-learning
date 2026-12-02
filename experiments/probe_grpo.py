@@ -24,7 +24,11 @@ from self_derived_skills.prompts import (
     build_math_messages,
 )
 from self_derived_skills.run_record import write_run_record
-from self_derived_skills.train import build_trainer, load_model_and_tokenizer
+from self_derived_skills.train import (
+    build_trainer,
+    load_model_and_tokenizer,
+    make_train_dataset,
+)
 
 PADDING_LENGTHS = (1, 16, 64)
 GREEDY_TOKENS = 40
@@ -150,7 +154,12 @@ def main() -> None:
     print(json.dumps(summary["left_padding"], indent=2), flush=True)
 
     trainer = build_trainer(
-        config, train_problems, model, tokenizer, args.checkpoint_root / "trainer", args.max_steps
+        config,
+        make_train_dataset(train_problems),
+        model,
+        tokenizer,
+        args.checkpoint_root / "trainer",
+        args.max_steps,
     )
     timer = StepTimer()
     samples: dict[str, list] = {
