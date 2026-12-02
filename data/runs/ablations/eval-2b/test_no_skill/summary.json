@@ -1,0 +1,227 @@
+{
+  "accuracy": 0.8834586466165414,
+  "adapter_name": null,
+  "adapter_sha256": null,
+  "batch_size": 16,
+  "by_cluster": {
+    "arithmetic_progression_count": {
+      "accuracy": 0.8888888888888888,
+      "n": 9,
+      "standard_error": 0.10475656017578484
+    },
+    "base_addition": {
+      "accuracy": 0.5,
+      "n": 4,
+      "standard_error": 0.25
+    },
+    "base_multiplication": {
+      "accuracy": 0.25,
+      "n": 4,
+      "standard_error": 0.21650635094610965
+    },
+    "binomial_evaluation": {
+      "accuracy": 0.9411764705882353,
+      "n": 34,
+      "standard_error": 0.04035260826882561
+    },
+    "cartesian_to_polar": {
+      "accuracy": 1.0,
+      "n": 4,
+      "standard_error": 0.0
+    },
+    "common_base_logarithm": {
+      "accuracy": 1.0,
+      "n": 9,
+      "standard_error": 0.0
+    },
+    "complete_square": {
+      "accuracy": 1.0,
+      "n": 3,
+      "standard_error": 0.0
+    },
+    "complex_arithmetic": {
+      "accuracy": 1.0,
+      "n": 9,
+      "standard_error": 0.0
+    },
+    "complex_power_modulus": {
+      "accuracy": 1.0,
+      "n": 3,
+      "standard_error": 0.0
+    },
+    "complex_rotation": {
+      "accuracy": 0.6666666666666666,
+      "n": 3,
+      "standard_error": 0.2721655269759087
+    },
+    "determinant_expansion": {
+      "accuracy": 1.0,
+      "n": 4,
+      "standard_error": 0.0
+    },
+    "entrywise_linear_combination": {
+      "accuracy": 1.0,
+      "n": 4,
+      "standard_error": 0.0
+    },
+    "evaluate_defined_function": {
+      "accuracy": 1.0,
+      "n": 13,
+      "standard_error": 0.0
+    },
+    "extract_square_factor": {
+      "accuracy": 1.0,
+      "n": 4,
+      "standard_error": 0.0
+    },
+    "integer_gcd": {
+      "accuracy": 0.8888888888888888,
+      "n": 9,
+      "standard_error": 0.10475656017578484
+    },
+    "largest_prime_factor": {
+      "accuracy": 1.0,
+      "n": 3,
+      "standard_error": 0.0
+    },
+    "least_nonnegative_residue": {
+      "accuracy": 0.8888888888888888,
+      "n": 9,
+      "standard_error": 0.10475656017578484
+    },
+    "linear_radical_equation": {
+      "accuracy": 1.0,
+      "n": 3,
+      "standard_error": 0.0
+    },
+    "linear_remainder_theorem": {
+      "accuracy": 0.75,
+      "n": 4,
+      "standard_error": 0.21650635094610965
+    },
+    "matrix_product": {
+      "accuracy": 1.0,
+      "n": 4,
+      "standard_error": 0.0
+    },
+    "modular_inverse": {
+      "accuracy": 1.0,
+      "n": 3,
+      "standard_error": 0.0
+    },
+    "modular_power_cycle": {
+      "accuracy": 0.75,
+      "n": 4,
+      "standard_error": 0.21650635094610965
+    },
+    "multiset_permutations": {
+      "accuracy": 0.6153846153846154,
+      "n": 13,
+      "standard_error": 0.1349320029703122
+    },
+    "parabola_standard_form": {
+      "accuracy": 0.5555555555555556,
+      "n": 9,
+      "standard_error": 0.16563466499998442
+    },
+    "polynomial_common_factor": {
+      "accuracy": 1.0,
+      "n": 4,
+      "standard_error": 0.0
+    },
+    "polynomial_expansion": {
+      "accuracy": 1.0,
+      "n": 9,
+      "standard_error": 0.0
+    },
+    "quadratic_vertex": {
+      "accuracy": 1.0,
+      "n": 4,
+      "standard_error": 0.0
+    },
+    "rational_equation_linear_reduction": {
+      "accuracy": 0.5,
+      "n": 4,
+      "standard_error": 0.25
+    },
+    "rational_power": {
+      "accuracy": 1.0,
+      "n": 4,
+      "standard_error": 0.0
+    },
+    "reciprocal_sum_cauchy": {
+      "accuracy": 0.75,
+      "n": 4,
+      "standard_error": 0.21650635094610965
+    },
+    "recover_linear_map": {
+      "accuracy": 1.0,
+      "n": 3,
+      "standard_error": 0.0
+    },
+    "repeating_decimal_fraction": {
+      "accuracy": 0.5,
+      "n": 4,
+      "standard_error": 0.25
+    },
+    "special_angle_trigonometry": {
+      "accuracy": 1.0,
+      "n": 39,
+      "standard_error": 0.0
+    },
+    "spherical_to_cartesian": {
+      "accuracy": 0.25,
+      "n": 4,
+      "standard_error": 0.21650635094610965
+    },
+    "terminating_fraction_count": {
+      "accuracy": 1.0,
+      "n": 4,
+      "standard_error": 0.0
+    },
+    "triangle_incircle": {
+      "accuracy": 0.75,
+      "n": 4,
+      "standard_error": 0.21650635094610965
+    },
+    "units_digit_cycle": {
+      "accuracy": 1.0,
+      "n": 3,
+      "standard_error": 0.0
+    },
+    "vector_angle": {
+      "accuracy": 1.0,
+      "n": 4,
+      "standard_error": 0.0
+    },
+    "vector_projection": {
+      "accuracy": 1.0,
+      "n": 4,
+      "standard_error": 0.0
+    }
+  },
+  "cluster_macro_accuracy": 0.8575756403810703,
+  "device": "NVIDIA L4",
+  "do_sample": false,
+  "dtype": "bfloat16",
+  "limit": null,
+  "loader": "AutoModelForCausalLM",
+  "max_new_tokens": 2048,
+  "mean_completion_tokens": 673.2593984962406,
+  "model": "Qwen/Qwen3.5-2B",
+  "n": 266,
+  "num_clusters": 39,
+  "prompts": "/root/small-lm-math-skills/data/runs/ablations/prompts/test_no_skill.jsonl",
+  "prompts_sha256": "7194b7a565abcbaa89df0d2bc87c12d87b464db0add6cb8cb74da1e8ffe1aebb",
+  "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "standard_error": 0.019673984418860688,
+  "template_kwargs": {
+    "enable_thinking": false
+  },
+  "truncated_frac": 0.06766917293233082,
+  "unseen_by_phase1_grpo": {
+    "accuracy": 0.8853754940711462,
+    "n": 253,
+    "standard_error": 0.020028214147408803
+  }
+}
