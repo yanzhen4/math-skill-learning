@@ -57,6 +57,7 @@ JOBS = {
     "eval-0.8b": {
         "evals": [{"name": "test_no_skill", "model": "0.8B", "prompts": "test_no_skill"}]
     },
+    "eval-2b": {"evals": [{"name": "test_no_skill", "model": "2B", "prompts": "test_no_skill"}]},
     "eval-4b": {"evals": [{"name": "test_no_skill", "model": "4B", "prompts": "test_no_skill"}]},
     "rl-noskill": {
         "train": {"prompts": "train_no_skill", "max_steps": 60},

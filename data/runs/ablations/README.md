@@ -7,6 +7,7 @@ questions. Each job writes one folder here; `prompts/` holds the frozen model in
 | --- | --- |
 | `smoke` | 2 GRPO steps and 8 short answers, to check every code path |
 | `eval-0.8b` | Base Qwen3.5-0.8B |
+| `eval-2b` | Qwen3.5-2B, checked because 4B is near 100% without skills |
 | `eval-4b` | Qwen3.5-4B, the larger model |
 | `rl-noskill` | New no-skill GRPO on the 558 training-side questions, then its evaluation |
 
