@@ -14,6 +14,7 @@ questions. Each job writes one folder here; `prompts/` holds the frozen model in
 | `skills-0.8b`, `skills-2b`, `skills-4b` | Each base model in the 3 skill conditions |
 | `skills-rl-noskill` | The `rl-noskill` adapter in the 3 skill conditions |
 | `plain-0.8b`, `plain-2b` | Base 0.8B and 2B with skills added to the no-skill prompt |
+| `placebo-0.8b`, `placebo-2b` | Base 0.8B and 2B with another cluster's skill, same format |
 
 Each evaluation folder is named after its prompt file in `prompts/`:
 
@@ -25,6 +26,7 @@ Each evaluation folder is named after its prompt file in `prompts/`:
 | `test_all_skills` | All 39 evaluation skills, shuffled |
 | `test_relevant_plain` | `test_relevant`'s skill, as tips above the `test_no_skill` prompt |
 | `test_relevant_3_plain` | `test_relevant_3`'s skills and order, in the same plain format |
+| `test_placebo_plain` | One seeded skill from a different cluster, in the same plain format |
 
 Skills are the v2 reviewed skills, listed in phase 2's candidate format (`STUDENT_PROMPT`, the
 problem, then `S1`, `S2`, ...). Distractors and order are drawn per question with a fixed seed;

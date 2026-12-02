@@ -180,6 +180,31 @@ def skill_prompt_rows(
     return rows
 
 
+def placebo_prompt_rows(
+    questions: Sequence[dict[str, Any]], skills: dict[str, dict[str, Any]], group_key: str
+) -> list[dict[str, Any]]:
+    """Return plain-format rows that show one seeded skill from another group, never the own one.
+
+    This is the placebo for the plain relevant-skill condition: the prompt changes the same way,
+    but the skill does not belong to the question's cluster.
+    """
+    rows = []
+    for question in questions:
+        others = sorted(set(skills) - {question[group_key]})
+        placebo = random.Random(f"230:placebo:{question['problem_id']}").choice(others)
+        rows.append(
+            {
+                **{k: v for k, v in question.items() if k != "problem"},
+                "candidate_groups": [placebo],
+                "relevant_skill": None,
+                "messages": build_math_messages(
+                    question["problem"], [render_skill(skills[placebo])]
+                ),
+            }
+        )
+    return rows
+
+
 def build_prompt_files() -> dict[str, list[dict[str, Any]]]:
     """Build every frozen prompt file's rows by name, checking that skills cover the questions."""
     test, train = load_test_questions(), load_training_questions()
@@ -197,6 +222,7 @@ def build_prompt_files() -> dict[str, list[dict[str, Any]]]:
         "train_relevant_3": skill_prompt_rows(train, train_skills, "group_id", 3),
         "test_relevant_plain": skill_prompt_rows(test, eval_skills, "cluster", 0, plain=True),
         "test_relevant_3_plain": skill_prompt_rows(test, eval_skills, "cluster", 3, plain=True),
+        "test_placebo_plain": placebo_prompt_rows(test, eval_skills, "cluster"),
     }
 
 

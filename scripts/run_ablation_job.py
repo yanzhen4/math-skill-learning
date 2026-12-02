@@ -104,6 +104,9 @@ JOBS = {
     },
     "plain-0.8b": {"evals": evals("0.8B", PLAIN_CONDITIONS)},
     "plain-2b": {"evals": evals("2B", PLAIN_CONDITIONS)},
+    # Another cluster's skill in the same plain format, to test whether skill content helps.
+    "placebo-0.8b": {"evals": evals("0.8B", ["test_placebo_plain"])},
+    "placebo-2b": {"evals": evals("2B", ["test_placebo_plain"])},
 }
 
 

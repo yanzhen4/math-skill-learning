@@ -15,6 +15,7 @@ from self_derived_skills.transfer import (
     load_test_questions,
     load_training_questions,
     no_skill_prompt_rows,
+    placebo_prompt_rows,
     read_jsonl,
     skill_prompt_rows,
     summarize_transfer,
@@ -97,6 +98,28 @@ def test_plain_skill_rows_add_only_the_skills_to_the_no_skill_prompt():
         )
         assert content.endswith("\n\n" + no_skill)
         assert content.count("When to use: w") == 4
+
+
+def test_placebo_rows_show_one_seeded_skill_from_another_cluster():
+    """The placebo is never the question's own skill, varies by question, and is reproducible."""
+    skills = {
+        g: {"name": g, "when_to_use": "w", "procedure": ["p"], "pitfall_check": "c"}
+        for g in "abcdef"
+    }
+    questions = [
+        {"problem_id": str(i), "cluster": "abcdef"[i % 6], "problem": "Find x.", "answer": "1"}
+        for i in range(30)
+    ]
+    rows = placebo_prompt_rows(questions, skills, "cluster")
+    assert rows == placebo_prompt_rows(questions, skills, "cluster")
+    for question, row in zip(questions, rows, strict=True):
+        (placebo,) = row["candidate_groups"]
+        assert placebo != question["cluster"]
+        assert row["relevant_skill"] is None
+        assert row["messages"] == build_math_messages(
+            "Find x.", [f"{placebo}\nWhen to use: w\nProcedure:\n1. p\nPitfalls and check: c"]
+        )
+    assert len({row["candidate_groups"][0] for row in rows}) == 6
 
 
 def test_frozen_prompt_files_match_their_manifest_and_the_current_data():

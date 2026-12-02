@@ -31,6 +31,10 @@
     "rows": 266,
     "sha256": "e2f17bb863acb396a4477c2c38931d02b4d049f9e0d0b051805c8efc77396849"
   },
+  "test_placebo_plain": {
+    "rows": 266,
+    "sha256": "a462d029378cc21914d92b401f18d96bfac0bf49b6987f168e707afd305202ae"
+  },
   "excluded_training_ids": [
     "1d0b0f359e9e7ebe"
   ],
