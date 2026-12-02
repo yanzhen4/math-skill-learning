@@ -7,7 +7,27 @@
     "rows": 558,
     "sha256": "e20b01967e6afb290f78d5711e080576125fc0d3d61ee7e2dd2d0fac270144d7"
   },
+  "test_relevant": {
+    "rows": 266,
+    "sha256": "91994571e059652caaf5489247817743f4e89427804dd1e3e6737d5347515f35"
+  },
+  "test_relevant_3": {
+    "rows": 266,
+    "sha256": "29c2b86dfdada6f0d72f11de5166397c623ac7b490ffda9ff00a72c6d223e8b7"
+  },
+  "test_all_skills": {
+    "rows": 266,
+    "sha256": "cab4cad513a32caab4d068fe3b1b094736375e7e330b9ebe802230cf2cf5a13e"
+  },
+  "train_relevant_3": {
+    "rows": 558,
+    "sha256": "7529e32f2deff5e2d25a5cbbea19aa4e9c25f7f5b39f9449f9502298dcb65a33"
+  },
   "excluded_training_ids": [
     "1d0b0f359e9e7ebe"
-  ]
+  ],
+  "skills": {
+    "path": "data/runs/cluster-skills-quarter-v1/all-skill-reviewed-v2/skills.jsonl",
+    "sha256": "d89d695460bc32b649abb91bad2342d433df29e50e0b06c5d866c15941614841"
+  }
 }

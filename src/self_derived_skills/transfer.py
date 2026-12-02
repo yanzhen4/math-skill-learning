@@ -1,6 +1,7 @@
 """Questions, frozen prompts, and metrics for the cluster skill-transfer ablations."""
 
 import json
+import random
 from collections import defaultdict
 from collections.abc import Sequence
 from pathlib import Path
@@ -9,6 +10,7 @@ from typing import Any
 from self_derived_skills.metrics import accuracy_summary
 from self_derived_skills.prompts import build_math_messages
 from self_derived_skills.reward import last_boxed_content
+from self_derived_skills.sft_prompts import STUDENT_PROMPT
 
 ROOT = Path(__file__).resolve().parents[2]
 EVAL_SPLIT_DIR = ROOT / "data/analysis/skill-transfer-315-v3-one-source"
@@ -113,6 +115,78 @@ def no_skill_prompt_rows(questions: Sequence[dict[str, Any]]) -> list[dict[str, 
         }
         for question in questions
     ]
+
+
+def load_skills(side: str) -> dict[str, dict[str, Any]]:
+    """Return the v2 skills of one side ("training" or "evaluation") by group ID."""
+    return {s["group_id"]: s["skill"] for s in read_jsonl(SKILLS_V2) if s["side"] == side}
+
+
+def render_skill(skill: dict[str, Any]) -> str:
+    """Render a four-field skill as plain text, with its procedure as a numbered list."""
+    steps = "\n".join(f"{i}. {step}" for i, step in enumerate(skill["procedure"], 1))
+    return (
+        f"{skill['name']}\nWhen to use: {skill['when_to_use']}\nProcedure:\n{steps}\n"
+        f"Pitfalls and check: {skill['pitfall_check']}"
+    )
+
+
+def skill_prompt_rows(
+    questions: Sequence[dict[str, Any]],
+    skills: dict[str, dict[str, Any]],
+    group_key: str,
+    num_distractors: int | None,
+) -> list[dict[str, Any]]:
+    """Return prompt rows that list the question's own skill among shuffled distractors.
+
+    The format is phase 2's: the student prompt, the problem, then candidates S1, S2, ...
+    Distractors are other skills of the same side; None lists every skill. Each question has its
+    own seeded draw and order, so the files are reproducible and the relevant position varies.
+    """
+    rows = []
+    for question in questions:
+        own = question[group_key]
+        others = sorted(set(skills) - {own})
+        rng = random.Random(f"230:{question['problem_id']}")
+        groups = [
+            own,
+            *(others if num_distractors is None else rng.sample(others, num_distractors)),
+        ]
+        rng.shuffle(groups)
+        candidates = "\n\n".join(
+            f"S{i}: {render_skill(skills[group])}" for i, group in enumerate(groups, 1)
+        )
+        content = (
+            f"{STUDENT_PROMPT}\n\nProblem:\n{question['problem']}\n\n"
+            f"Candidate skills:\n{candidates}"
+        )
+        rows.append(
+            {
+                **{k: v for k, v in question.items() if k != "problem"},
+                "candidate_groups": groups,
+                "relevant_skill": f"S{groups.index(own) + 1}",
+                "messages": [{"role": "user", "content": content}],
+            }
+        )
+    return rows
+
+
+def build_prompt_files() -> dict[str, list[dict[str, Any]]]:
+    """Build every frozen prompt file's rows by name, checking that skills cover the questions."""
+    test, train = load_test_questions(), load_training_questions()
+    if {q["problem_id"] for q in test} & {q["problem_id"] for q in train}:
+        raise ValueError("Training and test questions overlap")
+    eval_skills, train_skills = load_skills("evaluation"), load_skills("training")
+    if set(eval_skills) != {q["cluster"] for q in test} or len(eval_skills) != NUM_EVAL_CLUSTERS:
+        raise ValueError("Evaluation skills do not match the 39 test clusters")
+    return {
+        "test_no_skill": no_skill_prompt_rows(test),
+        "train_no_skill": no_skill_prompt_rows(train),
+        "test_relevant": skill_prompt_rows(test, eval_skills, "cluster", 0),
+        "test_relevant_3": skill_prompt_rows(test, eval_skills, "cluster", 3),
+        "test_all_skills": skill_prompt_rows(test, eval_skills, "cluster", None),
+        "train_relevant_3": skill_prompt_rows(train, train_skills, "group_id", 3),
+    }
 
 
 def summarize_transfer(results: Sequence[dict[str, Any]]) -> dict[str, Any]:

@@ -6,14 +6,17 @@ import json
 import pytest
 
 from self_derived_skills.prompts import build_math_messages
+from self_derived_skills.sft_prompts import STUDENT_PROMPT
 from self_derived_skills.transfer import (
     PROMPTS_DIR,
     SKILLS_V2,
     UNSCORABLE_TRAINING_IDS,
+    build_prompt_files,
     load_test_questions,
     load_training_questions,
     no_skill_prompt_rows,
     read_jsonl,
+    skill_prompt_rows,
     summarize_transfer,
 )
 
@@ -45,13 +48,37 @@ def test_no_skill_rows_use_the_plain_math_prompt_without_the_problem_field():
     assert "problem" not in row
 
 
+def test_skill_rows_hide_the_relevant_skill_among_seeded_distractors():
+    """The own skill appears once, at the labelled position, with distinct distractors."""
+    skills = {
+        g: {"name": g, "when_to_use": "w", "procedure": ["p", "q"], "pitfall_check": "c"}
+        for g in "abcdef"
+    }
+    questions = [
+        {"problem_id": str(i), "cluster": "c", "problem": "Find x.", "answer": "1"}
+        for i in range(20)
+    ]
+    for num_distractors, size in ((0, 1), (3, 4), (None, 6)):
+        rows = skill_prompt_rows(questions, skills, "cluster", num_distractors)
+        assert rows == skill_prompt_rows(questions, skills, "cluster", num_distractors)
+        for row in rows:
+            groups = row["candidate_groups"]
+            assert len(groups) == len(set(groups)) == size
+            assert groups[int(row["relevant_skill"][1:]) - 1] == "c"
+            content = row["messages"][0]["content"]
+            assert content.startswith(
+                STUDENT_PROMPT + "\n\nProblem:\nFind x.\n\nCandidate skills:\n"
+            )
+            assert f"S{size}: {groups[-1]}\nWhen to use: w\nProcedure:\n1. p\n2. q\n" in content
+    positions = {r["relevant_skill"] for r in skill_prompt_rows(questions, skills, "cluster", 3)}
+    assert positions == {"S1", "S2", "S3", "S4"}
+
+
 def test_frozen_prompt_files_match_their_manifest_and_the_current_data():
     """Committed prompt files are exactly what the builder produces and what the manifest hashes."""
     manifest = json.loads((PROMPTS_DIR / "manifest.json").read_text())
-    expected = {
-        "test_no_skill": no_skill_prompt_rows(load_test_questions()),
-        "train_no_skill": no_skill_prompt_rows(load_training_questions()),
-    }
+    expected = build_prompt_files()
+    assert set(expected) < set(manifest)
     for name, rows in expected.items():
         path = PROMPTS_DIR / f"{name}.jsonl"
         assert hashlib.sha256(path.read_bytes()).hexdigest() == manifest[name]["sha256"]

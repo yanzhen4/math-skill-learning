@@ -22,6 +22,14 @@ GRPO_CONFIG = ROOT / "configs/grpo_transfer.yaml"
 SYNC_SECONDS = 60
 EVAL_BATCH_SIZE = 16
 MAX_COMMITTED_BYTES = 20_000_000
+SKILL_CONDITIONS = ["test_relevant", "test_relevant_3", "test_all_skills"]
+
+
+def evals(model: str, prompt_files: list[str], adapter: str | None = None) -> list[dict]:
+    """Return one full evaluation per prompt file, each named after its file."""
+    adapter_spec = {"adapter": adapter} if adapter else {}
+    return [{"name": p, "model": model, "prompts": p, **adapter_spec} for p in prompt_files]
+
 
 # An eval's "adapter" is a release asset name, or "trained" for the adapter this job trains.
 JOBS = {
@@ -69,6 +77,28 @@ JOBS = {
                 "prompts": "test_no_skill",
             },
         ],
+    },
+    # The same 558 questions in the same order as rl-noskill, each listing its group's skill
+    # among 3 training-side distractors.
+    "rl-skill": {
+        "train": {"prompts": "train_relevant_3", "max_steps": 60},
+        "evals": evals(
+            "0.8B",
+            ["test_relevant_3", "test_no_skill", "test_relevant", "test_all_skills"],
+            "trained",
+        ),
+    },
+    "skills-0.8b": {"evals": evals("0.8B", SKILL_CONDITIONS)},
+    "skills-2b": {"evals": evals("2B", SKILL_CONDITIONS)},
+    "skills-4b": {
+        "evals": [
+            *evals("4B", SKILL_CONDITIONS[:2]),
+            # At batch 16, 9.7k-token prompts would need more than the L4's 24 GB with 4B.
+            {**evals("4B", SKILL_CONDITIONS[2:])[0], "batch_size": 8},
+        ]
+    },
+    "skills-rl-noskill": {
+        "evals": evals("0.8B", SKILL_CONDITIONS, "rl-noskill--final_adapter.tar")
     },
 }
 
@@ -174,7 +204,7 @@ def evaluate(name: str, spec: dict, job_dir: Path, model_dir: Path, push: bool) 
         "--output-dir",
         job_dir / spec["name"],
         "--batch-size",
-        EVAL_BATCH_SIZE,
+        spec.get("batch_size", EVAL_BATCH_SIZE),
     ]
     for option in ("limit", "max_new_tokens"):
         if option in spec:

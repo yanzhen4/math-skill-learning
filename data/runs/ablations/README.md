@@ -10,9 +10,27 @@ questions. Each job writes one folder here; `prompts/` holds the frozen model in
 | `eval-2b` | Qwen3.5-2B, checked because 4B is near 100% without skills |
 | `eval-4b` | Qwen3.5-4B, the larger model |
 | `rl-noskill` | New no-skill GRPO on the 558 training-side questions, then its evaluation |
+| `rl-skill` | The same GRPO, with each question's skill among 3 distractors, then all 4 conditions |
+| `skills-0.8b`, `skills-2b`, `skills-4b` | Each base model in the 3 skill conditions |
+| `skills-rl-noskill` | The `rl-noskill` adapter in the 3 skill conditions |
+
+Each evaluation folder is named after its prompt file in `prompts/`:
+
+| Prompt file | Condition |
+| --- | --- |
+| `test_no_skill` | Plain MATH prompt, no skills |
+| `test_relevant` | The question's own cluster skill only |
+| `test_relevant_3` | Own skill plus 3 other evaluation skills, shuffled |
+| `test_all_skills` | All 39 evaluation skills, shuffled |
+
+Skills are the v2 reviewed skills, listed in phase 2's candidate format (`STUDENT_PROMPT`, the
+problem, then `S1`, `S2`, ...). Distractors and order are drawn per question with a fixed seed;
+`relevant_skill` in each row records where the own skill is. `train_relevant_3` uses training-side
+skills only; 21 of them are written in Chinese in both v1 and v2 and are used as they are.
 
 All evaluations use greedy decoding, 2,048 new tokens, thinking off, bf16, and batch size 16, on a
-Modal L4. Jobs are defined in `scripts/run_ablation_job.py`.
+Modal L4. The one exception is 4B with all 39 skills, at batch size 8 to fit in memory. Jobs are
+defined in `scripts/run_ablation_job.py`.
 
 ## Running a job on Modal
 

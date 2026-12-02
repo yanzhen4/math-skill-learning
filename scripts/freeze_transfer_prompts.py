@@ -5,10 +5,10 @@ import json
 
 from self_derived_skills.transfer import (
     PROMPTS_DIR,
+    ROOT,
+    SKILLS_V2,
     UNSCORABLE_TRAINING_IDS,
-    load_test_questions,
-    load_training_questions,
-    no_skill_prompt_rows,
+    build_prompt_files,
 )
 
 
@@ -19,13 +19,7 @@ def to_jsonl(rows: list[dict]) -> str:
 
 def main() -> None:
     """Build every prompt file, then write new ones and verify that frozen ones are unchanged."""
-    test, train = load_test_questions(), load_training_questions()
-    if {q["problem_id"] for q in test} & {q["problem_id"] for q in train}:
-        raise ValueError("Training and test questions overlap")
-    files = {
-        "test_no_skill": to_jsonl(no_skill_prompt_rows(test)),
-        "train_no_skill": to_jsonl(no_skill_prompt_rows(train)),
-    }
+    files = {name: to_jsonl(rows) for name, rows in build_prompt_files().items()}
     PROMPTS_DIR.mkdir(parents=True, exist_ok=True)
     for name, text in files.items():
         path = PROMPTS_DIR / f"{name}.jsonl"
@@ -40,6 +34,10 @@ def main() -> None:
         for name, text in files.items()
     }
     manifest["excluded_training_ids"] = sorted(UNSCORABLE_TRAINING_IDS)
+    manifest["skills"] = {
+        "path": str(SKILLS_V2.relative_to(ROOT)),
+        "sha256": hashlib.sha256(SKILLS_V2.read_bytes()).hexdigest(),
+    }
     (PROMPTS_DIR / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     print(json.dumps(manifest, indent=2))
 
