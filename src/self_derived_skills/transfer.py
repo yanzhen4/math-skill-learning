@@ -122,13 +122,15 @@ def load_skills(side: str) -> dict[str, dict[str, Any]]:
     return {s["group_id"]: s["skill"] for s in read_jsonl(SKILLS_V2) if s["side"] == side}
 
 
-def render_skill(skill: dict[str, Any]) -> str:
-    """Render a four-field skill as plain text, with its procedure as a numbered list."""
+def render_skill(skill: dict[str, Any], with_check: bool = True) -> str:
+    """Render a skill as plain text, with its procedure as a numbered list.
+
+    `with_check=False` leaves out the "Pitfalls and check" field, to test whether the skill's own
+    check makes models doubt correct answers.
+    """
     steps = "\n".join(f"{i}. {step}" for i, step in enumerate(skill["procedure"], 1))
-    return (
-        f"{skill['name']}\nWhen to use: {skill['when_to_use']}\nProcedure:\n{steps}\n"
-        f"Pitfalls and check: {skill['pitfall_check']}"
-    )
+    text = f"{skill['name']}\nWhen to use: {skill['when_to_use']}\nProcedure:\n{steps}"
+    return f"{text}\nPitfalls and check: {skill['pitfall_check']}" if with_check else text
 
 
 def skill_prompt_rows(
@@ -137,6 +139,7 @@ def skill_prompt_rows(
     group_key: str,
     num_distractors: int | None,
     plain: bool = False,
+    with_check: bool = True,
 ) -> list[dict[str, Any]]:
     """Return prompt rows that list the question's own skill among shuffled distractors.
 
@@ -158,11 +161,12 @@ def skill_prompt_rows(
         rng.shuffle(groups)
         if plain:
             messages = build_math_messages(
-                question["problem"], [render_skill(skills[group]) for group in groups]
+                question["problem"], [render_skill(skills[g], with_check) for g in groups]
             )
         else:
             candidates = "\n\n".join(
-                f"S{i}: {render_skill(skills[group])}" for i, group in enumerate(groups, 1)
+                f"S{i}: {render_skill(skills[group], with_check)}"
+                for i, group in enumerate(groups, 1)
             )
             content = (
                 f"{STUDENT_PROMPT}\n\nProblem:\n{question['problem']}\n\n"
@@ -181,7 +185,10 @@ def skill_prompt_rows(
 
 
 def placebo_prompt_rows(
-    questions: Sequence[dict[str, Any]], skills: dict[str, dict[str, Any]], group_key: str
+    questions: Sequence[dict[str, Any]],
+    skills: dict[str, dict[str, Any]],
+    group_key: str,
+    with_check: bool = True,
 ) -> list[dict[str, Any]]:
     """Return plain-format rows that show one seeded skill from another group, never the own one.
 
@@ -198,7 +205,7 @@ def placebo_prompt_rows(
                 "candidate_groups": [placebo],
                 "relevant_skill": None,
                 "messages": build_math_messages(
-                    question["problem"], [render_skill(skills[placebo])]
+                    question["problem"], [render_skill(skills[placebo], with_check)]
                 ),
             }
         )
@@ -223,6 +230,12 @@ def build_prompt_files() -> dict[str, list[dict[str, Any]]]:
         "test_relevant_plain": skill_prompt_rows(test, eval_skills, "cluster", 0, plain=True),
         "test_relevant_3_plain": skill_prompt_rows(test, eval_skills, "cluster", 3, plain=True),
         "test_placebo_plain": placebo_prompt_rows(test, eval_skills, "cluster"),
+        "test_relevant_plain_nocheck": skill_prompt_rows(
+            test, eval_skills, "cluster", 0, plain=True, with_check=False
+        ),
+        "test_placebo_plain_nocheck": placebo_prompt_rows(
+            test, eval_skills, "cluster", with_check=False
+        ),
     }
 
 

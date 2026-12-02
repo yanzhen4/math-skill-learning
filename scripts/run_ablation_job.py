@@ -25,6 +25,7 @@ MAX_COMMITTED_BYTES = 20_000_000
 SKILL_CONDITIONS = ["test_relevant", "test_relevant_3", "test_all_skills"]
 # The same skills above the no-skill prompt, so that the skill text is the only change.
 PLAIN_CONDITIONS = ["test_relevant_plain", "test_relevant_3_plain"]
+NOCHECK_CONDITIONS = ["test_relevant_plain_nocheck", "test_placebo_plain_nocheck"]
 
 
 def evals(model: str, prompt_files: list[str], adapter: str | None = None) -> list[dict]:
@@ -107,6 +108,9 @@ JOBS = {
     # Another cluster's skill in the same plain format, to test whether skill content helps.
     "placebo-0.8b": {"evals": evals("0.8B", ["test_placebo_plain"])},
     "placebo-2b": {"evals": evals("2B", ["test_placebo_plain"])},
+    # The plain relevant and placebo conditions without the skills' "Pitfalls and check" field.
+    "nocheck-0.8b": {"evals": evals("0.8B", NOCHECK_CONDITIONS)},
+    "nocheck-2b": {"evals": evals("2B", NOCHECK_CONDITIONS)},
 }
 
 

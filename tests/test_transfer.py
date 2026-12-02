@@ -145,3 +145,34 @@ def test_summarize_transfer_reports_overall_and_cluster_average():
     )
     assert summary["accuracy"] == pytest.approx(2 / 4)
     assert summary["cluster_macro_accuracy"] == pytest.approx((2 / 3 + 0) / 2)
+
+
+def test_nocheck_rows_drop_only_the_pitfalls_and_check_field():
+    """Without the check, each prompt equals the original minus its "Pitfalls and check" lines."""
+    skills = {
+        g: {"name": g, "when_to_use": "w", "procedure": ["p"], "pitfall_check": f"check {g}"}
+        for g in "abcdef"
+    }
+    questions = [
+        {"problem_id": str(i), "cluster": "abcdef"[i % 6], "problem": "Find x.", "answer": "1"}
+        for i in range(12)
+    ]
+    pairs = [
+        (
+            skill_prompt_rows(questions, skills, "cluster", 0, plain=True),
+            skill_prompt_rows(questions, skills, "cluster", 0, plain=True, with_check=False),
+        ),
+        (
+            placebo_prompt_rows(questions, skills, "cluster"),
+            placebo_prompt_rows(questions, skills, "cluster", with_check=False),
+        ),
+    ]
+    for with_check, without in pairs:
+        for a, b in zip(with_check, without, strict=True):
+            assert a["candidate_groups"] == b["candidate_groups"]
+            (group,) = a["candidate_groups"]
+            text = a["messages"][0]["content"]
+            assert f"\nPitfalls and check: check {group}" in text
+            expected = text.replace(f"\nPitfalls and check: check {group}", "")
+            assert b["messages"][0]["content"] == expected
+            assert "Pitfalls and check" not in b["messages"][0]["content"]
