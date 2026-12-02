@@ -1,0 +1,18 @@
+{
+  "prompts": "/root/small-lm-math-skills/data/runs/ablations/prompts/test_relevant_3_plain.jsonl",
+  "prompts_sha256": "e2f17bb863acb396a4477c2c38931d02b4d049f9e0d0b051805c8efc77396849",
+  "model": "Qwen/Qwen3.5-0.8B",
+  "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "adapter_name": null,
+  "adapter_sha256": null,
+  "loader": "AutoModelForCausalLM",
+  "dtype": "bfloat16",
+  "batch_size": 16,
+  "max_new_tokens": 2048,
+  "do_sample": false,
+  "template_kwargs": {
+    "enable_thinking": false
+  },
+  "limit": null,
+  "device": "NVIDIA L4"
+}
