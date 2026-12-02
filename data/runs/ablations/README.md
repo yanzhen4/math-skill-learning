@@ -68,3 +68,8 @@ python scripts/ablation_table.py
 
 Each evaluation folder also has `summary.md`, readable on GitHub. "Cluster avg" weights the 39
 clusters equally.
+
+`python scripts/compare_conditions.py` compares each skill condition with no skill question by
+question (exact McNemar test), compares the relevant skill with the placebo, and reports how often
+models name the relevant skill. [`failure-modes/`](failure-modes/) labels why every wrong answer of
+base 0.8B and 2B went wrong.
