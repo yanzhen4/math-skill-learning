@@ -21,9 +21,6 @@ GRPO_CONFIG = ROOT / "configs/grpo_transfer.yaml"
 SYNC_SECONDS = 60
 EVAL_BATCH_SIZE = 16
 MAX_COMMITTED_BYTES = 20_000_000
-# Uploaded once from the shared Drive folder after checking the SHA-256 in
-# data/runs/baseline-grpo-60steps-math500-l4-v2/adapter_source.json.
-PHASE1_ADAPTER = "grpo-lr1e-5-60steps-seed230--final_adapter.tar"
 
 # An eval's "adapter" is a release asset name, or "trained" for the adapter this job trains.
 JOBS = {
@@ -60,16 +57,6 @@ JOBS = {
         "evals": [{"name": "test_no_skill", "model": "0.8B", "prompts": "test_no_skill"}]
     },
     "eval-4b": {"evals": [{"name": "test_no_skill", "model": "4B", "prompts": "test_no_skill"}]},
-    "eval-rl-phase1": {
-        "evals": [
-            {
-                "name": "test_no_skill",
-                "model": "0.8B",
-                "adapter": PHASE1_ADAPTER,
-                "prompts": "test_no_skill",
-            },
-        ]
-    },
     "rl-noskill": {
         "train": {"prompts": "train_no_skill", "max_steps": 60},
         "evals": [
