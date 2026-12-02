@@ -1,7 +1,7 @@
 """Run one named ablation job on a GPU and push its text results to GitHub every minute.
 
 Model files live in the GitHub release (github_release.py), and evaluations resume from their
-pushed results, so a job interrupted in one Colab account continues when run again in any other.
+pushed results, so an interrupted job continues when it is launched again.
 """
 
 import argparse
@@ -195,7 +195,7 @@ def main() -> None:
     """Run every step of one job, then push its final results."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("job", choices=sorted(JOBS))
-    parser.add_argument("--model-dir", type=Path, default=Path("/content/ablation-models"))
+    parser.add_argument("--model-dir", type=Path, default=ROOT.parent / "ablation-models")
     parser.add_argument("--no-push", action="store_true", help="Keep results local")
     args = parser.parse_args()
 
