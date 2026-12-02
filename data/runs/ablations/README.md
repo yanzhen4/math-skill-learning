@@ -13,6 +13,7 @@ questions. Each job writes one folder here; `prompts/` holds the frozen model in
 | `rl-skill` | The same GRPO, with each question's skill among 3 distractors, then all 4 conditions |
 | `skills-0.8b`, `skills-2b`, `skills-4b` | Each base model in the 3 skill conditions |
 | `skills-rl-noskill` | The `rl-noskill` adapter in the 3 skill conditions |
+| `plain-0.8b`, `plain-2b` | Base 0.8B and 2B with skills added to the no-skill prompt |
 
 Each evaluation folder is named after its prompt file in `prompts/`:
 
@@ -22,11 +23,17 @@ Each evaluation folder is named after its prompt file in `prompts/`:
 | `test_relevant` | The question's own cluster skill only |
 | `test_relevant_3` | Own skill plus 3 other evaluation skills, shuffled |
 | `test_all_skills` | All 39 evaluation skills, shuffled |
+| `test_relevant_plain` | `test_relevant`'s skill, as tips above the `test_no_skill` prompt |
+| `test_relevant_3_plain` | `test_relevant_3`'s skills and order, in the same plain format |
 
 Skills are the v2 reviewed skills, listed in phase 2's candidate format (`STUDENT_PROMPT`, the
 problem, then `S1`, `S2`, ...). Distractors and order are drawn per question with a fixed seed;
 `relevant_skill` in each row records where the own skill is. `train_relevant_3` uses training-side
 skills only; 21 of them are written in Chinese in both v1 and v2 and are used as they are.
+
+The phase 2 format also asks for a concise answer, so it changes the instructions as well as
+adding skills. The `_plain` files keep the `test_no_skill` prompt word for word and put the same
+skills above it, so comparing them with `test_no_skill` isolates the effect of the skill text.
 
 All evaluations use greedy decoding, 2,048 new tokens, thinking off, bf16, and batch size 16, on a
 Modal L4. The one exception is 4B with all 39 skills, at batch size 4 to fit in memory. Jobs are

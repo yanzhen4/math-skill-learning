@@ -74,6 +74,31 @@ def test_skill_rows_hide_the_relevant_skill_among_seeded_distractors():
     assert positions == {"S1", "S2", "S3", "S4"}
 
 
+def test_plain_skill_rows_add_only_the_skills_to_the_no_skill_prompt():
+    """Plain rows keep the student rows' draw and end with the exact no-skill prompt."""
+    skills = {
+        g: {"name": g, "when_to_use": "w", "procedure": ["p"], "pitfall_check": "c"}
+        for g in "abcdef"
+    }
+    questions = [
+        {"problem_id": str(i), "cluster": "c", "problem": "Find x.", "answer": "1"}
+        for i in range(5)
+    ]
+    student = skill_prompt_rows(questions, skills, "cluster", 3)
+    plain = skill_prompt_rows(questions, skills, "cluster", 3, plain=True)
+    no_skill = build_math_messages("Find x.")[0]["content"]
+    for s, p in zip(student, plain, strict=True):
+        assert {k: v for k, v in p.items() if k != "messages"} == {
+            k: v for k, v in s.items() if k != "messages"
+        }
+        content = p["messages"][0]["content"]
+        assert content.startswith(
+            f"Here are some general tips that may help:\n- {s['candidate_groups'][0]}\n"
+        )
+        assert content.endswith("\n\n" + no_skill)
+        assert content.count("When to use: w") == 4
+
+
 def test_frozen_prompt_files_match_their_manifest_and_the_current_data():
     """Committed prompt files are exactly what the builder produces and what the manifest hashes."""
     manifest = json.loads((PROMPTS_DIR / "manifest.json").read_text())

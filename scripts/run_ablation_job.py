@@ -23,6 +23,8 @@ SYNC_SECONDS = 60
 EVAL_BATCH_SIZE = 16
 MAX_COMMITTED_BYTES = 20_000_000
 SKILL_CONDITIONS = ["test_relevant", "test_relevant_3", "test_all_skills"]
+# The same skills above the no-skill prompt, so that the skill text is the only change.
+PLAIN_CONDITIONS = ["test_relevant_plain", "test_relevant_3_plain"]
 
 
 def evals(model: str, prompt_files: list[str], adapter: str | None = None) -> list[dict]:
@@ -100,6 +102,8 @@ JOBS = {
     "skills-rl-noskill": {
         "evals": evals("0.8B", SKILL_CONDITIONS, "rl-noskill--final_adapter.tar")
     },
+    "plain-0.8b": {"evals": evals("0.8B", PLAIN_CONDITIONS)},
+    "plain-2b": {"evals": evals("2B", PLAIN_CONDITIONS)},
 }
 
 

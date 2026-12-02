@@ -136,12 +136,15 @@ def skill_prompt_rows(
     skills: dict[str, dict[str, Any]],
     group_key: str,
     num_distractors: int | None,
+    plain: bool = False,
 ) -> list[dict[str, Any]]:
     """Return prompt rows that list the question's own skill among shuffled distractors.
 
-    The format is phase 2's: the student prompt, the problem, then candidates S1, S2, ...
-    Distractors are other skills of the same side; None lists every skill. Each question has its
-    own seeded draw and order, so the files are reproducible and the relevant position varies.
+    The default format is phase 2's: the student prompt, the problem, then candidates S1, S2, ...
+    With `plain`, the skills are instead put above the no-skill MATH prompt as tips, so that the
+    skill text is the only difference from the no-skill condition. Distractors are other skills of
+    the same side; None lists every skill. Each question has its own seeded draw and order, the
+    same in both formats, so the files are reproducible and the relevant position varies.
     """
     rows = []
     for question in questions:
@@ -153,19 +156,25 @@ def skill_prompt_rows(
             *(others if num_distractors is None else rng.sample(others, num_distractors)),
         ]
         rng.shuffle(groups)
-        candidates = "\n\n".join(
-            f"S{i}: {render_skill(skills[group])}" for i, group in enumerate(groups, 1)
-        )
-        content = (
-            f"{STUDENT_PROMPT}\n\nProblem:\n{question['problem']}\n\n"
-            f"Candidate skills:\n{candidates}"
-        )
+        if plain:
+            messages = build_math_messages(
+                question["problem"], [render_skill(skills[group]) for group in groups]
+            )
+        else:
+            candidates = "\n\n".join(
+                f"S{i}: {render_skill(skills[group])}" for i, group in enumerate(groups, 1)
+            )
+            content = (
+                f"{STUDENT_PROMPT}\n\nProblem:\n{question['problem']}\n\n"
+                f"Candidate skills:\n{candidates}"
+            )
+            messages = [{"role": "user", "content": content}]
         rows.append(
             {
                 **{k: v for k, v in question.items() if k != "problem"},
                 "candidate_groups": groups,
                 "relevant_skill": f"S{groups.index(own) + 1}",
-                "messages": [{"role": "user", "content": content}],
+                "messages": messages,
             }
         )
     return rows
@@ -186,6 +195,8 @@ def build_prompt_files() -> dict[str, list[dict[str, Any]]]:
         "test_relevant_3": skill_prompt_rows(test, eval_skills, "cluster", 3),
         "test_all_skills": skill_prompt_rows(test, eval_skills, "cluster", None),
         "train_relevant_3": skill_prompt_rows(train, train_skills, "group_id", 3),
+        "test_relevant_plain": skill_prompt_rows(test, eval_skills, "cluster", 0, plain=True),
+        "test_relevant_3_plain": skill_prompt_rows(test, eval_skills, "cluster", 3, plain=True),
     }
 
 
