@@ -1,0 +1,9 @@
+{
+  "evals": [
+    {
+      "name": "test_no_skill",
+      "model": "4B",
+      "prompts": "test_no_skill"
+    }
+  ]
+}
