@@ -1,0 +1,266 @@
+{"problem_id": "1d4dcb314bd51277", "cluster": "arithmetic_progression_count", "answer": "12"}
+{"problem_id": "2360a716a7b9432a", "cluster": "arithmetic_progression_count", "answer": "28"}
+{"problem_id": "2b37c2e186244a9c", "cluster": "arithmetic_progression_count", "answer": "58"}
+{"problem_id": "35edd09d21daeb70", "cluster": "arithmetic_progression_count", "answer": "19"}
+{"problem_id": "3fd5115f4a13a7c9", "cluster": "arithmetic_progression_count", "answer": "76"}
+{"problem_id": "7d1189c957d60b8e", "cluster": "arithmetic_progression_count", "answer": "37"}
+{"problem_id": "97fbbcdc8b188d08", "cluster": "arithmetic_progression_count", "answer": "670"}
+{"problem_id": "e2dac8b8901418ba", "cluster": "arithmetic_progression_count", "answer": "13"}
+{"problem_id": "f1db506101861793", "cluster": "arithmetic_progression_count", "answer": "402"}
+{"problem_id": "3ff2a87100ed9b83", "cluster": "base_addition", "answer": "1061_{9}"}
+{"problem_id": "a64b13111c2cbfe6", "cluster": "base_addition", "answer": "22_6"}
+{"problem_id": "c5946a072a820721", "cluster": "base_addition", "answer": "10200_3"}
+{"problem_id": "e5f0d031a8b10722", "cluster": "base_addition", "answer": "11010_2"}
+{"problem_id": "28f0bde5896e1f46", "cluster": "base_multiplication", "answer": "52_8"}
+{"problem_id": "43e4820d4b9ed862", "cluster": "base_multiplication", "answer": "110111"}
+{"problem_id": "8b9f55ab6ce5ef29", "cluster": "base_multiplication", "answer": "1101_4"}
+{"problem_id": "fd38c79f1516b5fe", "cluster": "base_multiplication", "answer": "2112_6"}
+{"problem_id": "4678b596909881d0", "cluster": "binomial_evaluation", "answer": "2520"}
+{"problem_id": "065278be07deda5c", "cluster": "binomial_evaluation", "answer": "500500"}
+{"problem_id": "181c8a3d6660d062", "cluster": "binomial_evaluation", "answer": "1293"}
+{"problem_id": "1fb4828aec0cbda6", "cluster": "binomial_evaluation", "answer": "28"}
+{"problem_id": "20f099060f2d232b", "cluster": "binomial_evaluation", "answer": "16,\\!471"}
+{"problem_id": "2a806172daa33e98", "cluster": "binomial_evaluation", "answer": "35"}
+{"problem_id": "34e32fd3c84ad5b3", "cluster": "binomial_evaluation", "answer": "5"}
+{"problem_id": "4682c221ce078022", "cluster": "binomial_evaluation", "answer": "756"}
+{"problem_id": "483c2e6cd6aad69e", "cluster": "binomial_evaluation", "answer": "364"}
+{"problem_id": "49c05b339a4fe94b", "cluster": "binomial_evaluation", "answer": "165"}
+{"problem_id": "59cd96a80cc83ee2", "cluster": "binomial_evaluation", "answer": "105"}
+{"problem_id": "5a7f3023b461fd9d", "cluster": "binomial_evaluation", "answer": "28"}
+{"problem_id": "74a9325cfcebaa8b", "cluster": "binomial_evaluation", "answer": "70"}
+{"problem_id": "76f620a3042644c2", "cluster": "binomial_evaluation", "answer": "210"}
+{"problem_id": "7cf83d7e895581eb", "cluster": "binomial_evaluation", "answer": "9"}
+{"problem_id": "88adf2bc6311bda3", "cluster": "binomial_evaluation", "answer": "252"}
+{"problem_id": "9038545d46ac8c00", "cluster": "binomial_evaluation", "answer": "4368"}
+{"problem_id": "96654d3a304db1b0", "cluster": "binomial_evaluation", "answer": "98,\\!770"}
+{"problem_id": "9930628e46bdf68b", "cluster": "binomial_evaluation", "answer": "455"}
+{"problem_id": "9be7c737cf2352f6", "cluster": "binomial_evaluation", "answer": "4060"}
+{"problem_id": "9f87b85c286904b9", "cluster": "binomial_evaluation", "answer": "55"}
+{"problem_id": "a00e1e7b0505fe96", "cluster": "binomial_evaluation", "answer": "1225"}
+{"problem_id": "a42b7fdec10b77bd", "cluster": "binomial_evaluation", "answer": "20"}
+{"problem_id": "a5e582056d97eaf6", "cluster": "binomial_evaluation", "answer": "1"}
+{"problem_id": "b518286501f232f0", "cluster": "binomial_evaluation", "answer": "21"}
+{"problem_id": "b56fef42dc01b4aa", "cluster": "binomial_evaluation", "answer": "45"}
+{"problem_id": "c42a5c4da017457c", "cluster": "binomial_evaluation", "answer": "10"}
+{"problem_id": "df9b047b7a495803", "cluster": "binomial_evaluation", "answer": "220"}
+{"problem_id": "dfb163d8bb309b62", "cluster": "binomial_evaluation", "answer": "1540"}
+{"problem_id": "e02c9ead0ad29ac4", "cluster": "binomial_evaluation", "answer": "16"}
+{"problem_id": "e760c50863615685", "cluster": "binomial_evaluation", "answer": "1430"}
+{"problem_id": "ea5e3d7b15883ffc", "cluster": "binomial_evaluation", "answer": "1"}
+{"problem_id": "f0e280dee8b282ca", "cluster": "binomial_evaluation", "answer": "300"}
+{"problem_id": "fbf48a3b7d64251c", "cluster": "binomial_evaluation", "answer": "1"}
+{"problem_id": "49fb0571641d084d", "cluster": "cartesian_to_polar", "answer": "\\left( 4 \\sqrt{3}, \\frac{\\pi}{6} \\right)"}
+{"problem_id": "292f04c1337f82da", "cluster": "cartesian_to_polar", "answer": "\\left( 3, \\frac{\\pi}{2} \\right)"}
+{"problem_id": "8fe1b71f75a41406", "cluster": "cartesian_to_polar", "answer": "\\left( 2 \\sqrt{2}, \\frac{5 \\pi}{4} \\right)"}
+{"problem_id": "cad755a01fa070f0", "cluster": "cartesian_to_polar", "answer": "\\left( 2, \\frac{5 \\pi}{3} \\right)"}
+{"problem_id": "01cf939f42bde4d1", "cluster": "common_base_logarithm", "answer": "-1"}
+{"problem_id": "1d0eaea6f36acc69", "cluster": "common_base_logarithm", "answer": "3"}
+{"problem_id": "72cc1040e46e28c6", "cluster": "common_base_logarithm", "answer": "-4"}
+{"problem_id": "743096e5b21d68eb", "cluster": "common_base_logarithm", "answer": "6"}
+{"problem_id": "7941dcae61ae84bc", "cluster": "common_base_logarithm", "answer": "-4"}
+{"problem_id": "89590d7dfd0c8ca8", "cluster": "common_base_logarithm", "answer": "0"}
+{"problem_id": "90eb87a071ac0695", "cluster": "common_base_logarithm", "answer": "\\frac{1}{3}"}
+{"problem_id": "bc3a6c69092a0aab", "cluster": "common_base_logarithm", "answer": "\\frac13"}
+{"problem_id": "d73d542d33297bc0", "cluster": "common_base_logarithm", "answer": "4"}
+{"problem_id": "413ebdb733899952", "cluster": "complete_square", "answer": "-\\frac{49}{12}"}
+{"problem_id": "63ab3043b5e54abc", "cluster": "complete_square", "answer": "7"}
+{"problem_id": "f287738c284bf39e", "cluster": "complete_square", "answer": "-2"}
+{"problem_id": "7c256bf2c2fdc845", "cluster": "complex_arithmetic", "answer": "20"}
+{"problem_id": "2188a811e3bdc91e", "cluster": "complex_arithmetic", "answer": "20"}
+{"problem_id": "2b7e16a13c09337e", "cluster": "complex_arithmetic", "answer": "-4-6i"}
+{"problem_id": "47538785b5e28c2e", "cluster": "complex_arithmetic", "answer": "18+10i"}
+{"problem_id": "5b3ed5443b4498e3", "cluster": "complex_arithmetic", "answer": "-2-14i"}
+{"problem_id": "79cd7eebee4d7fdf", "cluster": "complex_arithmetic", "answer": "12"}
+{"problem_id": "b2d3ebd3d785254b", "cluster": "complex_arithmetic", "answer": "-11 + 27i"}
+{"problem_id": "d281b18a5e520d0c", "cluster": "complex_arithmetic", "answer": "5"}
+{"problem_id": "da30b5726cd24b5f", "cluster": "complex_arithmetic", "answer": "-2"}
+{"problem_id": "311cddb8bc83d2f3", "cluster": "complex_power_modulus", "answer": "16"}
+{"problem_id": "40f84fa9ef15cfbd", "cluster": "complex_power_modulus", "answer": "64"}
+{"problem_id": "e10e5fbbd63e725f", "cluster": "complex_power_modulus", "answer": "8"}
+{"problem_id": "7d8d55cc71501176", "cluster": "complex_rotation", "answer": "-8 + 2i"}
+{"problem_id": "af850b2994b61685", "cluster": "complex_rotation", "answer": "6 + 3i"}
+{"problem_id": "cf2d59cdacce77ac", "cluster": "complex_rotation", "answer": "4 \\sqrt{3} + 2i"}
+{"problem_id": "0130ece30b78e6eb", "cluster": "determinant_expansion", "answer": "-45"}
+{"problem_id": "5d6782deb221e49e", "cluster": "determinant_expansion", "answer": "-3"}
+{"problem_id": "ab82b6034d719386", "cluster": "determinant_expansion", "answer": "8"}
+{"problem_id": "b86ee9bcb8779c34", "cluster": "determinant_expansion", "answer": "46"}
+{"problem_id": "737eee22a789b228", "cluster": "entrywise_linear_combination", "answer": "\\begin{pmatrix} 1 & 2 \\\\ 6 & -1 \\end{pmatrix}"}
+{"problem_id": "8e059349260eb11a", "cluster": "entrywise_linear_combination", "answer": "\\begin{pmatrix} -5 \\\\ 9 \\\\ -8 \\end{pmatrix}"}
+{"problem_id": "e4e7eb195a093948", "cluster": "entrywise_linear_combination", "answer": "\\begin{pmatrix} 6 \\\\ -33 \\end{pmatrix}"}
+{"problem_id": "f01dbc526a4d85d6", "cluster": "entrywise_linear_combination", "answer": "\\begin{pmatrix} -2 & -7 \\\\ 5 & -7 \\end{pmatrix}"}
+{"problem_id": "13bcce299768e9bd", "cluster": "evaluate_defined_function", "answer": "-5"}
+{"problem_id": "13f6d3314312d40c", "cluster": "evaluate_defined_function", "answer": "0"}
+{"problem_id": "15d35784173ee5c8", "cluster": "evaluate_defined_function", "answer": "34"}
+{"problem_id": "44f11a17f996e2c4", "cluster": "evaluate_defined_function", "answer": "1"}
+{"problem_id": "5b96b6515bbdd448", "cluster": "evaluate_defined_function", "answer": "16"}
+{"problem_id": "5eaa31805c90a202", "cluster": "evaluate_defined_function", "answer": "16"}
+{"problem_id": "6c3d09ab3690acaa", "cluster": "evaluate_defined_function", "answer": "18"}
+{"problem_id": "906ec9462401b04f", "cluster": "evaluate_defined_function", "answer": "263"}
+{"problem_id": "915aa9cee5b3da06", "cluster": "evaluate_defined_function", "answer": "-\\frac{1}{7}"}
+{"problem_id": "927490738d8fa0eb", "cluster": "evaluate_defined_function", "answer": "10"}
+{"problem_id": "98aa49daa6639f73", "cluster": "evaluate_defined_function", "answer": "9"}
+{"problem_id": "bf81545ee800be52", "cluster": "evaluate_defined_function", "answer": "3"}
+{"problem_id": "c26168212b3766cc", "cluster": "evaluate_defined_function", "answer": "3"}
+{"problem_id": "7cf1e08524e8abde", "cluster": "extract_square_factor", "answer": "12\\sqrt{2}"}
+{"problem_id": "8aef3dd3121a12fc", "cluster": "extract_square_factor", "answer": "512"}
+{"problem_id": "a1457941f45d6893", "cluster": "extract_square_factor", "answer": "50\\sqrt{10}"}
+{"problem_id": "d6c55815abfbc016", "cluster": "extract_square_factor", "answer": "8\\sqrt{3}"}
+{"problem_id": "0e5ddb5d0120c9a8", "cluster": "integer_gcd", "answer": "1"}
+{"problem_id": "108a51fd9fe4ea3c", "cluster": "integer_gcd", "answer": "13"}
+{"problem_id": "30013b8ea836683d", "cluster": "integer_gcd", "answer": "9"}
+{"problem_id": "3e5431627e7de9bc", "cluster": "integer_gcd", "answer": "16"}
+{"problem_id": "66ebf20d03f41977", "cluster": "integer_gcd", "answer": "1"}
+{"problem_id": "86dafa426d0346e1", "cluster": "integer_gcd", "answer": "21"}
+{"problem_id": "da3a67b954462b2e", "cluster": "integer_gcd", "answer": "7"}
+{"problem_id": "e39ab992a1089c78", "cluster": "integer_gcd", "answer": "14"}
+{"problem_id": "e64c0324f28d512a", "cluster": "integer_gcd", "answer": "14"}
+{"problem_id": "37b01e1f694b0f54", "cluster": "largest_prime_factor", "answer": "37"}
+{"problem_id": "3e367f93dcdc2b19", "cluster": "largest_prime_factor", "answer": "191"}
+{"problem_id": "dac32ff70551cdb6", "cluster": "largest_prime_factor", "answer": "107"}
+{"problem_id": "1b3ccfa8ed99c771", "cluster": "least_nonnegative_residue", "answer": "52"}
+{"problem_id": "22602cbfad1263be", "cluster": "least_nonnegative_residue", "answer": "34"}
+{"problem_id": "2fb0b8d03721f78b", "cluster": "least_nonnegative_residue", "answer": "9"}
+{"problem_id": "3af89ca1f510308e", "cluster": "least_nonnegative_residue", "answer": "5"}
+{"problem_id": "465b50e1f418173f", "cluster": "least_nonnegative_residue", "answer": "4"}
+{"problem_id": "4825fbf0ac92268b", "cluster": "least_nonnegative_residue", "answer": "2"}
+{"problem_id": "60058c34e3166a67", "cluster": "least_nonnegative_residue", "answer": "7"}
+{"problem_id": "a43647737aff1067", "cluster": "least_nonnegative_residue", "answer": "9"}
+{"problem_id": "dc4a6ebb16a76f05", "cluster": "least_nonnegative_residue", "answer": "5"}
+{"problem_id": "5c9ed93f78b36848", "cluster": "linear_radical_equation", "answer": "20"}
+{"problem_id": "9d8599df7ea026fb", "cluster": "linear_radical_equation", "answer": "-16"}
+{"problem_id": "c43225117766262d", "cluster": "linear_radical_equation", "answer": "31"}
+{"problem_id": "3c627c6d0d7a8bc0", "cluster": "linear_remainder_theorem", "answer": "3"}
+{"problem_id": "a862cde66761d986", "cluster": "linear_remainder_theorem", "answer": "12"}
+{"problem_id": "b6f5252f141fc8da", "cluster": "linear_remainder_theorem", "answer": "117"}
+{"problem_id": "f161301bc28495d9", "cluster": "linear_remainder_theorem", "answer": "52"}
+{"problem_id": "0afad4babddf8fc4", "cluster": "matrix_product", "answer": "\\begin{pmatrix} 2 & 2 \\\\ 7 & -39 \\end{pmatrix}"}
+{"problem_id": "453b51644505297f", "cluster": "matrix_product", "answer": "\\begin{pmatrix} 16 & -4 \\\\ 37 & -13 \\end{pmatrix}"}
+{"problem_id": "7ee24eb11e80711d", "cluster": "matrix_product", "answer": "\\begin{pmatrix} 11 \\\\ 44 \\end{pmatrix}"}
+{"problem_id": "d2bc7a2ee6eaad57", "cluster": "matrix_product", "answer": "\\begin{pmatrix} 7 \\\\ -13 \\end{pmatrix}"}
+{"problem_id": "4c8a29fa930d1fe3", "cluster": "modular_inverse", "answer": "9"}
+{"problem_id": "7471e1e043d743bc", "cluster": "modular_inverse", "answer": "73"}
+{"problem_id": "eadbf7d958296d68", "cluster": "modular_inverse", "answer": "47"}
+{"problem_id": "618b0aa366a5c03f", "cluster": "modular_power_cycle", "answer": "3"}
+{"problem_id": "0ece71b30cb29410", "cluster": "modular_power_cycle", "answer": "5"}
+{"problem_id": "3d1243cf11eae509", "cluster": "modular_power_cycle", "answer": "1"}
+{"problem_id": "a580ba0bffb985ef", "cluster": "modular_power_cycle", "answer": "1"}
+{"problem_id": "13667f340eb8f8ea", "cluster": "multiset_permutations", "answer": "60"}
+{"problem_id": "188b6e9c56b51239", "cluster": "multiset_permutations", "answer": "30"}
+{"problem_id": "1b33a20955bd885d", "cluster": "multiset_permutations", "answer": "360"}
+{"problem_id": "31b61b245e26e56d", "cluster": "multiset_permutations", "answer": "12"}
+{"problem_id": "4ca0ad10d92e8930", "cluster": "multiset_permutations", "answer": "34,\\!650"}
+{"problem_id": "6c213c8f774829f0", "cluster": "multiset_permutations", "answer": "12"}
+{"problem_id": "9167d7821214e5ea", "cluster": "multiset_permutations", "answer": "60"}
+{"problem_id": "9bb18f2c5d64de79", "cluster": "multiset_permutations", "answer": "210"}
+{"problem_id": "9e0b1d33f87ca8ab", "cluster": "multiset_permutations", "answer": "1260"}
+{"problem_id": "bbb1c039c604fbd3", "cluster": "multiset_permutations", "answer": "20"}
+{"problem_id": "bcce82eefc9eed53", "cluster": "multiset_permutations", "answer": "90"}
+{"problem_id": "c35a1449ebcaa798", "cluster": "multiset_permutations", "answer": "6"}
+{"problem_id": "d1d3951fd1eac637", "cluster": "multiset_permutations", "answer": "4,\\!989,\\!600"}
+{"problem_id": "3a6012fdf7b3046b", "cluster": "parabola_standard_form", "answer": "y = -\\frac{10}{3}"}
+{"problem_id": "0734147d3d7ad721", "cluster": "parabola_standard_form", "answer": "\\left( \\frac{2}{5}, \\frac{1}{2} \\right)"}
+{"problem_id": "1e032d14712586dc", "cluster": "parabola_standard_form", "answer": "y = -\\frac{1}{4}"}
+{"problem_id": "1e742b219d855dc6", "cluster": "parabola_standard_form", "answer": "\\left( 0, \\frac{1}{4} \\right)"}
+{"problem_id": "54ff62b5b7049f89", "cluster": "parabola_standard_form", "answer": "\\left( 0, -\\frac{47}{16} \\right)"}
+{"problem_id": "967989b17e721856", "cluster": "parabola_standard_form", "answer": "x = \\frac{3}{2}"}
+{"problem_id": "b80ede3b1f49cba0", "cluster": "parabola_standard_form", "answer": "y = -\\frac{47}{8}"}
+{"problem_id": "d58c6704ec2403e3", "cluster": "parabola_standard_form", "answer": "y = \\frac{63}{32}"}
+{"problem_id": "e71066eeb6ae1c34", "cluster": "parabola_standard_form", "answer": "(-3,0)"}
+{"problem_id": "06de22b862775215", "cluster": "polynomial_common_factor", "answer": "3x(3x+1)"}
+{"problem_id": "3a074f10b3d0b348", "cluster": "polynomial_common_factor", "answer": "37a(a+3)"}
+{"problem_id": "4eb7c420991a08dc", "cluster": "polynomial_common_factor", "answer": "29b(5b+1)"}
+{"problem_id": "54883ab4e62a60c4", "cluster": "polynomial_common_factor", "answer": "15(3x+2)"}
+{"problem_id": "ab9bdacc2b848914", "cluster": "polynomial_expansion", "answer": "21y+14"}
+{"problem_id": "0cccddb79659ebf8", "cluster": "polynomial_expansion", "answer": "6p^4 + 5p^2 - 4"}
+{"problem_id": "4706dbf73846e73d", "cluster": "polynomial_expansion", "answer": "24x^2-6x+3"}
+{"problem_id": "5999f65d03e721fe", "cluster": "polynomial_expansion", "answer": "2x^2 + 13x + 15"}
+{"problem_id": "7f55476428968dab", "cluster": "polynomial_expansion", "answer": "32x+80"}
+{"problem_id": "a29092795089cd31", "cluster": "polynomial_expansion", "answer": "26x^2+30x"}
+{"problem_id": "ce0aa0b3698d88f7", "cluster": "polynomial_expansion", "answer": "6x^2 + 30x + 36"}
+{"problem_id": "ce5cc9f4db78befd", "cluster": "polynomial_expansion", "answer": "3x^2 + 27x + 60"}
+{"problem_id": "e4e0559c83893468", "cluster": "polynomial_expansion", "answer": "18x^3+8x^2"}
+{"problem_id": "172bcfdc3614e963", "cluster": "quadratic_vertex", "answer": "-\\frac{11}{2}"}
+{"problem_id": "348553c397ac3ce7", "cluster": "quadratic_vertex", "answer": "5"}
+{"problem_id": "3c11f575530de3a5", "cluster": "quadratic_vertex", "answer": "7"}
+{"problem_id": "ecc7688ac1638076", "cluster": "quadratic_vertex", "answer": "-3"}
+{"problem_id": "59afa57f8fa51215", "cluster": "rational_equation_linear_reduction", "answer": "-\\frac{17}7"}
+{"problem_id": "6f676923715ab601", "cluster": "rational_equation_linear_reduction", "answer": "-\\frac12"}
+{"problem_id": "c44316c86dd3c765", "cluster": "rational_equation_linear_reduction", "answer": "-3"}
+{"problem_id": "d4bcc4b10866f7ca", "cluster": "rational_equation_linear_reduction", "answer": "-11"}
+{"problem_id": "10dfee7c2a657b85", "cluster": "rational_power", "answer": "128"}
+{"problem_id": "25ebc1e5c6657570", "cluster": "rational_power", "answer": "-243"}
+{"problem_id": "518d24efe5234524", "cluster": "rational_power", "answer": "64"}
+{"problem_id": "73fe9c510b357206", "cluster": "rational_power", "answer": "625"}
+{"problem_id": "d0919a049a29a338", "cluster": "reciprocal_sum_cauchy", "answer": "3"}
+{"problem_id": "0c1a9c2e2f3e1dc8", "cluster": "reciprocal_sum_cauchy", "answer": "\\frac{4}{5}"}
+{"problem_id": "73ed6836564a1421", "cluster": "reciprocal_sum_cauchy", "answer": "9"}
+{"problem_id": "e0bdc6ab0a2f6677", "cluster": "reciprocal_sum_cauchy", "answer": "9"}
+{"problem_id": "6210e250bfa0c87d", "cluster": "recover_linear_map", "answer": "\\begin{pmatrix} 3 & 2 \\\\ 0 & -7 \\end{pmatrix}"}
+{"problem_id": "bc217473d4974ee9", "cluster": "recover_linear_map", "answer": "\\begin{pmatrix} 3 & -3 \\\\ 4 & -2 \\end{pmatrix}"}
+{"problem_id": "c6848423a137300f", "cluster": "recover_linear_map", "answer": "\\begin{pmatrix} 6 & -5 \\\\ 0 & 2 \\end{pmatrix}"}
+{"problem_id": "19b966dfe08cbbc1", "cluster": "repeating_decimal_fraction", "answer": "\\frac{34}{9}"}
+{"problem_id": "766439a240e64cf9", "cluster": "repeating_decimal_fraction", "answer": "\\frac{41}{90}"}
+{"problem_id": "f22371014cd927ec", "cluster": "repeating_decimal_fraction", "answer": "\\frac 59"}
+{"problem_id": "fdce1c423e21c2cd", "cluster": "repeating_decimal_fraction", "answer": "\\frac{7}{99}"}
+{"problem_id": "03be3ee05ec4d79d", "cluster": "special_angle_trigonometry", "answer": "1"}
+{"problem_id": "11e992097e056604", "cluster": "special_angle_trigonometry", "answer": "1"}
+{"problem_id": "18a7e7844e3d694e", "cluster": "special_angle_trigonometry", "answer": "-\\frac{1}{2}"}
+{"problem_id": "28b258f0f472f98c", "cluster": "special_angle_trigonometry", "answer": "-\\frac{\\sqrt{3}}{3}"}
+{"problem_id": "2a249bc3c6a6c278", "cluster": "special_angle_trigonometry", "answer": "\\frac{\\sqrt{2}}{2}"}
+{"problem_id": "2d079e6e68f865b8", "cluster": "special_angle_trigonometry", "answer": "\\frac{\\sqrt{3}}{2}"}
+{"problem_id": "31f9af7f181faba0", "cluster": "special_angle_trigonometry", "answer": "\\frac{\\sqrt{2}}{2}"}
+{"problem_id": "3d1d19b6a242b916", "cluster": "special_angle_trigonometry", "answer": "-\\frac{\\sqrt{3}}{2}"}
+{"problem_id": "42f8edc1cba4dd62", "cluster": "special_angle_trigonometry", "answer": "1"}
+{"problem_id": "4571477a6d63095a", "cluster": "special_angle_trigonometry", "answer": "0"}
+{"problem_id": "5388160c8fa3f461", "cluster": "special_angle_trigonometry", "answer": "\\frac{1}{2}"}
+{"problem_id": "560a75fdc2aa4351", "cluster": "special_angle_trigonometry", "answer": "\\frac{1}{2}"}
+{"problem_id": "57c604eb28376110", "cluster": "special_angle_trigonometry", "answer": "-\\frac{\\sqrt{3}}{2}"}
+{"problem_id": "5d9cef564fde5734", "cluster": "special_angle_trigonometry", "answer": "-\\frac{\\sqrt{3}}{2}"}
+{"problem_id": "6fcc3c4d48cdf1c0", "cluster": "special_angle_trigonometry", "answer": "\\frac{\\sqrt{2}}{2}"}
+{"problem_id": "801ab2b3215c7a66", "cluster": "special_angle_trigonometry", "answer": "\\frac{\\sqrt{3}}{2}"}
+{"problem_id": "856dd3ae7c3b8c75", "cluster": "special_angle_trigonometry", "answer": "-\\frac{\\sqrt{3}}{2}"}
+{"problem_id": "8a504926d7e15707", "cluster": "special_angle_trigonometry", "answer": "-\\sqrt{3}"}
+{"problem_id": "99417f8358af44cd", "cluster": "special_angle_trigonometry", "answer": "-1"}
+{"problem_id": "9cab48833308905c", "cluster": "special_angle_trigonometry", "answer": "\\frac{\\sqrt{3}}{3}"}
+{"problem_id": "9ebf1cb769fe8207", "cluster": "special_angle_trigonometry", "answer": "1"}
+{"problem_id": "a2290a1d2cb4e6b2", "cluster": "special_angle_trigonometry", "answer": "\\sqrt{3}"}
+{"problem_id": "b0c65eb2c6aff58a", "cluster": "special_angle_trigonometry", "answer": "-\\frac{1}{2}"}
+{"problem_id": "b117623b17840fd9", "cluster": "special_angle_trigonometry", "answer": "-\\frac{\\sqrt{2}}{2}"}
+{"problem_id": "b6fe66b83d7c46b7", "cluster": "special_angle_trigonometry", "answer": "\\frac{\\sqrt{3}}{2}"}
+{"problem_id": "b9e22a60defc6713", "cluster": "special_angle_trigonometry", "answer": "-\\frac{\\sqrt{3}}{2}"}
+{"problem_id": "bc74450ca67b4b33", "cluster": "special_angle_trigonometry", "answer": "\\frac{\\sqrt{3}}{2}"}
+{"problem_id": "cc2ff959a1e2822c", "cluster": "special_angle_trigonometry", "answer": "0"}
+{"problem_id": "cfae1b87a7d8f489", "cluster": "special_angle_trigonometry", "answer": "-\\frac{\\sqrt{3}}{2}"}
+{"problem_id": "d297ab3d79604138", "cluster": "special_angle_trigonometry", "answer": "\\frac{\\sqrt{3}}{2}"}
+{"problem_id": "d3887caacc5d6260", "cluster": "special_angle_trigonometry", "answer": "-1"}
+{"problem_id": "d4d1de6f9f16bbd5", "cluster": "special_angle_trigonometry", "answer": "-\\frac{\\sqrt{2}}{2}"}
+{"problem_id": "ded5cf8b7020b076", "cluster": "special_angle_trigonometry", "answer": "-\\frac{1}{2}"}
+{"problem_id": "df445f92f537ebe8", "cluster": "special_angle_trigonometry", "answer": "\\frac{1}{2}"}
+{"problem_id": "e0d0c0694ad3c391", "cluster": "special_angle_trigonometry", "answer": "\\frac{1}{2}"}
+{"problem_id": "e72bdc9f58107f81", "cluster": "special_angle_trigonometry", "answer": "-\\frac{1}{2}"}
+{"problem_id": "f42de06132a5326d", "cluster": "special_angle_trigonometry", "answer": "-\\sqrt{3}"}
+{"problem_id": "f7fef7589b3f90f2", "cluster": "special_angle_trigonometry", "answer": "-\\frac{\\sqrt{2}}{2}"}
+{"problem_id": "ffd81ae6e2b13100", "cluster": "special_angle_trigonometry", "answer": "-\\frac{\\sqrt{2}}{2}"}
+{"problem_id": "3431c9d8dcdf1deb", "cluster": "spherical_to_cartesian", "answer": "3\\sqrt{2}"}
+{"problem_id": "547784ed79869b72", "cluster": "spherical_to_cartesian", "answer": "(2, -2 \\sqrt{3}, 0)"}
+{"problem_id": "6e70f823032afe4b", "cluster": "spherical_to_cartesian", "answer": "(0,0,3)"}
+{"problem_id": "c5b8f8c4d634b113", "cluster": "spherical_to_cartesian", "answer": "(-9, -3 \\sqrt{3}, 6)"}
+{"problem_id": "0b5906bfb98baf6e", "cluster": "terminating_fraction_count", "answer": "49"}
+{"problem_id": "493954c39f42acda", "cluster": "terminating_fraction_count", "answer": "40"}
+{"problem_id": "90e49d64db669afb", "cluster": "terminating_fraction_count", "answer": "24"}
+{"problem_id": "ec07599fad12b2d8", "cluster": "terminating_fraction_count", "answer": "142"}
+{"problem_id": "019a74131894a230", "cluster": "triangle_incircle", "answer": "\\frac{3\\sqrt{10}}{5}"}
+{"problem_id": "20672310b779ad35", "cluster": "triangle_incircle", "answer": "\\sqrt{10}"}
+{"problem_id": "68bbf82f548a8bf7", "cluster": "triangle_incircle", "answer": "\\sqrt{10}"}
+{"problem_id": "f36d5ba3a9bd772d", "cluster": "triangle_incircle", "answer": "\\sqrt{15}"}
+{"problem_id": "bee0dfb24333bc6e", "cluster": "units_digit_cycle", "answer": "8"}
+{"problem_id": "e209cb3587ea11e3", "cluster": "units_digit_cycle", "answer": "7"}
+{"problem_id": "fe92ccd08647c3ca", "cluster": "units_digit_cycle", "answer": "4"}
+{"problem_id": "00dae79b7e58fae2", "cluster": "vector_angle", "answer": "60^\\circ"}
+{"problem_id": "047988baa5af80d3", "cluster": "vector_angle", "answer": "45^\\circ"}
+{"problem_id": "29e10442bf6a4f51", "cluster": "vector_angle", "answer": "150^\\circ"}
+{"problem_id": "fe3d9b1a5abc0e15", "cluster": "vector_angle", "answer": "45^\\circ"}
+{"problem_id": "2469e03a667adc08", "cluster": "vector_projection", "answer": "-4"}
+{"problem_id": "3bc50cdbf0553796", "cluster": "vector_projection", "answer": "\\begin{pmatrix} 48/65 \\\\ 6/65 \\end{pmatrix}"}
+{"problem_id": "c6e27c3b64446d2e", "cluster": "vector_projection", "answer": "2"}
+{"problem_id": "d7081ada8ad276d6", "cluster": "vector_projection", "answer": "3"}

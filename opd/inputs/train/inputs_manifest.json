@@ -1,0 +1,10 @@
+{
+  "questions": 482,
+  "groups": 195,
+  "sft_source_sha256": "7a2ba3871a2e726fa9280bceb542bc1075e011c288ade9666e5fd968fb079737",
+  "v2_library_sha256": "d89d695460bc32b649abb91bad2342d433df29e50e0b06c5d866c15941614841",
+  "prompt_sha256": {
+    "no_skill": "fc20607fb346cdf7c855677ab996c87b17b4b4e7fe0807b9a0a4f161adc23713",
+    "one_skill": "ca98ce1f13c20dff5647670a64114a627f788b9bb3c57ae12906aca4a554e45d"
+  }
+}

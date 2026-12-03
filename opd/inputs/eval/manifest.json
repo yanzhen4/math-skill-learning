@@ -1,0 +1,43 @@
+{
+  "model": "Qwen/Qwen3.5-0.8B",
+  "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "seed": 230,
+  "questions": 266,
+  "conditions": [
+    "no_skill",
+    "one_skill",
+    "four_skills",
+    "all_skills"
+  ],
+  "total_generations": 1064,
+  "max_new_tokens": 2048,
+  "do_sample": false,
+  "enable_thinking": false,
+  "dtype": "bfloat16",
+  "loader": "AutoModelForImageTextToText",
+  "batch_sizes": {
+    "no_skill": 4,
+    "one_skill": 4,
+    "four_skills": 4,
+    "all_skills": 1
+  },
+  "metric": "final_answer_accuracy",
+  "skill_version": "all-skill-reviewed-v2",
+  "skill_source_sha256": "d89d695460bc32b649abb91bad2342d433df29e50e0b06c5d866c15941614841",
+  "frozen_skills_sha256": "96e6135c1818298a7e349029ae972a3c68bf6057a02e44c806e50fa0f8b2a701",
+  "questions_sha256": "b567bfae4495f986ae94222849199b02e05ce9aaf33043c1e8b82760f0f0a834",
+  "labels_sha256": "e220b6534f811a9fd02296c928bcff5e2f470caf2f318c75f5eac2d75046b75c",
+  "prompt_sha256": {
+    "no_skill": "f1a3115f52f4a54cdcbe99eb5406f771ff8b8f9d4edb664abf50c71634ca3eb9",
+    "one_skill": "4ff72321fad90bcda98bded378b35572ae3dfce6577944fa6cfc9d075727f788",
+    "four_skills": "69c8475fec2f7dd040b47c663fe2ef88be7494675d9f5df6b977b715b7da6ea8",
+    "all_skills": "8e998b8d272f3761082201150316f6ec793893acfa99a99cdf0805f17fcd9730"
+  },
+  "four_skill_target_position_counts": {
+    "0": 67,
+    "2": 66,
+    "3": 66,
+    "1": 67
+  },
+  "distractor_policy": "seeded sample of three other evaluation clusters; alternative applicability is not scored"
+}
