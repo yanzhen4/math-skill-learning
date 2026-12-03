@@ -1,0 +1,22 @@
+{
+  "train": {
+    "prompts": "train_relevant_3",
+    "max_steps": 2,
+    "overrides": {
+      "save_steps": 1,
+      "gradient_accumulation_steps": 2,
+      "max_completion_length": 128
+    },
+    "keep_checkpoints": true
+  },
+  "evals": [
+    {
+      "name": "checkpoint-1",
+      "model": "0.8B",
+      "adapter": "smoke-curve--checkpoint-1.tar",
+      "prompts": "test_relevant_3",
+      "limit": 8,
+      "max_new_tokens": 256
+    }
+  ]
+}
