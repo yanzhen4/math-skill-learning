@@ -1,9 +1,10 @@
 """Compare each skill condition with no skill, question by question, and report skill choice.
 
 For every row model, prints each condition's accuracy, how many questions it fixed and broke
-relative to the same model without skills, and an exact McNemar p-value. Then compares the
-relevant skill with the placebo skill directly, and reports how often a model's
-"Selected skill: S#" line names the question's own skill.
+relative to the same model without skills, how many answers ran out of tokens, and an exact
+McNemar p-value. Then compares pairs of skill conditions directly (relevant against placebo, and
+each with against without the skill's check), and reports how often a model's "Selected skill: S#"
+line names the question's own skill.
 """
 
 import json
@@ -25,6 +26,8 @@ ROWS = {
             ("relevant, plain prompt", "plain-0.8b/test_relevant_plain"),
             ("relevant + 3, plain prompt", "plain-0.8b/test_relevant_3_plain"),
             ("placebo, plain prompt", "placebo-0.8b/test_placebo_plain"),
+            ("relevant, plain, no check", "nocheck-0.8b/test_relevant_plain_nocheck"),
+            ("placebo, plain, no check", "nocheck-0.8b/test_placebo_plain_nocheck"),
         ],
     ),
     "2B": (
@@ -36,6 +39,8 @@ ROWS = {
             ("relevant, plain prompt", "plain-2b/test_relevant_plain"),
             ("relevant + 3, plain prompt", "plain-2b/test_relevant_3_plain"),
             ("placebo, plain prompt", "placebo-2b/test_placebo_plain"),
+            ("relevant, plain, no check", "nocheck-2b/test_relevant_plain_nocheck"),
+            ("placebo, plain, no check", "nocheck-2b/test_placebo_plain_nocheck"),
         ],
     ),
     "RL 0.8B, trained without skills": (
@@ -55,10 +60,35 @@ ROWS = {
         ],
     ),
 }
-PLACEBO_PAIRS = {
-    "Base 0.8B": ("plain-0.8b/test_relevant_plain", "placebo-0.8b/test_placebo_plain"),
-    "2B": ("plain-2b/test_relevant_plain", "placebo-2b/test_placebo_plain"),
-}
+
+
+def pairs(size: str) -> list[tuple[str, str, str, str]]:
+    """Return the (first label, first evaluation, second label, second evaluation) comparisons."""
+    plain, placebo, nocheck = f"plain-{size}", f"placebo-{size}", f"nocheck-{size}"
+    return [
+        ("relevant", f"{plain}/test_relevant_plain", "placebo", f"{placebo}/test_placebo_plain"),
+        (
+            "relevant, no check",
+            f"{nocheck}/test_relevant_plain_nocheck",
+            "placebo, no check",
+            f"{nocheck}/test_placebo_plain_nocheck",
+        ),
+        (
+            "relevant, no check",
+            f"{nocheck}/test_relevant_plain_nocheck",
+            "relevant, with check",
+            f"{plain}/test_relevant_plain",
+        ),
+        (
+            "placebo, no check",
+            f"{nocheck}/test_placebo_plain_nocheck",
+            "placebo, with check",
+            f"{placebo}/test_placebo_plain",
+        ),
+    ]
+
+
+PAIRS = {"Base 0.8B": pairs("0.8b"), "2B": pairs("2b")}
 
 
 def load(evaluation: str) -> dict[str, dict]:
@@ -106,24 +136,30 @@ def selected_relevant_rate(evaluation: str) -> float | None:
 
 def main() -> None:
     """Print the paired comparisons and the skill-choice rates."""
-    print("| Row | Condition | Accuracy | Fixed | Broken | Net | McNemar p |")
-    print("|---|---|---:|---:|---:|---:|---:|")
+    print("| Row | Condition | Accuracy | Out of tokens | Fixed | Broken | Net | McNemar p |")
+    print("|---|---|---:|---:|---:|---:|---:|---:|")
     for row, (no_skill, conditions) in ROWS.items():
         base = load(no_skill)
-        print(f"| {row} | no skill | {accuracy(base):.1%} | | | | |")
+        cut = sum(r["truncated"] for r in base.values())
+        print(f"| {row} | no skill | {accuracy(base):.1%} | {cut} | | | | |")
         for label, evaluation in conditions:
             rows = load(evaluation)
+            cut = sum(r["truncated"] for r in rows.values())
             fixed, broken = discordant(rows, base)
             print(
-                f"| {row} | {label} | {accuracy(rows):.1%} | {fixed} | {broken} "
+                f"| {row} | {label} | {accuracy(rows):.1%} | {cut} | {fixed} | {broken} "
                 f"| {fixed - broken:+d} | {mcnemar_p(fixed, broken):.2g} |"
             )
 
-    print("\n| Row | Right only with relevant | Right only with placebo | McNemar p |")
-    print("|---|---:|---:|---:|")
-    for row, (relevant, placebo) in PLACEBO_PAIRS.items():
-        b, c = discordant(load(relevant), load(placebo))
-        print(f"| {row} | {b} | {c} | {mcnemar_p(b, c):.2g} |")
+    print("\n| Row | First | Second | Right only in first | Right only in second | McNemar p |")
+    print("|---|---|---|---:|---:|---:|")
+    for row, comparisons in PAIRS.items():
+        for first, a, second, b in comparisons:
+            only_a, only_b = discordant(load(a), load(b))
+            print(
+                f"| {row} | {first} | {second} | {only_a} | {only_b} "
+                f"| {mcnemar_p(only_a, only_b):.2g} |"
+            )
 
     print("\n| Row | Condition | Names the relevant skill |")
     print("|---|---|---:|")
