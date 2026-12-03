@@ -1,0 +1,28 @@
+{
+  "train": {
+    "prompts": "train_no_skill",
+    "max_steps": 2,
+    "overrides": {
+      "save_steps": 1,
+      "gradient_accumulation_steps": 2,
+      "max_completion_length": 128
+    }
+  },
+  "evals": [
+    {
+      "name": "base",
+      "model": "0.8B",
+      "prompts": "test_no_skill",
+      "limit": 8,
+      "max_new_tokens": 256
+    },
+    {
+      "name": "trained",
+      "model": "0.8B",
+      "adapter": "trained",
+      "prompts": "test_no_skill",
+      "limit": 8,
+      "max_new_tokens": 256
+    }
+  ]
+}

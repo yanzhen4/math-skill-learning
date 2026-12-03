@@ -1,0 +1,14 @@
+{
+  "evals": [
+    {
+      "name": "test_relevant_plain_nocheck",
+      "model": "2B",
+      "prompts": "test_relevant_plain_nocheck"
+    },
+    {
+      "name": "test_placebo_plain_nocheck",
+      "model": "2B",
+      "prompts": "test_placebo_plain_nocheck"
+    }
+  ]
+}
