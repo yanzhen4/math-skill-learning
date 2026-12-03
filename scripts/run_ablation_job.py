@@ -91,6 +91,41 @@ JOBS = {
             "trained",
         ),
     },
+    # rl-skill again, keeping a checkpoint every 10 steps for a validation curve. The test evals
+    # check that the rerun reproduces rl-skill; saving more often does not change training.
+    "rl-skill-curve": {
+        "train": {
+            "prompts": "train_relevant_3",
+            "max_steps": 60,
+            "overrides": {"save_steps": 10},
+            "keep_checkpoints": True,
+        },
+        "evals": evals("0.8B", ["test_relevant_3", "test_no_skill"], "trained"),
+    },
+    # The same code paths as rl-skill-curve in a few minutes: keep both checkpoints, then
+    # evaluate the first one from the release.
+    "smoke-curve": {
+        "train": {
+            "prompts": "train_relevant_3",
+            "max_steps": 2,
+            "overrides": {
+                "save_steps": 1,
+                "gradient_accumulation_steps": 2,
+                "max_completion_length": 128,
+            },
+            "keep_checkpoints": True,
+        },
+        "evals": [
+            {
+                "name": "checkpoint-1",
+                "model": "0.8B",
+                "adapter": "smoke-curve--checkpoint-1.tar",
+                "prompts": "test_relevant_3",
+                "limit": 8,
+                "max_new_tokens": 256,
+            },
+        ],
+    },
     "skills-0.8b": {"evals": evals("0.8B", SKILL_CONDITIONS)},
     "skills-2b": {"evals": evals("2B", SKILL_CONDITIONS)},
     "skills-4b": {
@@ -197,6 +232,7 @@ def train(name: str, spec: dict, job_dir: Path, model_dir: Path, push: bool) -> 
             PROMPTS / f"{spec['prompts']}.jsonl",
             "--release-prefix",
             name,
+            *(["--keep-checkpoints"] if spec.get("keep_checkpoints") else []),
         ],
         job_dir,
         push,
@@ -224,12 +260,14 @@ def evaluate(name: str, spec: dict, job_dir: Path, model_dir: Path, push: bool) 
         from self_derived_skills import github_release
 
         asset = f"{name}--final_adapter.tar" if spec["adapter"] == "trained" else spec["adapter"]
+        # An asset "<prefix>--<dir>.tar" unpacks to <dir>: final_adapter or checkpoint-<step>.
+        directory = asset.removesuffix(".tar").split("--", 1)[1]
         parent = model_dir / "downloaded" / asset.removesuffix(".tar")
-        if not (parent / "final_adapter").exists():
+        if not (parent / directory).exists():
             parent.mkdir(parents=True, exist_ok=True)
             if not github_release.download_directory(asset, parent, parent):
                 raise FileNotFoundError(f"Release asset {asset} does not exist")
-        command += ["--adapter", parent / "final_adapter", "--adapter-name", asset]
+        command += ["--adapter", parent / directory, "--adapter-name", asset]
     run(command, job_dir, push)
 
 

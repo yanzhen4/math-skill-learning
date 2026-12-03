@@ -1,9 +1,10 @@
 """Run one transfer ablation job on a Modal L4 GPU.
 
-The container clones branch eric-ablations and runs scripts/run_ablation_job.py, which pushes
-results to GitHub every minute and keeps model files in the GitHub release. Launch it with:
+The container clones a branch (eric-ablations unless --branch says otherwise) and runs
+scripts/run_ablation_job.py, which pushes results to that branch every minute and keeps model
+files in the GitHub release. Launch it with:
 
-    uvx modal run --detach scripts/modal_ablation.py --job smoke
+    uvx modal run --detach scripts/modal_ablation.py --job smoke [--branch BRANCH]
 """
 
 import subprocess
@@ -39,9 +40,9 @@ def git(*args: str) -> None:
 
 
 @app.function(gpu="L4", timeout=DAY_SECONDS, secrets=[modal.Secret.from_name("cs230-github")])
-def run_job(job: str) -> None:
+def run_job(job: str, branch: str = BRANCH) -> None:
     """Clone the branch, install the package, and run one named job from run_ablation_job.py."""
-    git("clone", "--branch", BRANCH, REPO_URL, REPO_DIR)
+    git("clone", "--branch", branch, REPO_URL, REPO_DIR)
     git("-C", REPO_DIR, "config", "user.name", "CS230 Modal")
     git("-C", REPO_DIR, "config", "user.email", "cs230-modal@users.noreply.github.com")
     subprocess.run(
