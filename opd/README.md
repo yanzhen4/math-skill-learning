@@ -1,5 +1,7 @@
 # Qwen3.5 OPD handoff
 
+[队友任务单（安装、运行和交付）](TASK.md)
+
 This experiment distills a frozen Qwen3.5-2B teacher into a Qwen3.5-0.8B LoRA student. The two training arms use the same 482 frozen questions. The `no_skill` prompts contain the question only. The `one_skill` prompts add one relevant reviewed v2 skill. The teacher and student receive the same prompt and the teacher scores the student's sampled tokens. The training loss is full-vocabulary reverse KL, computed in FP32 in 64-token chunks. The evaluation uses a separate frozen 266-question transfer set.
 
 ## Install and download the models
