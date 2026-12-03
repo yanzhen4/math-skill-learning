@@ -1,0 +1,72 @@
+# Qwen3.5 OPD handoff
+
+This experiment distills a frozen Qwen3.5-2B teacher into a Qwen3.5-0.8B LoRA student. The two training arms use the same 482 frozen questions. The `no_skill` prompts contain the question only. The `one_skill` prompts add one relevant reviewed v2 skill. The teacher and student receive the same prompt and the teacher scores the student's sampled tokens. The training loss is full-vocabulary reverse KL, computed in FP32 in 64-token chunks. The evaluation uses a separate frozen 266-question transfer set.
+
+## Install and download the models
+
+Run the commands from the repository root on a Linux machine with an NVIDIA GPU that supports BF16. The original AWS run used a 23 GiB L4 with PyTorch 2.10.0 CUDA 12.8 wheels, Transformers 5.6.0, TRL 0.24.0 and PEFT 0.18.1. Use Python 3.12, a CUDA driver compatible with the 12.8 wheels, and about 30 GiB available for the environment, weights and saved checkpoints. On Ubuntu 24.04, if Python's venv support or a C compiler is missing, run `sudo apt-get install python3.12-venv build-essential`. Use `nvidia-smi` to confirm the driver can see the GPU.
+
+```bash
+git clone https://github.com/yanzhen4/small-lm-math-skills.git
+cd small-lm-math-skills
+
+# Set these to a persistent disk before setup if needed.
+# export HF_HOME=/mnt/persistent/huggingface
+# export OPD_VENV=/mnt/persistent/opd-venv
+# export OPD_OUTPUT_DIR=/mnt/persistent/opd-out
+
+bash opd/setup.sh
+```
+
+`setup.sh` creates an isolated environment at `.venv/opd` by default, installs the CUDA wheels and the pinned OPD dependencies, and downloads the exact Hugging Face snapshots below. The model cache defaults to `~/.cache/huggingface`. Keep the same `HF_HOME` for setup, training and evaluation. The project-wide training extras target the GRPO environment. OPD uses [its own dependency file](requirements.txt).
+
+| Role | Hugging Face model | Revision |
+|---|---|---|
+| Student | [Qwen/Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B/tree/2fc06364715b967f1860aea9cf38778875588b17) | `2fc06364715b967f1860aea9cf38778875588b17` |
+| Teacher | [Qwen/Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B/tree/15852e8c16360a2fea060d615a32b45270f8a8fc) | `15852e8c16360a2fea060d615a32b45270f8a8fc` |
+
+With the environment already installed, run the following to repeat only the model download and preflight. Substitute the value of `OPD_VENV` if you set it above.
+
+```bash
+.venv/opd/bin/python opd/download_models.py
+HF_HUB_OFFLINE=1 .venv/opd/bin/python opd/train.py --preflight
+```
+
+Use `opd/download_models.py --offline` to verify existing snapshots without contacting Hugging Face. The download checks that the teacher and student share the same tokenizer file. The preflight verifies that the two models tokenize every training prompt identically and compares the chunked loss and student gradient against dense TRL on CPU. `python3 opd/verify.py` checks frozen input hashes, skill provenance and split disjointness without model downloads or ML dependencies.
+
+## Train and evaluate
+
+```bash
+mkdir -p "${OPD_OUTPUT_DIR:-outputs/opd}"
+tmux new-session -d -s math-opd 'set -o pipefail; bash opd/run.sh both 2>&1 | tee -a "${OPD_OUTPUT_DIR:-outputs/opd}/run.log"'
+tmux attach -t math-opd
+```
+
+Run `bash opd/run.sh no_skill` or `bash opd/run.sh one_skill` to run just one arm. Use a persistent output path and one job per GPU. Each arm runs for one pass over 482 questions at four prompts per optimizer step. Step 120 has seen 480 prompts and step 121 uses the final two. The default uses BF16, LoRA rank 32, alpha 64, dropout 0, learning rate `1e-5`, seed 230, microbatch 1, gradient accumulation 4 and a rollout cap of 2048 new tokens.
+
+Training retains resumable checkpoints every 20 steps, including **20, 40, 60, 80, 100 and 120**. Rerun the same command with the same output directory and rollout length to resume a partial run. If the 2048-token run hits CUDA OOM, launch a separate 1024-token run with `OPD_ROLLOUT_TOKENS=1024 bash opd/run.sh <arm>`. The two runs have distinct output directories. The fallback changes the training rollout cap only. Evaluation still uses 2048 new tokens.
+
+After training each arm, the runner evaluates checkpoint **40** and checkpoint **120**, each with no skill, one relevant v2 skill, one relevant plus three distractors, and all 39 v2 skills. It uses greedy decoding with thinking off and scores the final boxed answer. There are **16 full results** across both arms. The evaluation batch size is four except for the 39-skill setting, which uses one.
+
+To evaluate a single saved checkpoint or collect a shared result directory after both arms finish, run the commands below. Substitute the chosen virtual environment path and add `--rollout-tokens 1024` when working with a 1024-token training run.
+
+```bash
+export PYTHONPATH="$PWD/src"
+export HF_HUB_OFFLINE=1
+.venv/opd/bin/python opd/evaluate.py --arm no_skill --step 40
+.venv/opd/bin/python opd/evaluate.py --summarize
+```
+
+## Output files
+
+Paths below are relative to `OPD_OUTPUT_DIR`, which defaults to `outputs/opd`.
+
+| Path | Contents |
+|---|---|
+| `status.md` | Training and evaluation milestones |
+| `<arm>-<rollout_cap>/progress.json` and `updates.jsonl` | Current update, training loss, rollout sizes and throughput |
+| `<arm>-<rollout_cap>/checkpoint-{20,40,60,80,100,120}/` | Retained LoRA checkpoints and resume state |
+| `evaluation/<arm>-<rollout_cap>/step-<step>/<setting>/` | Per-problem `results.jsonl`, `protocol.json` and `metrics.json`. Completed batches persist across retries. |
+| `summary-2048.json` | All 16 accuracy results for the 2048-token rollout run |
+
+Report each completed evaluation as the count correct out of 266 and the percentage. Use OPD checkpoint 120 when comparing with GRPO checkpoint 60 at the same 480 training prompt exposures. The bundled eval prompts use the AWS v2 protocol.
