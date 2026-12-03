@@ -39,24 +39,22 @@ class TrainingLogWriter(TrainerCallback):
 
 
 class ReleaseMirror(TrainerCallback):
-    """Upload each saved checkpoint to the GitHub release, by default keeping only the newest."""
+    """Upload each saved checkpoint to the GitHub release, keeping only the newest one there."""
 
-    def __init__(self, prefix: str, scratch: Path, keep_all: bool = False) -> None:
-        """Store the asset name prefix, a directory for temporary archives, and the keep policy."""
+    def __init__(self, prefix: str, scratch: Path) -> None:
+        """Store the asset name prefix and a directory for temporary archives."""
         self.prefix = prefix
         self.scratch = scratch
-        self.keep_all = keep_all
 
     def on_save(self, args: Any, state: Any, control: Any, **kwargs: Any) -> None:
         """Upload the checkpoint that the trainer has just finished writing."""
         name = f"{self.prefix}--checkpoint-{state.global_step}.tar"
         checkpoint = Path(args.output_dir) / f"checkpoint-{state.global_step}"
         github_release.upload_directory(checkpoint, name, self.scratch)
-        if not self.keep_all:
-            release = github_release.find_release()
-            for old_name, asset in github_release.list_assets(release).items():
-                if old_name.startswith(f"{self.prefix}--checkpoint-") and old_name != name:
-                    github_release.delete_asset(asset)
+        release = github_release.find_release()
+        for old_name, asset in github_release.list_assets(release).items():
+            if old_name.startswith(f"{self.prefix}--checkpoint-") and old_name != name:
+                github_release.delete_asset(asset)
         print(f"Uploaded {name}", flush=True)
 
 
@@ -112,11 +110,6 @@ def main() -> None:
     sources.add_argument("--prompts", type=Path, help="Frozen prompt rows to train on instead")
     parser.add_argument(
         "--release-prefix", help="Mirror checkpoints and the final adapter to the GitHub release"
-    )
-    parser.add_argument(
-        "--keep-checkpoints",
-        action="store_true",
-        help="Keep every mirrored checkpoint, e.g. to evaluate a training curve",
     )
     args = parser.parse_args()
 
@@ -180,9 +173,7 @@ def train(args: argparse.Namespace, final_adapter: Path) -> None:
     )
     trainer.add_callback(TrainingLogWriter(args.output_dir / "train_log.json"))
     if args.release_prefix:
-        trainer.add_callback(
-            ReleaseMirror(args.release_prefix, args.checkpoint_root, args.keep_checkpoints)
-        )
+        trainer.add_callback(ReleaseMirror(args.release_prefix, args.checkpoint_root))
     trainer.train(resume_from_checkpoint=checkpoint)
     trainer.save_model(str(final_adapter))
     print(f"Saved final adapter to {final_adapter}")

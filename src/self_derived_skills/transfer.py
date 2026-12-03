@@ -227,6 +227,7 @@ def build_prompt_files() -> dict[str, list[dict[str, Any]]]:
         "test_relevant_3": skill_prompt_rows(test, eval_skills, "cluster", 3),
         "test_all_skills": skill_prompt_rows(test, eval_skills, "cluster", None),
         "train_relevant_3": skill_prompt_rows(train, train_skills, "group_id", 3),
+        "train_relevant": skill_prompt_rows(train, train_skills, "group_id", 0),
         "test_relevant_plain": skill_prompt_rows(test, eval_skills, "cluster", 0, plain=True),
         "test_relevant_3_plain": skill_prompt_rows(test, eval_skills, "cluster", 3, plain=True),
         "test_placebo_plain": placebo_prompt_rows(test, eval_skills, "cluster"),
