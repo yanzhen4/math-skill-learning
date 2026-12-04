@@ -7,7 +7,7 @@ from typing import Any
 from common.inference import generate_completions as generate_completions
 from self_derived_skills.data import MathProblem
 from self_derived_skills.metrics import append_results, load_results
-from self_derived_skills.prompts import build_math_messages
+from grpo.prompts.math import build_math_messages
 from self_derived_skills.reward import math_reward
 
 

@@ -5,6 +5,7 @@ import json
 
 import pytest
 
+from grpo.prompts.transfer import no_skill_prompt_rows, placebo_prompt_rows, skill_prompt_rows
 from grpo.transfer import (
     PROMPTS_MANIFEST,
     SKILLS_V2,
@@ -14,14 +15,11 @@ from grpo.transfer import (
     build_prompt_files,
     load_test_questions,
     load_training_questions,
-    no_skill_prompt_rows,
-    placebo_prompt_rows,
     read_jsonl,
-    skill_prompt_rows,
     summarize_transfer,
 )
-from self_derived_skills.prompts import build_math_messages
-from self_derived_skills.sft_prompts import STUDENT_PROMPT
+from grpo.prompts.math import build_math_messages
+from sft.prompts.demonstrations import STUDENT_PROMPT
 
 
 def test_test_questions_cover_the_split_with_gold_answers():

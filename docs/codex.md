@@ -26,7 +26,7 @@
 | 旧冻结训练数据 | [sonnet-sft-frozen-v1](../output/runs/sonnet-sft-frozen-v1/) 的 `train.jsonl` 和 `freeze_manifest.json`，475 条。旧 GRPO 用 `problem_id` 从 [train.jsonl](../data/training/math/train.jsonl) 连接标准答案。 |
 | 旧 oracle eval50 与 test450 | [审计过的 oracle50 prompts 和标签](../output/runs/opus-eval50-oracle-skills-v1/) 与 [test450](../data/testing/math/math500_holdout450.jsonl)。oracle 标签供评分，模型输入来自 `eval_prompts.jsonl`。 |
 | Skill 构造与训练 prompt | [prompt 索引](../skill/prompts/README.md) 及 [文本快照](../skill/prompts/cluster_skill_prompts.json)。实际执行文本以对应脚本和运行配置为准。 |
-| 代码入口 | 聚类和划分用 [cluster_math_methods.py](../skill/cluster_math_methods.py)、[prepare_skill_transfer_split.py](../skill/prepare_skill_transfer_split.py)。批量构造用 [run_cluster_skill_batches.py](../skill/run_cluster_skill_batches.py)，审核与重写用 [review_cluster_skills_pilot.py](../skill/review_cluster_skills_pilot.py)，轨迹预览用 [build_sft_preview.py](../scripts/build_sft_preview.py)。 |
+| 代码入口 | 聚类和划分用 [cluster_math_methods.py](../skill/cluster_math_methods.py)、[prepare_skill_transfer_split.py](../skill/prepare_skill_transfer_split.py)。批量构造用 [run_cluster_skill_batches.py](../skill/run_cluster_skill_batches.py)，审核与重写用 [review_cluster_skills_pilot.py](../skill/review_cluster_skills_pilot.py)，轨迹预览用 [build_sft_preview.py](../sft/build_preview.py)。 |
 
 ### 数据边界与历史重叠
 
@@ -47,7 +47,7 @@
 
 - **共享基座。** `Qwen/Qwen3.5-0.8B`，revision `2fc06364715b967f1860aea9cf38778875588b17`，seed 230。AWS 旧实验用 L4 BF16，LoRA rank 32、alpha 64、dropout 0。模型加载走 `AutoModelForImageTextToText`／`Qwen3_5ForConditionalGeneration`。
 - **旧 SFT。** 475 条冻结数据，三组独立从 base 开始，学习率 `1e-5 / 5e-5 / 1e-4`，各 60 步。[SFT 配置](../configs/llamafactory_sft.yaml) 使用 batch 1、梯度累积 16、4096 输入截断长度、cosine 调度和 0.05 warmup，具体学习率由 [sweep](../configs/sft_lr_sweep.json) 覆盖。旧 oracle50 上 Base 15/50，三组 SFT 依次 14/50、16/50、15/50。[AWS SFT 报告](../output/runs/aws-oracle-sft-v1/REPORT.md)
-- **旧 AWS GRPO。** Base→GRPO 用 `1e-5`，SFT→GRPO 从 `sft-lf-sonnet480-lr5e-5-60steps-seed230/final_adapter` 起步，用 `5e-5`。各 60 步，使用同一批 475 题及原有候选 prompt。DAPO，`beta=0`，组内缩放，单题 4 rollouts，batch 4、梯度累积 8、采样温度 1、top-p 1、top-k 0、最多 2048 输出 token，线性调度、无 warmup、每 20 步保存。奖励为最终答案等价性的 0/1。两组旧 oracle50 准确率在 0／30／60 步分别为 15／17／16 题和 16／3／3 题。[AWS GRPO 规格](../grpo/aws/rl_supervisor_prompt.txt)
+- **旧 AWS GRPO。** Base→GRPO 用 `1e-5`，SFT→GRPO 从 `sft-lf-sonnet480-lr5e-5-60steps-seed230/final_adapter` 起步，用 `5e-5`。各 60 步，使用同一批 475 题及原有候选 prompt。DAPO，`beta=0`，组内缩放，单题 4 rollouts，batch 4、梯度累积 8、采样温度 1、top-p 1、top-k 0、最多 2048 输出 token，线性调度、无 warmup、每 20 步保存。奖励为最终答案等价性的 0/1。两组旧 oracle50 准确率在 0／30／60 步分别为 15／17／16 题和 16／3／3 题。[AWS GRPO 规格](../grpo/prompts/aws_supervisor.txt)
 - **旧 oracle50 口径。** 提供一条适用 skill 和三条干扰，greedy、batch 4、最多 2048 输出 token。固定 prompt SHA-256 为 `c0f86deee74dc3d2f369800a04bd1766b8aa5e1a2b9ad427af1408e1c2ef4cc4`。49 题敏感性分析排除反余切分支题 `997fde6876681f18`。逐题分别记录答案、skill 选择、数学执行、格式和截断。
 - **新迁移实验。** 以 [计划](plan.md) 中的 Base、较大模型、SFT、RL、SFT→RL 为行，对照无 skill、给适用 skill、适用 skill 加三条干扰、给全部 39 条。每场对比固定题目与评分方式，关联 skill 版本和 prompt 哈希。使用同一推理条件比较训练前后，以最终答案准确率为评估指标。
 

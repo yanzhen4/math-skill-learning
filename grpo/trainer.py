@@ -10,7 +10,7 @@ from trl import GRPOConfig, GRPOTrainer
 
 from grpo.reward import make_grpo_reward
 from self_derived_skills.data import MathProblem
-from self_derived_skills.prompts import build_math_messages
+from grpo.prompts.math import build_math_messages
 
 
 def make_train_dataset(problems: Sequence[MathProblem], skills: Sequence[str] = ()) -> Dataset:

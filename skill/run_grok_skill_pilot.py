@@ -10,6 +10,7 @@ import subprocess
 import sys
 from skill import build_cluster_skills_pilot as old
 from skill import review_cluster_skills_pilot as review
+from skill.prompts.cluster import AUDIT, DISTILL, REWRITE, SOLVE, STATIC, TRANSFER
 
 BASE=old.OUT
 OUT=BASE/'grok47-pilot-v1'
@@ -46,7 +47,7 @@ def main():
         if len(selected)<5:
             selected += [g for g in candidates if g not in selected][:5-len(selected)]
         assert len(selected)==5 and len({g['group_id'] for g in selected})==5
-        old.save(cfg,dict(model=MODEL,fast=False,concurrency=2,groups=selected,max_rewrites=2,prompts_sha256=old.digest([old.SOLVE,old.AUDIT,old.DISTILL,review.STATIC,review.TRANSFER,review.REWRITE]),initial_generation='fresh Grok for clean pilot',scope='five existing first-quarter groups; stop for quality review'))
+        old.save(cfg,dict(model=MODEL,fast=False,concurrency=2,groups=selected,max_rewrites=2,prompts_sha256=old.digest([SOLVE,AUDIT,DISTILL,STATIC,TRANSFER,REWRITE]),initial_generation='fresh Grok for clean pilot',scope='five existing first-quarter groups; stop for quality review'))
     config=old.read(cfg)
     if a.prepare_only:
         print(json.dumps(config,ensure_ascii=False,indent=2));return

@@ -5,7 +5,7 @@ import pytest
 pytest.importorskip("trl")
 
 from self_derived_skills.data import MathProblem  # noqa: E402
-from self_derived_skills.prompts import build_math_messages  # noqa: E402
+from grpo.prompts.math import build_math_messages  # noqa: E402
 from grpo.trainer import make_prompt_dataset, make_train_dataset  # noqa: E402
 
 PROBLEMS = [

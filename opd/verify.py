@@ -1,36 +1,10 @@
 """Validate the bundled prompts, labels, and v2 skill provenance offline."""
 import json
-import random
 
 from common.io import read_rows, sha
 from common.paths import STUDENT
+from opd.prompts.transfer import CANDIDATES, build_four_skill_rows, format_skill, message, validate_pair
 from opd.settings import CONDITIONS, EVAL, EVAL_TOKENS, LIBRARY, TRAIN
-
-CANDIDATES = "\n\nCandidate skills:\n"
-INSTRUCTION = " Choose one applicable skill from the candidates and use it to solve the problem."
-
-
-def format_skill(skill, index=1):
-    procedure = skill["procedure"]
-    if isinstance(procedure, list):
-        procedure = "\n".join(f"{i}. {step}" for i, step in enumerate(procedure, 1))
-    return (
-        f"S{index}: {skill['name']}\nWhen to use: {skill['when_to_use']}\n"
-        f"Procedure:\n{procedure}\nPitfall/check: {skill['pitfall_check']}"
-    )
-
-
-def message(row):
-    (msg,) = row["messages"]
-    assert msg["role"] == "user"
-    return msg["content"]
-
-
-def validate_pair(plain, injected, expected):
-    prefix, candidates = injected.split(CANDIDATES)
-    assert prefix.replace(INSTRUCTION, "", 1) == plain
-    assert candidates.strip() == "\n\n".join(expected).strip()
-
 
 def verify():
     training_manifest = json.loads((TRAIN / "inputs_manifest.json").read_text())
@@ -63,22 +37,7 @@ def verify():
         assert row["side"] == "evaluation"
         eval_skills[row["group_id"]] = row["skill"]
     assert len(eval_skills) == 39 and not groups.intersection(eval_skills)
-    # Freeze distractors per problem ID, drawing only from the same training-side library.
-    distractor_groups = sorted(train_skills)
-    four_skill_rows = []
-    for plain in arms["no_skill"]:
-        group = plain["group_id"]
-        rng = random.Random(f"230:{plain['problem_id']}")
-        chosen = rng.sample([other for other in distractor_groups if other != group], 3)
-        chosen.insert(rng.randrange(4), group)
-        assert len(set(chosen)) == 4 and not set(chosen).intersection(eval_skills)
-        candidates = [format_skill(train_skills[g], i) for i, g in enumerate(chosen, 1)]
-        instruction, problem = message(plain).split("\n\nProblem:\n", 1)
-        content = (
-            instruction + INSTRUCTION + "\n\nProblem:\n" + problem + CANDIDATES
-            + "\n\n".join(candidates)
-        )
-        four_skill_rows.append(dict(plain, messages=[dict(role="user", content=content)]))
+    four_skill_rows = build_four_skill_rows(arms["no_skill"], train_skills, eval_skills)
     four_skills_path = TRAIN / "four_skills.jsonl"
     assert sha(four_skills_path) == training_manifest["prompt_sha256"]["four_skills"]
     arms["four_skills"] = read_rows(four_skills_path)

@@ -12,7 +12,7 @@ while [ "$(date +%s)" -lt 1796459400 ]; do
     exit 1
   fi
   stamp=$(date -u +%Y%m%dT%H%M%SZ)
-  timeout --signal=TERM --kill-after=30s 1800 codex exec --skip-git-repo-check -s danger-full-access -c approval_policy='"never"' --color never -C /opt/cs230/project -o /opt/cs230/results/aws-grpo-v1/codex-last.txt - < grpo/aws/rl_supervisor_prompt.txt > /opt/cs230/results/aws-grpo-v1/codex-"$stamp".log 2>&1
+  timeout --signal=TERM --kill-after=30s 1800 codex exec --skip-git-repo-check -s danger-full-access -c approval_policy='"never"' --color never -C /opt/cs230/project -o /opt/cs230/results/aws-grpo-v1/codex-last.txt - < grpo/prompts/aws_supervisor.txt > /opt/cs230/results/aws-grpo-v1/codex-"$stamp".log 2>&1
   result=$?
   printf '%s exit=%s\n' "$stamp" "$result" >> /opt/cs230/results/aws-grpo-v1/supervisor-exits.log
   if [ "$result" -ne 0 ]; then

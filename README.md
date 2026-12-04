@@ -7,7 +7,7 @@
 | 实验计划与 baseline 对照表 | [plan.md](docs/plan.md) |
 | 接手指引 | [docs/codex.md](docs/codex.md) |
 | 已有数据、skill版本、代码入口与实验结果 | [docs/README.md](docs/README.md) |
-| 生成与审核 prompt | [skill/prompts/README.md](skill/prompts/README.md) |
+| Prompt 模板 | [GRPO](grpo/prompts/) · [SFT](sft/prompts/) · [OPD](opd/prompts/) · [Skill 构造](skill/prompts/) |
 | 完整训练／测试数据 | [data/README.md](data/README.md) |
 | Skill 构造 | [skill/README.md](skill/README.md) |
 | 报告和 notebooks | [docs/reports/](docs/reports/) · [docs/notebooks/](docs/notebooks/) |
@@ -17,7 +17,7 @@
 | 历史设置与结果文档 | [Google Doc快照](docs/archive/research-settings-results-google-doc.md) |
 | 旧版Colab流程 | [历史README](docs/archive/legacy-repository-readme.md) |
 
-当前保存219个训练聚类、39个评估聚类，以及258条skill的原版和静态修订版。目录按训练方法组织。[9 组训练复现索引](docs/TRAINING_RUNS.md)列出每组入口。
+当前保存219个训练聚类、39个评估聚类，以及258条skill的原版和静态修订版。Prompt 模板和构造代码放在各方法的 `prompts/` 下，逐题填好的冻结输入随训练和测试数据保存在 `data/`。目录按训练方法组织。[9 组训练复现索引](docs/TRAINING_RUNS.md)列出每组入口。
 
 | 目录 | 内容 |
 | --- | --- |

@@ -128,7 +128,7 @@ dataset revisions, device, and installed package versions.
 ## Repository storage (November 28, 2026)
 
 Notebooks delegate to `self_derived_skills.colab`. Prompts are centralized in
-`self_derived_skills.prompts`. Dataset snapshots and non-model results are versioned in
+`grpo.prompts.math` and `skill.prompts.rollout`. Dataset snapshots and non-model results are versioned in
 `data/`. `--output-dir` selects experiment data; the required `--checkpoint-root` selects
 model storage for training and the probe. Colab mounts the new Drive checkpoint root
 only for workflows that write model state. See the root README for paths and synchronization.

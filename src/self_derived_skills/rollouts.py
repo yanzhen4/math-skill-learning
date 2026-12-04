@@ -10,7 +10,7 @@ from transformers import set_seed
 from self_derived_skills.data import MathProblem
 from self_derived_skills.evaluate import generate_completions
 from self_derived_skills.metrics import append_results
-from self_derived_skills.prompts import build_math_messages
+from grpo.prompts.math import build_math_messages
 from self_derived_skills.reward import math_reward
 
 

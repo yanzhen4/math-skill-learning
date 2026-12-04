@@ -22,7 +22,7 @@ from grpo.trainer import (
 )
 from self_derived_skills.data import load_math_splits
 from self_derived_skills.model import load_model_and_tokenizer
-from self_derived_skills.prompts import (
+from grpo.prompts.math import (
     EMPTY_THINK_BLOCK,
     PADDING_PROBE_PROBLEM,
     TEMPLATE_PROBE_PROBLEM,

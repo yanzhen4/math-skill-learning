@@ -11,6 +11,7 @@ import re
 import time
 from skill import build_cluster_skills_pilot as old
 from skill import review_cluster_skills_pilot as review
+from skill.prompts.cluster import AUDIT, DISTILL, REWRITE, SOLVE, STATIC, TRANSFER
 BASE=old.OUT
 OUT=BASE/'opus-cluster-batch-v1'
 MODEL='claude-opus-5-5-medium'
@@ -151,29 +152,29 @@ def run(g,lookup,findings):
     gid=g['group_id'];dest=OUT/'groups'/(gid+'.json')
     if dest.exists() and old.read(dest).get('finished'):return
     ids=g['problem_ids'] if g['side']=='training' else [g['source_id']]
-    solutions=batch_call(gid+'-solve',old.SOLVE,[dict(problem_id=p,problem=lookup[p]['problem']) for p in ids], SOLVE_FIELDS)
+    solutions=batch_call(gid+'-solve',SOLVE,[dict(problem_id=p,problem=lookup[p]['problem']) for p in ids], SOLVE_FIELDS)
     def audit_solutions(tag,sol):
-        return batch_call(tag,old.AUDIT,[dict(problem_id=p,problem=lookup[p]['problem'],candidate_solution=s,reference_solution=lookup[p]['solution'],automatic_check=old.score(s,lookup[p]['solution'])) for p,s in sol.items()], {**AUDIT_FIELDS, 'evidence': str, 'issues': list})
+        return batch_call(tag,AUDIT,[dict(problem_id=p,problem=lookup[p]['problem'],candidate_solution=s,reference_solution=lookup[p]['solution'],automatic_check=old.score(s,lookup[p]['solution'])) for p,s in sol.items()], {**AUDIT_FIELDS, 'evidence': str, 'issues': list})
     audits=audit_solutions(gid+'-solutions-audit',solutions)
     bad=[p for p,a in audits.items() if not (a.get('answer_correct') is True and a.get('reasoning_correct') is True and a.get('needs_human_review') is False)]
     if bad:
-        repaired=batch_call(gid+'-solutions-repair',old.SOLVE+'\n根据审核反馈订正解答。',[dict(problem_id=p,problem=lookup[p]['problem'],previous_solution=solutions[p],feedback=audits[p]) for p in bad], SOLVE_FIELDS)
+        repaired=batch_call(gid+'-solutions-repair',SOLVE+'\n根据审核反馈订正解答。',[dict(problem_id=p,problem=lookup[p]['problem'],previous_solution=solutions[p],feedback=audits[p]) for p in bad], SOLVE_FIELDS)
         solutions.update(repaired);audits.update(audit_solutions(gid+'-solutions-reaudit',repaired))
     r=dict(group_id=gid,side=g['side'],solutions=solutions,solution_audits=audits,rounds=[],finished=False,status='reviewing')
     a=audits[g['source_id']]
     if not (a.get('answer_correct') is True and a.get('reasoning_correct') is True and a.get('needs_human_review') is False):
         r.update(status='source_needs_review',finished=True);old.save(dest,r);return
     source=dict(problem=lookup[g['source_id']]['problem'],approved_solution=solutions[g['source_id']])
-    skill=object_call(gid+'-distill',old.DISTILL,source,valid_skill)
+    skill=object_call(gid+'-distill',DISTILL,source,valid_skill)
     split=False
     for version in range(3):
         tag=f'{gid}-round{version}'
-        static=object_call(tag+'-static',review.STATIC,
+        static=object_call(tag+'-static',STATIC,
                            dict(**source,skill=skill,previous_independent_findings=findings.get(gid)),
                            lambda result: has_fields(result, STATIC_FIELDS))
         dev=review.validation_ids(g)
-        answers=batch_call(tag+'-cross-solve',old.SOLVE+'\n实际应用给定skill；明确指出自行补充的关键方法。',[dict(problem_id=p,problem=lookup[p]['problem'],skill=skill) for p in dev], SOLVE_FIELDS)
-        cross=batch_call(tag+'-cross-audit',review.TRANSFER,[dict(problem_id=p,problem=lookup[p]['problem'],skill=skill,candidate_solution=answers[p],reference_solution=lookup[p]['solution'],automatic_check=old.score(answers[p],lookup[p]['solution'])) for p in dev], TRANSFER_FIELDS)
+        answers=batch_call(tag+'-cross-solve',SOLVE+'\n实际应用给定skill；明确指出自行补充的关键方法。',[dict(problem_id=p,problem=lookup[p]['problem'],skill=skill) for p in dev], SOLVE_FIELDS)
+        cross=batch_call(tag+'-cross-audit',TRANSFER,[dict(problem_id=p,problem=lookup[p]['problem'],skill=skill,candidate_solution=answers[p],reference_solution=lookup[p]['solution'],automatic_check=old.score(answers[p],lookup[p]['solution'])) for p in dev], TRANSFER_FIELDS)
         validation=[dict(problem_id=p,problem=lookup[p]['problem'],answer=answers[p],audit=cross[p]) for p in dev]
         current=dict(version=version,skill=skill,static_audit=static,validation=validation,passed=review.passed(static,validation) and not split)
         r['rounds'].append(current);old.save(dest,r)
@@ -182,7 +183,7 @@ def run(g,lookup,findings):
         if version==2:
             r.update(status='needs_manual_review',finished=True,rewrites=2,skill=skill);break
         rewritten=object_call(
-            tag+'-rewrite', review.REWRITE,
+            tag+'-rewrite', REWRITE,
             dict(source=source,skill=skill,static_feedback=static,cross_problem_feedback=validation,
                  independent_findings=findings.get(gid)),
             lambda result: has_fields(result, dict(skill=dict, changes=list, needs_split=bool, split_reason=str))
@@ -271,7 +272,7 @@ def main():
             r=old.read(p)
             if r['status'] in ['ready_for_user_review','retained_previous_review']:kept[r['group_id']]=old.digest(r)
         groups=[g for g in manifest['groups'] if g['group_id'] not in kept]
-        old.save(cfg,dict(model=MODEL,groups=groups,kept=kept,max_rewrites=2,calls_initial=6,calls_per_rewrite=4,scope='remaining first quarter only',evaluation_dev_policy='one existing development question per cluster; remaining tests untouched',prompt_hash=old.digest([old.SOLVE,old.AUDIT,old.DISTILL,review.STATIC,review.TRANSFER,review.REWRITE])))
+        old.save(cfg,dict(model=MODEL,groups=groups,kept=kept,max_rewrites=2,calls_initial=6,calls_per_rewrite=4,scope='remaining first quarter only',evaluation_dev_policy='one existing development question per cluster; remaining tests untouched',prompt_hash=old.digest([SOLVE,AUDIT,DISTILL,STATIC,TRANSFER,REWRITE])))
     config=old.read(cfg)
     status=subprocess.run([str(Path.home()/'.local/bin/agent'),'status'],capture_output=True,text=True,check=True)
     assert 'yanzhen4@stanford.edu' in status.stdout

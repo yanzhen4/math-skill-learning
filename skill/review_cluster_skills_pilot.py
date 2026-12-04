@@ -8,15 +8,11 @@ import os
 from pathlib import Path
 import subprocess
 from skill import build_cluster_skills_pilot as old
+from skill.prompts.cluster import DISTILL, REWRITE, SOLVE, STATIC, TRANSFER
 
 BASE = old.OUT
 OUT = BASE/'dual-review-v2'
 KEEP = {'C0102-G1','C0116-G1','C0119-G1','C0436-G1','C0567-G1','C0641-G1'}
-STATIC = old.SKILL_AUDIT + '''
-特别检查量词（必要/充分/恰好/至少）、矩阵秩与退化情形、零值与负号、公式的系数和分支、对不适用情况的断言是否过强。给出反例检查。检查名称、适用范围和步骤一致。原题特有数字和答案不得进入skill；常用数学常数允许。优先保留短而准确的核心方法，删除无关扩展。已知问题若已修正须说明依据，不能照抄旧结论。'''
-TRANSFER = old.TRANSFER_AUDIT + '''
-必须区分：skill明确包含的步骤、解题者自行补充的关键方法。自行补充关键方法即skill_sufficient=false。只给出正确答案不能作为skill充分或执行正确的证据。检查每条适用条件和步骤；给出具体缺失内容。'''
-REWRITE = '''根据静态审核与所有跨题开发验证反馈，重写数学skill。保留准确可迁移的共同核心方法，纠正数学错误，补充必要入口/分支，删除冗余与来源题特有数字和答案。不得照搬验证题解答或针对题目ID写例外；不能把不同独立方法强行拼成一个skill。若需要拆分聚类，明确返回needs_split=true及原因。用简洁中文，步骤3至6条，四部分正文目标250至500汉字，必要公式可以超出。输出JSON：{"skill":{"name":"...","when_to_use":"...","procedure":["..."],"pitfall_check":"..."},"changes":["针对反馈的改动"],"needs_split":false,"split_reason":""}。参考解答只能用于验证，不能泄露最终答案。'''
 
 
 def call(key,prompt,data): return old.call('v2-'+key,prompt,data)
@@ -69,7 +65,7 @@ def run_group(g,lookup,findings):
     source=dict(problem=r['source_question'],approved_solution=evidence['solution'])
     previous=BASE/'groups'/(gid+'.json')
     prior=read(previous) if previous.exists() else {}
-    skill=prior.get('skill') or old.call(gid+'-distill',old.DISTILL,source)
+    skill=prior.get('skill') or old.call(gid+'-distill',DISTILL,source)
     needs_split=False
     for version in range(3):
         tag=f'{gid}-round{version}'
@@ -80,7 +76,7 @@ def run_group(g,lookup,findings):
         # Run cross-problem verification even when static review fails.
         for pid in validation_ids(g):
             row=lookup[pid]
-            solution=call(tag+'-'+pid+'-solve',old.SOLVE+'\n实际使用给定skill；明确哪些步骤来自skill、哪些关键步骤需自行补充。若不适用，说明原因。',dict(problem=row['problem'],skill=skill))
+            solution=call(tag+'-'+pid+'-solve',SOLVE+'\n实际使用给定skill；明确哪些步骤来自skill、哪些关键步骤需自行补充。若不适用，说明原因。',dict(problem=row['problem'],skill=skill))
             audit=call(tag+'-'+pid+'-audit',TRANSFER,dict(problem=row['problem'],skill=skill,candidate_solution=solution,reference_solution=row['solution'],automatic_check=old.score(solution,row['solution'])))
             current['validation'].append(dict(problem_id=pid,problem=row['problem'],answer=solution,audit=audit));save(dest,r)
         current['passed']=passed(static,current['validation']) and not needs_split

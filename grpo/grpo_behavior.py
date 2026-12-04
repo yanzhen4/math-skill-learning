@@ -20,7 +20,8 @@ from collections import Counter
 from pathlib import Path
 
 from grpo.failure_modes import abridge, ends_in_repetition
-from grpo.transfer import TEST_PROMPTS, TEST_QUESTIONS, load_skills, read_jsonl, render_skill
+from grpo.prompts.transfer import render_skill
+from grpo.transfer import TEST_PROMPTS, TEST_QUESTIONS, load_skills, read_jsonl
 from self_derived_skills.reward import last_boxed_content
 
 RUNS = Path(__file__).resolve().parents[1] / "output/runs/ablations"

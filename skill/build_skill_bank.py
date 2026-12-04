@@ -14,7 +14,7 @@ from transformers.utils.import_utils import is_flash_linear_attention_available
 from self_derived_skills.data import load_math_splits
 from self_derived_skills.evaluate import generate_completions
 from self_derived_skills.metrics import load_results
-from self_derived_skills.prompts import build_skill_messages
+from skill.prompts.rollout import build_skill_messages
 from self_derived_skills.run_record import write_run_record
 from skill.skill_bank import select_central_skills
 from skill.skills import rejection_reason, select_attempts

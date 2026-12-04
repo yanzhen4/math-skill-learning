@@ -12,8 +12,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+from skill.prompts.teacher import TEACHER_PROMPT  # noqa: E402
 from skill.teacher_skills import (  # noqa: E402
-    TEACHER_PROMPT,
     parse_skill,
     prepare_inputs,
     request_text,

@@ -1,5 +1,7 @@
 # LoRA SFT for the 266-question transfer study
 
+[Prompt templates and builders](prompts/)
+
 The three runs start from Qwen3.5-0.8B at revision `2fc06364715b967f1860aea9cf38778875588b17`. They train on the same 482 question IDs and the same order. The [frozen input directories](../data/training/sft/) contain the exact training conversations, SHA-256 manifests, allowlists, and the LLaMA-Factory configuration for each run.
 
 | Setting | Training input | Frozen data |

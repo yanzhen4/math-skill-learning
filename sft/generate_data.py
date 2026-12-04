@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
-from self_derived_skills.sft_prompts import STUDENT_PROMPT, TEACHER_PROMPT
+from sft.prompts.demonstrations import STUDENT_PROMPT, TEACHER_PROMPT
 from self_derived_skills.reward import math_reward
 
 OUT = ROOT / 'output/runs/sonnet-sft-480-v1'

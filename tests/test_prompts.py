@@ -1,11 +1,7 @@
 """Tests for the shared prompt format."""
 
-from self_derived_skills.prompts import (
-    MATH_INSTRUCTION,
-    SKILL_INSTRUCTION,
-    build_math_messages,
-    build_skill_messages,
-)
+from grpo.prompts.math import MATH_INSTRUCTION, build_math_messages
+from skill.prompts.rollout import SKILL_INSTRUCTION, build_skill_messages
 from self_derived_skills.reward import BOXED_PREFIX
 
 

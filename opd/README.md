@@ -1,5 +1,7 @@
 # Qwen3.5 OPD handoff
 
+[Prompt templates and builders](prompts/)
+
 [队友任务单（安装、运行和交付）](TASK.md)
 
 This experiment distills a frozen Qwen3.5-2B teacher into a Qwen3.5-0.8B LoRA student. All three training arms use the same 482 frozen questions. The `no_skill` prompts contain the question only. The `one_skill` prompts add one relevant reviewed v2 skill. The `four_skills` prompts add that skill and three distractors drawn from training-side groups. The [frozen training data](../data/training/opd/) includes the exact AWS 3+1 prompts. The verifier checks their SHA-256 hash and regenerates them to confirm provenance. The teacher and student receive the same prompt and the teacher scores the student's sampled tokens. The training loss is full-vocabulary reverse KL, computed in FP32 in 64-token chunks. The evaluation uses a separate frozen 266-question transfer set.

@@ -63,7 +63,7 @@ GRPO表按 [已有Google Doc快照第4节](archive/research-settings-results-goo
 | 按聚类批处理、格式修复与重试 | `skill/run_cluster_skill_batches.py` |
 | 全量来源题草稿生成 | `skill/run_all_skill_drafts.py` |
 | v2静态修订与公式检查 | `skill/revise_all_skill_drafts_v2.py`、`skill/check_skill_revision_v2.py` |
-| SFT轨迹预览 | `scripts/build_sft_preview.py` |
+| SFT轨迹预览 | `sft/build_preview.py` |
 | AWS运行入口与设置 | [AWS README](../scripts/aws/README.md)、`scripts/aws/` |
 
 ## 文档快照

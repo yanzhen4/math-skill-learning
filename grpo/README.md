@@ -1,5 +1,7 @@
 # GRPO
 
+[Prompt templates and builders](prompts/)
+
 The three main GRPO runs use the same TRL trainer on Qwen3.5-0.8B. The training prompt determines which skill setting is run.
 
 | Job | Training prompt file | Skills shown during training |

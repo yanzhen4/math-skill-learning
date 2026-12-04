@@ -14,7 +14,7 @@ skills in GRPO training prompts. Evaluation omits skills.
 | Path | Contents |
 | --- | --- |
 | `docs/notebooks/` | Colab entry points: settings, bootstrap, one workflow call |
-| `src/self_derived_skills/prompts.py` | Solver prompts, skill-writing prompts, diagnostic prompts |
+| `grpo/prompts/math.py` | Solver prompts, skill-writing prompts, diagnostic prompts |
 | `src/self_derived_skills/colab.py` | Shared setup, orchestration, evaluation, GitHub data synchronization |
 | `src/self_derived_skills/` | Dataset loading, reward, training, generation and skill selection |
 | `experiments/` | Command-line experiment entry points |
@@ -256,5 +256,5 @@ configuration and logs go to `output/runs/<run-name>/` and return locally for Gi
 `docs/notebooks/skill_sft.ipynb` provides the same workflow and releases its runtime in
 its final cell. Python implementation lives in `experiments/train_sft.py` and
 `sft/llamafactory.py`. Generation/student prompts remain in
-`src/self_derived_skills/sft_prompts.py`. The older `configs/sft_math.yaml` records
+`sft/prompts/demonstrations.py`. The older `configs/sft_math.yaml` records
 the initial direct-Trainer recipe and is not used by this entry point.

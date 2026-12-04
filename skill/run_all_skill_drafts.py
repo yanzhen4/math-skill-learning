@@ -9,16 +9,12 @@ import time
 
 from skill import build_cluster_skills_pilot as old
 from skill import run_cluster_skill_batches as batch
+from skill.prompts.cluster import PROMPT
 
 BASE = old.OUT
 OUT = BASE / 'all-skill-drafts-v1'
 BATCH_SIZE = 10
 MODEL = batch.MODEL
-PROMPT = (
-    old.DISTILL + '\n为每条输入单独写一条 skill，只使用这一条的来源题和参考解法。'
-    '字段使用与题目一致的英文，整条约 100–160 英文词。写清核心公式、适用条件、'
-    '3–6 条必要步骤和一个检查。不要把其他条目的题目或方法混进来。'
-)
 
 
 def prepare():

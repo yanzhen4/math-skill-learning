@@ -1,0 +1,5 @@
+{
+  "no_skill": "Solve the math problem. Give a concise, self-contained solution. Finish with the final answer in \\boxed{} and stop.",
+  "one_skill": "Solve the math problem. Use the provided skill to solve the problem. Give a concise solution ending with the final answer in \\boxed{...}.",
+  "four_skills": "Solve the math problem. Choose one applicable skill from the candidates and use it to solve the problem. Give a concise solution ending with the final answer in \\boxed{...}."
+}
