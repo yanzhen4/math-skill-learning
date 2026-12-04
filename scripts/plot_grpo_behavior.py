@@ -11,11 +11,11 @@ matplotlib is not a project dependency, so run:
 """
 
 import json
-import re
 from collections import Counter
 from pathlib import Path
 
 import matplotlib
+from compare_grpo_runs import answer_only
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
@@ -63,13 +63,6 @@ def results(evaluation: str) -> list[dict]:
     """Return an evaluation's per-question results."""
     lines = (RUNS / evaluation / "results.jsonl").read_text().splitlines()
     return [json.loads(line) for line in lines]
-
-
-def answer_only(completion: str) -> bool:
-    """Return whether an answer is only a skill choice, a reason paragraph, and a boxed answer."""
-    body = re.sub(r"^\s*Selected skill:.*?\n", "", completion)
-    body = re.sub(r"^\s*Reason:.*?(\n\s*\n|\n(?=\\boxed))", "", body, flags=re.S)
-    return len(body.split("\\boxed")[0].strip()) < 40
 
 
 def answer_looks(evaluation: str) -> list[int]:

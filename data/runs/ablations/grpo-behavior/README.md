@@ -12,6 +12,7 @@ cost the untrained model.
 | After GRPO with skills | The same model after 60 GRPO steps in which every training question came with 4 skills (`rl-skill`). |
 | Right skill | The prompt shows the one skill written for the question's topic. |
 | Right skill + 3 others | The prompt shows that skill plus 3 skills from other topics, and the model must pick one. |
+| GRPO with only the right skill | The same training as "after GRPO with skills", but every training prompt shows only the question's own skill (`rl-relevant`). See the section of that name below. |
 | Gave an answer without solving | The answer names a skill, gives a one-line reason, and then states a final answer with no calculation in between. The label for this is `unworked`. |
 | Actually solved it | The answer writes out the steps and calculations that lead to its final answer. |
 | Misapplied the skill | The answer tries to follow the skill's steps but plugs in the wrong numbers or does a step wrong. |
@@ -89,6 +90,93 @@ The reward only checks the final answer, so:
 **In one sentence:** GRPO with skills taught the model to actually solve the problem instead of
 taking the prompt's "be concise" as permission to skip the solution. That brings it back to its
 own no-skill accuracy (71.8% against 71.1%), but it does not make the skills themselves help.
+
+## Training with only the right skill (`rl-relevant`)
+
+A third GRPO run is identical to `rl-skill` except that each training prompt shows only the
+question's own skill, as S1, instead of that skill among 3 others. The run records confirm the
+rest is unchanged:
+
+- the same config file, packages, GPU and seed;
+- the same question order: TRL's sampler order depends only on the seed and the number of
+  questions, 558 in both runs;
+- the same instructions, question text and skill text in all 558 training rows.
+
+The adapter is `rl-relevant--final_adapter.tar` in the release.
+
+| Accuracy (%) | No skill | Right skill | Right skill + 3 others | All 39 |
+| --- | ---: | ---: | ---: | ---: |
+| Before training | 70.3 | 61.3 | 48.1 | 21.4 |
+| GRPO on plain questions | 71.8 | 56.8 | 46.2 | 21.1 |
+| GRPO with the right skill + 3 others | 71.1 | 68.4 | 71.8 | 55.3 |
+| GRPO with only the right skill | 65.8 | 63.2 | 60.2 | 37.2 |
+
+Standard errors are about ± 3 points. Question by question, each cell counts the questions only
+the right-skill-only run gets right / the questions only the other model gets right:
+
+| Test prompt shows | Against before training | Against GRPO with the right skill + 3 others |
+| --- | --- | --- |
+| No skill | 24 / 36 (p = 0.16) | 25 / 39 (p = 0.10) |
+| Right skill | 36 / 31 (p = 0.63) | 27 / 41 (p = 0.11) |
+| Right skill + 3 others | 57 / 25 (p < 0.001) | 26 / 57 (p < 0.001) |
+| All 39 | 60 / 18 (p < 0.001) | 23 / 71 (p < 0.001) |
+
+### What it shows
+
+1. **Training with only the right skill helps much less than training with the right skill + 3
+   others.** It is lower in every condition, including the right-skill prompt it was trained on
+   (63.2% against 68.4%; that gap alone is not conclusive). With no skill it is 4.5 points below
+   the untrained model, also not conclusive.
+2. **It still stops answering without solving.** It does so 0 times with the right skill, the
+   right skill + 3 others, and all 39, against 15, 114 and 183 before training. That is the likely
+   source of its gains of 12 points with the right skill + 3 others and 16 with all 39.
+3. **Otherwise it keeps the untrained model's writing style.** It copies the prompt's "concise,
+   self-contained solution" line and then writes a short numbered list.
+
+   | Right skill in the prompt | Before training | Only the right skill | Right skill + 3 others |
+   | --- | ---: | ---: | ---: |
+   | Answers that copy the "concise" line | 211 | 233 | 45 |
+   | Median answer length (tokens) | 252 | 258 | 326 |
+
+   Its extra mistakes against the right skill + 3 others run are mostly misreadings in that
+   rushed list:
+   - It counts PROOF as 4 different letters and boxes 24 instead of 60.
+   - It counts NINE as 3 different letters and boxes 6 instead of 12.
+   - It boxes the minimum value of x² + 11x − 5 when the question asks for x.
+4. **It did not have less to learn from.** 53% of its training questions had some right and
+   some wrong tries, against 50% for the right skill + 3 others run. Its answers grew less during
+   training: finished answers went from 356 to 463 tokens (steps 1–20 to 41–60), against 446 to
+   598.
+
+### Why it is not best on the prompt it trained on
+
+Before training, the right-skill prompt is already 9 points worse than no skill (61.3% against
+70.3%, p = 0.02). This run narrows the gap to 3 points (63.2% against 65.8%, p = 0.53), but 60
+steps do not close it. The test questions and their skill cards are also new; only the layout
+matches training.
+
+### A possible explanation (not tested)
+
+GRPO learns only from questions where some of the 4 tries are right and some are wrong.
+
+- **With 4 skills in the prompt:** the untrained model skips the solution far more often, in 114
+  of 266 test answers. Skipped answers are right 38% of the time, against 58% for answers that
+  show their work. So training with 4 skills often rewards writing the solution out, and that
+  carries over to every prompt.
+- **With 1 skill:** it skips the solution in only 15 test answers, so there is little of that
+  contrast to learn from.
+
+Against this, training accuracy started the same in both runs: 26% and 24% over steps 1–10.
+Training tries are not saved, so this cannot be checked from these runs. Sampling the untrained
+model on training prompts in both formats would test it.
+
+### Caveats for this comparison
+
+- Each setting has one training run. Any GRPO run flips 60–70 test answers each way against the
+  untrained model, so a gap of a few points between runs could partly be luck. The p-values only
+  cover the choice of test questions, not the randomness of training.
+- The `test_relevant_3` evaluation was interrupted once when its container restarted. It resumed
+  with the same settings, checked against `settings.json`, so its folder has two run records.
 
 ## Case studies
 
@@ -188,15 +276,17 @@ Gold 455.
 
 ## Figures
 
-Both figures are in `reports/figures/`, as PDF for the report and PNG for viewing. Suggested
+All figures are in `reports/figures/`, as PDF for the report and PNG for viewing. Suggested
 captions:
 
 - **`grpo_test_accuracy.pdf`.** "Accuracy on the 266 test questions before and after 60 steps
-  of GRPO, by what the test prompt shows. Error bars are ± one standard error."
-- **`grpo_training_curves.pdf`.** "Training curves of GRPO with and without skills. At each of the
-  60 steps, both runs see the same 8 questions and try each one 4 times. Dots are single steps;
+  of GRPO, by what the test prompt shows. The three GRPO runs differ only in their training
+  prompts. Error bars are ± one standard error."
+- **`grpo_training_curves.pdf`.** "Training curves of the three GRPO runs. At each of the 60
+  steps, every run sees the same 8 questions and tries each one 4 times. Dots are single steps;
   lines are 9-step moving averages. (d) counts questions with some right and some wrong tries,
-  the only questions GRPO can learn from."
+  the only questions GRPO can learn from. Training accuracy comes from randomly sampled tries
+  (temperature 1.0), so it is lower than test accuracy, which uses the most likely answer."
 - **`grpo_behavior.pdf`.** "How GRPO with skills changed the 0.8B model's answers on the 266 test
   questions. (a) Before training, the model often gave an answer without solving: it named a
   skill, gave a one-line reason, and wrote down a number. After GRPO, it always writes out a
@@ -206,6 +296,7 @@ captions:
 
 ```bash
 python scripts/grpo_behavior.py tables
+python scripts/compare_grpo_runs.py
 uv run --frozen --with matplotlib python scripts/plot_grpo_accuracy.py
 uv run --frozen --with matplotlib python scripts/plot_grpo_curves.py
 uv run --frozen --with matplotlib python scripts/plot_grpo_behavior.py

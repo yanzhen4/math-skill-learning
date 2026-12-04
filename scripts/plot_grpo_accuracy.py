@@ -1,8 +1,9 @@
 """Plot test accuracy on the 266 questions before and after GRPO training, in each prompt setting.
 
-Three versions of Qwen3.5-0.8B: before training, after GRPO on plain questions (rl-noskill), and
-after GRPO with 4 skills in every training prompt (rl-skill). Accuracy comes from each
-evaluation's results.jsonl. Error bars are ± one standard error.
+Four versions of Qwen3.5-0.8B: before training, after GRPO on plain questions (rl-noskill),
+after GRPO with 4 skills in every training prompt (rl-skill), and after GRPO with only the right
+skill in every training prompt (rl-relevant). Accuracy comes from each evaluation's results.jsonl.
+Error bars are ± one standard error.
 
 matplotlib is not a project dependency, so run:
 
@@ -31,7 +32,8 @@ SETTINGS = {
 MODELS = [
     ("Before training", "eval-0.8b", "skills-0.8b", "#a6a6a6"),
     ("After GRPO on plain questions", "rl-noskill", "skills-rl-noskill", "#257de0"),
-    ("After GRPO with skills in the prompt", "rl-skill", "rl-skill", "#f47230"),
+    ("After GRPO with the right skill + 3 others", "rl-skill", "rl-skill", "#f47230"),
+    ("After GRPO with only the right skill", "rl-relevant", "rl-relevant", "#00b894"),
 ]
 INK, MUTED, GRID = "#191919", "#666666", "#e5e5e5"
 
@@ -46,13 +48,13 @@ def accuracy(evaluation: str) -> tuple[float, float]:
 
 def main() -> None:
     """Draw grouped horizontal bars and save the figure as PDF and PNG."""
-    figure, axis = plt.subplots(figsize=(7.2, 3.6))
-    height = 0.26
+    figure, axis = plt.subplots(figsize=(7.2, 4.4))
+    height = 0.2
     for row, prompts in enumerate(SETTINGS.values()):
         for k, (label, plain, skilled, colour) in enumerate(MODELS):
             folder = plain if prompts == "test_no_skill" else skilled
             value, error = accuracy(f"{folder}/{prompts}")
-            y = row + (k - 1) * height
+            y = row + (k - (len(MODELS) - 1) / 2) * height
             axis.barh(
                 y, value, height=height * 0.9, color=colour, label=label if row == 0 else None
             )
@@ -89,8 +91,8 @@ def main() -> None:
     axis.tick_params(axis="y", labelcolor=INK, labelsize=8)
     axis.legend(
         loc="upper left",
-        bbox_to_anchor=(0, -0.16),
-        ncol=3,
+        bbox_to_anchor=(0, -0.13),
+        ncol=2,
         frameon=False,
         fontsize=7.5,
         handlelength=1,

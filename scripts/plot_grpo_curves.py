@@ -1,8 +1,9 @@
-"""Plot the training curves of the two transfer GRPO runs (rl-skill and rl-noskill).
+"""Plot the training curves of the three transfer GRPO runs.
 
-Both runs train Qwen3.5-0.8B for 60 steps on the same 480 questions in the same order, so at each
-step both runs see the same 8 questions and try each one 4 times. rl-skill sees each question
-with 4 skills in the prompt (the right one and 3 others); rl-noskill sees the plain question.
+All runs train Qwen3.5-0.8B for 60 steps on the same 558 questions in the same order, so at each
+step every run sees the same 8 questions and tries each one 4 times. rl-noskill sees the plain
+question; rl-skill sees it with 4 skills (the right one and 3 others); rl-relevant sees it with
+only the right skill.
 Dots are single steps; lines are centered 9-step moving averages.
 
 matplotlib is not a project dependency, so run:
@@ -21,10 +22,11 @@ import matplotlib.pyplot as plt  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 RUNS = ROOT / "data/runs/ablations"
 OUT = ROOT / "reports/figures"
-# (run folder, legend label, colour); colours are slots 1 and 2 of the validated palette.
+# (run folder, legend label, colour); colours are slots 1 to 3 of the validated palette.
 SERIES = [
     ("rl-noskill", "Trained on plain questions (no skills)", "#257de0"),
     ("rl-skill", "Trained with 4 skills in the prompt (the right one + 3 others)", "#f47230"),
+    ("rl-relevant", "Trained with only the right skill in the prompt", "#00b894"),
 ]
 # (log key, title, subtitle, scale applied to the logged value)
 PANELS = [
@@ -96,7 +98,7 @@ def style(axis: plt.Axes, title: str, subtitle: str) -> None:
 def main() -> None:
     """Draw the six panels and save the figure as PDF and PNG."""
     logs = {run: training_log(run) for run, _, _ in SERIES}
-    figure, axes = plt.subplots(3, 2, figsize=(7.2, 7.4), sharex=True)
+    figure, axes = plt.subplots(3, 2, figsize=(7.2, 7.6), sharex=True)
     for axis, (key, title, subtitle, scale) in zip(axes.flat, PANELS, strict=True):
         for run, label, colour in SERIES:
             steps = [entry["step"] for entry in logs[run]]
@@ -109,7 +111,7 @@ def main() -> None:
     )
     handles, labels = axes[0, 0].get_legend_handles_labels()
     figure.legend(handles, labels, loc="upper center", ncol=1, frameon=False, fontsize=8)
-    figure.tight_layout(rect=(0, 0, 1, 0.93), h_pad=2.6, w_pad=2.0)
+    figure.tight_layout(rect=(0, 0, 1, 0.91), h_pad=2.6, w_pad=2.0)
     OUT.mkdir(parents=True, exist_ok=True)
     for suffix in ("pdf", "png"):
         figure.savefig(OUT / f"grpo_training_curves.{suffix}", dpi=200)

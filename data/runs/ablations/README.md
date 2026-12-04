@@ -77,4 +77,6 @@ question (exact McNemar test), compares the relevant skill with the placebo, and
 models name the relevant skill. [`failure-modes/`](failure-modes/) labels why every wrong answer of
 base 0.8B and 2B went wrong.
 [`grpo-behavior/`](grpo-behavior/) compares base 0.8B with GRPO with skills answer by answer, and
-`reports/figures/` holds the GRPO training curves and behaviour figure.
+GRPO with the relevant skill only against GRPO with 3 distractors.
+`python scripts/compare_grpo_runs.py` prints the accuracy and paired comparisons of the three GRPO
+runs. `reports/figures/` holds the GRPO test accuracy, training curve, and behaviour figures.
