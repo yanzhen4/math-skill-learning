@@ -4,10 +4,10 @@ import json
 
 import pytest
 
+from grpo.metrics import build_learning_curve
 from self_derived_skills.metrics import (
     accuracy_summary,
     append_results,
-    build_learning_curve,
     compare_skill_pilot,
     load_results,
     summarize_results,

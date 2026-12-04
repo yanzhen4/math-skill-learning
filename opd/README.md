@@ -30,17 +30,17 @@ bash opd/setup.sh
 With the environment already installed, run the following to repeat only the model download and preflight. Substitute the value of `OPD_VENV` if you set it above.
 
 ```bash
-.venv/opd/bin/python opd/download_models.py
-HF_HUB_OFFLINE=1 .venv/opd/bin/python opd/train.py --preflight
+.venv/opd/bin/python -m opd.download_models
+HF_HUB_OFFLINE=1 .venv/opd/bin/python -m opd.train --preflight
 ```
 
-Use `opd/download_models.py --offline` to verify existing snapshots without contacting Hugging Face. The download checks that the teacher and student share the same tokenizer file. The preflight verifies that the two models tokenize every training prompt identically and compares the chunked loss and student gradient against dense TRL on CPU. `python3 opd/verify.py` checks frozen input hashes, skill provenance and split disjointness without model downloads or ML dependencies.
+Use `python -m opd.download_models --offline` to verify existing snapshots without contacting Hugging Face. The download checks that the teacher and student share the same tokenizer file. The preflight verifies that the two models tokenize every training prompt identically and compares the chunked loss and student gradient against dense TRL on CPU. `python3 -m opd.verify` checks frozen input hashes, skill provenance and split disjointness without model downloads or ML dependencies.
 
 ## Train and evaluate
 
 ```bash
-mkdir -p "${OPD_OUTPUT_DIR:-outputs/opd}"
-tmux new-session -d -s math-opd 'set -o pipefail; bash opd/run.sh both 2>&1 | tee -a "${OPD_OUTPUT_DIR:-outputs/opd}/run.log"'
+mkdir -p "${OPD_OUTPUT_DIR:-output/opd}"
+tmux new-session -d -s math-opd 'set -o pipefail; bash opd/run.sh both 2>&1 | tee -a "${OPD_OUTPUT_DIR:-output/opd}/run.log"'
 tmux attach -t math-opd
 ```
 
@@ -53,15 +53,15 @@ For the 3+1 arm, the runner pauses after saving checkpoint **40**, evaluates it,
 To evaluate a single saved checkpoint or collect a shared result directory after training finishes, run the commands below. Substitute the chosen virtual environment path and add `--rollout-tokens 1024` when working with a 1024-token training run.
 
 ```bash
-export PYTHONPATH="$PWD/src"
+export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
 export HF_HUB_OFFLINE=1
-.venv/opd/bin/python opd/evaluate.py --arm no_skill --step 40
-.venv/opd/bin/python opd/evaluate.py --arm all --summarize
+.venv/opd/bin/python -m opd.evaluate --arm no_skill --step 40
+.venv/opd/bin/python -m opd.evaluate --arm all --summarize
 ```
 
 ## Output files
 
-Paths below are relative to `OPD_OUTPUT_DIR`, which defaults to `outputs/opd`.
+Paths below are relative to `OPD_OUTPUT_DIR`, which defaults to `output/opd`.
 
 | Path | Contents |
 |---|---|

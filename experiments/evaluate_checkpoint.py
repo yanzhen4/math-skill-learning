@@ -13,7 +13,7 @@ from self_derived_skills.data import load_eval_problems
 from self_derived_skills.evaluate import evaluate_problems
 from self_derived_skills.metrics import summarize_results
 from self_derived_skills.run_record import write_run_record
-from self_derived_skills.train import load_model_and_tokenizer
+from self_derived_skills.model import load_model_and_tokenizer
 
 
 def main() -> None:

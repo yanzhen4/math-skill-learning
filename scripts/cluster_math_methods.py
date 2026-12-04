@@ -6,13 +6,13 @@ from datasets import Dataset
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.neighbors import NearestNeighbors
 from scipy.sparse import hstack
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'data/analysis/math-skill-clusters-v1';OUT.mkdir(parents=True,exist_ok=True)
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'output/analysis/math-skill-clusters-v1';OUT.mkdir(parents=True,exist_ok=True)
 rev='21a5633873b6a120296cce3e2df9d5550074f4a3'
 def read(p):return [json.loads(x) for x in p.read_text().splitlines()]
 def pid(s):return hashlib.sha256(' '.join(s.split()).encode()).hexdigest()[:16]
 math500={r['problem_id']:i+1 for i,r in enumerate(read(ROOT/'data/datasets/math500.jsonl'))}
-seen480={r['problem_id'] for r in read(ROOT/'data/runs/opus-static-480-v1/skills.jsonl')}
-frozen=read(ROOT/'data/runs/sonnet-sft-frozen-v1/train.jsonl');seen475={r.get('problem_id') for r in frozen}
+seen480={r['problem_id'] for r in read(ROOT/'output/runs/opus-static-480-v1/skills.jsonl')}
+frozen=read(ROOT/'output/runs/sonnet-sft-frozen-v1/train.jsonl');seen475={r.get('problem_id') for r in frozen}
 rows=[];byid={};duplicates=[]
 for path in sorted((Path.home()/'.cache/huggingface/datasets/EleutherAI___hendrycks_math').glob(f'*/0.0.0/{rev}/*.arrow')):
  subject=path.parts[-4];split=path.stem.split('-')[-1]

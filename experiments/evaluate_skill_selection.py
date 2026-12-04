@@ -30,7 +30,7 @@ def main():
         raise ValueError('Requires applicability/answer-leakage audit of the exact prompts')
     rows = [json.loads(l) for l in source.read_text().splitlines()]
     assert len(rows) == len({r['problem_id'] for r in rows}) == 50
-    study = Path('data/runs/skill-design-selection-v1')
+    study = Path('output/runs/skill-design-selection-v1')
     plan = json.loads((study/'plan.json').read_text())
     variant = study/(args.condition+'.jsonl')
     variant_hash = hashlib.sha256(variant.read_bytes()).hexdigest()

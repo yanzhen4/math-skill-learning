@@ -17,7 +17,7 @@ def main():
     checkpoint = drive / name
     if name == 'sft-lf-sonnet480-lr1e-5-60steps-seed230':
         assert (checkpoint / 'final_adapter/checkpoint-20/trainer_state.json').is_file(), 'Expected checkpoint20 missing'
-    output = root / 'data/runs' / name
+    output = root / 'output/runs' / name
     output.mkdir(parents=True, exist_ok=True)
     destination = drive / 'web-colab-code' / 'text-results' / name
     destination.mkdir(parents=True, exist_ok=True)
@@ -28,7 +28,7 @@ def main():
         subprocess.run(['bash', 'scripts/colab_install_sft.sh'], check=True)
         env = dict(os.environ, PYTHONPATH=str(root/'src'))
         subprocess.run([sys.executable,'experiments/train_sft.py',
-            '--data','data/runs/sonnet-sft-frozen-v1/train.jsonl',
+            '--data','output/runs/sonnet-sft-frozen-v1/train.jsonl',
             '--output-dir',str(output),'--checkpoint-root',str(checkpoint),
             '--learning-rate',lr,'--max-steps','60','--eval-prompts',eval_prompts],
             check=True, env=env, timeout=7200)

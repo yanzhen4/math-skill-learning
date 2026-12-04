@@ -9,8 +9,8 @@ from pathlib import Path
 
 import yaml
 
-from self_derived_skills.llamafactory_sft import prepare_factory_data
-from self_derived_skills.sft import load_sft_rows
+from sft.llamafactory import prepare_factory_data
+from sft.data import load_sft_rows
 
 
 def main() -> None:
@@ -127,7 +127,7 @@ def main() -> None:
     (output / "wandb_run.json").write_text(json.dumps(
         {"url": tracking.url, "id": tracking.id, "project": tracking.project}, indent=2
     ) + "\n")
-    from self_derived_skills.sft_eval import MathEvalCallback
+    from sft.legacy_evaluate import MathEvalCallback
 
     wandb.define_metric("math_eval/step")
     wandb.define_metric("math_eval/*", step_metric="math_eval/step")

@@ -3,7 +3,9 @@ import hashlib
 import json
 import random
 
-from common import CONDITIONS, EVAL, EVAL_TOKENS, LIBRARY, STUDENT, TRAIN, jsonl, read_rows, sha
+from common.io import jsonl, read_rows, sha
+from common.paths import STUDENT
+from opd.settings import CONDITIONS, EVAL, EVAL_TOKENS, LIBRARY, TRAIN
 
 CANDIDATES = "\n\nCandidate skills:\n"
 INSTRUCTION = " Choose one applicable skill from the candidates and use it to solve the problem."

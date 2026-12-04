@@ -47,11 +47,13 @@ def release_verified(client, endpoint: str, attempts: int = 3) -> None:
 
 def make_snapshot(destination: Path) -> None:
     """Bundle source and text data, including local edits, without credentials or model files."""
-    allowed = {"src", "scripts", "experiments", "configs", "data", "requirements"}
+    allowed = {"src", "scripts", "experiments", "configs", "data", "requirements",
+               "common", "grpo", "opd", "sft"}
     with tarfile.open(destination, "w:gz") as archive:
         for path in ROOT.rglob("*"):
             relative = path.relative_to(ROOT)
-            if relative.parts[0] not in allowed and str(relative) not in {
+            published_run = relative.parts[:2] == ("output", "runs")
+            if not published_run and relative.parts[0] not in allowed and str(relative) not in {
                 "pyproject.toml",
                 "README.md",
                 "uv.lock",
@@ -76,7 +78,7 @@ def make_snapshot(destination: Path) -> None:
 
 def collect_results(archive_path: Path, run_name: str) -> None:
     """Accept only regular text files under this run's data directory."""
-    prefix = f"data/runs/{run_name}/"
+    prefix = f"output/runs/{run_name}/"
     with tarfile.open(archive_path) as archive:
         for member in archive.getmembers():
             if (
@@ -151,7 +153,7 @@ def main() -> None:
                 "--max-completion-length requires teacher-source-eval and a positive value"
             )
     if args.workflow == "teacher-source-eval":
-        bank_path = ROOT / "data/runs" / args.skills_run / "bank.json"
+        bank_path = ROOT / "output/runs" / args.skills_run / "bank.json"
         if not bank_path.is_file():
             parser.error("Teacher bank is not frozen; no GPU allocated")
         bank = json.loads(bank_path.read_text())
@@ -160,13 +162,13 @@ def main() -> None:
         if not 1 <= n <= 480 or len(entries) != n or len({e["problem_id"] for e in entries}) != n:
             parser.error("Teacher evaluation requires a complete frozen bank; no GPU allocated")
     if args.workflow == "skill-sft":
-        from self_derived_skills.sft import validate_source_run
+        from sft.data import validate_source_run
 
-        validate_source_run(ROOT / "data/runs" / args.sft_data_run)
+        validate_source_run(ROOT / "output/runs" / args.sft_data_run)
         if args.max_steps <= 0:
             parser.error("--max-steps must be positive")
     if args.workflow == "skill-grpo":
-        pilot = json.loads((ROOT / "data/runs" / args.skills_run / "pilot.json").read_text())
+        pilot = json.loads((ROOT / "output/runs" / args.skills_run / "pilot.json").read_text())
         if not pilot["passed"]:
             parser.error("Skill pilot did not pass; no GPU allocated")
     if args.workflow in {"baseline-grpo", "skill-grpo", "skill-pipeline"}:
@@ -361,7 +363,7 @@ def main() -> None:
                 print(
                     f"CLEANUP REQUIRED: {CLI} --config {CONFIG} stop -s {session_name}", flush=True
                 )
-        output = ROOT / "data/runs" / name
+        output = ROOT / "output/runs" / name
         output.mkdir(parents=True, exist_ok=True)
         (output / "local_execution.json").write_text(
             json.dumps(
@@ -388,7 +390,7 @@ def main() -> None:
                 job_error = error
     if job_error:
         raise job_error
-    print(f"Complete: data/runs/{name}")
+    print(f"Complete: output/runs/{name}")
 
 
 if __name__ == "__main__":

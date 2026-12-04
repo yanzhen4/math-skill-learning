@@ -12,7 +12,7 @@ def test_factory_preflight_and_truncation(tmp_path):
     import yaml
     from transformers import AutoTokenizer
 
-    from self_derived_skills.llamafactory_sft import prepare_factory_data
+    from sft.llamafactory import prepare_factory_data
 
     config = yaml.safe_load(Path("configs/llamafactory_sft.yaml").read_text())
     tokenizer = AutoTokenizer.from_pretrained(

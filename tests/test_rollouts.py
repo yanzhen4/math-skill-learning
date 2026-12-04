@@ -9,9 +9,9 @@ from transformers import BatchEncoding  # noqa: E402
 
 from self_derived_skills.data import MathProblem  # noqa: E402
 from self_derived_skills.metrics import load_results  # noqa: E402
+from grpo.sampling import grpo_problem_order
 from self_derived_skills.rollouts import (  # noqa: E402
     collect_rollouts,
-    grpo_problem_order,
     sample_rollouts,
 )
 

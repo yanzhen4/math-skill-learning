@@ -10,7 +10,7 @@ from pathlib import Path
 import sympy as s
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT/'data/runs/cluster-skills-quarter-v1/all-skill-reviewed-v2'
+OUT = ROOT/'output/runs/cluster-skills-quarter-v1/all-skill-reviewed-v2'
 checks = []
 
 
@@ -80,7 +80,7 @@ for a,b,c in zip(old,new,audit):
     assert a['skill']==c['original_skill'] and b['skill']==c['revised_skill']
     assert (a['skill']!=b['skill'])==(c['decision']=='revised')
 check('all','258 IDs/source mappings preserved, audit before/after exactly matches files',True)
-src=ROOT/'data/runs/cluster-skills-quarter-v1/all-skill-drafts-v1/skills.jsonl'
+src=ROOT/'output/runs/cluster-skills-quarter-v1/all-skill-drafts-v1/skills.jsonl'
 check('all','Original snapshot byte-for-byte equals original working file',src.read_bytes()==(OUT/'original-v1/skills.jsonl').read_bytes())
 report=dict(scope='Targeted exact formula checks plus full artifact integrity. No benchmark inference or transfer accuracy measured.', checks=checks,
             revised_sha256=hashlib.sha256((OUT/'skills.jsonl').read_bytes()).hexdigest())

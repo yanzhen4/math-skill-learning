@@ -15,7 +15,7 @@ def test_inputs_preserve_all_attempts_and_exclude_reference_fields():
     inputs = prepare_inputs(root)
     source = [
         json.loads(line)
-        for line in (root / "data/runs/skills-seed230/rollouts/rollouts.jsonl")
+        for line in (root / "output/runs/skills-seed230/rollouts/rollouts.jsonl")
         .read_text()
         .splitlines()
     ]

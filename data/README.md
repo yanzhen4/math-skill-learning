@@ -16,7 +16,7 @@ The 200-problem learning-curve subset is derived from dev using the original see
 
 `runs/` contains 61 original non-model files imported from
 [Eric's shared folder](https://drive.google.com/drive/folders/1EyPwHPSOiZdkqy8fidEQDMyUurGz-YNq).
-`migration_manifest.json` records each source ID, original byte count and SHA-256 digest.
+[The migration manifest](../output/migration_manifest.json) records each source ID, original byte count and SHA-256 digest.
 Historical JSON and JSONL bytes are preserved, including original paths in run metadata.
 
 - `pre-rl/`: original model evaluation on dev and MATH-500.

@@ -4,7 +4,9 @@ from pathlib import Path
 
 from huggingface_hub import snapshot_download
 
-from common import STUDENT, TEACHER, sha
+from common.io import sha
+from common.paths import STUDENT
+from opd.settings import TEACHER
 
 MODEL_FILES = [
     "config.json", "generation_config.json", "model*.safetensors", "model.safetensors.index.json",

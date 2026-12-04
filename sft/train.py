@@ -7,9 +7,11 @@ from pathlib import Path
 
 import yaml
 
-from opd.common import ARMS, EVAL, STUDENT, read_rows, save, sha
-from self_derived_skills.llamafactory_sft import prepare_factory_data
-from self_derived_skills.sft import load_sft_rows
+from common.io import read_rows, save, sha
+from common.paths import OUTPUT, STUDENT
+from sft.data import load_sft_rows
+from sft.llamafactory import prepare_factory_data
+from sft.settings import ARMS, EVAL
 
 INPUTS = Path(__file__).resolve().parent / "inputs"
 
@@ -109,7 +111,7 @@ def main():
     """Run the SFT training command."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--arm", choices=ARMS, required=True)
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--output", type=Path, help="Defaults to output/sft/<arm>.")
     parser.add_argument(
         "--prepare-only", action="store_true", help="Verify and tokenize all training rows on CPU."
     )
@@ -117,7 +119,7 @@ def main():
         "--wandb", action="store_true", help="Enable optional W&B logging using your environment."
     )
     args = parser.parse_args()
-    train(args.arm, args.output, args.prepare_only, args.wandb)
+    train(args.arm, args.output or OUTPUT / "sft" / args.arm, args.prepare_only, args.wandb)
 
 
 if __name__ == "__main__":

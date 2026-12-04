@@ -34,7 +34,7 @@ def prepare_inputs(root: Path) -> list[dict]:
         r["problem_id"]: r
         for r in map(json.loads, (root / "data/datasets/train.jsonl").read_text().splitlines())
     }
-    path = root / "data/runs/skills-seed230/rollouts/rollouts.jsonl"
+    path = root / "output/runs/skills-seed230/rollouts/rollouts.jsonl"
     rows = [json.loads(line) for line in path.read_text().splitlines()]
     if len(rows) != 480 or len({r["problem_id"] for r in rows}) != 480:
         raise ValueError("Expected 480 distinct source questions")

@@ -13,7 +13,7 @@ from self_derived_skills.metrics import append_results, load_results
 from self_derived_skills.rollouts import sample_rollouts
 from self_derived_skills.run_record import write_run_record
 from self_derived_skills.skill_revisions import REVISED_SOURCE_SKILLS
-from self_derived_skills.train import load_model_and_tokenizer
+from self_derived_skills.model import load_model_and_tokenizer
 
 
 def main():
@@ -23,8 +23,8 @@ def main():
     parser.add_argument("--skills-run", default="skills-seed230")
     parser.add_argument("--revised-skills", action="store_true")
     args = parser.parse_args()
-    config = yaml.safe_load(Path("configs/grpo_math.yaml").read_text())
-    bank = json.loads(Path(f"data/runs/{args.skills_run}/bank/global_bank.json").read_text())
+    config = yaml.safe_load(Path("grpo/configs/grpo_math.yaml").read_text())
+    bank = json.loads(Path(f"output/runs/{args.skills_run}/bank/global_bank.json").read_text())
     conditions = ["no_skill", "matched_skill"]
     if args.revised_skills:
         conditions.append("revised_skill")
@@ -35,7 +35,7 @@ def main():
     ]
     historical = {
         r["problem_id"]: r
-        for r in load_results(Path(f"data/runs/{args.skills_run}/rollouts/rollouts.jsonl"))
+        for r in load_results(Path(f"output/runs/{args.skills_run}/rollouts/rollouts.jsonl"))
     }
     problems, _ = load_math_splits(Path(config["split_manifest"]))
     by_id = {p.problem_id: p for p in problems}

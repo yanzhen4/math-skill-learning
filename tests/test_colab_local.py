@@ -61,7 +61,7 @@ def test_release_retries_transient_failure(monkeypatch):
 
 
 @pytest.mark.parametrize(
-    "name", ["../escape.json", "data/runs/other/result.json", "data/runs/test/model.bin"]
+    "name", ["../escape.json", "output/runs/other/result.json", "output/runs/test/model.bin"]
 )
 def test_result_archive_rejects_other_paths(tmp_path, monkeypatch, name):
     """A remote archive cannot overwrite other runs or introduce model binaries."""
@@ -80,11 +80,11 @@ def test_result_archive_recovers_json(tmp_path, monkeypatch):
     monkeypatch.setattr(runner, "ROOT", tmp_path)
     archive_path = tmp_path / "output.tar.gz"
     with tarfile.open(archive_path, "w:gz") as archive:
-        item = tarfile.TarInfo("data/runs/test/result.json")
+        item = tarfile.TarInfo("output/runs/test/result.json")
         item.size = 2
         archive.addfile(item, io.BytesIO(b"{}"))
     runner.collect_results(archive_path, "test")
-    assert (tmp_path / "data/runs/test/result.json").read_text() == "{}"
+    assert (tmp_path / "output/runs/test/result.json").read_text() == "{}"
 
 
 @pytest.mark.parametrize("reuse", [False, True])
@@ -154,6 +154,6 @@ def test_upload_failure_still_releases_new_gpu(tmp_path, monkeypatch, reuse):
     assert len(removed) == 1
     import json
 
-    receipt = json.loads((tmp_path / "data/runs/test/local_execution.json").read_text())
+    receipt = json.loads((tmp_path / "output/runs/test/local_execution.json").read_text())
     assert receipt["released_verified"] is True
     assert receipt["status"] == "failed"

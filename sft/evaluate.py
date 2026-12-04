@@ -4,9 +4,11 @@ import argparse
 import json
 from pathlib import Path
 
-from opd.common import CONDITIONS, EVAL, SEED, STUDENT, jsonl, read_rows, save, sha, write
-from self_derived_skills.evaluate import generate_completions
-from self_derived_skills.reward import math_reward, parse_answer
+from common.inference import generate_completions
+from common.io import jsonl, read_rows, save, sha, write
+from common.paths import STUDENT
+from common.reward import math_reward, parse_answer
+from sft.settings import CONDITIONS, EVAL, SEED
 
 
 def load_inputs():

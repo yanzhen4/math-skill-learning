@@ -7,7 +7,7 @@ import pytest
 
 from self_derived_skills.prompts import build_math_messages
 from self_derived_skills.sft_prompts import STUDENT_PROMPT
-from self_derived_skills.transfer import (
+from grpo.transfer import (
     PROMPTS_DIR,
     SKILLS_V2,
     UNSCORABLE_TRAINING_IDS,

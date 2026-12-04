@@ -15,7 +15,7 @@
 - 三组各自保留第 **20、40、60、80、100、120 步**的可续训 checkpoint。每组第 120 步已处理 480 题次，第 121 步处理最后 2 道题。报告里用第 120 步和 GRPO 第 60 步的 480 题次对齐。
 - 第 **40** 步和第 **120** 步分别在同一批 **266 道迁移题**上测四个设置。候选设置为无 skill、1 个相关 v2 skill、1 个相关 + 3 个干扰、全部 39 个。
 - 评测用仓库里冻结的 **AWS v2 prompt**，greedy、thinking off、上限 **2048 新 tokens**。按最终 `\boxed{...}` 答案判分，报告正确题数和百分比。
-- 数据随仓库提供。训练见 [`inputs/train/`](inputs/train/)，测试 prompt 和标签见 [`inputs/eval/`](inputs/eval/)。`opd/verify.py` 检查文件哈希、skill 来源和训练／测试题目隔离。
+- 数据随仓库提供。训练见 [`inputs/train/`](inputs/train/)，测试 prompt 和标签见 [冻结评测输入](../data/transfer-eval/)。`python -m opd.verify` 检查文件哈希、skill 来源和训练／测试题目隔离。
 
 ## 1. 安装环境和下载模型
 
@@ -48,9 +48,9 @@ bash opd/setup.sh
 
 ```bash
 OPD_BIN="${OPD_VENV:-$PWD/.venv/opd}/bin/python"
-HF_HUB_OFFLINE=0 "$OPD_BIN" opd/download_models.py
-HF_HUB_OFFLINE=1 "$OPD_BIN" opd/download_models.py --offline
-HF_HUB_OFFLINE=1 "$OPD_BIN" opd/train.py --preflight
+HF_HUB_OFFLINE=0 "$OPD_BIN" -m opd.download_models
+HF_HUB_OFFLINE=1 "$OPD_BIN" -m opd.download_models --offline
+HF_HUB_OFFLINE=1 "$OPD_BIN" -m opd.train --preflight
 ```
 
 预检应通过 **482 道题 × 三个训练组**的 tokenizer 一致性校验，以及 reverse KL 的损失和梯度对照。
@@ -60,9 +60,9 @@ HF_HUB_OFFLINE=1 "$OPD_BIN" opd/train.py --preflight
 在仓库根目录启动。用 tmux 时，可以先执行 `tmux new-session -s math-opd`，然后在里面运行以下命令。用 `Ctrl-b d` 离开会话，之后用 `tmux attach -t math-opd` 返回。
 
 ```bash
-mkdir -p "${OPD_OUTPUT_DIR:-outputs/opd}"
+mkdir -p "${OPD_OUTPUT_DIR:-output/opd}"
 set -o pipefail
-bash opd/run.sh all 2>&1 | tee -a "${OPD_OUTPUT_DIR:-outputs/opd}/run.log"
+bash opd/run.sh all 2>&1 | tee -a "${OPD_OUTPUT_DIR:-output/opd}/run.log"
 ```
 
 一次只跑一组时，使用 `bash opd/run.sh <arm>`，其中 `<arm>` 是 `no_skill`、`one_skill` 或 `four_skills`。3+1 会先测第 40 步，再续训。`run.sh` 调用 [`train.py`](train.py) 训练，并调用 [`evaluate.py`](evaluate.py) 测该组两个 checkpoint 的四种设置。`all` 汇总三组共 24 个结果。
@@ -77,18 +77,18 @@ OPD_ROLLOUT_TOKENS=1024 bash opd/run.sh no_skill
 只补一个已有 checkpoint 的评测时，在该 GPU 空闲时运行：
 
 ```bash
-export PYTHONPATH="$PWD/src"
+export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
 export HF_HUB_OFFLINE=1
 OPD_BIN="${OPD_VENV:-$PWD/.venv/opd}/bin/python"
-"$OPD_BIN" opd/evaluate.py --arm no_skill --step 40 --rollout-tokens 2048
-"$OPD_BIN" opd/evaluate.py --arm all --summarize --rollout-tokens 2048
+"$OPD_BIN" -m opd.evaluate --arm no_skill --step 40 --rollout-tokens 2048
+"$OPD_BIN" -m opd.evaluate --arm all --summarize --rollout-tokens 2048
 ```
 
 把 `--arm`、`--step` 和 `--rollout-tokens` 换成实际设置。三组各自在不同机器上跑时，先将各自的 `evaluation/<arm>-<rollout_cap>/` 复制到同一个输出目录，再执行 `--summarize`。该命令汇总同一 rollout 上限下的完整结果。
 
 ## 3. 交付结果
 
-结果根目录默认为 `outputs/opd`。请回传结果表、各组训练设置、评测文件和可访问的 checkpoint 位置。
+结果根目录默认为 `output/opd`。请回传结果表、各组训练设置、评测文件和可访问的 checkpoint 位置。
 
 | 文件或目录 | 用途 |
 |---|---|

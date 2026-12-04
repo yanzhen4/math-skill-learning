@@ -36,7 +36,7 @@ def main():
     ap.add_argument('--run-name', default='opus-eval50-oracle-skills-v1')
     ap.add_argument('--model', default='claude-opus-5-5-medium')
     args = ap.parse_args()
-    out = ROOT / 'data/runs' / args.run_name
+    out = ROOT / 'output/runs' / args.run_name
     out.mkdir(parents=True, exist_ok=True)
     (out / 'responses').mkdir(exist_ok=True)
     lock = (out / 'generation.lock').open('w')

@@ -13,7 +13,7 @@ ROOT = Path('/opt/cs230')
 PROJECT = ROOT / 'project'
 OUT = ROOT / 'results/aws-oracle-sft-v1'
 FIRST = ROOT / 'checkpoints/sft-lf-sonnet480-lr1e-5-60steps-seed230/final_adapter'
-SKILLS = PROJECT / 'data/runs/opus-eval50-oracle-skills-v1'
+SKILLS = PROJECT / 'output/runs/opus-eval50-oracle-skills-v1'
 PY = str(ROOT / 'venv/bin/python')
 
 
@@ -92,9 +92,9 @@ def main():
     plan = json.loads((PROJECT/'configs/sft_lr_sweep.json').read_text())
     for item in plan['runs'][1:]:
         name = item['run_name']
-        output = PROJECT/'data/runs'/name
+        output = PROJECT/'output/runs'/name
         checkpoint = ROOT/'checkpoints'/name
-        run(name, ['experiments/train_sft.py', '--data', 'data/runs/sonnet-sft-frozen-v1/train.jsonl',
+        run(name, ['experiments/train_sft.py', '--data', 'output/runs/sonnet-sft-frozen-v1/train.jsonl',
             '--output-dir', str(output), '--checkpoint-root', str(checkpoint), '--checkpoint-storage', 'aws-ebs',
             '--learning-rate', str(item['learning_rate']), '--max-steps', '60', '--eval-prompts', str(SKILLS/'eval_prompts.jsonl')])
         assert (checkpoint/'final_adapter/sft_complete.json').is_file()

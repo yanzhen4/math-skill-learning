@@ -9,10 +9,10 @@
 | 训练侧聚类与题目 | 219 组、778 题 | [聚类审核](../data/analysis/training-cluster-quality-v1/full-review/)中的 recommended 与 reserve 文件 |
 | 训练侧来源／应用题 | 219／559 | 每组第一条为来源题，其余用于应用 |
 | 评估侧来源／测试题 | 39／266 | [固定划分](../data/analysis/skill-transfer-315-v3-one-source/) |
-| 全量 skill 原稿 | 258 条 | [v1](../data/runs/cluster-skills-quarter-v1/all-skill-drafts-v1/skills.jsonl) |
-| 全量 skill 静态修订稿 | 258 条 | [v2](../data/runs/cluster-skills-quarter-v1/all-skill-reviewed-v2/skills.jsonl) |
-| 静态审核修改 | 88 条修订，170 条保留 | [逐条原文、修订文及原因](../data/runs/cluster-skills-quarter-v1/all-skill-reviewed-v2/review_records.jsonl) |
-| SFT 多候选轨迹样例 | 10 题预览版本 | [v1](../data/runs/sft-multiskill-preview-10-v1/)／[v2](../data/runs/sft-multiskill-preview-10-v2/) |
+| 全量 skill 原稿 | 258 条 | [v1](../output/runs/cluster-skills-quarter-v1/all-skill-drafts-v1/skills.jsonl) |
+| 全量 skill 静态修订稿 | 258 条 | [v2](../output/runs/cluster-skills-quarter-v1/all-skill-reviewed-v2/skills.jsonl) |
+| 静态审核修改 | 88 条修订，170 条保留 | [逐条原文、修订文及原因](../output/runs/cluster-skills-quarter-v1/all-skill-reviewed-v2/review_records.jsonl) |
+| SFT 多候选轨迹样例 | 10 题预览版本 | [v1](../output/runs/sft-multiskill-preview-10-v1/)／[v2](../output/runs/sft-multiskill-preview-10-v2/) |
 
 219 个训练子组由 148 个推荐组（636题）与71个两题备用子组（142题）组成。
 
@@ -35,7 +35,7 @@
 | SFT lr=5e-5，60 steps | 32%（16/50） |
 | SFT lr=1e-4，60 steps | 30%（15/50） |
 
-采用1条对应skill＋3条干扰，greedy、2048输出token、batch 4、L4 BF16。完整指标、LoRA真实加载校验和逐题分析见 [AWS报告](../data/runs/aws-oracle-sft-v1/REPORT.md)。LoRA校验包括372个张量匹配和启用／禁用后的logits差异。
+采用1条对应skill＋3条干扰，greedy、2048输出token、batch 4、L4 BF16。完整指标、LoRA真实加载校验和逐题分析见 [AWS报告](../output/runs/aws-oracle-sft-v1/REPORT.md)。LoRA校验包括372个张量匹配和启用／禁用后的logits差异。
 
 | GRPO阶段 | 答案准确率 | 选择指定skill | 截断率 |
 | --- | ---: | ---: | ---: |

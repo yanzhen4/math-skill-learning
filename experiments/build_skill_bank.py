@@ -18,7 +18,7 @@ from self_derived_skills.prompts import build_skill_messages
 from self_derived_skills.run_record import write_run_record
 from self_derived_skills.skill_bank import select_central_skills
 from self_derived_skills.skills import rejection_reason, select_attempts
-from self_derived_skills.train import load_model_and_tokenizer
+from self_derived_skills.model import load_model_and_tokenizer
 
 
 def main() -> None:

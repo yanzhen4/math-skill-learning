@@ -21,7 +21,7 @@ skills in GRPO training prompts. Evaluation omits skills.
 | `scripts/` | Colab bootstrap/install, dataset export, validation, optional published-score check |
 | `configs/` | Training settings and fixed split manifest |
 | `data/datasets/` | Train (6,493), dev (1,000), MATH-500 (500), with source revisions |
-| `data/runs/` | Rollouts, skills, pilot results, evaluations, logs and learning curves |
+| `output/runs/` | Rollouts, skills, pilot results, evaluations, logs and learning curves |
 | `data/migration_manifest.json` | Original Drive file IDs and checksums of imported experiment data |
 | `configs/checkpoint_storage.json` | Drive storage root and folder mapping |
 | `configs/checkpoint_inventory.json` | Verified inventory of 104 copied model-state files |
@@ -82,7 +82,7 @@ git pull --ff-only
 ./colab-run skill-pipeline --run-name eric-skills-01 --gpu T4 --max-steps 60
 ```
 
-Inspect `data/runs/eric-skills-01/pilot.json`. Only if `passed` is `true`, run:
+Inspect `output/runs/eric-skills-01/pilot.json`. Only if `passed` is `true`, run:
 
 ```bash
 # 4. Train with that skill bank; evaluate without skills in the prompt.
@@ -103,12 +103,12 @@ Evaluate an existing final adapter on all 500 MATH-500 problems separately:
 ```
 
 This reads `<adapter-run>/final_adapter/` from the checkpoint Drive folder and writes
-`data/runs/<run-name>/math500/`. It uses one greedy answer per problem, no skills, and the
+`output/runs/<run-name>/math500/`. It uses one greedy answer per problem, no skills, and the
 configured 1,024-token output limit. It does not train or change the adapter.
 
 Use `--gpu L4` or `--gpu A100` to request another GPU when your account has access.
 The default evaluation/generation batch size is 4 (`--batch-size`); training batch settings
-live in `configs/grpo_math.yaml`. The default job limit is 480 minutes (10 for smoke), adjustable
+live in `grpo/configs/grpo_math.yaml`. The default job limit is 480 minutes (10 for smoke), adjustable
 with `--max-minutes`. Reusing a training run name resumes its latest saved checkpoint, so use
 a fresh name when changing the experimental condition.
 
@@ -124,7 +124,7 @@ verify release. `scripts/setup_colab.sh` installs the bounded websocket-startup 
 
 | Artifact | Saved location |
 | --- | --- |
-| Logs, metrics, per-question answers, rollouts, generated skills, pilot reports | Downloaded to local `data/runs/<RUN_NAME>/`, then committed and pushed to this GitHub repository |
+| Logs, metrics, per-question answers, rollouts, generated skills, pilot reports | Downloaded to local `output/runs/<RUN_NAME>/`, then committed and pushed to this GitHub repository |
 | Training checkpoints, optimizer state, final LoRA adapter | Shared Google Drive folder, under `<RUN_NAME>/checkpoints/` and `<RUN_NAME>/final_adapter/` |
 | Colab session state and temporary transfer archives | Local `.colab/` (Git-ignored) |
 
@@ -148,13 +148,13 @@ outputs and Git URLs.
 | Notebook | Workflow |
 | --- | --- |
 | [Baseline inference](https://colab.research.google.com/github/yanzhen4/small-lm-math-skills/blob/main/notebooks/baseline_inference.ipynb) | Initial model on dev and MATH-500 |
-| [Baseline GRPO](https://colab.research.google.com/github/yanzhen4/small-lm-math-skills/blob/main/notebooks/baseline_grpo.ipynb) | GRPO without skills and checkpoint evaluation |
+| [Baseline GRPO](https://colab.research.google.com/github/yanzhen4/small-lm-math-skills/blob/main/grpo/notebooks/baseline_grpo.ipynb) | GRPO without skills and checkpoint evaluation |
 | [Skill pipeline](https://colab.research.google.com/github/yanzhen4/small-lm-math-skills/blob/main/notebooks/skill_pipeline.ipynb) | Rollouts, global bank and pilot |
-| [Skill GRPO](https://colab.research.google.com/github/yanzhen4/small-lm-math-skills/blob/main/notebooks/skill_grpo.ipynb) | Pilot-gated GRPO with skills, evaluated without them |
+| [Skill GRPO](https://colab.research.google.com/github/yanzhen4/small-lm-math-skills/blob/main/grpo/notebooks/skill_grpo.ipynb) | Pilot-gated GRPO with skills, evaluated without them |
 | [GPU probe](https://colab.research.google.com/github/yanzhen4/small-lm-math-skills/blob/main/notebooks/colab_runner.ipynb) | Model checks and step timing |
 
 Run all cells. Change `RUN_NAME` for a new experiment; existing names resume or reuse saved
-results. Text artifacts are committed to `data/runs/<RUN_NAME>/` and pushed every 60 seconds
+results. Text artifacts are committed to `output/runs/<RUN_NAME>/` and pushed every 60 seconds
 and after each subprocess. The most recent interval can be lost on abrupt runtime deletion.
 A failed push leaves files and commits in the runtime and is retried; a final sync failure raises
 an error. Use one writer to the repository at a time; divergent remote updates require Git
@@ -191,8 +191,8 @@ Use `uv sync --extra train` for training dependencies and `--extra cuda` on a CU
 CLI training now requires separate model storage:
 
 ```bash
-uv run python experiments/train_grpo.py --config configs/grpo_math.yaml \
-  --output-dir data/runs/my-run --checkpoint-root /path/to/model-storage/my-run --max-steps 60
+uv run python grpo/train.py --config grpo/configs/grpo_math.yaml \
+  --output-dir output/runs/my-run --checkpoint-root /path/to/model-storage/my-run --max-steps 60
 ```
 
 ## Provenance
@@ -226,7 +226,7 @@ Prepare a local validation environment without requesting a GPU:
 uv venv .llamafactory-venv --python 3.12
 uv pip install --python .llamafactory-venv/bin/python -r requirements/llamafactory.txt pytest
 PYTHONPATH=src .llamafactory-venv/bin/python experiments/train_sft.py \
-  --data data/runs/sonnet-sft-480-v1/train.jsonl \
+  --data output/runs/sonnet-sft-480-v1/train.jsonl \
   --output-dir .colab/llamafactory-preflight --prepare-only
 ```
 
@@ -251,10 +251,10 @@ training rows/configuration and the latest optimizer checkpoint. Change the run
 name when changing data or configuration. Adapter and optimizer state stay under
 `MyDrive/CS230-self-derived-skills-checkpoints/<run-name>/final_adapter/`;
 intermediate `checkpoint-*` directories also live there. Text snapshots, resolved
-configuration and logs go to `data/runs/<run-name>/` and return locally for GitHub.
+configuration and logs go to `output/runs/<run-name>/` and return locally for GitHub.
 
 `notebooks/skill_sft.ipynb` provides the same workflow and releases its runtime in
 its final cell. Python implementation lives in `experiments/train_sft.py` and
-`src/self_derived_skills/llamafactory_sft.py`. Generation/student prompts remain in
+`sft/llamafactory.py`. Generation/student prompts remain in
 `src/self_derived_skills/sft_prompts.py`. The older `configs/sft_math.yaml` records
 the initial direct-Trainer recipe and is not used by this entry point.

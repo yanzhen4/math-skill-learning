@@ -64,7 +64,7 @@ missing on a GPU, so that timings cannot silently describe the slow path. The op
 ## Training
 
 The standard GRPO baseline uses TRL's `GRPOTrainer` with a LoRA adapter and the settings in
-`configs/grpo_math.yaml`. TRL's default variant differs from the original GRPO: it normalizes the
+`grpo/configs/grpo_math.yaml`. TRL's default variant differs from the original GRPO: it normalizes the
 loss by active tokens across the batch (`loss_type: dapo`) and has no KL penalty (`beta: 0`).
 
 Training runs in float32 on every GPU, so that results do not depend on which GPU Colab assigns.

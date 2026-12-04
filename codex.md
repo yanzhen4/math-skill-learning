@@ -21,10 +21,10 @@
 | 训练侧 219 组、778 题 | [审核目录](data/analysis/training-cluster-quality-v1/full-review/) 的 `recommended_groups.jsonl`（148 组、636 题）和 `reserve_groups.jsonl`（71 组、142 题）。来源／应用题为 219／559。 |
 | 迁移评估侧 39 组、305 题 | [固定划分](data/analysis/skill-transfer-315-v3-one-source/)，每组一题作为 skill 来源，共 39 题，其余 266 题为正式测试题。 |
 | 迁移测试入口 | 直接加载固定划分中的 `test_questions_with_reference.jsonl`，共266题。若执行每组1题的39题子集实验，另行冻结具体ID。 |
-| 全量 258 条 skill | [v1 原稿](data/runs/cluster-skills-quarter-v1/all-skill-drafts-v1/skills.jsonl)、[v2 静态修订](data/runs/cluster-skills-quarter-v1/all-skill-reviewed-v2/skills.jsonl)、[逐条修订记录](data/runs/cluster-skills-quarter-v1/all-skill-reviewed-v2/review_records.jsonl)。v2 修订 88 条、保留 170 条。跨题验证以对应的运行记录为准。 |
-| 新 SFT 轨迹预览 | [v1](data/runs/sft-multiskill-preview-10-v1/) 和 [v2](data/runs/sft-multiskill-preview-10-v2/)，各有训练文本、输入、审核和可读预览。 |
-| 旧冻结训练数据 | [sonnet-sft-frozen-v1](data/runs/sonnet-sft-frozen-v1/) 的 `train.jsonl` 和 `freeze_manifest.json`，475 条。旧 GRPO 用 `problem_id` 从 [train.jsonl](data/datasets/train.jsonl) 连接标准答案。 |
-| 旧 oracle eval50 与 test450 | [审计过的 oracle50 prompts 和标签](data/runs/opus-eval50-oracle-skills-v1/) 与 [test450](data/datasets/math500_holdout450.jsonl)。oracle 标签供评分，模型输入来自 `eval_prompts.jsonl`。 |
+| 全量 258 条 skill | [v1 原稿](output/runs/cluster-skills-quarter-v1/all-skill-drafts-v1/skills.jsonl)、[v2 静态修订](output/runs/cluster-skills-quarter-v1/all-skill-reviewed-v2/skills.jsonl)、[逐条修订记录](output/runs/cluster-skills-quarter-v1/all-skill-reviewed-v2/review_records.jsonl)。v2 修订 88 条、保留 170 条。跨题验证以对应的运行记录为准。 |
+| 新 SFT 轨迹预览 | [v1](output/runs/sft-multiskill-preview-10-v1/) 和 [v2](output/runs/sft-multiskill-preview-10-v2/)，各有训练文本、输入、审核和可读预览。 |
+| 旧冻结训练数据 | [sonnet-sft-frozen-v1](output/runs/sonnet-sft-frozen-v1/) 的 `train.jsonl` 和 `freeze_manifest.json`，475 条。旧 GRPO 用 `problem_id` 从 [train.jsonl](data/datasets/train.jsonl) 连接标准答案。 |
+| 旧 oracle eval50 与 test450 | [审计过的 oracle50 prompts 和标签](output/runs/opus-eval50-oracle-skills-v1/) 与 [test450](data/datasets/math500_holdout450.jsonl)。oracle 标签供评分，模型输入来自 `eval_prompts.jsonl`。 |
 | Skill 构造与训练 prompt | [prompt 索引](prompts/README.md) 及 [文本快照](prompts/cluster_skill_prompts.json)。实际执行文本以对应脚本和运行配置为准。 |
 | 代码入口 | 聚类和划分用 [cluster_math_methods.py](scripts/cluster_math_methods.py)、[prepare_skill_transfer_split.py](scripts/prepare_skill_transfer_split.py)。批量构造用 [run_cluster_skill_batches.py](scripts/run_cluster_skill_batches.py)，审核与重写用 [review_cluster_skills_pilot.py](scripts/review_cluster_skills_pilot.py)，轨迹预览用 [build_sft_preview.py](scripts/build_sft_preview.py)。 |
 
@@ -41,13 +41,13 @@
 
 对每个待评估 checkpoint，先把训练和开发使用过的题 ID 跟测试清单做交集检查，再发布结果。多候选对照中的题目及参考答案用于独立评分，模型输入只含题目与该条件提供的 skill。
 
-构造流程为独立解题、对照标准答案、从正确推导提炼 skill，随后做静态审核和跨题验证。重写最多两轮，每轮重新做两项审核。全量 v1／v2 的实际生成与审核过程见 [版本说明](data/runs/cluster-skills-quarter-v1/README.md)。
+构造流程为独立解题、对照标准答案、从正确推导提炼 skill，随后做静态审核和跨题验证。重写最多两轮，每轮重新做两项审核。全量 v1／v2 的实际生成与审核过程见 [版本说明](output/runs/cluster-skills-quarter-v1/README.md)。
 
 ## 3. 实验配置与结果
 
 - **共享基座。** `Qwen/Qwen3.5-0.8B`，revision `2fc06364715b967f1860aea9cf38778875588b17`，seed 230。AWS 旧实验用 L4 BF16，LoRA rank 32、alpha 64、dropout 0。模型加载走 `AutoModelForImageTextToText`／`Qwen3_5ForConditionalGeneration`。
-- **旧 SFT。** 475 条冻结数据，三组独立从 base 开始，学习率 `1e-5 / 5e-5 / 1e-4`，各 60 步。[SFT 配置](configs/llamafactory_sft.yaml) 使用 batch 1、梯度累积 16、4096 输入截断长度、cosine 调度和 0.05 warmup，具体学习率由 [sweep](configs/sft_lr_sweep.json) 覆盖。旧 oracle50 上 Base 15/50，三组 SFT 依次 14/50、16/50、15/50。[AWS SFT 报告](data/runs/aws-oracle-sft-v1/REPORT.md)
-- **旧 AWS GRPO。** Base→GRPO 用 `1e-5`，SFT→GRPO 从 `sft-lf-sonnet480-lr5e-5-60steps-seed230/final_adapter` 起步，用 `5e-5`。各 60 步，使用同一批 475 题及原有候选 prompt。DAPO，`beta=0`，组内缩放，单题 4 rollouts，batch 4、梯度累积 8、采样温度 1、top-p 1、top-k 0、最多 2048 输出 token，线性调度、无 warmup、每 20 步保存。奖励为最终答案等价性的 0/1。两组旧 oracle50 准确率在 0／30／60 步分别为 15／17／16 题和 16／3／3 题。[AWS GRPO 规格](scripts/aws/rl_supervisor_prompt.txt)
+- **旧 SFT。** 475 条冻结数据，三组独立从 base 开始，学习率 `1e-5 / 5e-5 / 1e-4`，各 60 步。[SFT 配置](configs/llamafactory_sft.yaml) 使用 batch 1、梯度累积 16、4096 输入截断长度、cosine 调度和 0.05 warmup，具体学习率由 [sweep](configs/sft_lr_sweep.json) 覆盖。旧 oracle50 上 Base 15/50，三组 SFT 依次 14/50、16/50、15/50。[AWS SFT 报告](output/runs/aws-oracle-sft-v1/REPORT.md)
+- **旧 AWS GRPO。** Base→GRPO 用 `1e-5`，SFT→GRPO 从 `sft-lf-sonnet480-lr5e-5-60steps-seed230/final_adapter` 起步，用 `5e-5`。各 60 步，使用同一批 475 题及原有候选 prompt。DAPO，`beta=0`，组内缩放，单题 4 rollouts，batch 4、梯度累积 8、采样温度 1、top-p 1、top-k 0、最多 2048 输出 token，线性调度、无 warmup、每 20 步保存。奖励为最终答案等价性的 0/1。两组旧 oracle50 准确率在 0／30／60 步分别为 15／17／16 题和 16／3／3 题。[AWS GRPO 规格](grpo/aws/rl_supervisor_prompt.txt)
 - **旧 oracle50 口径。** 提供一条适用 skill 和三条干扰，greedy、batch 4、最多 2048 输出 token。固定 prompt SHA-256 为 `c0f86deee74dc3d2f369800a04bd1766b8aa5e1a2b9ad427af1408e1c2ef4cc4`。49 题敏感性分析排除反余切分支题 `997fde6876681f18`。逐题分别记录答案、skill 选择、数学执行、格式和截断。
 - **新迁移实验。** 以 [计划](plan.md) 中的 Base、较大模型、SFT、RL、SFT→RL 为行，对照无 skill、给适用 skill、适用 skill 加三条干扰、给全部 39 条。每场对比固定题目与评分方式，关联 skill 版本和 prompt 哈希。使用同一推理条件比较训练前后，以最终答案准确率为评估指标。
 
@@ -60,7 +60,7 @@
 | 主实例 | `us-east-1`，`g6.2xlarge`，NVIDIA L4 24 GB，8 vCPU，32 GiB RAM，100 GiB 加密 gp3 EBS。实例 ID、当前公网 IP、历史单价和存储成本入口为本地 `.colab/aws/instance.json`。实际账单与预算以当前 AWS 账务页面为准。 |
 | 认证 | AWS CLI profile `cs230`。SSH 用户 `ubuntu`，私钥位置 `~/.ssh/cs230-aws-l4`。接入规则使用当前操作者公网 IP 的 `/32`。 |
 | 远端环境 | 项目 `/opt/cs230/project`，Python `/opt/cs230/venv/bin/python`，模型缓存 `/opt/cs230/cache/huggingface`。环境版本和安装见 [AWS README](scripts/aws/README.md)。 |
-| 远端输出 | 文本与评估 `/opt/cs230/project/data/runs/<run>`，权重及 optimizer `/opt/cs230/checkpoints/<run>`。最终适配器为 `final_adapter/`，续训检查点以该 run 的目录为准。 |
+| 远端输出 | 文本与评估 `/opt/cs230/project/output/runs/<run>`，权重及 optimizer `/opt/cs230/checkpoints/<run>`。最终适配器为 `final_adapter/`，续训检查点以该 run 的目录为准。 |
 | SFT 状态与日志 | `/opt/cs230/results/aws-oracle-sft-v1/`，含 `state.json`、`supervisor_status.json` 和阶段日志。启动日志 `/opt/cs230/logs/suite-launch.log`。 |
 | GRPO 状态与日志 | `/opt/cs230/results/aws-grpo-v1/`，含 `REPORT.md`、`state.json`、`supervisor_complete.json`、`stage_commands.jsonl`、`recovery_log.jsonl` 和 `suite.log`。截至本次核对，实际执行的 `scripts/aws/run_rl_suite.py`、`experiments/train_skill_grpo.py` 及最终 GRPO 报告在该 AWS 主机上。Run 名为 `aws-base-grpo-lr1e-5-60steps-seed230-v1` 和 `aws-sft-grpo-lr5e-5-60steps-seed230-v1`。各 run 有 `settings.json`、`rl_complete.json`、`final_adapter_audit.json` 和 `wandb.json`。 |
 | tmux | 交互会话 `cs230`。历史 SFT 训练／监督会话 `cs230-suite`／`cs230-codex`，GRPO 为 `cs230-rl-suite`／`cs230-rl-codex`。以 `tmux ls` 核对它们是否存在。 |
@@ -99,8 +99,8 @@ tmux new-session -d -s cs230-rl-suite 'cd /opt/cs230/project && CS230_MAX_SECOND
 同步文本结果时先选实际需要的文件。例如在本地只取 GRPO 报告：
 
 ```sh
-mkdir -p data/runs/aws-grpo-v1
-scp -i ~/.ssh/cs230-aws-l4 "ubuntu@${cs230_ip}:/opt/cs230/results/aws-grpo-v1/REPORT.md" data/runs/aws-grpo-v1/REPORT.md
+mkdir -p output/runs/aws-grpo-v1
+scp -i ~/.ssh/cs230-aws-l4 "ubuntu@${cs230_ip}:/opt/cs230/results/aws-grpo-v1/REPORT.md" output/runs/aws-grpo-v1/REPORT.md
 ```
 
 ## 5. 交接约定

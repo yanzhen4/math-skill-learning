@@ -7,13 +7,13 @@ import torch
 from peft import PeftModel
 from transformers import set_seed
 
-from common import (
-    ARMS, CONDITIONS, EVAL_TOKENS, OUT, SEED, STEPS, STUDENT, jsonl, read_rows, save, sha, write,
-)
-from self_derived_skills.evaluate import generate_completions
-from self_derived_skills.reward import last_boxed_content, math_reward, parse_answer
-from train import load_model, load_tokenizer, status
-from verify import verify
+from common.inference import generate_completions
+from common.io import jsonl, read_rows, save, sha, write
+from common.paths import STUDENT
+from common.reward import last_boxed_content, math_reward, parse_answer
+from opd.settings import ARMS, CONDITIONS, EVAL_TOKENS, OUT, SEED, STEPS
+from opd.train import load_model, load_tokenizer, status
+from opd.verify import verify
 
 
 def evaluate_condition(model, tokenizer, directory, rows, labels, protocol):

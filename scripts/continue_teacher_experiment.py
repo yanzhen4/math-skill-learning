@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RUN = "opus-static-480-v1"
-OUTPUT = ROOT / "data/runs" / RUN
+OUTPUT = ROOT / "output/runs" / RUN
 
 
 def main() -> None:

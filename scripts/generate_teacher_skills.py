@@ -37,7 +37,7 @@ def main() -> None:
     parser.add_argument("--model", default="claude-opus-5-5-medium")
     parser.add_argument("--run-name", default="opus-static-480-v1")
     args = parser.parse_args()
-    out = ROOT / "data/runs" / args.run_name
+    out = ROOT / "output/runs" / args.run_name
     out.mkdir(parents=True, exist_ok=True)
     (out / "responses").mkdir(exist_ok=True)
     inputs = prepare_inputs(ROOT)

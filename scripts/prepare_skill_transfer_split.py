@@ -2,8 +2,10 @@
 import collections, hashlib, json, random, re
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-INP=ROOT/'data/analysis/math-skill-clusters-v1'
-OUT=ROOT/'data/analysis/skill-transfer-315-v1'
+INP=ROOT/'output/analysis/math-skill-clusters-v1'
+if not INP.is_dir():
+    INP=ROOT/'data/analysis/math-skill-clusters-v1'
+OUT=ROOT/'output/analysis/skill-transfer-315-v1'
 SEED=230
 MISSING=set('vector_projection units_digit_cycle rational_power multiset_permutations triangle_incircle linear_remainder_theorem linear_radical_equation base_multiplication'.split())
 REPEATED=set('binomial_evaluation matrix_product modular_power_cycle reciprocal_sum_cauchy recover_linear_map evaluate_defined_function repeating_decimal_fraction parabola_standard_form terminating_fraction_count special_angle_trigonometry integer_gcd complex_arithmetic arithmetic_progression_count polynomial_expansion cartesian_to_polar'.split())

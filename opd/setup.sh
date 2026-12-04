@@ -11,5 +11,5 @@ export HF_HOME=${HF_HOME:-"$HOME/.cache/huggingface"}
 "$venv/bin/python" -m pip install -r opd/requirements.txt
 "$venv/bin/python" -m pip check
 "$venv/bin/python" -c 'import torch; assert torch.cuda.is_available() and torch.cuda.is_bf16_supported(), "CUDA GPU with BF16 support required"; print(torch.__version__, torch.cuda.get_device_name())'
-HF_HUB_OFFLINE=0 "$venv/bin/python" opd/download_models.py
-HF_HUB_OFFLINE=1 "$venv/bin/python" opd/train.py --preflight
+HF_HUB_OFFLINE=0 "$venv/bin/python" -m opd.download_models
+HF_HUB_OFFLINE=1 "$venv/bin/python" -m opd.train --preflight

@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from self_derived_skills.sft import encode_example, load_sft_rows, validate_source_run
+from sft.data import encode_example, load_sft_rows, validate_source_run
 
 
 class Tokenizer:

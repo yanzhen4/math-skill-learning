@@ -16,8 +16,10 @@ from transformers import AutoModelForImageTextToText, AutoTokenizer, TrainerCall
 from transformers.trainer_utils import get_last_checkpoint
 from trl import import_utils
 
-from common import ARMS, OUT, SEED, STUDENT, TEACHER, jsonl, save, sha, write
-from verify import verify
+from common.io import jsonl, save, sha, write
+from common.paths import STUDENT
+from opd.settings import ARMS, OUT, SEED, TEACHER
+from opd.verify import verify
 
 for name, value in vars(import_utils).copy().items():
     if name.endswith('_available') and isinstance(value, tuple):

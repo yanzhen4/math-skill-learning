@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = ROOT / 'data/runs/cluster-skills-quarter-v1'
+BASE = ROOT / 'output/runs/cluster-skills-quarter-v1'
 OUT = BASE / 'all-skill-reviewed-v2'
 ORIGINAL = OUT / 'original-v1/skills.jsonl'
 rows = [json.loads(s) for s in ORIGINAL.read_text().splitlines()]

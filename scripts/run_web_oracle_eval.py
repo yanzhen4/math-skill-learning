@@ -25,7 +25,7 @@ try:
     for name, extra in [('base',[]),('sft_lr1e-5_step60',['--adapter',str(checkpoint)])]:
         status['stage']=name; persist()
         subprocess.run([sys.executable,'experiments/evaluate_oracle_skills.py',
-            '--skills-run','data/runs/opus-eval50-oracle-skills-v1',
+            '--skills-run','output/runs/opus-eval50-oracle-skills-v1',
             '--output-dir',str(output/name),*extra,*(['--t4-fp16'] if t4 else [])],check=True,env=env,timeout=7200)
     status.update(status='completed',stage='completed')
 finally:

@@ -44,11 +44,11 @@ class Experiment:
         """Configure separate data and model storage for one run."""
         self.repo_dir = (repo_dir or Path.cwd()).resolve()
         self.run_name = validate_run_name(run_name)
-        self.run_dir = self.repo_dir / "data" / "runs" / self.run_name
+        self.run_dir = self.repo_dir / "output" / "runs" / self.run_name
         self.run_dir.mkdir(parents=True, exist_ok=True)
         self.checkpoint_dir = checkpoint_root / self.run_name if checkpoint_root else None
         self.sync_to_github = sync_to_github
-        self.config = "configs/grpo_math.yaml"
+        self.config = "grpo/configs/grpo_math.yaml"
 
     def sft(
         self,
@@ -57,10 +57,10 @@ class Experiment:
         learning_rate: float | None = None,
     ) -> None:
         """Train a supervised adapter from a finished generation run."""
-        from self_derived_skills.sft import validate_source_run
+        from sft.data import validate_source_run
 
         validate_run_name(data_run)
-        source = self.repo_dir / "data/runs" / data_run
+        source = self.repo_dir / "output/runs" / data_run
         validate_source_run(source)
         if self.checkpoint_dir is None:
             raise ValueError("SFT requires a mounted checkpoint directory")
@@ -184,7 +184,7 @@ class Experiment:
             if not pilot["passed"]:
                 raise RuntimeError("Skill pilot did not pass; training was not started")
             args.extend(["--skill-bank", skills_dir / "bank" / "global_bank.json"])
-        self.command("experiments/train_grpo.py", *args)
+        self.command("grpo/train.py", *args)
         self.evaluate("dev-subset", "evals/step-0", batch_size=batch_size)
         checkpoints = sorted(
             (self.checkpoint_dir / "checkpoints").glob("checkpoint-*"),
@@ -196,7 +196,7 @@ class Experiment:
         final = self.evaluate(
             "dev", "evals/final-dev", self.checkpoint_dir / "final_adapter", batch_size
         )
-        self.command("experiments/summarize_grpo.py", "--run-dir", self.run_dir)
+        self.command("grpo/summarize.py", "--run-dir", self.run_dir)
         print(json.dumps(final, indent=2))
         return final
 
@@ -258,7 +258,7 @@ class Experiment:
         if self.checkpoint_dir is None:
             raise ValueError("The probe requires model storage on Google Drive")
         self.command(
-            "experiments/probe_grpo.py",
+            "grpo/probe.py",
             "--config",
             self.config,
             "--output-dir",

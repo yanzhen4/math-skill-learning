@@ -85,7 +85,7 @@ def main() -> None:
 
     validate_run_name(args.run_name)
     validate_run_name(args.adapter_run)
-    output = Path("data/runs") / args.run_name
+    output = Path("output/runs") / args.run_name
     output.mkdir(parents=True, exist_ok=True)
     try:
         if args.workflow == "smoke":

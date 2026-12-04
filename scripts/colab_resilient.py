@@ -99,10 +99,10 @@ def execute_detached(run_cli, store, session_name, remote, max_seconds, private)
             # Persist partial answers locally so a lost VM does not lose completed work.
             run_name = private.name
             results = read_remote(
-                session, f"content/cs230-project/data/runs/{run_name}/results.jsonl"
+                session, f"content/cs230-project/output/runs/{run_name}/results.jsonl"
             )
             if results:
-                destination = private.parent.parent / "data/runs" / run_name
+                destination = private.parent.parent / "output/runs" / run_name
                 destination.mkdir(parents=True, exist_ok=True)
                 tmp = destination / "results.jsonl.tmp"
                 # Only commit complete JSONL lines during a concurrent remote append.

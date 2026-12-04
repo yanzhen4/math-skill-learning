@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT / 'src'))
 from self_derived_skills.sft_prompts import STUDENT_PROMPT, TEACHER_PROMPT
 from self_derived_skills.reward import math_reward
 
-OUT = ROOT / 'data/runs/sonnet-sft-480-v1'
+OUT = ROOT / 'output/runs/sonnet-sft-480-v1'
 MODEL = 'claude-sonnet-5-5-medium'
 
 def save(path, obj):
@@ -35,8 +35,8 @@ def write_lines(path, rows):
     tmp.replace(path)
 
 def prepare():
-    bank = json.loads((ROOT/'data/runs/opus-static-480-v1/bank.json').read_text())['entries']
-    evidence = {x['problem_id']: x for x in lines(ROOT/'data/runs/opus-static-480-v1/inputs.jsonl')}
+    bank = json.loads((ROOT/'output/runs/opus-static-480-v1/bank.json').read_text())['entries']
+    evidence = {x['problem_id']: x for x in lines(ROOT/'output/runs/opus-static-480-v1/inputs.jsonl')}
     train = {x['problem_id']: x for x in lines(ROOT/'data/datasets/train.jsonl')}
     words = [set(re.findall(r'[a-z]+', x['skill'].lower())) for x in bank]
     rows = []

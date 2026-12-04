@@ -48,7 +48,7 @@ to the runtime. Training/probe workflows mount Google Drive using the CLI; Googl
 Drive consent in your browser. They use the existing
 `MyDrive/CS230-self-derived-skills-checkpoints/<RUN_NAME>/` folders.
 
-On completion or an exception, non-model results are downloaded to `data/runs/<RUN_NAME>/`.
+On completion or an exception, non-model results are downloaded to `output/runs/<RUN_NAME>/`.
 A `finally` block releases this invocation's VM, retries transient release errors, and verifies
 that the backend no longer lists its endpoint. Only after release does the local process commit
 and push results. Failed Git pushes leave the files locally. Other Colab sessions are untouched.
@@ -62,7 +62,7 @@ case the saved session can be stopped explicitly:
 .colab-venv/bin/colab --config .colab/sessions.json stop -s SESSION_NAME
 ```
 
-`data/runs/<RUN_NAME>/local_execution.json` records the job status and
+`output/runs/<RUN_NAME>/local_execution.json` records the job status and
 `released_verified`. A cleanup failure produces an error and an explicit stop command.
 `.colab/` contains private session state and transient archives, and is excluded from Git.
 

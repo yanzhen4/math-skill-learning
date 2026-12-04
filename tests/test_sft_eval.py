@@ -5,11 +5,11 @@ from unittest.mock import Mock
 
 import torch
 
-from self_derived_skills.sft_eval import MathEvalCallback
+from sft.legacy_evaluate import MathEvalCallback
 
 
 def test_eval_resume_and_rng(tmp_path, monkeypatch):
-    import self_derived_skills.sft_eval as module
+    import sft.legacy_evaluate as module
     import wandb
     evaluator = MathEvalCallback.__new__(MathEvalCallback)
     evaluator.output = tmp_path

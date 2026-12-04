@@ -1,6 +1,6 @@
 """Tests for packing model directories into release assets."""
 
-from self_derived_skills.github_release import pack_directory, unpack_archive
+from grpo.github_release import pack_directory, unpack_archive
 
 
 def test_unpacking_restores_the_directory_under_its_own_name(tmp_path):

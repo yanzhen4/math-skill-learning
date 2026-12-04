@@ -11,7 +11,7 @@ from self_derived_skills.colab import Experiment
 
 def test_failed_pilot_prevents_training(tmp_path, monkeypatch):
     """A failed gate must not start any training subprocess."""
-    pilot = tmp_path / "data/runs/skills/pilot.json"
+    pilot = tmp_path / "output/runs/skills/pilot.json"
     pilot.parent.mkdir(parents=True)
     pilot.write_text('{"passed": false}')
     experiment = Experiment("skill-grpo", tmp_path / "drive", tmp_path, False)
@@ -38,7 +38,7 @@ def test_training_routes_models_to_drive_and_evaluation_omits_skills(tmp_path, m
     experiment.grpo()
     train_args = calls[0][1]
     assert train_args[train_args.index("--checkpoint-root") + 1] == tmp_path / "drive/grpo"
-    assert train_args[train_args.index("--output-dir") + 1] == tmp_path / "data/runs/grpo"
+    assert train_args[train_args.index("--output-dir") + 1] == tmp_path / "output/runs/grpo"
     evaluations = [args for script, args in calls if script.endswith("evaluate_checkpoint.py")]
     assert len(evaluations) == 2
     assert all("--skill-bank" not in args for args in evaluations)
@@ -77,7 +77,7 @@ def test_sync_only_commits_current_run_and_rejects_weights(tmp_path):
     files = subprocess.check_output(
         ["git", "--git-dir", str(remote), "ls-tree", "-r", "--name-only", "main"], text=True
     )
-    assert "data/runs/test/metrics.json" in files
+    assert "output/runs/test/metrics.json" in files
     assert "unrelated.txt" not in files
     (experiment.run_dir / "model.safetensors").write_bytes(b"weights")
     with pytest.raises(ValueError, match="Unexpected artifact"):

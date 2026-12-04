@@ -10,10 +10,11 @@ from transformers.utils.import_utils import is_flash_linear_attention_available
 
 from self_derived_skills.data import load_math_splits
 from self_derived_skills.metrics import load_results, summarize_rollouts
-from self_derived_skills.rollouts import collect_rollouts, grpo_problem_order
+from grpo.sampling import grpo_problem_order
+from self_derived_skills.rollouts import collect_rollouts
 from self_derived_skills.run_record import write_run_record
 from self_derived_skills.skills import load_skill_bank
-from self_derived_skills.train import load_model_and_tokenizer
+from self_derived_skills.model import load_model_and_tokenizer
 
 
 def main() -> None:
