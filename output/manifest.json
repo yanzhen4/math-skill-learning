@@ -2,7 +2,7 @@
   "model": "Qwen/Qwen3.5-0.8B",
   "test_questions": 266,
   "problems": {
-    "path": "output/transfer-266/problems.jsonl",
+    "path": "output/problems.jsonl",
     "sha256": "211268194a4627f735992abcc4de349c3470bb6bcc8fc9f49ec78e9da2b7df75",
     "rows": 266
   },
@@ -15,7 +15,7 @@
       "correct": 187,
       "total": 266,
       "first_pass": {
-        "path": "output/transfer-266/base/untrained/no_skill/responses-2048.jsonl",
+        "path": "output/base/untrained/no_skill/responses-2048.jsonl",
         "sha256": "5468337d7d94b996ab7e759125188b5edb076dffd1b82e5d49b97cab33a8e634",
         "rows": 266
       }
@@ -28,7 +28,7 @@
       "correct": 175,
       "total": 266,
       "first_pass": {
-        "path": "output/transfer-266/base/untrained/one_skill/responses-2048.jsonl",
+        "path": "output/base/untrained/one_skill/responses-2048.jsonl",
         "sha256": "3946e2026f1a55a4568991ce3400c634ed6208fea3613167b49f79f649e8ceea",
         "rows": 266
       }
@@ -41,7 +41,7 @@
       "correct": 180,
       "total": 266,
       "first_pass": {
-        "path": "output/transfer-266/base/untrained/four_skills/responses-2048.jsonl",
+        "path": "output/base/untrained/four_skills/responses-2048.jsonl",
         "sha256": "7df5d80177324b5b06cc053484b03c7b14fba96dcb8581faa12fe72e62ce45c0",
         "rows": 266
       }
@@ -54,7 +54,7 @@
       "correct": 182,
       "total": 266,
       "first_pass": {
-        "path": "output/transfer-266/base/untrained/all_skills/responses-2048.jsonl",
+        "path": "output/base/untrained/all_skills/responses-2048.jsonl",
         "sha256": "c122504bf8ebb4492d9b95d3fcf4dffd3b432d3b52304f480079c24aa61bc9b3",
         "rows": 266
       }
@@ -67,7 +67,7 @@
       "correct": 137,
       "total": 266,
       "first_pass": {
-        "path": "output/transfer-266/sft/no_skill/1e-5/step-30/no_skill/responses-2048.jsonl",
+        "path": "output/sft/no_skill/1e-5/step-30/no_skill/responses-2048.jsonl",
         "sha256": "5252f2c7156a0ca31067c98cac27f0601edc3dca367c1e275d0b817764807b6b",
         "rows": 266
       },
@@ -82,7 +82,7 @@
       "correct": 114,
       "total": 266,
       "first_pass": {
-        "path": "output/transfer-266/sft/no_skill/1e-5/step-30/one_skill/responses-2048.jsonl",
+        "path": "output/sft/no_skill/1e-5/step-30/one_skill/responses-2048.jsonl",
         "sha256": "23174c64efa0b4d2fe31b58f1a691fddbf8bc20bf1282cefe16e9a9a316e05ab",
         "rows": 266
       },
@@ -97,7 +97,7 @@
       "correct": 112,
       "total": 266,
       "first_pass": {
-        "path": "output/transfer-266/sft/no_skill/1e-5/step-30/four_skills/responses-2048.jsonl",
+        "path": "output/sft/no_skill/1e-5/step-30/four_skills/responses-2048.jsonl",
         "sha256": "536254038ea29d736441f45cc9aa7a9318ed7b75fe75b7f8e2d08f1853826889",
         "rows": 266
       },
@@ -112,7 +112,7 @@
       "correct": 94,
       "total": 266,
       "first_pass": {
-        "path": "output/transfer-266/sft/no_skill/1e-5/step-30/all_skills/responses-2048.jsonl",
+        "path": "output/sft/no_skill/1e-5/step-30/all_skills/responses-2048.jsonl",
         "sha256": "1297c2207581189135834ce77c433d2991ddfda420eb39144ca229ef5ddcda59",
         "rows": 266
       },
@@ -127,7 +127,7 @@
       "correct": 99,
       "total": 266,
       "first_pass": {
-        "path": "output/transfer-266/sft/one_skill/1e-5/step-30/no_skill/responses-2048.jsonl",
+        "path": "output/sft/one_skill/1e-5/step-30/no_skill/responses-2048.jsonl",
         "sha256": "0fcc79286e39c986c041ea179015a0521080a266f039db0473557381f823b9ac",
         "rows": 266
       },
@@ -142,7 +142,7 @@
       "correct": 114,
       "total": 266,
       "first_pass": {
-        "path": "output/transfer-266/sft/one_skill/1e-5/step-30/one_skill/responses-2048.jsonl",
+        "path": "output/sft/one_skill/1e-5/step-30/one_skill/responses-2048.jsonl",
         "sha256": "6c18328e1f1d9f5395a65edb19c3e6d168ee4eaf97c51795458571783486e8dc",
         "rows": 266
       },
@@ -157,7 +157,7 @@
       "correct": 124,
       "total": 266,
       "first_pass": {
-        "path": "output/transfer-266/sft/one_skill/1e-5/step-30/four_skills/responses-2048.jsonl",
+        "path": "output/sft/one_skill/1e-5/step-30/four_skills/responses-2048.jsonl",
         "sha256": "79fbb242232db5a543e5f2528067028a5fe50f02d8494645d51aeb6c551b626c",
         "rows": 266
       },
@@ -172,7 +172,7 @@
       "correct": 97,
       "total": 266,
       "first_pass": {
-        "path": "output/transfer-266/sft/one_skill/1e-5/step-30/all_skills/responses-2048.jsonl",
+        "path": "output/sft/one_skill/1e-5/step-30/all_skills/responses-2048.jsonl",
         "sha256": "9ecdb4541d7d8c303a50fa7692d1f252c240a78d160211b14e850b3b86981a5d",
         "rows": 266
       },
@@ -187,7 +187,7 @@
       "correct": 110,
       "total": 266,
       "first_pass": {
-        "path": "output/transfer-266/sft/four_skills/1e-5/step-30/no_skill/responses-2048.jsonl",
+        "path": "output/sft/four_skills/1e-5/step-30/no_skill/responses-2048.jsonl",
         "sha256": "75c75c962e7a2df2380230d4b2b599134ba918364f0f7a0df1478f7a83dab1a9",
         "rows": 266
       },
@@ -202,7 +202,7 @@
       "correct": 126,
       "total": 266,
       "first_pass": {
-        "path": "output/transfer-266/sft/four_skills/1e-5/step-30/one_skill/responses-2048.jsonl",
+        "path": "output/sft/four_skills/1e-5/step-30/one_skill/responses-2048.jsonl",
         "sha256": "57b4221d1a636f6dcecd09e511bfea715b4f1ffa7347d0948adab7877ed009ea",
         "rows": 266
       },
@@ -217,7 +217,7 @@
       "correct": 126,
       "total": 266,
       "first_pass": {
-        "path": "output/transfer-266/sft/four_skills/1e-5/step-30/four_skills/responses-2048.jsonl",
+        "path": "output/sft/four_skills/1e-5/step-30/four_skills/responses-2048.jsonl",
         "sha256": "e7839a33a20d3a2a09ee4004cf94f745ae0d987e1faac44a410db2eb9ec3f31b",
         "rows": 266
       },
@@ -232,7 +232,7 @@
       "correct": 95,
       "total": 266,
       "first_pass": {
-        "path": "output/transfer-266/sft/four_skills/1e-5/step-30/all_skills/responses-2048.jsonl",
+        "path": "output/sft/four_skills/1e-5/step-30/all_skills/responses-2048.jsonl",
         "sha256": "b521c2887df8c73f85ff23b24ddcce5c2c4a2444168c9e3c64d2a7d6e362f55e",
         "rows": 266
       },
@@ -247,7 +247,7 @@
       "correct": 191,
       "total": 266,
       "first_pass": {
-        "path": "output/transfer-266/grpo/no_skill/step-60/no_skill/responses-2048.jsonl",
+        "path": "output/grpo/no_skill/step-60/no_skill/responses-2048.jsonl",
         "sha256": "90369a98949bd2cb9a104b8dd49f4f8ce7426916685b0beab6a4138ea76c72a2",
         "rows": 266
       }
@@ -260,7 +260,7 @@
       "correct": 151,
       "total": 266,
       "first_pass": {
-        "path": "output/transfer-266/grpo/no_skill/step-60/one_skill/responses-2048.jsonl",
+        "path": "output/grpo/no_skill/step-60/one_skill/responses-2048.jsonl",
         "sha256": "9f737f930b21dfbb01cfa5d72d275e479d5680bd39395b1e2ee6365e62d02d92",
         "rows": 266
       }
@@ -273,7 +273,7 @@
       "correct": 123,
       "total": 266,
       "first_pass": {
-        "path": "output/transfer-266/grpo/no_skill/step-60/four_skills/responses-2048.jsonl",
+        "path": "output/grpo/no_skill/step-60/four_skills/responses-2048.jsonl",
         "sha256": "7f14ae2cf850dae8dafa88dd3782c4509c94c80d290d85ca9165bb8424f599c4",
         "rows": 266
       }
@@ -286,7 +286,7 @@
       "correct": 56,
       "total": 266,
       "first_pass": {
-        "path": "output/transfer-266/grpo/no_skill/step-60/all_skills/responses-2048.jsonl",
+        "path": "output/grpo/no_skill/step-60/all_skills/responses-2048.jsonl",
         "sha256": "c6a53c5a5b63055c71ba283f679bd91140c989cf72a54322c0b237d161e4ff4e",
         "rows": 266
       }
@@ -299,7 +299,7 @@
       "correct": 175,
       "total": 266,
       "first_pass": {
-        "path": "output/transfer-266/grpo/one_skill/step-60/no_skill/responses-2048.jsonl",
+        "path": "output/grpo/one_skill/step-60/no_skill/responses-2048.jsonl",
         "sha256": "cebe3146904ff8a855b63d2fcbf78fbb17f244994716a91e730ee124bd2dfb0f",
         "rows": 266
       }
@@ -312,7 +312,7 @@
       "correct": 168,
       "total": 266,
       "first_pass": {
-        "path": "output/transfer-266/grpo/one_skill/step-60/one_skill/responses-2048.jsonl",
+        "path": "output/grpo/one_skill/step-60/one_skill/responses-2048.jsonl",
         "sha256": "45cc1d8489efed502a161c51c124195db8bfb7e209407227b61c49cdf0332773",
         "rows": 266
       }
@@ -325,7 +325,7 @@
       "correct": 160,
       "total": 266,
       "first_pass": {
-        "path": "output/transfer-266/grpo/one_skill/step-60/four_skills/responses-2048.jsonl",
+        "path": "output/grpo/one_skill/step-60/four_skills/responses-2048.jsonl",
         "sha256": "96cd86dd38486c1f3fd28f0a959f526d7c634ea784146b1786570c16fcfe7c94",
         "rows": 266
       }
@@ -338,7 +338,7 @@
       "correct": 99,
       "total": 266,
       "first_pass": {
-        "path": "output/transfer-266/grpo/one_skill/step-60/all_skills/responses-2048.jsonl",
+        "path": "output/grpo/one_skill/step-60/all_skills/responses-2048.jsonl",
         "sha256": "bea7bb91bef3f451e789bfd470e00ff7b4cf7f63194db604e9c4376a5cf9e689",
         "rows": 266
       }
@@ -351,7 +351,7 @@
       "correct": 189,
       "total": 266,
       "first_pass": {
-        "path": "output/transfer-266/grpo/four_skills/step-60/no_skill/responses-2048.jsonl",
+        "path": "output/grpo/four_skills/step-60/no_skill/responses-2048.jsonl",
         "sha256": "a1ad58831aa39881afce671735d146bbce3dd0ed714c88f14c4913304bfbe6af",
         "rows": 266
       }
@@ -364,7 +364,7 @@
       "correct": 182,
       "total": 266,
       "first_pass": {
-        "path": "output/transfer-266/grpo/four_skills/step-60/one_skill/responses-2048.jsonl",
+        "path": "output/grpo/four_skills/step-60/one_skill/responses-2048.jsonl",
         "sha256": "c80fb26f924a5e342d1d568638b83eb3027a268951966c094616a688f9320d4b",
         "rows": 266
       }
@@ -377,7 +377,7 @@
       "correct": 191,
       "total": 266,
       "first_pass": {
-        "path": "output/transfer-266/grpo/four_skills/step-60/four_skills/responses-2048.jsonl",
+        "path": "output/grpo/four_skills/step-60/four_skills/responses-2048.jsonl",
         "sha256": "a99e6775183320ba5178736e859b3e789979a71fd4a958b41808b463ce7be47d",
         "rows": 266
       }
@@ -390,7 +390,7 @@
       "correct": 147,
       "total": 266,
       "first_pass": {
-        "path": "output/transfer-266/grpo/four_skills/step-60/all_skills/responses-2048.jsonl",
+        "path": "output/grpo/four_skills/step-60/all_skills/responses-2048.jsonl",
         "sha256": "18adfb217b7f345c1bd373bf8ca4f05972495ab58f01718c697550f0fbf7bf52",
         "rows": 266
       }
@@ -403,7 +403,7 @@
       "correct": 193,
       "total": 266,
       "first_pass": {
-        "path": "output/transfer-266/opd/no_skill/step-40/no_skill/responses-2048.jsonl",
+        "path": "output/opd/no_skill/step-40/no_skill/responses-2048.jsonl",
         "sha256": "1bee5a3088f6c4ac7ecb159b4fa1e38301c477808da518f84d44d8557be6e84d",
         "rows": 266
       }
@@ -416,7 +416,7 @@
       "correct": 191,
       "total": 266,
       "first_pass": {
-        "path": "output/transfer-266/opd/no_skill/step-40/one_skill/responses-2048.jsonl",
+        "path": "output/opd/no_skill/step-40/one_skill/responses-2048.jsonl",
         "sha256": "01e91e634f6297b96a38e90adb3fe151acae504b39bd5110c986e69ce59aa602",
         "rows": 266
       }
@@ -429,7 +429,7 @@
       "correct": 186,
       "total": 266,
       "first_pass": {
-        "path": "output/transfer-266/opd/no_skill/step-40/four_skills/responses-2048.jsonl",
+        "path": "output/opd/no_skill/step-40/four_skills/responses-2048.jsonl",
         "sha256": "b98cddd4a5aad0dc08609e1f7837992d6fe43d0554a59ca56cc2ea30594726e7",
         "rows": 266
       }
@@ -442,7 +442,7 @@
       "correct": 178,
       "total": 266,
       "first_pass": {
-        "path": "output/transfer-266/opd/no_skill/step-40/all_skills/responses-2048.jsonl",
+        "path": "output/opd/no_skill/step-40/all_skills/responses-2048.jsonl",
         "sha256": "3e26ff75ec616dc99d2d676a85b643f2208417afd79d084a82fd0bc2244d0be5",
         "rows": 266
       }
@@ -455,7 +455,7 @@
       "correct": 186,
       "total": 266,
       "first_pass": {
-        "path": "output/transfer-266/opd/four_skills/step-40/no_skill/responses-2048.jsonl",
+        "path": "output/opd/four_skills/step-40/no_skill/responses-2048.jsonl",
         "sha256": "886669b501c7b73f3e5e0e4cad1b2ddee59cb164541d96376eab0ce70020fbd4",
         "rows": 266
       }
@@ -468,7 +468,7 @@
       "correct": 187,
       "total": 266,
       "first_pass": {
-        "path": "output/transfer-266/opd/four_skills/step-40/one_skill/responses-2048.jsonl",
+        "path": "output/opd/four_skills/step-40/one_skill/responses-2048.jsonl",
         "sha256": "be88e83c438f20ab0947ced4a7a52cc56050850ead2538ac2a325a1e8f71b142",
         "rows": 266
       }
@@ -481,7 +481,7 @@
       "correct": 188,
       "total": 266,
       "first_pass": {
-        "path": "output/transfer-266/opd/four_skills/step-40/four_skills/responses-2048.jsonl",
+        "path": "output/opd/four_skills/step-40/four_skills/responses-2048.jsonl",
         "sha256": "c8e3516b8532dbd1b23c7ae81981a83a1459720af5a9e8dcd965c0c550e72040",
         "rows": 266
       }
@@ -494,7 +494,7 @@
       "correct": 186,
       "total": 266,
       "first_pass": {
-        "path": "output/transfer-266/opd/four_skills/step-40/all_skills/responses-2048.jsonl",
+        "path": "output/opd/four_skills/step-40/all_skills/responses-2048.jsonl",
         "sha256": "a69c59a67ff82892c26e60c0635b28f6b8a43484e00d92c9898cbcf0f7f865e1",
         "rows": 266
       }
@@ -507,7 +507,7 @@
       "correct": 202,
       "total": 266,
       "first_pass": {
-        "path": "output/transfer-266/opd/one_skill/step-40/no_skill/responses-2048.jsonl",
+        "path": "output/opd/one_skill/step-40/no_skill/responses-2048.jsonl",
         "sha256": "ff6ba18ed8b6d83cafad73a76d32df845f12c7a6d27bf15e35534815c794effe",
         "rows": 266
       }
@@ -520,7 +520,7 @@
       "correct": 180,
       "total": 266,
       "first_pass": {
-        "path": "output/transfer-266/opd/one_skill/step-40/one_skill/responses-2048.jsonl",
+        "path": "output/opd/one_skill/step-40/one_skill/responses-2048.jsonl",
         "sha256": "d514cae928350cc5c76fd529e58e11dee219897e36061cfd976484784d7d49a1",
         "rows": 266
       }
@@ -533,7 +533,7 @@
       "correct": 196,
       "total": 266,
       "first_pass": {
-        "path": "output/transfer-266/opd/one_skill/step-40/four_skills/responses-2048.jsonl",
+        "path": "output/opd/one_skill/step-40/four_skills/responses-2048.jsonl",
         "sha256": "496c213e22709b92a25cea529c95236eb827483115e0255642b50386ab64395e",
         "rows": 266
       }
@@ -546,7 +546,7 @@
       "correct": 177,
       "total": 266,
       "first_pass": {
-        "path": "output/transfer-266/opd/one_skill/step-40/all_skills/responses-2048.jsonl",
+        "path": "output/opd/one_skill/step-40/all_skills/responses-2048.jsonl",
         "sha256": "efcd7d1cfd3191ec16dd324652ea2d433a66551adca24d439e5aa9b4aefbda72",
         "rows": 266
       }

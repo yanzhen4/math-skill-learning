@@ -12,9 +12,6 @@ dist/
 # Model files and local caches stay out of Git
 outputs/
 /output/models/
-/output/opd/
-/output/sft/
-/output/grpo/
 /checkpoints/
 **/checkpoint-*/
 **/final_adapter/
@@ -60,3 +57,14 @@ auth.json
 **/active_call.json
 **/active_calls/
 /output/skill/
+
+# Keep published evaluation responses alongside ignored local runs.
+/output/opd/**
+!/output/opd/**/
+!/output/opd/*/step-40/*/responses-2048.jsonl
+/output/sft/**
+!/output/sft/**/
+!/output/sft/*/1e-5/step-30/*/responses-2048.jsonl
+/output/grpo/**
+!/output/grpo/**/
+!/output/grpo/*/step-60/*/responses-2048.jsonl

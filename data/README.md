@@ -11,4 +11,4 @@
 
 The [GRPO manifest](grpo-prompts-manifest.json) records hashes for its prompt files. Other input sets keep manifests in their own directories. The cluster construction pool comes from [EleutherAI/hendrycks_math](https://huggingface.co/datasets/EleutherAI/hendrycks_math/tree/21a5633873b6a120296cce3e2df9d5550074f4a3). Its metadata retains the overlap flags from [MATH-500](https://huggingface.co/datasets/HuggingFaceH4/MATH-500/tree/6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be).
 
-Join [the per-question responses](../output/transfer-266/) by `problem_id`.
+Join [the per-question responses](../output/) by `problem_id`.

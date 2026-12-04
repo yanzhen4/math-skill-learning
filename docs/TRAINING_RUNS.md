@@ -1,6 +1,6 @@
 # Reproducing the nine training settings
 
-Training and evaluation artifacts default to the top-level [`output/`](../output/) directory. The table maps the training settings behind the [266-question main results](main_table.md) to their inputs, entry points, and reported checkpoints. The [per-question response index](../output/transfer-266/) covers the evaluated checkpoints.
+Training and evaluation artifacts default to the top-level [`output/`](../output/) directory. The table maps the training settings behind the [266-question main results](main_table.md) to their inputs, entry points, and reported checkpoints. The [per-question response index](../output/) covers the evaluated checkpoints.
 
 | Method | Training skill setting | Training job | Main table checkpoint |
 | --- | --- | --- | ---: |
