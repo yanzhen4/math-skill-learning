@@ -10,9 +10,9 @@ Training and evaluation artifacts default to the top-level [`output/`](../output
 | GRPO | No skill | `rl-noskill` | 60 |
 | GRPO | One relevant | `rl-relevant` | 60 |
 | GRPO | One relevant + three distractors | `rl-skill` | 60 |
-| OPD | No skill | `bash opd/run.sh no_skill` | 40 |
-| OPD | One relevant | `bash opd/run.sh one_skill` | 40 |
-| OPD | One relevant + three distractors | `bash opd/run.sh four_skills` | 40 |
+| OPD | No skill | `bash opd/run.sh no_skill` | 121 |
+| OPD | One relevant | `bash opd/run.sh one_skill` | 120 |
+| OPD | One relevant + three distractors | `bash opd/run.sh four_skills` | 120 |
 
 **SFT.** The [SFT handoff](../sft/README.md) describes the pinned environment, shared LoRA trainer, and the three frozen 482-example datasets. Use `sft.evaluate` for the four test conditions and the 4096-token truncation retries.
 
@@ -41,6 +41,6 @@ done
 
 ## OPD reproduction
 
-The [OPD handoff](../opd/README.md) covers all three settings, pinned student and teacher weights, the shared 482-question training pool, rollout configuration, and evaluation. The 3+1 runner saves and evaluates checkpoint 40 before resuming to step 121, then evaluates checkpoint 120, as in the AWS run. The main table uses checkpoint 40. Each OPD replicate uses the [frozen evaluation prompts](../data/testing/transfer-266/).
+The [OPD handoff](../opd/README.md) covers all three settings, pinned student and teacher weights, the shared 482-question training pool, rollout configuration, and evaluation. The 3+1 runner saves and evaluates checkpoint 40 before resuming to step 121, then evaluates checkpoint 120, as in the AWS run. The main table uses checkpoint 120 for the two skill-trained arms and checkpoint 121 for the no-skill arm. To reproduce the latter evaluation, run `python -m opd.evaluate --arm no_skill --step 121` after training finishes. Each OPD replicate uses the [frozen evaluation prompts](../data/testing/transfer-266/).
 
 Training commands produce local checkpoint files. The GitHub release contains the GRPO adapters. The SFT and OPD training packages include configurations and data for reproducing their checkpoints.
