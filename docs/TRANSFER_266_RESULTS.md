@@ -18,11 +18,3 @@
 | OPD | 1 相关 + 3 干扰 · 第 40 步 | 186/266（69.9%） | 187/266（70.3%） | 188/266（70.7%） | 186/266（69.9%） |
 
 Base 使用项目基线。SFT 使用 2048 token 首轮及 4096 token 截断补测后的综合正确率。Base、GRPO 和 OPD 使用 2048 token 上限。GRPO 使用队友分支中的评测 prompt。评测条件名称相同，prompt 和截断处理仍需按各实验记录解读。 [基线划分](../data/analysis/skill-transfer-315-v3-one-source/) · [GRPO 单 skill 结果（PR #2）](https://github.com/yanzhen4/small-lm-math-skills/pull/2) · [GRPO 评测记录](https://github.com/yanzhen4/small-lm-math-skills/tree/a63b6516ac92152cc94e9e94557d801d37fc7aca/data/runs/ablations/rl-relevant)。
-
-## 已完成的其他 checkpoint 评测
-
-| 方法 | 训练设置 | 评测无 skill | 评测 1 个相关 | 评测 1 相关 + 3 干扰 | 评测全部 39 个 |
-| --- | --- | ---: | ---: | ---: | ---: |
-| SFT | 1 相关 + 3 干扰 · 第 60 步 · `5e-5` | — | — | 139/266（52.3%） | — |
-| SFT | 1 相关 + 3 干扰 · 第 60 步 · `1e-5` | — | — | 142/266（53.4%） | — |
-| OPD | 无 skill · 第 20 步 | 196/266（73.7%） | 190/266（71.4%） | 182/266（68.4%） | 173/266（65.0%） |
