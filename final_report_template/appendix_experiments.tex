@@ -1,0 +1,75 @@
+% Appendix subsections for the experiments. Include it after \section{Appendix} with \input{appendix_experiments}.
+
+\subsection{Prompt wordings}
+\label{sec:wording}
+
+\begin{table}[h]
+  \centering
+  \small
+  \caption{Accuracy (\%) of the untrained 0.8B model under three prompt wordings, with the instruction text abridged. Without skills, all three reduce to prompts on which the model scores 70.3\%.}
+  \label{tab:wordings}
+  \begin{tabular}{p{7.6cm}rrrr}
+    \toprule
+    \raggedright Wording & None & Rel. & Rel.\ + 3 & All 39 \tabularnewline
+    \midrule
+    \raggedright (a) Plain: skills listed as ``general tips'' above the problem, then ``Please reason step by step, and put your final answer within \texttt{\textbackslash boxed\{\}}.'' & 70.3 & 59.8 & 68.8 & --- \tabularnewline
+    \addlinespace
+    \raggedright (b) Shared: ``Solve the math problem. Give a concise, self-contained solution\dots\ Choose one applicable skill from the candidates and use it to solve the problem.'' & 70.3 & 65.8 & 67.7 & 68.4 \tabularnewline
+    \addlinespace
+    \raggedright (c) Skill selection: ``Solve the math problem using one useful skill from the candidates. Start with `Selected skill: S\#', then `Reason:' and one short sentence explaining applicability\dots'' & 70.3 & 61.3 & 48.1 & 21.4 \tabularnewline
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Skills lower accuracy under every wording, but the size of the drop depends on what the wording asks the model to do (Table~\ref{tab:wordings}).
+Requiring the model to name and justify a skill before solving, as in (c), is by far the most costly once several skills are shown: with all 39 skills, accuracy falls to 21.4\%, against 68.4\% under (b), because the model often writes the selection line and then a final number without solving the problem.
+Table~\ref{tab:main} uses (b) for the untrained 0.8B model, SFT and OPD, and (c) for GRPO and the untrained 2B model.
+
+\subsection{GRPO and OPD trained with the relevant skill do better without it}
+\label{sec:opd}
+GRPO and OPD trained with the relevant skill score higher without it than with it, although that is the format they were trained on: OPD scores 75.9\% against 67.7\% ($p = 0.01$), and GRPO 65.8\% against 63.2\% (not significant).
+The shown skill pulls the model onto its procedure even where it does not fit.
+On the 46 problems that OPD solves only without the skill, its answers grow from a median of 505 to 840 tokens and 21 run out of tokens; for C(9, 2) $\times$ C(7, 2), it applies the skill's symmetry step in the wrong direction and re-checks the resulting contradiction until it runs out of tokens, whereas without the skill it computes the answer directly.
+Training with a skill therefore does not remove the cost of reading it at test time.
+
+\subsection{Failure labelling}
+\label{sec:labels}
+We defined the failure classes and modes ourselves (first erroneous step, how the answer ended, and how it used the skill), and Claude Sonnet agents assigned them to each wrong answer, blind to the model and condition.
+The same agents checked whether each skill contains the missing method and whether the 2B model's solutions already follow it.
+Two independent labelling rounds agree on the first erroneous step for 85\% of shared answers, and a sample of labels was audited against the answers.
+
+\subsection{Hyperparameters}
+\label{sec:hyperparameters}
+
+\begin{table}[h]
+  \centering
+  \small
+  \caption{Training settings. All methods train a LoRA adapter (rank 32, $\alpha = 64$, dropout 0) on Qwen3.5-0.8B with learning rate $10^{-5}$, seed 230 and bf16 precision on one NVIDIA L4 GPU, with thinking disabled. Evaluation uses greedy decoding with at most 2,048 new tokens; SFT answers that reach the limit are rerun with up to 4,096.}
+  \label{tab:hyperparameters}
+  \begin{tabular}{llll}
+    \toprule
+    & SFT & GRPO & OPD \\
+    \midrule
+    Training signal & Worked solution & Correct final answer & Qwen3.5-2B teacher \\
+    Loss & Cross-entropy & DAPO, no KL penalty & Reverse KL \\
+    Problems per step & 16 & 8 & 4 \\
+    Samples per problem & --- & 4 (temperature 1.0) & 1 (temperature 0.9) \\
+    Token limit in training & 4,096 (sequence) & 2,048 (completion) & 2,048 (completion) \\
+    Learning-rate schedule & Cosine, 5\% warm-up & Linear decay & Linear decay \\
+    Training problems & 482 & 558 & 482 \\
+    Steps trained / reported & 60 / 30 & 60 / 60 & 121 / 40 \\
+    Implementation & LLaMA-Factory & TRL GRPO & TRL GKD \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+We also trained SFT with a learning rate of $5 \times 10^{-5}$ and GRPO with $5 \times 10^{-5}$ and $10^{-4}$; both GRPO runs collapsed.
+
+\subsection{Accuracy by difficulty}
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.5\textwidth]{figures/difficulty.pdf}
+  \caption{Accuracy by MATH difficulty level with no skill shown, for the untrained model and each method trained without skills. Levels 4 and 5 are pooled because level 5 has only 12 problems.}
+  \label{fig:difficulty}
+\end{figure}
+Accuracy falls with difficulty for every model, and SFT's loss grows with it, from 11 points at level 1 to 25 points at levels 4--5 (Figure~\ref{fig:difficulty}).

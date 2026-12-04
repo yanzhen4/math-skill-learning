@@ -1,0 +1,176 @@
+% Experiments and Results section. Include it in main.tex with \input{experiments}.
+% Needs the figures in figures/ and the entries in references_experiments.bib.
+
+\section{Experiments and Results}
+\label{sec:experiments}
+
+\subsection{Experimental setup}
+\label{sec:setup}
+
+\paragraph{Data.}
+We evaluate transfer on 266 held-out MATH~\cite{hendrycks2021math} problems drawn from 39 topics.
+A topic is a narrow problem type solved by a single procedure, for example counting the arrangements of a word with repeated letters (``Determine the number of ways to arrange the letters of the word PROOF''), finding the units digit of a power, or converting rectangular to polar coordinates.
+Each topic is paired with one skill that describes its procedure.
+No test topic appears in training, so every test problem and test-side skill is unseen by the trained models.
+Training problems come from 219 disjoint topic groups, each with its own training-side skill; GRPO uses all 558 of these problems, while SFT and OPD use a 482-problem subset.
+Figure~\ref{fig:data} shows that the training and test splits have similar difficulty distributions.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/data_splits.pdf}
+  \caption{Training and test splits, with the share of problems at each MATH difficulty level.}
+  \label{fig:data}
+\end{figure}
+
+\paragraph{Design and baselines.}
+For each method, we train three variants that differ only in the training prompt: no skill, the problem's relevant skill, or the relevant skill shuffled among three distractor skills from other topics.
+Each model is evaluated under four test conditions: no skill, the relevant skill, the relevant skill with three distractors, and all 39 test-side skills.
+We compare against two baselines: the untrained model, and the same method trained without skills, which separates the effect of skill conditioning from the effect of training itself.
+Before any training, we also evaluate untrained 0.8B, 2B and 4B models, and for the 0.8B and 2B models we compare the relevant skill with a placebo skill from another topic.
+
+\paragraph{Training.}
+All methods train a LoRA adapter~\cite{hu2022lora} (rank 32) on Qwen3.5-0.8B\footnote{\url{https://huggingface.co/Qwen/Qwen3.5-0.8B}} with a learning rate of $10^{-5}$.
+SFT imitates one worked solution per problem; GRPO~\cite{shao2024deepseekmath} samples four completions per problem and reinforces those with a correct final answer; and OPD~\cite{agarwal2024onpolicy} trains the student to match a frozen Qwen3.5-2B teacher on the student's own samples.
+Table~\ref{tab:main} lists the checkpoint reported for each method, and Appendix~\ref{sec:hyperparameters} gives the full hyperparameters.
+
+\paragraph{Evaluation.}
+The primary metric is accuracy from one greedy answer per problem within 2,048 new tokens, scored by whether the last boxed answer matches the reference.
+In Figure~\ref{fig:untrained}, the skill is added to a plain step-by-step prompt so that the skill text is the only change; Table~\ref{tab:main} uses a shared test wording except where marked, under which skills also lower the untrained model's accuracy, but by less.
+GRPO models are evaluated with the prompt wording used in their training, which differs from that of the other methods (Appendix~\ref{sec:wording}).
+With 266 problems, one standard error is about 3 points, so we compare models on the same problems with an exact McNemar test~\cite{mcnemar1947note}.
+
+\subsection{Do skills help untrained models?}
+\label{sec:untrained}
+
+\begin{figure}[t]
+  \centering
+  \small
+  \fbox{\parbox{0.96\linewidth}{%
+    \textbf{Problem:} Determine the number of ways to arrange the letters of the word PROOF. \hfill \textbf{Answer:} 60\\[3pt]
+    \textbf{Skill: Count arrangements of a multiset.}
+    1.~Count the total number of items, $n$.
+    2.~Count how many times each distinct item appears, $k_1, k_2, \dots$
+    3.~Compute $n!/(k_1!\,k_2!\cdots)$.
+    \emph{Check:} count every repeated item.\\[3pt]
+    \textbf{0.8B, shown the skill:} follows the steps but lists ``P: 1, R: 1, O: 1, F: 1'', so $n = 4$ $\rightarrow$ 24 (wrong).\\
+    \textbf{2B, no skill:} already uses $n!/(k_1!\,k_2!\cdots)$ but counts ``O: 3'' $\rightarrow$ 20 (wrong).%
+  }}
+  \caption{A test problem and its skill (abridged). The skill states exactly the required procedure. The 0.8B model fails to apply it correctly, while the 2B model already uses the same procedure without it.}
+  \label{fig:example}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/untrained.pdf}
+  \caption{Untrained 0.8B and 2B models with no skill, the relevant skill, or a skill from another topic added to a plain step-by-step prompt. (a) Accuracy on the 266 problems. (b--d) Wrong answers grouped by their first erroneous step: using a wrong formula or procedure, making a calculation error while using the right one, or misreading the problem.}
+  \label{fig:untrained}
+\end{figure}
+
+In principle, the skills should help a small model.
+Each states a correct procedure for its topic (Figure~\ref{fig:example}), and these procedures target a real weakness of the 0.8B model: 37 of its 79 wrong answers without skills begin with a wrong method, and for 31 of these the problem's skill states the correct one.\footnote{Checked by Claude agents that solved each problem themselves; Appendix~\ref{sec:labels} describes all labelling.}
+
+In practice, the skills do not help (Figure~\ref{fig:untrained}).
+We add the relevant skill to an otherwise unchanged step-by-step prompt and compare it with a placebo, a skill from an unrelated topic.
+The 0.8B model's accuracy falls from 70.3\% to 59.8\% with the relevant skill ($p = 0.006$), exactly the same as with the placebo, so the content of the skill makes no difference.
+The 2B model is unaffected (88.3\% versus 87.2\%), and the 4B model already solves 98.9\% of the problems without skills, leaving no room for improvement.
+
+\subsection{Why skills do not help}
+\label{sec:why}
+
+To understand this result, we labelled the first erroneous step of every wrong answer in Figure~\ref{fig:untrained}, with labellers blind to the model and condition.
+The two models fail for different reasons.
+
+\paragraph{The 0.8B model needs the procedures but cannot apply them reliably.}
+With the relevant skill, the 0.8B model solves 17 of the 31 problems whose error the skill addresses, but it breaks 62 problems it previously solved.
+In 63 of its 107 wrong answers it misapplies the skill, following the procedure but mapping the problem onto it incorrectly or carrying out a step wrongly, as in Figure~\ref{fig:example}, where it executes every step yet counts only four letters in PROOF.
+
+\paragraph{The 2B model already knows the procedures.}
+Only 5 of the 2B model's 31 wrong answers begin with a wrong method; most begin with a calculation error or a misreading (23), which a procedure cannot prevent.
+With the skill, its wrong-method errors even rise to 14, 11 of them from misapplying the skill or using it where it does not apply.
+Even without skills, 91\% of its correct answers (213 of 235) already follow the procedure that the skill describes, so the skill adds little information for this model.
+
+\subsection{Can training teach the model to use skills?}
+\label{sec:training}
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{Test accuracy (\%) on the 266 problems. All trained models are 0.8B. Rows give the model and its training prompt, and columns the skills shown at test time. $^{a}$Evaluated with the skill-selection wording used to train GRPO (Appendix~\ref{sec:wording}), under which the untrained 0.8B model scores 70.3, 61.3, 48.1 and 21.4\%. SFT answers that reach 2,048 tokens are rerun with up to 4,096 tokens.}
+  \label{tab:main}
+  \begin{tabular}{llrrrrr}
+    \toprule
+    & & & \multicolumn{4}{c}{Skills shown at test time} \\
+    \cmidrule(l){4-7}
+    Method & Trained with & Step & None & Relevant & Rel.\ + 3 distr. & All 39 \\
+    \midrule
+    Untrained 0.8B & --- & --- & 70.3 & 65.8 & 67.7 & 68.4 \\
+    Untrained 2B$^{a}$ & --- & --- & 88.3 & 75.2 & 76.7 & 61.3 \\
+    \midrule
+    SFT & No skill & 30 & 51.5 & 42.9 & 42.1 & 35.3 \\
+     & Relevant & 30 & 37.2 & 42.9 & 46.6 & 36.5 \\
+     & Relevant + 3 distr. & 30 & 41.4 & 47.4 & 47.4 & 35.7 \\
+    \midrule
+    GRPO$^{a}$ & No skill & 60 & 71.8 & 56.8 & 46.2 & 21.1 \\
+     & Relevant & 60 & 65.8 & 63.2 & 60.2 & 37.2 \\
+     & Relevant + 3 distr. & 60 & 71.1 & 68.4 & 71.8 & 55.3 \\
+    \midrule
+    OPD & No skill & 40 & 72.6 & 71.8 & 69.9 & 66.9 \\
+     & Relevant & 40 & 75.9 & 67.7 & 73.7 & 66.5 \\
+     & Relevant + 3 distr. & 40 & 69.9 & 70.3 & 70.7 & 69.9 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+If the 0.8B model cannot use skills out of the box, training with skills in the prompt might teach it to.
+We train it with SFT, GRPO and OPD under each of the three training prompts (Table~\ref{tab:main}).
+None of the methods learns to use the skills.
+Evaluated without skills, no variant trained with skills significantly outperforms the same method trained without them, and no trained model performs significantly better with skills than the untrained model does without them.
+
+\paragraph{SFT misapplies skills.}
+SFT reproduces the short solutions it is trained on, writing about half as much as the untrained model on the problems it breaks, and loses 18 to 33 points in every condition.
+On the 87 problems that SFT trained with the relevant skill gets wrong but the untrained model gets right, it misapplies the skill in 64.
+This variant does score higher with skills than without (up to 46.6\% versus 37.2\%), but mainly because it fails without them: tested without skills, it writes only a boxed number for nearly 60\% of the problems.
+
+\paragraph{GRPO learns to solve the problem, not to use the skill.}
+GRPO trained with skills and distractors recovers the accuracy that skill prompts otherwise cost (71.8\% versus 46.2\% for GRPO trained without skills, both tested with distractors), but it does not exceed its own no-skill accuracy (71.1\%).
+The recovery comes from no longer skipping the solution: with the relevant skill and three distractors, the untrained model answers 114 of the 266 problems with only a skill name, a one-line reason and a final number, whereas the model after GRPO never does.
+Its choice of skill barely changes: it picks the relevant skill 98\% of the time, against 94\% before training.
+
+\paragraph{OPD changes little.}
+OPD reaches the highest no-skill accuracy in Table~\ref{tab:main}, 75.9\% for the variant trained with the relevant skill, but the gain over the untrained model is not significant ($p = 0.07$), and the variant trained with distractors does not show it (69.9\%).
+Compared with the untrained model, this variant fixes 37 problems and breaks 22, with the same mix of wrong methods and calculation errors on both sides.
+Showing it the relevant skill lowers its accuracy from 75.9\% to 67.7\%, so it has not learned to use skills (Appendix~\ref{sec:opd} examines this gap).
+
+\subsection{Qualitative failure analysis}
+\label{sec:qualitative}
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{Recurring failure modes, how common each is, and an excerpt from a representative answer.}
+  \label{tab:failures}
+  \begin{tabular}{p{2.4cm}p{2.6cm}p{7.5cm}}
+    \toprule
+    \raggedright Failure mode & \raggedright How common & \raggedright Example \tabularnewline
+    \midrule
+    \raggedright Misapplying the skill & \raggedright 59\% of 0.8B errors, 74\% of new SFT errors & \raggedright \emph{Compute C(1293, 1).} The skill says to replace $k$ with $\min(k, n-k)$; the model rewrites C(1293, 1) as C(1293, 1292) and answers $1 + 1/1292$. \tabularnewline
+    \addlinespace
+    \raggedright Skipping the solution & \raggedright 43\% of 0.8B answers when asked to name a skill first & \raggedright \emph{What is the greatest common factor of 32 and 48?} The model writes ``Selected skill: S2. Reason: \dots\ can be solved by prime factorization.'' and answers 12, with no working. \tabularnewline
+    \addlinespace
+    \raggedright Re-checking triggered by the skill & \raggedright 72\% of 0.8B answers stuck re-checking & \raggedright \emph{If $f(x) = 5x^2 + 3x + 4$, what is $f(-2)$?} The model finds the correct 18, then writes ``We can verify this by substituting 18 back into the original function'', computes $f(18)$, and re-checks until it runs out of tokens. \tabularnewline
+    \addlinespace
+    \raggedright Mistakes a skill cannot prevent, such as calculation errors and misreadings & \raggedright 74\% of 2B errors & \raggedright \emph{Compute C(15, 3).} The model writes ``$15!/(3!\,(15-3)!) = 15!/(3!\,9!)$'', computes 600600, and re-checks until it runs out of tokens. \tabularnewline
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Reading the labelled answers reveals four recurring failure modes (Table~\ref{tab:failures}), which explain why skills that should help in principle lower accuracy in practice.
+\emph{Misapplying the skill} and \emph{re-checking triggered by the skill} are failures to use the skill: the 0.8B model treats the skill as a template to fill in rather than a procedure to check against the problem, and the skill's own check, intended to catch errors, can start a re-verification that never terminates, sometimes after the correct answer has already been written.
+\emph{Skipping the solution} shows that the prompt itself affects performance: a skill prompt adds instructions, such as naming the chosen skill and justifying the choice, and the model often satisfies this format and then states a final answer without solving the problem, an instruction-following cost on top of the problem itself.
+\emph{Mistakes a skill cannot prevent}, such as calculation errors and misreadings, lie outside the reach of procedural guidance and dominate the errors of the stronger 2B model.
+Together, these modes account for the pattern in Figure~\ref{fig:untrained} and Table~\ref{tab:main}: skills target method errors, which the 0.8B model cannot reliably correct even when given the method and which the 2B model rarely makes.
+
+\subsection{Limitations}
+\label{sec:limitations}
+We explored only one way of writing skills, a short procedure written by a language model from a single example per topic, and only a few ways of presenting them in the prompt; other designs, such as shorter skills without a check step or skills provided only when the model fails, might be used more effectively.
+In addition, all skills and tasks come from competition mathematics, where models of 2B parameters and above already know most procedures; skill use may differ in domains where the required procedures are less familiar to the model, such as code generation with unfamiliar libraries, tool use, or multi-step agent tasks.

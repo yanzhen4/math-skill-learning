@@ -1,0 +1,47 @@
+{"id": "m047", "method": "skill", "evidence": "the overall GCF is $37a$", "why": "Finds the GCF of coefficients and variable power, divides each term, and checks by expanding."}
+{"id": "m048", "method": "skill", "evidence": "9 - 4x = 7(x + 6)", "why": "Multiplies by the denominator, notes x != -6, solves the linear equation, and checks."}
+{"id": "m049", "method": "skill", "evidence": "$$ 1755 = 4 \\times 360 + 315 $$", "why": "Reduces mod 360, finds quadrant and reference angle, applies the sign."}
+{"id": "m050", "method": "skill", "evidence": "each entry is calculated as the dot product of the corresponding row of $A$ and the vector", "why": "Computes each entry as a row-vector dot product."}
+{"id": "m051", "method": "skill", "evidence": "we square both sides of the equation", "why": "Squares both sides, solves, and substitutes back."}
+{"id": "m052", "method": "other", "evidence": "Distribute the negative sign", "why": "The card covers multiplication; the solution simply subtracts real and imaginary parts, so the card's procedure is not used."}
+{"id": "m053", "method": "skill", "evidence": "$$K = \\sqrt{s(s-a)(s-b)(s-c)}$$", "why": "Uses semiperimeter, Heron's formula, r = K/s, then doubles."}
+{"id": "m054", "method": "skill", "evidence": "\\[ \\begin{vmatrix} a & b \\\\ c & d \\end{vmatrix} = ad - bc \\]", "why": "Applies ad - bc to identified entries."}
+{"id": "m055", "method": "skill", "evidence": "So, we can write $64$ as $4^3$.", "why": "Writes 64 as a power of the base 4 and reads off the exponent."}
+{"id": "m056", "method": "skill", "evidence": "$$2^0 = 1$$", "why": "Writes 1 as 2^0 and equates exponents."}
+{"id": "m057", "method": "skill", "evidence": "The GCF is the product of the common prime factors raised to their lowest common exponents.", "why": "Factors both numbers into primes and takes minimum exponents, then confirms with Euclid."}
+{"id": "m058", "method": "skill", "evidence": "Multiply the factor $3$ by each term.", "why": "Distributes the constant to every coefficient, as in the card's constant-multiplication step (no binomials present)."}
+{"id": "m059", "method": "other", "evidence": "$$ 73 = 74 - 1 $$", "why": "Uses 73 = -1 mod 74 directly instead of the card's km+1 or extended Euclid steps."}
+{"id": "m060", "method": "skill", "evidence": "$$3 \\star 5 = (3 + 5) \\times 5$$", "why": "Substitutes arguments in order into the defining formula and evaluates."}
+{"id": "m061", "method": "skill", "evidence": "$$83.5 = 2.5 + (n-1)3$$", "why": "Finds a, d and solves for the term count from the last term, equivalent to (L-a)/d + 1."}
+{"id": "m062", "method": "skill", "evidence": "$$ 3^y = 3^{-1} $$", "why": "Writes 1/3 as 3^-1 and equates exponents."}
+{"id": "m063", "method": "skill", "evidence": "Is it divisible by 3?", "why": "Divides out primes in increasing order and tests the final cofactor 37 up to its square root."}
+{"id": "m064", "method": "skill", "evidence": "Evaluate the inner operation $(1 \\star 2)$.", "why": "Evaluates the inner operation first, then substitutes into the outer one."}
+{"id": "m065", "method": "other", "evidence": "$$y^2 = 4px$$", "why": "Uses the standard horizontal-parabola form y^2 = 4px instead of the card's p = 1/(4a) formula."}
+{"id": "m066", "method": "skill", "evidence": "the point is $(0, -1)$", "why": "Reads the unit-circle coordinates directly at 270 degrees, as in card step 5."}
+{"id": "m067", "method": "skill", "evidence": "$$2x - 6 = 2(x - 3)$$", "why": "Factors the divisor to get c = 3 and evaluates P(3), then checks with synthetic division."}
+{"id": "m068", "method": "skill", "evidence": "$$ 3x + 7 = 100 $$", "why": "Squares both sides, solves, and substitutes back."}
+{"id": "m069", "method": "skill", "evidence": "Distribute each term in the first binomial to each term in the second binomial.", "why": "Expands the binomial product termwise and combines like terms."}
+{"id": "m070", "method": "other", "evidence": "$$ \\dbinom{8}{0} = \\frac{8!}{1 \\cdot 8!} $$", "why": "Uses the factorial formula and a combinatorial argument rather than the card's falling-factorial/symmetry steps."}
+{"id": "m071", "method": "skill", "evidence": "The order of 3 modulo 11 is 5.", "why": "Reduces the base, finds the cycle length, and reduces the exponent mod the order."}
+{"id": "m072", "method": "skill", "evidence": "$$ \\cos \\theta = \\frac{29}{\\sqrt{1682}} $$", "why": "Computes dot product and norms, then cos theta and arccos."}
+{"id": "m073", "method": "skill", "evidence": "$$25000 = 2 \\times 5 \\times (2^2 \\times 5^4) = 2^3 \\times 5^5$$", "why": "Prime-factorizes and extracts floor(e/2) powers of each prime."}
+{"id": "m074", "method": "skill", "evidence": "the units digits repeat in a cycle of 4", "why": "Lists the last-digit cycle and reduces the exponent mod 4."}
+{"id": "m075", "method": "skill", "evidence": "The product $C = AB$ is calculated by taking the dot product of the rows of $A$ with the columns of $B$.", "why": "Computes each entry as a row-column dot product."}
+{"id": "m076", "method": "other", "evidence": "we can use the Euclidean Algorithm", "why": "Uses the Euclidean algorithm rather than prime factorization."}
+{"id": "m077", "method": "skill", "evidence": "$n$ must be a multiple of 3.", "why": "Factors 120 = 2^3*3*5, requires the leftover factor 3 to divide n, and counts multiples of 3."}
+{"id": "m078", "method": "skill", "evidence": "$$ P = \\frac{5!}{2! \\cdot 2! \\cdot 1!} $$", "why": "Counts letter multiplicities and applies n!/(k1! k2! ...)."}
+{"id": "m079", "method": "skill", "evidence": "Therefore, $\\sin(135^\\circ) = +\\sin(45^\\circ)$.", "why": "Finds quadrant II, reference angle 45, applies the positive sign (after some self-correction)."}
+{"id": "m080", "method": "skill", "evidence": "$$ \\binom{10}{8} = \\binom{10}{10-8} = \\binom{10}{2} $$", "why": "Applies the symmetry reduction then cancels to 10*9/2."}
+{"id": "m081", "method": "skill", "evidence": "\\frac{8 \\times 7 \\times 6 \\times 5!}{3 \\times 2 \\times 1 \\times 5!} = \\frac{8 \\times 7 \\times 6}{6}", "why": "Reduces each coefficient to a falling product over k! with cancellation."}
+{"id": "m082", "method": "skill", "evidence": "$100000 = 7 \\times 14285 + 5$", "why": "Reduces the nonnegative number mod 7 to get the residue, as in card step 1-2."}
+{"id": "m083", "method": "skill", "evidence": "$$ (2-2i)(5+5i) = 2(5) + 2(5i) - 2i(5) - 2i(5i) $$", "why": "Expands all four terms and replaces i^2 with -1."}
+{"id": "m084", "method": "skill", "evidence": "$$ \\theta' = 360^\\circ - 300^\\circ = 60^\\circ $$", "why": "Finds quadrant IV, reference angle 60, applies the negative sign."}
+{"id": "m085", "method": "skill", "evidence": "$$3825 = 21 \\times 180 + 45$$", "why": "Reduces the angle (using period 180) to 45 degrees and evaluates, checking the quadrant sign."}
+{"id": "m086", "method": "skill", "evidence": "The greatest common factor is $15$.", "why": "Finds the GCD of the coefficients and divides each term."}
+{"id": "m087", "method": "skill", "evidence": "\\left( \\frac{1}{a} + \\frac{2}{b} \\right) (a + 2b) \\ge (1 + 2)^2", "why": "Applies Cauchy-Schwarz with the fixed sum and checks the equality point."}
+{"id": "m088", "method": "skill", "evidence": "$$39 = 147 + (n-1)(-3)$$", "why": "Identifies a, d and solves for n, matching (L-a)/d + 1 = 37."}
+{"id": "m089", "method": "skill", "evidence": "$$ \\binom{5}{3} = \\frac{5 \\times 4}{2 \\times 1} $$", "why": "Cancels 3! to get the falling product over 2!, and also mentions symmetry."}
+{"id": "m090", "method": "skill", "evidence": "$$3^{1999} \\equiv 3^7 \\pmod{13}$$", "why": "Reduces the exponent modulo the cycle length via Fermat, then evaluates the remainder power."}
+{"id": "m091", "method": "skill", "evidence": "$$10x - x = 37.7777... - 3.7777...$$", "why": "Uses the 10^L x - x subtraction to get a fraction, as in card step 4."}
+{"id": "m092", "method": "other", "evidence": "$$ \\binom{5}{1} = \\frac{5!}{1 \\cdot 4!} = \\frac{5!}{4!} $$", "why": "Uses the factorial formula and C(n,1)=n rather than the card's steps."}
+{"id": "m093", "method": "skill", "evidence": "$$y = k - \\frac{1}{4a}$$", "why": "Completes the square for the vertex and applies directrix y = k - 1/(4a)."}
