@@ -68,15 +68,11 @@
       "total": 266,
       "first_pass": {
         "path": "data/runs/transfer-266-responses/sft/no_skill/1e-5/step-30/no_skill/responses-2048.jsonl",
-        "sha256": "15a37c723e797ba451152182720713a8cfe37383aefdbcc64faee17e30d2bb5f",
+        "sha256": "5252f2c7156a0ca31067c98cac27f0601edc3dca367c1e275d0b817764807b6b",
         "rows": 266
       },
       "learning_rate": "1e-5",
-      "retry_4096": {
-        "path": "data/runs/transfer-266-responses/sft/no_skill/1e-5/step-30/no_skill/retries-4096.jsonl",
-        "sha256": "bd13b68b5cbb848038d3b0fe02905a2320253e6ad213b0566f2bd08de80d6692",
-        "rows": 45
-      }
+      "retry_4096_rows": 45
     },
     {
       "method": "sft",
@@ -87,15 +83,11 @@
       "total": 266,
       "first_pass": {
         "path": "data/runs/transfer-266-responses/sft/no_skill/1e-5/step-30/one_skill/responses-2048.jsonl",
-        "sha256": "9a3fa88ab41e4d9096ab32a9c44fbf57f40659d504736cd69742d9f0724c1d03",
+        "sha256": "23174c64efa0b4d2fe31b58f1a691fddbf8bc20bf1282cefe16e9a9a316e05ab",
         "rows": 266
       },
       "learning_rate": "1e-5",
-      "retry_4096": {
-        "path": "data/runs/transfer-266-responses/sft/no_skill/1e-5/step-30/one_skill/retries-4096.jsonl",
-        "sha256": "63d7d6e92b80fa4739c014a4788a76d2b3b5a008971d74c637dd32513920805c",
-        "rows": 40
-      }
+      "retry_4096_rows": 40
     },
     {
       "method": "sft",
@@ -106,15 +98,11 @@
       "total": 266,
       "first_pass": {
         "path": "data/runs/transfer-266-responses/sft/no_skill/1e-5/step-30/four_skills/responses-2048.jsonl",
-        "sha256": "7cdce9d7309d0344c2d7c51d89b246e8d357f3ec7ab36d9a509cc591ce65f92d",
+        "sha256": "536254038ea29d736441f45cc9aa7a9318ed7b75fe75b7f8e2d08f1853826889",
         "rows": 266
       },
       "learning_rate": "1e-5",
-      "retry_4096": {
-        "path": "data/runs/transfer-266-responses/sft/no_skill/1e-5/step-30/four_skills/retries-4096.jsonl",
-        "sha256": "fabb67e4feff9cf9f4303348711c0e3c8f628fd763e0cdf02c0dd910a50cf75c",
-        "rows": 42
-      }
+      "retry_4096_rows": 42
     },
     {
       "method": "sft",
@@ -125,15 +113,11 @@
       "total": 266,
       "first_pass": {
         "path": "data/runs/transfer-266-responses/sft/no_skill/1e-5/step-30/all_skills/responses-2048.jsonl",
-        "sha256": "224366734c34b8e3638b53bcf7513447b0cb175d854080f8336a18b5017904f7",
+        "sha256": "1297c2207581189135834ce77c433d2991ddfda420eb39144ca229ef5ddcda59",
         "rows": 266
       },
       "learning_rate": "1e-5",
-      "retry_4096": {
-        "path": "data/runs/transfer-266-responses/sft/no_skill/1e-5/step-30/all_skills/retries-4096.jsonl",
-        "sha256": "93e8c589d8e2767336c2bff67b67278edd0f1dc93c9fde43566faf2465db7deb",
-        "rows": 46
-      }
+      "retry_4096_rows": 46
     },
     {
       "method": "sft",
@@ -144,15 +128,11 @@
       "total": 266,
       "first_pass": {
         "path": "data/runs/transfer-266-responses/sft/one_skill/1e-5/step-30/no_skill/responses-2048.jsonl",
-        "sha256": "99ab4c6445d63787496fd9ca4ce7b584a1d9d10ac6c8771641c5051aeb7be0c9",
+        "sha256": "0fcc79286e39c986c041ea179015a0521080a266f039db0473557381f823b9ac",
         "rows": 266
       },
       "learning_rate": "1e-5",
-      "retry_4096": {
-        "path": "data/runs/transfer-266-responses/sft/one_skill/1e-5/step-30/no_skill/retries-4096.jsonl",
-        "sha256": "a5f5a727cb623c960e695556e4487027848521b0855b35c7ec46c192187fa25f",
-        "rows": 26
-      }
+      "retry_4096_rows": 26
     },
     {
       "method": "sft",
@@ -163,15 +143,11 @@
       "total": 266,
       "first_pass": {
         "path": "data/runs/transfer-266-responses/sft/one_skill/1e-5/step-30/one_skill/responses-2048.jsonl",
-        "sha256": "3c205d9f36ee817c28c4820160a583be1b174f1e78e49c92c799e2bc9ce502da",
+        "sha256": "6c18328e1f1d9f5395a65edb19c3e6d168ee4eaf97c51795458571783486e8dc",
         "rows": 266
       },
       "learning_rate": "1e-5",
-      "retry_4096": {
-        "path": "data/runs/transfer-266-responses/sft/one_skill/1e-5/step-30/one_skill/retries-4096.jsonl",
-        "sha256": "49fc07066eb4ad615c03ac2749bc9d1fc2c393967e4d795c58069ac80343bba4",
-        "rows": 31
-      }
+      "retry_4096_rows": 31
     },
     {
       "method": "sft",
@@ -182,15 +158,11 @@
       "total": 266,
       "first_pass": {
         "path": "data/runs/transfer-266-responses/sft/one_skill/1e-5/step-30/four_skills/responses-2048.jsonl",
-        "sha256": "64de97ea5efd0c807695481a9523f35faa90519a66001d4b3235b48ccadd80c3",
+        "sha256": "79fbb242232db5a543e5f2528067028a5fe50f02d8494645d51aeb6c551b626c",
         "rows": 266
       },
       "learning_rate": "1e-5",
-      "retry_4096": {
-        "path": "data/runs/transfer-266-responses/sft/one_skill/1e-5/step-30/four_skills/retries-4096.jsonl",
-        "sha256": "016466d02094845cc20b14b67d6bdfe654e3df6a6e3f495b69956a76bb60a999",
-        "rows": 40
-      }
+      "retry_4096_rows": 40
     },
     {
       "method": "sft",
@@ -201,15 +173,11 @@
       "total": 266,
       "first_pass": {
         "path": "data/runs/transfer-266-responses/sft/one_skill/1e-5/step-30/all_skills/responses-2048.jsonl",
-        "sha256": "c3e984814fba89e8491965038663b9bca6fa3f5cca575811437839979bd00f97",
+        "sha256": "9ecdb4541d7d8c303a50fa7692d1f252c240a78d160211b14e850b3b86981a5d",
         "rows": 266
       },
       "learning_rate": "1e-5",
-      "retry_4096": {
-        "path": "data/runs/transfer-266-responses/sft/one_skill/1e-5/step-30/all_skills/retries-4096.jsonl",
-        "sha256": "932cac89c4a96395aadeac2271a432c0c88777e4f0a68ae14ff8bf2b83ecb104",
-        "rows": 31
-      }
+      "retry_4096_rows": 31
     },
     {
       "method": "sft",
@@ -220,15 +188,11 @@
       "total": 266,
       "first_pass": {
         "path": "data/runs/transfer-266-responses/sft/four_skills/1e-5/step-30/no_skill/responses-2048.jsonl",
-        "sha256": "ece00000a2ef11f7c72ffbba4d9c9dcb00ceada7ecbdb82d1d363fe03bd8dbfc",
+        "sha256": "75c75c962e7a2df2380230d4b2b599134ba918364f0f7a0df1478f7a83dab1a9",
         "rows": 266
       },
       "learning_rate": "1e-5",
-      "retry_4096": {
-        "path": "data/runs/transfer-266-responses/sft/four_skills/1e-5/step-30/no_skill/retries-4096.jsonl",
-        "sha256": "772607291e5a81ff4306a6f568c4acc50c058222a09cb25aaadbcd6ba531121b",
-        "rows": 17
-      }
+      "retry_4096_rows": 17
     },
     {
       "method": "sft",
@@ -239,15 +203,11 @@
       "total": 266,
       "first_pass": {
         "path": "data/runs/transfer-266-responses/sft/four_skills/1e-5/step-30/one_skill/responses-2048.jsonl",
-        "sha256": "fd02082701d2751da09876b19e611a4727fdf926b3553b1990322a2f93ca7c25",
+        "sha256": "57b4221d1a636f6dcecd09e511bfea715b4f1ffa7347d0948adab7877ed009ea",
         "rows": 266
       },
       "learning_rate": "1e-5",
-      "retry_4096": {
-        "path": "data/runs/transfer-266-responses/sft/four_skills/1e-5/step-30/one_skill/retries-4096.jsonl",
-        "sha256": "43f372fa7123b1a42267c712e5d705dcc242347981da7e74241569b770abe0f5",
-        "rows": 35
-      }
+      "retry_4096_rows": 35
     },
     {
       "method": "sft",
@@ -258,15 +218,11 @@
       "total": 266,
       "first_pass": {
         "path": "data/runs/transfer-266-responses/sft/four_skills/1e-5/step-30/four_skills/responses-2048.jsonl",
-        "sha256": "a87288e274e3eec5ccd12ff98960a87d268fde14d300b1c43a10e3918f4ff290",
+        "sha256": "e7839a33a20d3a2a09ee4004cf94f745ae0d987e1faac44a410db2eb9ec3f31b",
         "rows": 266
       },
       "learning_rate": "1e-5",
-      "retry_4096": {
-        "path": "data/runs/transfer-266-responses/sft/four_skills/1e-5/step-30/four_skills/retries-4096.jsonl",
-        "sha256": "3bd06129431d36a0b5f71db32d1f16c694ec01adf108fa2ccbc12153d49d453d",
-        "rows": 41
-      }
+      "retry_4096_rows": 41
     },
     {
       "method": "sft",
@@ -277,15 +233,11 @@
       "total": 266,
       "first_pass": {
         "path": "data/runs/transfer-266-responses/sft/four_skills/1e-5/step-30/all_skills/responses-2048.jsonl",
-        "sha256": "0f4ec37ce3ee496cc411804ae8e50a4356a0e8e57f5df262b2842be02f91af08",
+        "sha256": "b521c2887df8c73f85ff23b24ddcce5c2c4a2444168c9e3c64d2a7d6e362f55e",
         "rows": 266
       },
       "learning_rate": "1e-5",
-      "retry_4096": {
-        "path": "data/runs/transfer-266-responses/sft/four_skills/1e-5/step-30/all_skills/retries-4096.jsonl",
-        "sha256": "0c9abace3c83a079a88ef82e5ab40cc6b8da41ebaa15bfa629ac5bb63bd90576",
-        "rows": 54
-      }
+      "retry_4096_rows": 54
     },
     {
       "method": "grpo",

@@ -11,6 +11,6 @@ Use [the evaluation index](manifest.json) to find results by method, training se
 
 Each first-pass file contains 266 responses. `completion` contains the generated answer text, `correct` is the recorded grade, and `truncated` marks a response that hit the output limit. The index provides the file path, row count, and SHA-256 hash. The [GRPO ablation prompts](../ablations/prompts/) preserve the exact inputs for those runs.
 
-For SFT, `responses-2048.jsonl` contains the first pass. Use the matching record from `retries-4096.jsonl` wherever one exists to reproduce the reported combined accuracy. A retry may itself be truncated.
+For SFT, `responses-2048.jsonl` keeps the first pass at the top level and embeds the 4096-token retry under `retry_4096` on the same row. For the reported combined accuracy, use `retry_4096.correct` where present and top-level `correct` otherwise. A retry may itself be truncated. The index records the number of embedded retries as `retry_4096_rows`.
 
 The archive covers the 40 conditions in the 266-question results table.
