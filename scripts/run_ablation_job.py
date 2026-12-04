@@ -91,6 +91,15 @@ JOBS = {
             "trained",
         ),
     },
+    # The same questions in the same order as rl-skill, each showing only its own group's skill.
+    "rl-relevant": {
+        "train": {"prompts": "train_relevant", "max_steps": 60},
+        "evals": evals(
+            "0.8B",
+            ["test_relevant", "test_relevant_3", "test_no_skill", "test_all_skills"],
+            "trained",
+        ),
+    },
     "skills-0.8b": {"evals": evals("0.8B", SKILL_CONDITIONS)},
     "skills-2b": {"evals": evals("2B", SKILL_CONDITIONS)},
     "skills-4b": {

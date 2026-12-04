@@ -59,6 +59,14 @@ ROWS = {
             ("all 39, phase 2 prompt", "rl-skill/test_all_skills"),
         ],
     ),
+    "RL 0.8B, trained with the relevant skill only": (
+        "rl-relevant/test_no_skill",
+        [
+            ("relevant, phase 2 prompt", "rl-relevant/test_relevant"),
+            ("relevant + 3, phase 2 prompt", "rl-relevant/test_relevant_3"),
+            ("all 39, phase 2 prompt", "rl-relevant/test_all_skills"),
+        ],
+    ),
 }
 
 
