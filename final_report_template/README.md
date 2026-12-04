@@ -24,3 +24,31 @@ uv run --no-project --with matplotlib python final_report_template/scripts/plot_
 uv run --no-project --with matplotlib python final_report_template/scripts/plot_difficulty.py
 cd final_report_template && latexmk -pdf -outdir=build main.tex
 ```
+
+## Overleaf and local editing
+
+Overleaf project: https://www.overleaf.com/project/6b124a1d46b88a5b1bcd1296
+
+This directory is the Git-tracked report source. The local editing checkout is
+`/Users/yanzhenshen/Desktop/CS230/final_project/report-workspace/final_report_template/`.
+It was initialized from PR #3, not from an Overleaf ZIP export. There is no automatic
+bidirectional synchronization. Before uploading a changed file, compare it with the current
+Overleaf version and preserve collaborators' edits. Commit source changes here and upload
+only the changed source files and figures to Overleaf. Keep build artifacts local.
+
+### Writing status (2026-12-03)
+
+- Introduction and Related work: template instructions; substantive prose still to be written.
+- Abstract, Dataset, Methods, Conclusion, Contributions and AI Disclosure: template text.
+- Experiments and Results: substantive draft in `experiments.tex`.
+- Appendix: prompt wording, skill-conditioned training comparisons, annotation protocol,
+  hyperparameters and accuracy by difficulty in `appendix_experiments.tex`.
+- Existing relevant bibliography: MATH, LoRA, DeepSeekMath, DAPO, on-policy distillation,
+  Adam and McNemar. ResNet and Transformer are template examples.
+- The draft's OPD main table uses step 40. Later checkpoint results need a separate update.
+
+For today's writing, Introduction should define the procedural-skill input, mathematical
+answer output, motivation, experimental question and key findings. Related work should
+organize prior work around reusable skills/procedural guidance, mathematical reasoning
+and reinforcement learning, and distillation for small language models. Specific new
+citations still need to be researched and verified.

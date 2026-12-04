@@ -6,7 +6,7 @@ from collections import defaultdict
 from math import comb
 from pathlib import Path
 
-ROOT = Path("/Users/ericxia/school/stanford/cs230/small-lm-math-skills")
+ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = json.loads((ROOT / "output/manifest.json").read_text())
 CONDITIONS = ["no_skill", "one_skill", "four_skills", "all_skills"]
 SETTINGS = ["no_skill", "one_skill", "four_skills"]
