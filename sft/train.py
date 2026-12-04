@@ -21,14 +21,14 @@ def load_inputs(arm):
     manifest = json.loads((source / "manifest.json").read_text())
     if not manifest["frozen_for_training"] or sha(data_path) != manifest["train_sha256"]:
         raise ValueError(f"Training data does not match the frozen manifest: {arm}")
-    rows = load_sft_rows(data_path, source / "allowed_training_ids.jsonl")
-    forbidden = set(json.loads((source / "forbidden_ids.json").read_text()))
+    rows = load_sft_rows(data_path, INPUTS / "allowed_training_ids.jsonl")
+    forbidden = set(json.loads((INPUTS / "forbidden_ids.json").read_text()))
     test_ids = {row["problem_id"] for row in read_rows(EVAL / "labels.jsonl")}
     if len(rows) != manifest["examples"] or (forbidden | test_ids) & {
         row["problem_id"] for row in rows
     }:
         raise ValueError(f"Training IDs do not match the approved split: {arm}")
-    config = yaml.safe_load((source / "config.yaml").read_text())
+    config = yaml.safe_load((INPUTS / "config.yaml").read_text())
     if (config["model_name_or_path"], config["model_revision"]) != STUDENT:
         raise ValueError(f"Unexpected student model or revision: {arm}")
     return data_path, rows, manifest, config

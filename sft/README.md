@@ -2,13 +2,13 @@
 
 [Prompt templates and builders](prompts/)
 
-The three runs start from Qwen3.5-0.8B at revision `2fc06364715b967f1860aea9cf38778875588b17`. They train on the same 482 question IDs and the same order. The [frozen input directories](../data/training/sft/) contain the exact training conversations, SHA-256 manifests, allowlists, and the LLaMA-Factory configuration for each run.
+The three runs start from Qwen3.5-0.8B at revision `2fc06364715b967f1860aea9cf38778875588b17`. They train on the same 482 question IDs and the same order. The [frozen input directories](../data/training/sft/) contain each arm’s exact training conversations and SHA-256 manifest. All arms use the same [LLaMA-Factory configuration](../data/training/sft/config.yaml), [allowed IDs](../data/training/sft/allowed_training_ids.jsonl), and [excluded IDs](../data/training/sft/forbidden_ids.json).
 
 | Setting | Training input | Frozen data |
 | --- | --- | --- |
-| `no_skill` | Question and answer instructions | [Data and configuration](../data/training/sft/no_skill/) |
-| `one_skill` | Question and one relevant skill | [Data and configuration](../data/training/sft/one_skill/) |
-| `four_skills` | Question, one relevant skill, and three distractors | [Data and configuration](../data/training/sft/four_skills/) |
+| `no_skill` | Question and answer instructions | [Training data](../data/training/sft/no_skill/) |
+| `one_skill` | Question and one relevant skill | [Training data](../data/training/sft/one_skill/) |
+| `four_skills` | Question, one relevant skill, and three distractors | [Training data](../data/training/sft/four_skills/) |
 
 All three use LoRA rank 32, alpha 64, learning rate `1e-5`, seed 230, BF16, gradient accumulation 16, microbatch 1, and a 4096-token training sequence limit. They train for 60 optimizer steps and save every 10 steps. The no-skill targets use the existing solutions with skill references removed where needed. The one-skill run preserves 474 targets verbatim and uses the solution-only target for the eight demonstrations that originally selected a different candidate. The affected IDs are in its manifest.
 

@@ -2,7 +2,7 @@
 
 | Directory | Contents |
 | --- | --- |
-| [`training/sft/`](training/sft/) | 482 training conversations per arm, with allowlists, configurations, and hashes |
+| [`training/sft/`](training/sft/) | 482 training conversations per arm, with per-arm hashes and shared ID lists and configuration |
 | [`training/grpo/`](training/grpo/) | 558 training prompts per arm |
 | [`training/opd/`](training/opd/) | 482 training prompts per arm, including the exact AWS 3+1 prompts |
 | [`testing/transfer-266/`](testing/transfer-266/) | 266 questions, reference solutions, labels, and four evaluation prompt sets for the project baseline, SFT, and OPD |
