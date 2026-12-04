@@ -4,4 +4,4 @@
 - [figures/](figures/) holds generated report figures.
 - `sft/`, `opd/`, `grpo/`, and `models/` are local run directories created by the training commands. Local weights and optimizer checkpoints are ignored by Git. Cloud jobs can use mounted storage for their checkpoints.
 
-The [main result table](../docs/TRANSFER_266_RESULTS.md) and [training index](../docs/TRAINING_RUNS.md) link to the corresponding runs.
+The [main result table](../docs/main_table.md) and [training index](../docs/TRAINING_RUNS.md) link to the corresponding runs.

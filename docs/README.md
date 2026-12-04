@@ -4,7 +4,7 @@
 
 ## 文档入口
 
-- [训练复现](TRAINING_RUNS.md) 和 [266 题主表](TRANSFER_266_RESULTS.md)
+- [训练复现](TRAINING_RUNS.md) 和 [266 题主表](main_table.md)
 - [交接指南](codex.md)
 - [项目报告](reports/) 和 [Colab notebooks](notebooks/)
 - [数据索引](../data/README.md) 和 [skill 构造代码](../skill/README.md)
@@ -29,7 +29,7 @@
 
 ## 266 题迁移实验
 
-[Base、SFT、GRPO 与 OPD 结果总表](TRANSFER_266_RESULTS.md)。
+[Base、SFT、GRPO 与 OPD 结果总表](main_table.md)。
 
 ## 已完成的早期实验
 

@@ -1,6 +1,6 @@
 # Per-question responses for the 266-question transfer evaluation
 
-Use [the evaluation index](manifest.json) to find results by method, training setting, checkpoint, and the skills shown at test time. Join responses across runs on `problem_id`. [The problem registry](problems.jsonl) contains the question, cluster, and reference answer for each ID. [The results table](../../../docs/TRANSFER_266_RESULTS.md) gives the aggregate scores.
+Use [the evaluation index](manifest.json) to find results by method, training setting, checkpoint, and the skills shown at test time. Join responses across runs on `problem_id`. [The problem registry](problems.jsonl) contains the question, cluster, and reference answer for each ID. [The results table](../../../docs/main_table.md) gives the aggregate scores.
 
 | Method | Completed evaluations and response files |
 | --- | --- |
