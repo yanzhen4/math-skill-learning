@@ -13,8 +13,8 @@ from pathlib import Path
 
 import modal
 
-REPO_URL = "https://github.com/yanzhen4/small-lm-math-skills.git"
-REPO_DIR = "/root/small-lm-math-skills"
+REPO_URL = "https://github.com/yanzhen4/math-skill-learning.git"
+REPO_DIR = "/root/math-skill-learning"
 CREDENTIAL_HELPER = (
     "credential.helper=!f() { echo username=x-access-token; echo password=$GH_TOKEN; }; f"
 )

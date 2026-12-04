@@ -1,6 +1,6 @@
 # OPD 训练与评测任务单
 
-用冻结的 **Qwen3.5-2B** teacher 蒸馏 **Qwen3.5-0.8B** student。交付三组训练、每组第 **40、120 步**的四项评测，共 **24 个正确率**。执行代码位于仓库 `main` 的 [`opd/`](https://github.com/yanzhen4/small-lm-math-skills/tree/main/opd)，三种训练设置统一使用该目录的当前版本。
+用冻结的 **Qwen3.5-2B** teacher 蒸馏 **Qwen3.5-0.8B** student。交付三组训练、每组第 **40、120 步**的四项评测，共 **24 个正确率**。执行代码位于仓库 `main` 的 [`opd/`](https://github.com/yanzhen4/math-skill-learning/tree/main/opd)，三种训练设置统一使用该目录的当前版本。
 
 ## 要跑的实验
 
@@ -25,8 +25,8 @@
 nvidia-smi
 python3.12 --version
 
-git clone https://github.com/yanzhen4/small-lm-math-skills.git
-cd small-lm-math-skills
+git clone https://github.com/yanzhen4/math-skill-learning.git
+cd math-skill-learning
 git rev-parse HEAD
 
 # 如果需要用独立的持久磁盘，在运行 setup.sh 前设置三项路径。

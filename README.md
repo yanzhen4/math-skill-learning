@@ -1,4 +1,4 @@
-# Small LM Math Skills
+# Math Skill Learning
 
 在 266 道迁移题上比较 Qwen3.5-0.8B 基座、SFT、GRPO 和 OPD。三种训练方法各有三种 skill 设置，每种设置使用四种评测条件。
 

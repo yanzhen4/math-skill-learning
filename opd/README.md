@@ -11,8 +11,8 @@ This experiment distills a frozen Qwen3.5-2B teacher into a Qwen3.5-0.8B LoRA st
 Run the commands from the repository root on a Linux machine with an NVIDIA GPU that supports BF16. The original AWS run used a 23 GiB L4 with PyTorch 2.10.0 CUDA 12.8 wheels, Transformers 5.6.0, TRL 0.24.0 and PEFT 0.18.1. Use Python 3.12, a CUDA driver compatible with the 12.8 wheels, and about 30 GiB available for the environment, weights and saved checkpoints. On Ubuntu 24.04, if Python's venv support or a C compiler is missing, run `sudo apt-get install python3.12-venv build-essential`. Use `nvidia-smi` to confirm the driver can see the GPU.
 
 ```bash
-git clone https://github.com/yanzhen4/small-lm-math-skills.git
-cd small-lm-math-skills
+git clone https://github.com/yanzhen4/math-skill-learning.git
+cd math-skill-learning
 
 # Set these to a persistent disk before setup if needed.
 # export HF_HOME=/mnt/persistent/huggingface

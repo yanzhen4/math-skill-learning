@@ -11,7 +11,7 @@ from pathlib import Path
 
 import requests
 
-REPO = "yanzhen4/small-lm-math-skills"
+REPO = "yanzhen4/math-skill-learning"
 RELEASE_NAME = "ablation-models"
 API = f"https://api.github.com/repos/{REPO}"
 UPLOADS = f"https://uploads.github.com/repos/{REPO}"
