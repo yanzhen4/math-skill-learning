@@ -20,7 +20,7 @@ from collections import Counter
 from pathlib import Path
 
 from grpo.failure_modes import abridge, ends_in_repetition
-from grpo.transfer import EVAL_SPLIT_DIR, PROMPTS_DIR, load_skills, read_jsonl, render_skill
+from grpo.transfer import TEST_PROMPTS, TEST_QUESTIONS, load_skills, read_jsonl, render_skill
 from self_derived_skills.reward import last_boxed_content
 
 RUNS = Path(__file__).resolve().parents[1] / "output/runs/ablations"
@@ -52,7 +52,7 @@ def load(evaluation: str) -> dict[str, dict]:
 
 def prompt_rows(evaluation: str) -> dict[str, dict]:
     """Return the prompt rows of an evaluation by problem ID."""
-    rows = read_jsonl(PROMPTS_DIR / f"{evaluation.split('/')[1]}.jsonl")
+    rows = read_jsonl(TEST_PROMPTS / f"{evaluation.split('/')[1]}.jsonl")
     return {row["problem_id"]: row for row in rows}
 
 
@@ -179,9 +179,9 @@ def write_batches(out_dir: Path) -> None:
     """Write the wrong-answer and answer-pair labelling sets."""
     questions = {
         q["problem_id"]: q
-        for q in read_jsonl(EVAL_SPLIT_DIR / "test_questions_with_reference.jsonl")
+        for q in read_jsonl(TEST_QUESTIONS)
     }
-    gold = {r["problem_id"]: r["answer"] for r in read_jsonl(RUNS / "prompts/test_no_skill.jsonl")}
+    gold = {r["problem_id"]: r["answer"] for r in read_jsonl(RUNS / "skill/prompts/test_no_skill.jsonl")}
     skills = load_skills("evaluation")
     rng = random.Random(SEED)
     out_dir.mkdir(parents=True, exist_ok=True)

@@ -13,19 +13,19 @@ skills in GRPO training prompts. Evaluation omits skills.
 
 | Path | Contents |
 | --- | --- |
-| `notebooks/` | Colab entry points: settings, bootstrap, one workflow call |
+| `docs/notebooks/` | Colab entry points: settings, bootstrap, one workflow call |
 | `src/self_derived_skills/prompts.py` | Solver prompts, skill-writing prompts, diagnostic prompts |
 | `src/self_derived_skills/colab.py` | Shared setup, orchestration, evaluation, GitHub data synchronization |
 | `src/self_derived_skills/` | Dataset loading, reward, training, generation and skill selection |
 | `experiments/` | Command-line experiment entry points |
 | `scripts/` | Colab bootstrap/install, dataset export, validation, optional published-score check |
 | `configs/` | Training settings and fixed split manifest |
-| `data/datasets/` | Train (6,493), dev (1,000), MATH-500 (500), with source revisions |
+| [`data/training/math/`](../../data/training/math/) and [`data/testing/math/`](../../data/testing/math/) | Train (6,493), dev (1,000), MATH-500 (500), with source revisions |
 | `output/runs/` | Rollouts, skills, pilot results, evaluations, logs and learning curves |
 | `data/migration_manifest.json` | Original Drive file IDs and checksums of imported experiment data |
 | `configs/checkpoint_storage.json` | Drive storage root and folder mapping |
 | `configs/checkpoint_inventory.json` | Verified inventory of 104 copied model-state files |
-| `reports/` | Proposal and milestone PDFs |
+| `docs/reports/` | Proposal and milestone PDFs |
 | `tests/` | CPU tests and optional training-stack tests |
 
 ## Local terminal with Colab GPUs
@@ -113,7 +113,7 @@ with `--max-minutes`. Reusing a training run name resumes its latest saved check
 a fresh name when changing the experimental condition.
 
 `./colab-run` supports all project workflows, retrieves results, and verifies GPU release
-before syncing GitHub. See [CLI setup and commands](../../docs/COLAB_CLI.md).
+before syncing GitHub. See [CLI setup and commands](../COLAB_CLI.md).
 Jobs run in a remote worker independent of the notebook websocket. The local launcher
 retries startup safely, polls durable status with bounded network waits, and releases the
 GPU after completion or failure. Live logs and status are in `.colab/<RUN_NAME>/remote.log`
@@ -147,11 +147,11 @@ outputs and Git URLs.
 
 | Notebook | Workflow |
 | --- | --- |
-| [Baseline inference](https://colab.research.google.com/github/yanzhen4/small-lm-math-skills/blob/main/notebooks/baseline_inference.ipynb) | Initial model on dev and MATH-500 |
-| [Baseline GRPO](https://colab.research.google.com/github/yanzhen4/small-lm-math-skills/blob/main/grpo/notebooks/baseline_grpo.ipynb) | GRPO without skills and checkpoint evaluation |
-| [Skill pipeline](https://colab.research.google.com/github/yanzhen4/small-lm-math-skills/blob/main/notebooks/skill_pipeline.ipynb) | Rollouts, global bank and pilot |
-| [Skill GRPO](https://colab.research.google.com/github/yanzhen4/small-lm-math-skills/blob/main/grpo/notebooks/skill_grpo.ipynb) | Pilot-gated GRPO with skills, evaluated without them |
-| [GPU probe](https://colab.research.google.com/github/yanzhen4/small-lm-math-skills/blob/main/notebooks/colab_runner.ipynb) | Model checks and step timing |
+| [Baseline inference](https://colab.research.google.com/github/yanzhen4/small-lm-math-skills/blob/main/docs/notebooks/baseline_inference.ipynb) | Initial model on dev and MATH-500 |
+| [Baseline GRPO](https://colab.research.google.com/github/yanzhen4/small-lm-math-skills/blob/main/docs/notebooks/baseline_grpo.ipynb) | GRPO without skills and checkpoint evaluation |
+| [Skill pipeline](https://colab.research.google.com/github/yanzhen4/small-lm-math-skills/blob/main/docs/notebooks/skill_pipeline.ipynb) | Rollouts, global bank and pilot |
+| [Skill GRPO](https://colab.research.google.com/github/yanzhen4/small-lm-math-skills/blob/main/docs/notebooks/skill_grpo.ipynb) | Pilot-gated GRPO with skills, evaluated without them |
+| [GPU probe](https://colab.research.google.com/github/yanzhen4/small-lm-math-skills/blob/main/docs/notebooks/colab_runner.ipynb) | Model checks and step timing |
 
 Run all cells. Change `RUN_NAME` for a new experiment; existing names resume or reuse saved
 results. Text artifacts are committed to `output/runs/<RUN_NAME>/` and pushed every 60 seconds
@@ -200,7 +200,7 @@ uv run python grpo/train.py --config grpo/configs/grpo_math.yaml \
 Based on [Eric's original repository](https://github.com/Ruichu-Xia/self-derived-skills), with
 its Git history retained. Historical artifacts were copied from Eric's shared `runs` folder.
 Original run metadata, metrics, sampling settings and prompts are preserved. This reorganization
-does not rerun training or change the skill pilot gate. See [the design](../../docs/DESIGN.md),
+does not rerun training or change the skill pilot gate. See [the design](../DESIGN.md),
 [data provenance](../../data/README.md), and the reports for experiment details.
 
 ### Multi-skill SFT with LLaMA-Factory
@@ -253,7 +253,7 @@ name when changing data or configuration. Adapter and optimizer state stay under
 intermediate `checkpoint-*` directories also live there. Text snapshots, resolved
 configuration and logs go to `output/runs/<run-name>/` and return locally for GitHub.
 
-`notebooks/skill_sft.ipynb` provides the same workflow and releases its runtime in
+`docs/notebooks/skill_sft.ipynb` provides the same workflow and releases its runtime in
 its final cell. Python implementation lives in `experiments/train_sft.py` and
 `sft/llamafactory.py`. Generation/student prompts remain in
 `src/self_derived_skills/sft_prompts.py`. The older `configs/sft_math.yaml` records

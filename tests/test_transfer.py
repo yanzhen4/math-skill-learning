@@ -5,11 +5,11 @@ import json
 
 import pytest
 
-from self_derived_skills.prompts import build_math_messages
-from self_derived_skills.sft_prompts import STUDENT_PROMPT
 from grpo.transfer import (
-    PROMPTS_DIR,
+    PROMPTS_MANIFEST,
     SKILLS_V2,
+    TEST_PROMPTS,
+    TRAIN_PROMPTS,
     UNSCORABLE_TRAINING_IDS,
     build_prompt_files,
     load_test_questions,
@@ -20,6 +20,8 @@ from grpo.transfer import (
     skill_prompt_rows,
     summarize_transfer,
 )
+from self_derived_skills.prompts import build_math_messages
+from self_derived_skills.sft_prompts import STUDENT_PROMPT
 
 
 def test_test_questions_cover_the_split_with_gold_answers():
@@ -124,11 +126,12 @@ def test_placebo_rows_show_one_seeded_skill_from_another_cluster():
 
 def test_frozen_prompt_files_match_their_manifest_and_the_current_data():
     """Committed prompt files are exactly what the builder produces and what the manifest hashes."""
-    manifest = json.loads((PROMPTS_DIR / "manifest.json").read_text())
+    manifest = json.loads(PROMPTS_MANIFEST.read_text())
     expected = build_prompt_files()
     assert set(expected) < set(manifest)
     for name, rows in expected.items():
-        path = PROMPTS_DIR / f"{name}.jsonl"
+        folder = TRAIN_PROMPTS if name.startswith("train_") else TEST_PROMPTS
+        path = folder / f"{name}.jsonl"
         assert hashlib.sha256(path.read_bytes()).hexdigest() == manifest[name]["sha256"]
         assert read_jsonl(path) == rows
 

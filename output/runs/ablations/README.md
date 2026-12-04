@@ -1,7 +1,7 @@
 # Transfer ablations
 
-Larger-model and RL rows of the [plan](../../../plan.md) table, evaluated on the 266 transfer test
-questions. Each job writes one folder here; [frozen prompts](../../../grpo/inputs/) holds the frozen model inputs and their hashes.
+Larger-model and RL rows of the [plan](../../../docs/plan.md) table, evaluated on the 266 transfer test
+questions. Each job writes one folder here; [training prompts](../../../data/training/grpo/) and [evaluation prompts](../../../data/testing/grpo/) are indexed by the [frozen manifest](../../../data/grpo-prompts-manifest.json).
 
 | Job | What it runs |
 | --- | --- |
@@ -18,7 +18,7 @@ questions. Each job writes one folder here; [frozen prompts](../../../grpo/input
 | `placebo-0.8b`, `placebo-2b` | Base 0.8B and 2B with another cluster's skill, same format |
 | `nocheck-0.8b`, `nocheck-2b` | The plain relevant and placebo conditions without each skill's check |
 
-Each evaluation folder is named after its prompt file in [frozen prompts](../../../grpo/inputs/):
+Each evaluation folder is named after its prompt file in [evaluation prompts](../../../data/testing/grpo/):
 
 | Prompt file | Condition |
 | --- | --- |

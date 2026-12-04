@@ -18,10 +18,13 @@ def main() -> None:
     """Write the exact train, development and final-test records used by this project."""
     train, dev = load_math_splits(Path("configs/math_split.json"))
     test = load_math_500()
-    root = Path("data/datasets")
+    root = Path("output/datasets")
     root.mkdir(parents=True, exist_ok=True)
     for name, problems in (("train", train), ("dev", dev), ("math500", test)):
-        (root / f"{name}.jsonl").write_text(
+        split = "training" if name == "train" else "testing"
+        folder = root / split / "math"
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / f"{name}.jsonl").write_text(
             "".join(json.dumps(asdict(p), ensure_ascii=False) + "\n" for p in problems)
         )
         print(name, len(problems))

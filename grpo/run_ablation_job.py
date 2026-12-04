@@ -17,7 +17,8 @@ from common.paths import OUTPUT, ROOT
 from self_derived_skills.colab import git
 
 RUNS = OUTPUT / "runs" / "ablations"
-PROMPTS = ROOT / "grpo" / "inputs"
+from grpo.transfer import TEST_PROMPTS, TRAIN_PROMPTS
+
 GRPO_CONFIG = ROOT / "grpo/configs/grpo_transfer.yaml"
 SYNC_SECONDS = 60
 EVAL_BATCH_SIZE = 16
@@ -203,7 +204,7 @@ def train(name: str, spec: dict, job_dir: Path, model_dir: Path, push: bool) -> 
             "--checkpoint-root",
             model_dir / name,
             "--prompts",
-            PROMPTS / f"{spec['prompts']}.jsonl",
+            TRAIN_PROMPTS / f"{spec['prompts']}.jsonl",
             "--release-prefix",
             name,
         ],
@@ -218,7 +219,7 @@ def evaluate(name: str, spec: dict, job_dir: Path, model_dir: Path, push: bool) 
         sys.executable,
         "grpo/evaluate.py",
         "--prompts",
-        PROMPTS / f"{spec['prompts']}.jsonl",
+        TEST_PROMPTS / f"{spec['prompts']}.jsonl",
         "--model",
         spec["model"],
         "--output-dir",

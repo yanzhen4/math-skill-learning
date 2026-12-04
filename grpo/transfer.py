@@ -14,9 +14,12 @@ from self_derived_skills.reward import last_boxed_content
 from self_derived_skills.sft_prompts import STUDENT_PROMPT
 
 EVAL_SPLIT_DIR = ROOT / "data/analysis/skill-transfer-315-v3-one-source"
+TEST_QUESTIONS = ROOT / "data/testing/transfer-266/test_questions_with_reference.jsonl"
 TRAINING_REVIEW_DIR = ROOT / "data/analysis/training-cluster-quality-v1/full-review"
 SKILLS_V2 = ROOT / "output/runs/cluster-skills-quarter-v1/all-skill-reviewed-v2/skills.jsonl"
-PROMPTS_DIR = ROOT / "grpo/inputs"
+TRAIN_PROMPTS = ROOT / "data" / "training" / "grpo"
+TEST_PROMPTS = ROOT / "data" / "testing" / "grpo"
+PROMPTS_MANIFEST = ROOT / "data" / "grpo-prompts-manifest.json"
 
 NUM_TEST_QUESTIONS = 266
 NUM_EVAL_CLUSTERS = 39
@@ -40,7 +43,7 @@ def load_test_questions() -> list[dict[str, Any]]:
     `seen_phase1_grpo` marks the questions among the 480 that the phase 1 no-skill GRPO run
     trained on; the source file calls this flag `seen_skill_generation_480`.
     """
-    rows = read_jsonl(EVAL_SPLIT_DIR / "test_questions_with_reference.jsonl")
+    rows = read_jsonl(TEST_QUESTIONS)
     split = json.loads((EVAL_SPLIT_DIR / "cluster_split.json").read_text())
     cluster_of = {pid: c["cluster"] for c in split for pid in c["test_ids"]}
     if len(rows) != NUM_TEST_QUESTIONS or {r["problem_id"] for r in rows} != set(cluster_of):

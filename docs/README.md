@@ -1,6 +1,13 @@
 # 当前材料与已有结果
 
-截至 2026-12-01。实验设计见根目录 [plan.md](../plan.md)，该文件保存最新 Google Doc 的计划原文。
+截至 2026-12-01。实验设计见 [plan.md](plan.md)，该文件保存最新 Google Doc 的计划原文。
+
+## 文档入口
+
+- [训练复现](TRAINING_RUNS.md) 和 [266 题主表](TRANSFER_266_RESULTS.md)
+- [交接指南](codex.md)
+- [项目报告](reports/) 和 [Colab notebooks](notebooks/)
+- [数据索引](../data/README.md) 和 [skill 构造代码](../skill/README.md)
 
 ## 数据与 skill
 
@@ -50,18 +57,18 @@ GRPO表按 [已有Google Doc快照第4节](archive/research-settings-results-goo
 
 | 工作 | 文件 |
 | --- | --- |
-| 题目聚类与划分 | `scripts/cluster_math_methods.py`、`scripts/prepare_skill_transfer_split.py` |
-| 独立解题、答案审核与skill提炼 | `scripts/build_cluster_skills_pilot.py` |
-| 静态审核＋跨题验证＋最多两轮重写 | `scripts/review_cluster_skills_pilot.py` |
-| 按聚类批处理、格式修复与重试 | `scripts/run_cluster_skill_batches.py` |
-| 全量来源题草稿生成 | `scripts/run_all_skill_drafts.py` |
-| v2静态修订与公式检查 | `scripts/revise_all_skill_drafts_v2.py`、`scripts/check_skill_revision_v2.py` |
+| 题目聚类与划分 | `skill/cluster_math_methods.py`、`skill/prepare_skill_transfer_split.py` |
+| 独立解题、答案审核与skill提炼 | `skill/build_cluster_skills_pilot.py` |
+| 静态审核＋跨题验证＋最多两轮重写 | `skill/review_cluster_skills_pilot.py` |
+| 按聚类批处理、格式修复与重试 | `skill/run_cluster_skill_batches.py` |
+| 全量来源题草稿生成 | `skill/run_all_skill_drafts.py` |
+| v2静态修订与公式检查 | `skill/revise_all_skill_drafts_v2.py`、`skill/check_skill_revision_v2.py` |
 | SFT轨迹预览 | `scripts/build_sft_preview.py` |
 | AWS运行入口与设置 | [AWS README](../scripts/aws/README.md)、`scripts/aws/` |
 
 ## 文档快照
 
-- [plan.md](../plan.md)：最新数据划分、baseline空表及skill构造计划。
+- [plan.md](plan.md)：最新数据划分、baseline空表及skill构造计划。
 - [早期Google Doc](archive/research-settings-results-google-doc.md)：旧设置、结果和历史计划原文。
 - [旧仓库README](archive/legacy-repository-readme.md)：早期Colab CLI流程与使用说明。
 

@@ -15,7 +15,7 @@
 - 三组各自保留第 **20、40、60、80、100、120 步**的可续训 checkpoint。每组第 120 步已处理 480 题次，第 121 步处理最后 2 道题。报告里用第 120 步和 GRPO 第 60 步的 480 题次对齐。
 - 第 **40** 步和第 **120** 步分别在同一批 **266 道迁移题**上测四个设置。候选设置为无 skill、1 个相关 v2 skill、1 个相关 + 3 个干扰、全部 39 个。
 - 评测用仓库里冻结的 **AWS v2 prompt**，greedy、thinking off、上限 **2048 新 tokens**。按最终 `\boxed{...}` 答案判分，报告正确题数和百分比。
-- 数据随仓库提供。训练见 [`inputs/train/`](inputs/train/)，测试 prompt 和标签见 [冻结评测输入](../data/transfer-eval/)。`python -m opd.verify` 检查文件哈希、skill 来源和训练／测试题目隔离。
+- 数据随仓库提供。训练见 [`data/training/opd/`](../data/training/opd/)，测试 prompt 和标签见 [冻结评测输入](../data/testing/transfer-266/)。`python -m opd.verify` 检查文件哈希、skill 来源和训练／测试题目隔离。
 
 ## 1. 安装环境和下载模型
 

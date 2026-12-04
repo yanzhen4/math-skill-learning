@@ -11,9 +11,7 @@ from common.io import read_rows, save, sha
 from common.paths import OUTPUT, STUDENT
 from sft.data import load_sft_rows
 from sft.llamafactory import prepare_factory_data
-from sft.settings import ARMS, EVAL
-
-INPUTS = Path(__file__).resolve().parent / "inputs"
+from sft.settings import ARMS, EVAL, INPUTS
 
 
 def load_inputs(arm):

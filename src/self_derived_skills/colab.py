@@ -210,7 +210,7 @@ class Experiment:
         bank = self.run_dir / "bank" / "global_bank.json"
         common = ["--config", self.config, "--batch-size", batch_size]
         self.command(
-            "experiments/collect_rollouts.py",
+            "skill/collect_rollouts.py",
             *common,
             "--output-dir",
             rollouts,
@@ -218,7 +218,7 @@ class Experiment:
             max_steps,
         )
         self.command(
-            "experiments/build_skill_bank.py",
+            "skill/build_skill_bank.py",
             "--config",
             self.config,
             "--rollouts",
@@ -229,7 +229,7 @@ class Experiment:
         for condition in ("no-skills", "with-skills"):
             extra = ["--skill-bank", bank] if condition == "with-skills" else []
             self.command(
-                "experiments/collect_rollouts.py",
+                "skill/collect_rollouts.py",
                 *common,
                 "--output-dir",
                 self.run_dir / "pilot" / condition,
@@ -240,7 +240,7 @@ class Experiment:
                 *extra,
             )
         self.command(
-            "experiments/check_skill_pilot.py",
+            "skill/check_skill_pilot.py",
             "--no-skills",
             self.run_dir / "pilot" / "no-skills",
             "--with-skills",

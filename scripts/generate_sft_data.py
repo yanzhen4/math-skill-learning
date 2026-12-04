@@ -37,7 +37,7 @@ def write_lines(path, rows):
 def prepare():
     bank = json.loads((ROOT/'output/runs/opus-static-480-v1/bank.json').read_text())['entries']
     evidence = {x['problem_id']: x for x in lines(ROOT/'output/runs/opus-static-480-v1/inputs.jsonl')}
-    train = {x['problem_id']: x for x in lines(ROOT/'data/datasets/train.jsonl')}
+    train = {x['problem_id']: x for x in lines(ROOT/'data/training/math/train.jsonl')}
     words = [set(re.findall(r'[a-z]+', x['skill'].lower())) for x in bank]
     rows = []
     for i, source in enumerate(bank):

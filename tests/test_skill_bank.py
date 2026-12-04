@@ -5,7 +5,7 @@ import pytest
 
 pytest.importorskip("sklearn")
 
-from self_derived_skills.skill_bank import select_central_skills  # noqa: E402
+from skill.skill_bank import select_central_skills  # noqa: E402
 
 
 def make_cluster(axis, size):

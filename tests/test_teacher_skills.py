@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from self_derived_skills.source_comparison import summarize_source_comparison
-from self_derived_skills.teacher_skills import parse_skill, prepare_inputs
+from skill.source_comparison import summarize_source_comparison
+from skill.teacher_skills import parse_skill, prepare_inputs
 
 
 def test_inputs_preserve_all_attempts_and_exclude_reference_fields():

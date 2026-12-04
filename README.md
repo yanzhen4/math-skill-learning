@@ -4,10 +4,13 @@
 
 | 内容 | 入口 |
 | --- | --- |
-| 实验计划与 baseline 对照表 | [plan.md](plan.md) |
+| 实验计划与 baseline 对照表 | [plan.md](docs/plan.md) |
+| 接手指引 | [docs/codex.md](docs/codex.md) |
 | 已有数据、skill版本、代码入口与实验结果 | [docs/README.md](docs/README.md) |
-| 生成与审核 prompt | [prompts/README.md](prompts/README.md) |
-| 训练／评估题目与聚类 | [data/analysis/](data/analysis/) |
+| 生成与审核 prompt | [skill/prompts/README.md](skill/prompts/README.md) |
+| 完整训练／测试数据 | [data/README.md](data/README.md) |
+| Skill 构造 | [skill/README.md](skill/README.md) |
+| 报告和 notebooks | [docs/reports/](docs/reports/) · [docs/notebooks/](docs/notebooks/) |
 | Skill原稿和修订版 | [output/runs/cluster-skills-quarter-v1/README.md](output/runs/cluster-skills-quarter-v1/README.md) |
 | AWS运行说明 | [scripts/aws/README.md](scripts/aws/README.md) |
 | 迁移消融：较大模型与RL（Modal任务与结果） | [output/runs/ablations/README.md](output/runs/ablations/README.md) |
@@ -18,11 +21,13 @@
 
 | 目录 | 内容 |
 | --- | --- |
-| [`grpo/`](grpo/) | TRL 训练、奖励与采样、GRPO 配置、冻结 prompts、Modal 任务与分析脚本 |
-| [`sft/`](sft/) | LoRA SFT 训练、截断补测和三组冻结训练数据 |
-| [`opd/`](opd/) | OPD 下载、安装、训练、评测和训练输入 |
+| [`grpo/`](grpo/) | TRL 训练、奖励与采样、GRPO 配置、Modal 任务与分析脚本 |
+| [`sft/`](sft/) | LoRA SFT 训练和截断补测 |
+| [`opd/`](opd/) | OPD 下载、安装、训练和评测 |
 | [`common/`](common/) | 三种方法都用到的推理、答案判分、文件读写和项目路径 |
-| [`data/`](data/) | 固定数据集、题目划分和共享评测输入 |
+| [`data/`](data/) | `training/` 和 `testing/` 下的冻结输入、题目划分与来源 |
+| [`skill/`](skill/) | 聚类、skill 提炼、审核、改写和 prompt 模板 |
+| [`docs/`](docs/) | 使用说明、报告和 notebooks |
 | [`output/`](output/) | 逐题回答、训练记录、评测指标、生成的图表及新任务的默认输出 |
 | [`src/`](src/) | 早期实验与技能生成流程保留的工具接口 |
 

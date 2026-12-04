@@ -13,7 +13,7 @@ def main():
     drive = Path('/content/drive/MyDrive/CS230-self-derived-skills-checkpoints')
     name = os.environ.get('CS230_SFT_RUN', 'sft-lf-sonnet480-lr1e-5-60steps-seed230')
     lr = os.environ.get('CS230_SFT_LR', '1e-5')
-    eval_prompts = os.environ.get('CS230_EVAL_PROMPTS', 'data/datasets/math500_sft_eval50_prompts.jsonl')
+    eval_prompts = os.environ.get('CS230_EVAL_PROMPTS', 'data/testing/math/math500_sft_eval50_prompts.jsonl')
     checkpoint = drive / name
     if name == 'sft-lf-sonnet480-lr1e-5-60steps-seed230':
         assert (checkpoint / 'final_adapter/checkpoint-20/trainer_state.json').is_file(), 'Expected checkpoint20 missing'

@@ -28,19 +28,19 @@ PROMPT=train_relevant
 OUT="output/grpo/$JOB"
 python -m grpo.train \
   --config "output/runs/ablations/$JOB/train/grpo_config.yaml" \
-  --prompts "grpo/inputs/$PROMPT.jsonl" \
+  --prompts "data/training/grpo/$PROMPT.jsonl" \
   --output-dir "$OUT/train" --checkpoint-root "$OUT/checkpoints" --max-steps 60
 
 for CONDITION in test_no_skill test_relevant test_relevant_3 test_all_skills; do
   python -m grpo.evaluate \
     --model 0.8B --batch-size 16 --max-new-tokens 2048 \
-    --prompts "grpo/inputs/$CONDITION.jsonl" \
+    --prompts "data/testing/grpo/$CONDITION.jsonl" \
     --adapter "$OUT/checkpoints/final_adapter" --output-dir "$OUT/eval/$CONDITION"
 done
 ```
 
 ## OPD reproduction
 
-The [OPD handoff](../opd/README.md) covers all three settings, pinned student and teacher weights, the shared 482-question training pool, rollout configuration, and evaluation. The 3+1 runner saves and evaluates checkpoint 40 before resuming to step 121, then evaluates checkpoint 120, as in the AWS run. The main table uses checkpoint 40. Each OPD replicate uses the [frozen evaluation prompts](../data/transfer-eval/).
+The [OPD handoff](../opd/README.md) covers all three settings, pinned student and teacher weights, the shared 482-question training pool, rollout configuration, and evaluation. The 3+1 runner saves and evaluates checkpoint 40 before resuming to step 121, then evaluates checkpoint 120, as in the AWS run. The main table uses checkpoint 40. Each OPD replicate uses the [frozen evaluation prompts](../data/testing/transfer-266/).
 
 Training commands produce local checkpoint files. The GitHub release contains the GRPO adapters. The SFT and OPD training packages include configurations and data for reproducing their checkpoints.

@@ -9,7 +9,7 @@ Use [the evaluation index](manifest.json) to find results by method, training se
 | GRPO | No-skill training ([no-skill evaluation](../ablations/rl-noskill/test_no_skill/results.jsonl), [other three conditions](../ablations/skills-rl-noskill/)), [one-skill training](../ablations/rl-relevant/), and [3+1 training](../ablations/rl-skill/) |
 | OPD | [No skill, step 40](opd/no_skill/step-40/), [one relevant skill, step 40](opd/one_skill/step-40/), and [one relevant skill plus three distractors, step 40](opd/four_skills/step-40/) |
 
-Each first-pass file contains 266 responses. `completion` contains the generated answer text, `correct` is the recorded grade, and `truncated` marks a response that hit the output limit. The index provides the file path, row count, and SHA-256 hash. The [GRPO ablation prompts](../../../grpo/inputs/) preserve the exact inputs for those runs.
+Each first-pass file contains 266 responses. `completion` contains the generated answer text, `correct` is the recorded grade, and `truncated` marks a response that hit the output limit. The index provides the file path, row count, and SHA-256 hash. The [GRPO ablation prompts](../../../data/testing/grpo/) preserve the exact inputs for those runs.
 
 For SFT, `responses-2048.jsonl` keeps the first pass at the top level and embeds the 4096-token retry under `retry_4096` on the same row. For the reported combined accuracy, use `retry_4096.correct` where present and top-level `correct` otherwise. A retry may itself be truncated. The index records the number of embedded retries as `retry_4096_rows`.
 

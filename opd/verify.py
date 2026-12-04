@@ -1,9 +1,8 @@
 """Validate the bundled prompts, labels, and v2 skill provenance offline."""
-import hashlib
 import json
 import random
 
-from common.io import jsonl, read_rows, sha
+from common.io import read_rows, sha
 from common.paths import STUDENT
 from opd.settings import CONDITIONS, EVAL, EVAL_TOKENS, LIBRARY, TRAIN
 
@@ -80,9 +79,10 @@ def verify():
             + "\n\n".join(candidates)
         )
         four_skill_rows.append(dict(plain, messages=[dict(role="user", content=content)]))
-    digest = hashlib.sha256(jsonl(four_skill_rows).encode("utf-8")).hexdigest()
-    assert digest == training_manifest["prompt_sha256"]["four_skills"]
-    arms["four_skills"] = four_skill_rows
+    four_skills_path = TRAIN / "four_skills.jsonl"
+    assert sha(four_skills_path) == training_manifest["prompt_sha256"]["four_skills"]
+    arms["four_skills"] = read_rows(four_skills_path)
+    assert arms["four_skills"] == four_skill_rows
     label_path = EVAL / "labels.jsonl"
     assert sha(label_path) == eval_manifest["labels_sha256"]
     labels = {row["problem_id"]: row["answer"] for row in read_rows(label_path)}

@@ -18,7 +18,7 @@ class MathEvalCallback(TrainerCallback):
     def __init__(self, tokenizer, output: Path, checkpoint_root: Path, config: dict, source=None):
         self.tokenizer = tokenizer
         self.output = output
-        source = Path(source or 'data/datasets/math500_sft_eval50_prompts.jsonl')
+        source = Path(source or 'data/testing/math/math500_sft_eval50_prompts.jsonl')
         self.rows = [json.loads(line) for line in source.read_text().splitlines()]
         assert len(self.rows) == 50 and len({r['problem_id'] for r in self.rows}) == 50
         identity = {'prompts_sha256': hashlib.sha256(source.read_bytes()).hexdigest(),

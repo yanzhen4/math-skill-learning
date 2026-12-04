@@ -14,7 +14,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
-from grpo.transfer import EVAL_SPLIT_DIR, PROMPTS_DIR, load_skills, read_jsonl, render_skill
+from grpo.transfer import TEST_PROMPTS, TEST_QUESTIONS, load_skills, read_jsonl, render_skill
 from self_derived_skills.reward import last_boxed_content
 
 RUNS = Path(__file__).resolve().parents[1] / "output/runs/ablations"
@@ -46,7 +46,7 @@ def load(evaluation: str) -> dict[str, dict]:
 
 def shown_skill(evaluation: str) -> dict[str, str]:
     """Return the skill group shown first to each question in an evaluation's prompt file."""
-    rows = read_jsonl(PROMPTS_DIR / f"{evaluation.split('/')[1]}.jsonl")
+    rows = read_jsonl(TEST_PROMPTS / f"{evaluation.split('/')[1]}.jsonl")
     return {row["problem_id"]: row["candidate_groups"][0] for row in rows}
 
 
@@ -68,9 +68,9 @@ def write_batches(out_dir: Path) -> None:
     """Write every wrong answer, without its model or condition, as shuffled batches and a key."""
     questions = {
         q["problem_id"]: q
-        for q in read_jsonl(EVAL_SPLIT_DIR / "test_questions_with_reference.jsonl")
+        for q in read_jsonl(TEST_QUESTIONS)
     }
-    gold = {r["problem_id"]: r["answer"] for r in read_jsonl(RUNS / "prompts/test_no_skill.jsonl")}
+    gold = {r["problem_id"]: r["answer"] for r in read_jsonl(RUNS / "skill/prompts/test_no_skill.jsonl")}
     skills = load_skills("evaluation")
     items, key = [], []
     for (model, condition), evaluation in CELLS.items():
@@ -180,7 +180,7 @@ def print_tables() -> None:
         "Spirals: started by the skill's check",
         spirals,
     )
-    gold = {r["problem_id"]: r["answer"] for r in read_jsonl(RUNS / "prompts/test_no_skill.jsonl")}
+    gold = {r["problem_id"]: r["answer"] for r in read_jsonl(RUNS / "skill/prompts/test_no_skill.jsonl")}
     print("\n### Ran out of tokens after already writing the correct answer\n")
     print("Integer answers of at least 10 only.\n")
     print('| Model | Condition | Checked | Had written "= answer" |')

@@ -23,7 +23,7 @@ from grpo.transfer import read_jsonl
 from self_derived_skills.data import load_math_splits
 from self_derived_skills.model import load_model_and_tokenizer
 from self_derived_skills.run_record import write_run_record
-from self_derived_skills.skills import load_skill_bank
+from skill.skills import load_skill_bank
 
 
 class TrainingLogWriter(TrainerCallback):

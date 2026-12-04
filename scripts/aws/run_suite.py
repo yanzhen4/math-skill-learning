@@ -75,7 +75,7 @@ def main():
     assert prompt_hash == 'c0f86deee74dc3d2f369800a04bd1766b8aa5e1a2b9ad427af1408e1c2ef4cc4'
     prompt_ids = {json.loads(line)['problem_id'] for line in prompts.read_text().splitlines()}
     assert len(prompt_ids) == 50
-    common = ['experiments/evaluate_oracle_skills.py', '--skills-run', str(SKILLS)]
+    common = ['skill/evaluate_oracle_skills.py', '--skills-run', str(SKILLS)]
     preflight = OUT/'adapter_preflight'
     if not (preflight/'adapter_load_audit.json').is_file():
         run('adapter_preflight', common + ['--adapter', str(FIRST), '--output-dir', str(preflight), '--verify-only'])

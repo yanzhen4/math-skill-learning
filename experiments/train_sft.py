@@ -24,7 +24,7 @@ def main() -> None:
     parser.add_argument("--max-steps", type=int, default=60)
     parser.add_argument("--learning-rate", type=float)
     parser.add_argument("--prepare-only", action="store_true")
-    parser.add_argument("--eval-prompts", type=Path, default=Path("data/datasets/math500_sft_eval50_prompts.jsonl"))
+    parser.add_argument("--eval-prompts", type=Path, default=Path("data/testing/math/math500_sft_eval50_prompts.jsonl"))
     args = parser.parse_args()
     from transformers import AutoTokenizer
 
@@ -40,7 +40,7 @@ def main() -> None:
     output.mkdir(parents=True, exist_ok=True)
     frozen = output / "sft_train_snapshot.jsonl"
     rows = load_sft_rows(
-        frozen if frozen.exists() else args.data, Path("data/datasets/train.jsonl")
+        frozen if frozen.exists() else args.data, Path("data/training/math/train.jsonl")
     )
     tokenizer = AutoTokenizer.from_pretrained(
         config["model_name_or_path"], revision=config["model_revision"]

@@ -31,10 +31,12 @@ def smoke(output: Path) -> None:
     torch.cuda.synchronize()
     final = float(torch.nn.functional.mse_loss(model(x), target).item())
     assert final < initial * 0.001, (initial, final)
-    counts = {
-        name: sum(1 for _ in open(f"data/datasets/{name}.jsonl"))
-        for name in ("train", "dev", "math500")
+    snapshots = {
+        "train": Path("data/training/math/train.jsonl"),
+        "dev": Path("data/testing/math/dev.jsonl"),
+        "math500": Path("data/testing/math/math500.jsonl"),
     }
+    counts = {name: len(path.read_text().splitlines()) for name, path in snapshots.items()}
     assert counts == {"train": 6493, "dev": 1000, "math500": 500}
     result = {
         "gpu": torch.cuda.get_device_name(0),
@@ -108,7 +110,7 @@ def main() -> None:
             experiment.baseline_inference(args.batch_size, published_score_check=False)
         elif args.workflow == "skill-source-eval":
             experiment.command(
-                "experiments/evaluate_source_skills.py",
+                "skill/evaluate_source_skills.py",
                 "--output-dir",
                 output,
                 "--skills-run",
@@ -117,7 +119,7 @@ def main() -> None:
             )
         elif args.workflow == "teacher-source-eval":
             experiment.command(
-                "experiments/evaluate_teacher_sources.py",
+                "skill/evaluate_teacher_sources.py",
                 "--output-dir",
                 output,
                 "--skills-run",

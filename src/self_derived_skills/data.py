@@ -31,7 +31,7 @@ MATH_500_SIZE = 500
 
 # Evaluating every checkpoint on the full dev set would take hours on a T4.
 DEV_SUBSET_SIZE = 200
-DATASET_DIR = Path(__file__).resolve().parents[2] / "data" / "datasets"
+DATA_ROOT = Path(__file__).resolve().parents[2] / "data"
 
 
 @dataclass(frozen=True)
@@ -91,10 +91,11 @@ def load_math_train() -> list[MathProblem]:
 
 def load_snapshot(name: str, expected_size: int) -> list[MathProblem] | None:
     """Read a versioned dataset snapshot and verify its IDs, count and source revision."""
-    path = DATASET_DIR / f"{name}.jsonl"
+    split = "training" if name == "train" else "testing"
+    path = DATA_ROOT / split / "math" / f"{name}.jsonl"
     if not path.exists():
         return None
-    sources = json.loads((DATASET_DIR / "sources.json").read_text())
+    sources = json.loads((DATA_ROOT / "sources.json").read_text())
     source = "math500" if name == "math500" else "math"
     revision = MATH_500_REVISION if source == "math500" else MATH_REVISION
     if sources[source]["revision"] != revision:

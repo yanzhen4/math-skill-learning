@@ -11,10 +11,10 @@ import json
 import re
 from math import comb
 
-from common.paths import OUTPUT, ROOT
+from common.paths import OUTPUT
+from grpo.transfer import TEST_PROMPTS
 
 RUNS = OUTPUT / "runs" / "ablations"
-PROMPTS = ROOT / "grpo" / "inputs"
 
 # Row name -> (no-skill evaluation, [(condition label, skill evaluation), ...]); "job/folder" paths.
 ROWS = {
@@ -134,7 +134,7 @@ def accuracy(rows: dict[str, dict]) -> float:
 
 def selected_relevant_rate(evaluation: str) -> float | None:
     """Return how often "Selected skill: S#" names the relevant skill, or None without one."""
-    prompt_file = PROMPTS / f"{evaluation.split('/')[1]}.jsonl"
+    prompt_file = TEST_PROMPTS / f"{evaluation.split('/')[1]}.jsonl"
     truth = {r["problem_id"]: r["relevant_skill"] for r in map(json.loads, prompt_file.open())}
     rows = load(evaluation)
     if any(truth[p] is None for p in rows):

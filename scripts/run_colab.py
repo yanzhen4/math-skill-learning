@@ -48,7 +48,7 @@ def release_verified(client, endpoint: str, attempts: int = 3) -> None:
 def make_snapshot(destination: Path) -> None:
     """Bundle source and text data, including local edits, without credentials or model files."""
     allowed = {"src", "scripts", "experiments", "configs", "data", "requirements",
-               "common", "grpo", "opd", "sft"}
+               "common", "grpo", "opd", "sft", "skill"}
     with tarfile.open(destination, "w:gz") as archive:
         for path in ROOT.rglob("*"):
             relative = path.relative_to(ROOT)

@@ -45,7 +45,7 @@ dev = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/self_derived_skills", "common", "grpo", "opd", "sft"]
+packages = ["src/self_derived_skills", "common", "grpo", "opd", "sft", "skill"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

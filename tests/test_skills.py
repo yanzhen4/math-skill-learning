@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from self_derived_skills.skills import load_skill_bank, rejection_reason, select_attempts
+from skill.skills import load_skill_bank, rejection_reason, select_attempts
 
 PROBLEM = "Find the sum of 7 and 5."
 

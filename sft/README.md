@@ -1,12 +1,12 @@
 # LoRA SFT for the 266-question transfer study
 
-The three runs start from Qwen3.5-0.8B at revision `2fc06364715b967f1860aea9cf38778875588b17`. They train on the same 482 question IDs and the same order. The [frozen input directories](inputs/) contain the exact training conversations, SHA-256 manifests, allowlists, and the LLaMA-Factory configuration for each run.
+The three runs start from Qwen3.5-0.8B at revision `2fc06364715b967f1860aea9cf38778875588b17`. They train on the same 482 question IDs and the same order. The [frozen input directories](../data/training/sft/) contain the exact training conversations, SHA-256 manifests, allowlists, and the LLaMA-Factory configuration for each run.
 
 | Setting | Training input | Frozen data |
 | --- | --- | --- |
-| `no_skill` | Question and answer instructions | [Data and configuration](inputs/no_skill/) |
-| `one_skill` | Question and one relevant skill | [Data and configuration](inputs/one_skill/) |
-| `four_skills` | Question, one relevant skill, and three distractors | [Data and configuration](inputs/four_skills/) |
+| `no_skill` | Question and answer instructions | [Data and configuration](../data/training/sft/no_skill/) |
+| `one_skill` | Question and one relevant skill | [Data and configuration](../data/training/sft/one_skill/) |
+| `four_skills` | Question, one relevant skill, and three distractors | [Data and configuration](../data/training/sft/four_skills/) |
 
 All three use LoRA rank 32, alpha 64, learning rate `1e-5`, seed 230, BF16, gradient accumulation 16, microbatch 1, and a 4096-token training sequence limit. They train for 60 optimizer steps and save every 10 steps. The no-skill targets use the existing solutions with skill references removed where needed. The one-skill run preserves 474 targets verbatim and uses the solution-only target for the eight demonstrations that originally selected a different candidate. The affected IDs are in its manifest.
 
@@ -42,4 +42,4 @@ OUT="output/sft/$ARM"
 
 Training resumes from the latest checkpoint when run again with the same arm and output directory. A completed run saves the final adapter under `final_adapter/`.
 
-The evaluator uses the [frozen 266 test prompts and labels](../data/transfer-eval/). It runs the four conditions with greedy decoding, thinking off, and a 2048-token output cap. It reruns only truncated responses at 4096 tokens and uses the retry for that problem's final grade. For a single condition, pass `--conditions no_skill`, `one_skill`, `four_skills`, or `all_skills`. Each condition writes a `responses.jsonl` with retries nested in the original rows, along with a metrics file. Use the matching checkpoint and learning rate when comparing with the [main results](../docs/TRANSFER_266_RESULTS.md).
+The evaluator uses the [frozen 266 test prompts and labels](../data/testing/transfer-266/). It runs the four conditions with greedy decoding, thinking off, and a 2048-token output cap. It reruns only truncated responses at 4096 tokens and uses the retry for that problem's final grade. For a single condition, pass `--conditions no_skill`, `one_skill`, `four_skills`, or `all_skills`. Each condition writes a `responses.jsonl` with retries nested in the original rows, along with a metrics file. Use the matching checkpoint and learning rate when comparing with the [main results](../docs/TRANSFER_266_RESULTS.md).
