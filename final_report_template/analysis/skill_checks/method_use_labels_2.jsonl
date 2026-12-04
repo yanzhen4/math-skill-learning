@@ -1,0 +1,47 @@
+{"id": "m094", "method": "skill", "evidence": "\\binom{16}{15} = \\binom{16}{16-15} = \\binom{16}{1}", "why": "Uses the symmetry reduction to k=1 and then evaluates."}
+{"id": "m095", "method": "skill", "evidence": "57 = -33 + (n-1)5", "why": "Solves (L-a)/d + 1 via the nth-term formula, equivalent to the card's count."}
+{"id": "m096", "method": "skill", "evidence": "3\\left(x^2 + \\frac{1}{3}x\\right) - 4", "why": "Factors a out and completes the square exactly as the card describes."}
+{"id": "m097", "method": "skill", "evidence": "(-5)(-4) - (3)(4)", "why": "Applies ad - bc with parenthesized negatives."}
+{"id": "m098", "method": "skill", "evidence": "\\frac{n!}{n_1! \\cdot n_2! \\cdot \\dots \\cdot n_k!}", "why": "Counts letter multiplicities and applies n!/(k1! k2! ...)."}
+{"id": "m099", "method": "skill", "evidence": "x = \\rho \\sin\\phi \\cos\\theta", "why": "Uses the card's three conversion formulas with special-angle values."}
+{"id": "m100", "method": "skill", "evidence": "The GCF is found by taking the lowest power of the common prime factors.", "why": "Prime-factorizes both numbers and takes the minimum exponent."}
+{"id": "m101", "method": "skill", "evidence": "2008 = 1 + (n - 1) \\times 3", "why": "Solves for n from the last term, equivalent to (L-a)/d + 1."}
+{"id": "m102", "method": "skill", "evidence": "substitute the result from Step 1 ($11$) into the function", "why": "Evaluates inner g(2) first then substitutes into the outer one."}
+{"id": "m103", "method": "skill", "evidence": "In the third quadrant, the angle $\\theta$ is given by:\n$$\\theta = \\pi + \\theta_{\\text{ref}}$$", "why": "Computes r, a reference angle, and the QIII angle pi+alpha as in the card."}
+{"id": "m104", "method": "skill", "evidence": "the point lies on the positive y-axis.", "why": "Computes r and handles the axis case giving pi/2."}
+{"id": "m105", "method": "other", "evidence": "K = \\frac{1}{2} \\times \\text{base} \\times \\text{height}", "why": "Uses r=K/s and s, but gets the area from an altitude via Pythagoras rather than Heron's formula."}
+{"id": "m106", "method": "skill", "evidence": "$$ 510^\\circ - 360^\\circ = 150^\\circ $$", "why": "Reduces mod 360, finds QII reference angle 30, and applies the sign."}
+{"id": "m107", "method": "skill", "evidence": "\\begin{pmatrix} -5 + 0 \\\\ 1 + 8 \\\\ -4 + (-4) \\end{pmatrix}", "why": "Adds the vectors entry by entry."}
+{"id": "m108", "method": "skill", "evidence": "(5)(-4) + (5)(3i) + (-3i)(-4) + (-3i)(3i)", "why": "Expands four terms, sets i^2=-1, and groups real and imaginary parts."}
+{"id": "m109", "method": "skill", "evidence": "\\binom{13}{9} = \\binom{13}{13-9} = \\binom{13}{4}", "why": "Uses symmetry and then cancels factors against k! as in the card."}
+{"id": "m110", "method": "skill", "evidence": "1050^\\circ = 2 \\times 360^\\circ + 330^\\circ", "why": "Reduces mod 360, finds QIV reference angle 30, and applies the sign."}
+{"id": "m111", "method": "skill", "evidence": "$$2x^2 + 10x + 3x + 15$$", "why": "Expands the binomial product and combines like terms."}
+{"id": "m112", "method": "skill", "evidence": "$$\\theta = 2\\pi - \\frac{\\pi}{3}$$", "why": "Computes r, reference angle, and the QIV angle 2pi-alpha."}
+{"id": "m113", "method": "skill", "evidence": "$$-2x^2 + 4x + 5 = -2(x^2 - 2x) + 5$$", "why": "Factors out a and completes the square per the card."}
+{"id": "m114", "method": "skill", "evidence": "z_{\\text{new}} = (x \\cos \\theta - y \\sin \\theta) + i(x \\sin \\theta + y \\cos \\theta)", "why": "Uses the expanded form of multiplying by cis(theta) with exact cos/sin values."}
+{"id": "m115", "method": "skill", "evidence": "$$16^{7/4} = (16^{1/4})^7 = 2^7$$", "why": "Takes the root first then the power, as in the card."}
+{"id": "m116", "method": "other", "evidence": "\\binom{133}{133} = \\frac{133!}{133!(133-133)!}", "why": "Plugs into the factorial definition instead of using symmetry or the falling-factorial reduction."}
+{"id": "m117", "method": "skill", "evidence": "$$x^2 + x + 1 = (x + 2)(x + 1)$$", "why": "Records excluded x=-1, multiplies by the denominator, solves, and checks."}
+{"id": "m118", "method": "skill", "evidence": "$$ 600^\\circ - 360^\\circ = 240^\\circ $$", "why": "Reduces mod 360, finds QIII reference angle 60, and applies the negative sign."}
+{"id": "m119", "method": "skill", "evidence": "Distribute $2x$ to each term inside the parentheses.", "why": "Applies the distributive property and multiplies out as the card describes."}
+{"id": "m120", "method": "skill", "evidence": "Evaluate the inner function $g(2)$.", "why": "Evaluates the inner function first then substitutes into f."}
+{"id": "m121", "method": "skill", "evidence": "i \\times (-i) = -i^2", "why": "Distributes and replaces i^2 with -1, then groups real and imaginary parts."}
+{"id": "m122", "method": "skill", "evidence": "n = \\frac{48 - (-36)}{7} + 1", "why": "Uses (L-a)/d + 1 with an integer quotient."}
+{"id": "m123", "method": "skill", "evidence": "We start by testing divisibility by the smallest prime numbers", "why": "Does trial division by increasing primes and checks the cofactor up to its square root."}
+{"id": "m124", "method": "skill", "evidence": "Evaluate the inner expression $(2\\star 10)$", "why": "Substitutes into the operation innermost first."}
+{"id": "m125", "method": "skill", "evidence": "compare the equation $x^2 = y$ with the standard form $x^2 = 4py$", "why": "Gets p=1/4 (the card's 1/(4a)) and places the focus above the vertex at (0,p)."}
+{"id": "m126", "method": "skill", "evidence": "x = -\\frac{b}{2a}", "why": "Uses the vertex x* = -b/(2a), with a derivative cross-check."}
+{"id": "m127", "method": "skill", "evidence": "f(-1) = (-1)^2 - 1", "why": "Substitutes the input with parentheses and evaluates."}
+{"id": "m128", "method": "other", "evidence": "we must distribute the negative sign to each term", "why": "This is a subtraction with no product; the solution just distributes the sign and groups parts, not the card's multiplication procedure."}
+{"id": "m129", "method": "skill", "evidence": "\\frac{7 \\times 6 \\times 5!}{2! \\times 5!} = \\frac{7 \\times 6}{2!}", "why": "Reduces to k factors on top over k! as in the card."}
+{"id": "m130", "method": "skill", "evidence": "\\frac{3 - 2008}{-5} = \\frac{-2005}{-5} = 401", "why": "Computes (L-a)/d = 401 and adds 1."}
+{"id": "m131", "method": "skill", "evidence": "3 \\cdot 6 + 3 \\cdot 2i - i \\cdot 6 - i \\cdot 2i", "why": "Expands four terms, replaces i^2 with -1, and groups."}
+{"id": "m132", "method": "skill", "evidence": "10389 = 12 \\times 865 + 9", "why": "Computes the remainder r of the nonnegative number mod 12 and takes n=r."}
+{"id": "m133", "method": "skill", "evidence": "\\binom{85}{82} = \\binom{85}{85 - 82} = \\binom{85}{3}", "why": "Applies symmetry, then 85*84*83/3! with early cancellation."}
+{"id": "m134", "method": "skill", "evidence": "\\text{Arrangements} = \\frac{5!}{2!}", "why": "Counts multiplicities and applies n!/(k1! k2! ...)."}
+{"id": "m135", "method": "skill", "evidence": "$$288 = 2^5 \\times 3^2$$", "why": "Factors into prime powers and extracts the even part to get 12 sqrt(2)."}
+{"id": "m136", "method": "other", "evidence": "The sine function is an odd function", "why": "Uses odd symmetry sin(-x) = -sin(x) rather than reducing mod 360 and using quadrant signs."}
+{"id": "m137", "method": "skill", "evidence": "$$|z^n| = |z|^n$$", "why": "Uses |z^n| = |z|^n, computes |1+i|=sqrt2, and raises it."}
+{"id": "m138", "method": "skill", "evidence": "\\binom{22}{19} = \\binom{22}{22-19} = \\binom{22}{3}", "why": "Applies symmetry then cancels against 3!."}
+{"id": "m139", "method": "skill", "evidence": "Recall that $i^2 = -1$.", "why": "Distributes, replaces i^2 with -1, and groups real and imaginary parts."}
+{"id": "m140", "method": "skill", "evidence": "z' = (3\\sqrt{3} - 5i) \\cdot (\\cos 60^\\circ + i \\sin 60^\\circ)", "why": "Multiplies by cis(60 degrees) with exact values and collects parts."}

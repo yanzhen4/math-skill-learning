@@ -1,0 +1,47 @@
+{"id": "m141", "method": "skill", "evidence": "\\theta' = 360^\\circ - 300^\\circ = 60^\\circ", "why": "Finds quadrant IV, reference angle 60 degrees, and applies the sign, as the card says."}
+{"id": "m142", "method": "skill", "evidence": "\\frac{8 \\times 7}{2!}", "why": "Writes n(n-1)/k! after cancelling the factorial tail, matching the card."}
+{"id": "m143", "method": "skill", "evidence": "\\theta' = 180^\\circ - 150^\\circ = 30^\\circ", "why": "Quadrant II reference angle with negative sign for tangent, as in the card."}
+{"id": "m144", "method": "skill", "evidence": "420^\\circ - 360^\\circ = 60^\\circ", "why": "Reduces mod 360 and evaluates the special angle, as in the card."}
+{"id": "m145", "method": "skill", "evidence": "\\frac{25 \\times 24}{2!}", "why": "Cancels 23! to get n(n-1)/k!, matching the card."}
+{"id": "m146", "method": "skill", "evidence": "Now, subtract the resulting vector from the first vector. We subtract the corresponding components:", "why": "Scales then combines entry by entry, as the card says."}
+{"id": "m147", "method": "skill", "evidence": "The units digit of a number raised to a power depends only on the units digit of the base.", "why": "Reduces each base to its last digit, powers it, and combines the digits."}
+{"id": "m148", "method": "skill", "evidence": "\\theta' = 180^\\circ - 135^\\circ = 45^\\circ", "why": "Quadrant II reference angle, magnitude from 45 degrees, then the sign."}
+{"id": "m149", "method": "skill", "evidence": "3645 = 10 \\times 360 + 45", "why": "Reduces the angle by multiples of 360 to a reference angle of 45 degrees and applies the sign."}
+{"id": "m150", "method": "skill", "evidence": "\\alpha = 360^\\circ - 315^\\circ = 45^\\circ", "why": "Quadrant IV reference angle and sign, as in the card."}
+{"id": "m151", "method": "skill", "evidence": "\\binom{30}{27} = \\binom{30}{30-27} = \\binom{30}{3}", "why": "Applies the symmetry reduction then the falling-factorial over k! with cancellation."}
+{"id": "m152", "method": "skill", "evidence": "The sequence of units digits is: $3, 9, 7, 1, 3, 9, 7, 1, \\dots$", "why": "Lists the power cycle of the last digit and reduces the exponent mod 4."}
+{"id": "m153", "method": "skill", "evidence": "$$(-27)^{5/3} = (\\sqrt[3]{-27})^5 = (-3)^5$$", "why": "Takes the root first then the power, which is the card's equivalent form."}
+{"id": "m154", "method": "other", "evidence": "we can use the Euclidean Algorithm", "why": "Uses the Euclidean algorithm instead of prime factorization."}
+{"id": "m155", "method": "skill", "evidence": "\\frac{10 \\times 9 \\times 8 \\times 7 \\times 6}{5!}", "why": "Writes the k-factor numerator over k! and cancels before multiplying."}
+{"id": "m156", "method": "skill", "evidence": "So, $192 = 2^7 \\times 3$.", "why": "Factors into primes and extracts the even powers from under the root."}
+{"id": "m157", "method": "skill", "evidence": "$$ = x^2 + 5x + 6 $$", "why": "Expands the binomials, combines like terms, then multiplies by the constant."}
+{"id": "m158", "method": "skill", "evidence": "The directrix is the horizontal line given by $y = -p$.", "why": "Uses focal parameter p = 1/(4a) and directrix y = -p, the card's formula for vertex at the origin."}
+{"id": "m159", "method": "skill", "evidence": "\\cos(\\theta) = \\frac{-3}{2\\sqrt{3}}", "why": "Computes the dot product and norms and solves for the cosine of the angle."}
+{"id": "m160", "method": "other", "evidence": "we can use the Euclidean Algorithm", "why": "Uses the Euclidean algorithm instead of prime factorization."}
+{"id": "m161", "method": "skill", "evidence": "we take half of the coefficient of $x$ and square it.", "why": "Completes the square and reads off h with the sign flipped."}
+{"id": "m162", "method": "skill", "evidence": "$$|z^n| = |z|^n$$", "why": "Uses multiplicativity of the modulus, computes |z| = 2, and raises it to the 4th power."}
+{"id": "m163", "method": "skill", "evidence": "$$ \\log_8 2 = \\frac{\\log_2 2}{\\log_2 8} $$", "why": "Expresses 8 as 2^3 and 2 as 2^1 and takes the ratio of exponents, essentially the card's common-base idea via change of base."}
+{"id": "m164", "method": "skill", "evidence": "\\binom{8}{6} = \\binom{8}{8-6} = \\binom{8}{2}", "why": "Uses the symmetry reduction then the falling-factorial form."}
+{"id": "m165", "method": "skill", "evidence": "$$y = 8 - 5(-2) + 4(-2)^2$$", "why": "Direct substitution and careful evaluation."}
+{"id": "m166", "method": "skill", "evidence": "Add and subtract $25$ inside the expression:", "why": "Completes the square (and also the vertex formula) to get x = 5."}
+{"id": "m167", "method": "skill", "evidence": "$$\\frac{1}{16} = \\frac{1}{2^4} = 2^{-4}$$", "why": "Writes the argument as a power of the base and reads off the exponent."}
+{"id": "m168", "method": "other", "evidence": "Now we need to convert the decimal number $42$ into its base $8$ representation.", "why": "Converts to base 10, multiplies, and converts back rather than carrying digit by digit in base 8."}
+{"id": "m169", "method": "skill", "evidence": "$$12 \\star 3 = 12 + \\frac{12}{3}$$", "why": "Substitutes the arguments into the definition."}
+{"id": "m170", "method": "skill", "evidence": "we need to compute the remainder of $38574$ divided by $19$.", "why": "Finds the least nonnegative residue as the remainder of the nonnegative number, as the card does for a >= 0."}
+{"id": "m171", "method": "skill", "evidence": "$$\\alpha = 225^\\circ - 180^\\circ = 45^\\circ$$", "why": "Quadrant III reference angle with positive tangent."}
+{"id": "m172", "method": "skill", "evidence": "**Step 2: Distribute $2x^2$ to each term inside the parentheses.**", "why": "Applies the distributive property to every term, which is the card's expansion step."}
+{"id": "m173", "method": "skill", "evidence": "$$ \\text{Arrangements} = \\frac{11!}{1! \\cdot 4! \\cdot 4! \\cdot 2!} $$", "why": "Counts multiplicities and divides n! by the factorials of each."}
+{"id": "m174", "method": "skill", "evidence": "So, $1400 = 2^3 \\cdot 5^2 \\cdot 7$.", "why": "Factors the denominator, identifies the cofactor 7, and counts multiples of 7 up to 1000."}
+{"id": "m175", "method": "skill", "evidence": "$\\frac{1}{9} = \\frac{1}{3^2} = 3^{-2}$", "why": "Writes each argument as a power of base 3 and reads off the exponent."}
+{"id": "m176", "method": "skill", "evidence": "\\frac{8 \\times 7 \\times 6 \\times 5}{4!}", "why": "Uses the n(n-1)...(n-k+1)/k! form with cancellation."}
+{"id": "m177", "method": "skill", "evidence": "$$f(-2) = 5(-2)^2 + 3(-2) + 4$$", "why": "Direct substitution."}
+{"id": "m178", "method": "skill", "evidence": "The pattern of remainders repeats every 3 powers: $\\{2, 4, 1\\}$.", "why": "Reduces the base mod 7, finds the cycle length 3, and reduces the exponent mod 3."}
+{"id": "m179", "method": "skill", "evidence": "$$ \\theta' = 360^\\circ - 315^\\circ = 45^\\circ $$", "why": "Quadrant IV reference angle with negative sine."}
+{"id": "m180", "method": "skill", "evidence": "\\binom{182}{180} = \\binom{182}{182 - 180} = \\binom{182}{2}", "why": "Uses the symmetry reduction then n(n-1)/2."}
+{"id": "m181", "method": "other", "evidence": "corresponds to the first column of the matrix", "why": "Reads the columns of M directly from the images of basis vectors instead of using an inverse."}
+{"id": "m182", "method": "skill", "evidence": "$$\\frac{1}{625} = \\frac{1}{5^4}$$", "why": "Writes 625 as 5^4 and evaluates the log as -4."}
+{"id": "m183", "method": "skill", "evidence": "$$n = \\frac{100 - 25}{1} + 1$$", "why": "Uses (L - a)/d + 1 to count terms."}
+{"id": "m184", "method": "skill", "evidence": "\\mathbf{u} \\cdot \\mathbf{v} = (1)(8) + (-2)(1) = 8 - 2 = 6", "why": "Applies the projection formula (u.v / ||v||^2) v directly."}
+{"id": "m185", "method": "skill", "evidence": "\\cos \\theta = \\frac{1}{\\sqrt{2}}", "why": "Computes the dot product and norms to get the cosine."}
+{"id": "m186", "method": "skill", "evidence": "$$64 = 2^6$$", "why": "Rewrites the base in prime powers and halves the exponent."}
+{"id": "m187", "method": "skill", "evidence": "$$f(x) = -(x + 3)^2 + 21$$", "why": "Uses the vertex formula and confirms by completing the square."}
