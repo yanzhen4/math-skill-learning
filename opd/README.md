@@ -2,7 +2,7 @@
 
 [队友任务单（安装、运行和交付）](TASK.md)
 
-This experiment distills a frozen Qwen3.5-2B teacher into a Qwen3.5-0.8B LoRA student. The two training arms use the same 482 frozen questions. The `no_skill` prompts contain the question only. The `one_skill` prompts add one relevant reviewed v2 skill. The teacher and student receive the same prompt and the teacher scores the student's sampled tokens. The training loss is full-vocabulary reverse KL, computed in FP32 in 64-token chunks. The evaluation uses a separate frozen 266-question transfer set.
+This experiment distills a frozen Qwen3.5-2B teacher into a Qwen3.5-0.8B LoRA student. All three training arms use the same 482 frozen questions. The `no_skill` prompts contain the question only. The `one_skill` prompts add one relevant reviewed v2 skill. The `four_skills` prompts add that skill and three distractors drawn from training-side groups. The generator verifies the SHA-256 hash of the exact AWS training prompts. The teacher and student receive the same prompt and the teacher scores the student's sampled tokens. The training loss is full-vocabulary reverse KL, computed in FP32 in 64-token chunks. The evaluation uses a separate frozen 266-question transfer set.
 
 ## Install and download the models
 
@@ -44,19 +44,19 @@ tmux new-session -d -s math-opd 'set -o pipefail; bash opd/run.sh both 2>&1 | te
 tmux attach -t math-opd
 ```
 
-Run `bash opd/run.sh no_skill` or `bash opd/run.sh one_skill` to run just one arm. Use a persistent output path and one job per GPU. Each arm runs for one pass over 482 questions at four prompts per optimizer step. Step 120 has seen 480 prompts and step 121 uses the final two. The default uses BF16, LoRA rank 32, alpha 64, dropout 0, learning rate `1e-5`, seed 230, microbatch 1, gradient accumulation 4 and a rollout cap of 2048 new tokens.
+Run `bash opd/run.sh no_skill`, `bash opd/run.sh one_skill`, or `bash opd/run.sh four_skills` for one arm. `both` runs the original two arms, and `all` runs all three sequentially. Use a persistent output path and one job per GPU. Each arm runs for one pass over 482 questions at four prompts per optimizer step. Step 120 has seen 480 prompts and step 121 uses the final two. The default uses BF16, LoRA rank 32, alpha 64, dropout 0, learning rate `1e-5`, seed 230, microbatch 1, gradient accumulation 4 and a rollout cap of 2048 new tokens.
 
 Training retains resumable checkpoints every 20 steps, including **20, 40, 60, 80, 100 and 120**. Rerun the same command with the same output directory and rollout length to resume a partial run. If the 2048-token run hits CUDA OOM, launch a separate 1024-token run with `OPD_ROLLOUT_TOKENS=1024 bash opd/run.sh <arm>`. The two runs have distinct output directories. The fallback changes the training rollout cap only. Evaluation still uses 2048 new tokens.
 
-After training each arm, the runner evaluates checkpoint **40** and checkpoint **120**, each with no skill, one relevant v2 skill, one relevant plus three distractors, and all 39 v2 skills. It uses greedy decoding with thinking off and scores the final boxed answer. There are **16 full results** across both arms. The evaluation batch size is four except for the 39-skill setting, which uses one.
+For the 3+1 arm, the runner pauses after saving checkpoint **40**, evaluates it, then resumes. Each arm evaluates checkpoints **40** and **120**, each with no skill, one relevant v2 skill, one relevant plus three distractors, and all 39 v2 skills. It uses greedy decoding with thinking off and scores the final boxed answer. There are eight results per training arm. The evaluation batch size is four except for the 39-skill setting, which uses one.
 
-To evaluate a single saved checkpoint or collect a shared result directory after both arms finish, run the commands below. Substitute the chosen virtual environment path and add `--rollout-tokens 1024` when working with a 1024-token training run.
+To evaluate a single saved checkpoint or collect a shared result directory after training finishes, run the commands below. Substitute the chosen virtual environment path and add `--rollout-tokens 1024` when working with a 1024-token training run.
 
 ```bash
 export PYTHONPATH="$PWD/src"
 export HF_HUB_OFFLINE=1
 .venv/opd/bin/python opd/evaluate.py --arm no_skill --step 40
-.venv/opd/bin/python opd/evaluate.py --summarize
+.venv/opd/bin/python opd/evaluate.py --arm all --summarize
 ```
 
 ## Output files
@@ -69,6 +69,7 @@ Paths below are relative to `OPD_OUTPUT_DIR`, which defaults to `outputs/opd`.
 | `<arm>-<rollout_cap>/progress.json` and `updates.jsonl` | Current update, training loss, rollout sizes and throughput |
 | `<arm>-<rollout_cap>/checkpoint-{20,40,60,80,100,120}/` | Retained LoRA checkpoints and resume state |
 | `evaluation/<arm>-<rollout_cap>/step-<step>/<setting>/` | Per-problem `results.jsonl`, `protocol.json` and `metrics.json`. Completed batches persist across retries. |
-| `summary-2048.json` | All 16 accuracy results for the 2048-token rollout run |
+| `summary-2048.json` | 16 accuracy results from the original two settings |
+| `summary-2048-no_skill-one_skill-four_skills.json` | 24 accuracy results from all three settings |
 
 Report each completed evaluation as the count correct out of 266 and the percentage. Use OPD checkpoint 120 when comparing with GRPO checkpoint 60 at the same 480 training prompt exposures. The bundled eval prompts use the AWS v2 protocol.

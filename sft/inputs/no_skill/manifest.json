@@ -1,0 +1,16 @@
+{
+  "examples": 482,
+  "frozen_for_training": true,
+  "train_sha256": "c6284ba6c8f5030e3c2ff680fee368485de82da0396be1fdd678984f4a2cdaac",
+  "review_policy": "Matched 482 frozen process-SFT questions and boxed solutions. Used existing no-skill prompts, removed skill selection and rationale, and made six explicit references self-contained.",
+  "source_train_sha256": "7a2ba3871a2e726fa9280bceb542bc1075e011c288ade9666e5fd968fb079737",
+  "prompt_sha256": "fc20607fb346cdf7c855677ab996c87b17b4b4e7fe0807b9a0a4f161adc23713",
+  "explicit_references_revised": [
+    "1de830e4afb12863",
+    "474f8087db23a4c6",
+    "96ef198611430b48",
+    "9982846639e4797c",
+    "c0c8e61afbf6aac5",
+    "fb0bffc75c8d4596"
+  ]
+}

@@ -80,9 +80,10 @@ def evaluate(arms, steps, limit):
             torch.cuda.empty_cache()
 
 
-def summarize(limit):
+def summarize(limit, arms):
+    """Collect verified checkpoint scores for the selected arms."""
     table = {}
-    for arm in ARMS:
+    for arm in arms:
         table[arm] = {}
         for step in STEPS:
             table[arm][str(step)] = {}
@@ -91,26 +92,29 @@ def summarize(limit):
                 metrics = json.loads(p.read_text())
                 assert metrics["total"] == 266
                 table[arm][str(step)][condition] = metrics
-    path = OUT / f"summary-{limit}.json"
+    suffix = "" if arms == ARMS[:2] else "-" + "-".join(arms)
+    filename = f"summary-{limit}{suffix}.json"
+    path = OUT / filename
     save(path, table)
-    print(f"Verified all 16 evaluations. Summary: {path}")
+    print(f"Verified all {len(arms) * len(STEPS) * len(CONDITIONS)} evaluations. Summary: {path}")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--arm", choices=(*ARMS, "both"), default="both")
+    parser.add_argument("--arm", choices=(*ARMS, "both", "all"), default="both")
     parser.add_argument("--step", type=int, choices=STEPS)
     parser.add_argument("--rollout-tokens", type=int, choices=(1024, 2048), default=2048)
     parser.add_argument("--summarize", action="store_true", help="Collect existing metrics without loading models.")
     args = parser.parse_args()
+    grouped_arms = {"both": ARMS[:2], "all": ARMS}
+    arms = grouped_arms.get(args.arm, (args.arm,))
     if args.summarize:
-        summarize(args.rollout_tokens)
+        summarize(args.rollout_tokens, arms)
         return
-    arms = ARMS if args.arm == "both" else (args.arm,)
     steps = STEPS if args.step is None else (args.step,)
     evaluate(arms, steps, args.rollout_tokens)
-    if args.arm == "both" and args.step is None:
-        summarize(args.rollout_tokens)
+    if args.arm in ("both", "all") and args.step is None:
+        summarize(args.rollout_tokens, arms)
 
 
 if __name__ == "__main__":

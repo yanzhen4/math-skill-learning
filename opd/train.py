@@ -16,7 +16,7 @@ from transformers import AutoModelForImageTextToText, AutoTokenizer, TrainerCall
 from transformers.trainer_utils import get_last_checkpoint
 from trl import import_utils
 
-from common import ARMS, OUT, SEED, STUDENT, TEACHER, save
+from common import ARMS, OUT, SEED, STUDENT, TEACHER, jsonl, save, sha, write
 from verify import verify
 
 for name, value in vars(import_utils).copy().items():
@@ -175,7 +175,18 @@ def tokenize_rows(rows, tokenizer, teacher_tokenizer):
     return examples
 
 
-def train(arm, limit):
+class StopAfterCheckpoint(TrainerCallback):
+    """Pause a full-length run at a saved checkpoint without shortening the scheduler."""
+
+    def on_save(self, args, state, control, **kwargs):
+        """Stop the trainer after checkpoint 40 has been written."""
+        if state.global_step == 40:
+            control.should_training_stop = True
+        return control
+
+
+def train(arm, limit, stop_after_step_40=False):
+    """Train one arm, optionally stopping after the step-40 checkpoint."""
     rows = verify()[0][arm]
     started = time.monotonic()
     set_seed(SEED)
@@ -191,6 +202,18 @@ def train(arm, limit):
         assert (directory / 'final_adapter' / 'adapter_model.safetensors').is_file()
         status(f'{arm}/{limit} already complete.')
         return
+    step_40 = directory / 'checkpoint-40'
+    if stop_after_step_40 and (step_40 / 'trainer_state.json').is_file():
+        assert json.loads((step_40 / 'trainer_state.json').read_text())['global_step'] == 40
+        assert (step_40 / 'adapter_model.safetensors').is_file()
+        assert (step_40 / 'optimizer.pt').is_file()
+        status(f'{arm}/{limit} checkpoint 40 already exists.')
+        return
+    prompts_file = directory / 'training_prompts.jsonl'
+    if prompts_file.exists():
+        assert prompts_file.read_text() == jsonl(rows)
+    else:
+        write(prompts_file, jsonl(rows))
     if not torch.cuda.is_available() or not torch.cuda.is_bf16_supported():
         raise RuntimeError("OPD training requires a CUDA GPU with BF16 support.")
     tokenizer = load_tokenizer()
@@ -225,12 +248,16 @@ def train(arm, limit):
     trainer.generation_config.use_cache = True
     trainer.progress = Progress(directory, trainer.model, arm, limit, [r['problem_id'] for r in rows])
     trainer.add_callback(trainer.progress)
+    if stop_after_step_40:
+        trainer.add_callback(StopAfterCheckpoint())
     settings = dict(student=STUDENT, teacher=TEACHER, transformers=transformers.__version__,
         trl=trl.__version__, torch=torch.__version__, lmbda=1, seq_kd=False, beta=1, generation_temperature=.9,
         max_new_tokens=limit, prompt_tokens_min=min(lengths), prompt_tokens_max=max(lengths), seed=SEED,
         microbatch=1, accumulation=4, dtype='bfloat16', gradient_checkpointing=True, lr=1e-5,
         lora_r=32, lora_alpha=64, target_modules=target, loss='FP32 exact full-vocabulary reverse KL in 64-position chunks',
         save_steps=20, validation='dense TRL parity and tokenizer/template parity for every prompt')
+    if arm == 'four_skills':
+        settings['prompt_sha256'] = sha(prompts_file)
     settings_path = directory / 'settings.json'
     if settings_path.exists():
         assert json.dumps(json.loads(settings_path.read_text()), sort_keys=True) == json.dumps(settings, sort_keys=True)
@@ -240,6 +267,13 @@ def train(arm, limit):
     torch.cuda.reset_peak_memory_stats()
     status(f'{arm} started at {limit} tokens with TRL {trl.__version__}. Resume checkpoint: {resume}.')
     trainer.train(resume_from_checkpoint=resume)
+    if stop_after_step_40:
+        checkpoint = directory / 'checkpoint-40'
+        assert trainer.state.global_step == 40 and trainer.progress.committed == 160
+        assert (checkpoint / 'adapter_model.safetensors').is_file()
+        assert (checkpoint / 'optimizer.pt').is_file()
+        status(f'{arm} paused after step 40 for the four evaluations.')
+        return
     assert trainer.progress.committed == 482 and trainer.state.global_step == 121 and trainer.progress.updated
     for step in (20, 40, 60, 80, 100, 120):
         checkpoint_dir = directory / f'checkpoint-{step}'
@@ -265,6 +299,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--arm', choices=ARMS)
     parser.add_argument('--rollout-tokens', type=int, choices=(1024, 2048), default=2048)
+    parser.add_argument('--stop-after-step-40', action='store_true')
     parser.add_argument('--preflight', action='store_true', help='Check data, loss, tokenizers on CPU.')
     args = parser.parse_args()
     if args.preflight:
@@ -279,7 +314,7 @@ def main():
         return
     if args.arm is None:
         parser.error('--arm is required for training')
-    train(args.arm, args.rollout_tokens)
+    train(args.arm, args.rollout_tokens, args.stop_after_step_40)
 
 
 if __name__ == '__main__':

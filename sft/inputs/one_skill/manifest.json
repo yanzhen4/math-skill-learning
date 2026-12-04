@@ -1,0 +1,17 @@
+{
+  "examples": 482,
+  "frozen_for_training": true,
+  "train_sha256": "e3a9d647c3e4f158342385adf1daa9f69e6f1664bd026089f96a00d9f7c9c4e6",
+  "review_policy": "Frozen 482 questions with one designated relevant candidate from the original training row. 474 targets are unchanged. For eight targets that selected a different candidate, reuse the solution-only target from the matched no-skill run.",
+  "source_train_sha256": "7a2ba3871a2e726fa9280bceb542bc1075e011c288ade9666e5fd968fb079737",
+  "solution_only_ids": [
+    "f4203ecf286494f5",
+    "faac4ef9010346ed",
+    "ba7cc124c847bf68",
+    "80b91ebb41ad1988",
+    "a94e7b25d9ca6723",
+    "acab646bb76f8139",
+    "5c6021695c5a0468",
+    "dce709bc7d34f18a"
+  ]
+}

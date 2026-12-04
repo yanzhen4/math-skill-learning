@@ -11,14 +11,22 @@ limit=${OPD_ROLLOUT_TOKENS:-2048}
 arm=${1:-both}
 case "$arm" in
   both) arms=(no_skill one_skill) ;;
-  no_skill|one_skill) arms=("$arm") ;;
-  *) printf 'Usage: %s [both|no_skill|one_skill]\n' "$0" >&2; exit 2 ;;
+  all) arms=(no_skill one_skill four_skills) ;;
+  no_skill|one_skill|four_skills) arms=("$arm") ;;
+  *) printf 'Usage: %s [both|all|no_skill|one_skill|four_skills]\n' "$0" >&2; exit 2 ;;
 esac
 "$python" opd/verify.py
 for setting in "${arms[@]}"; do
+  if [[ "$setting" == four_skills ]]; then
+    "$python" -u opd/train.py --arm "$setting" --rollout-tokens "$limit" --stop-after-step-40
+    "$python" -u opd/evaluate.py --arm "$setting" --step 40 --rollout-tokens "$limit"
+    "$python" -u opd/train.py --arm "$setting" --rollout-tokens "$limit"
+    "$python" -u opd/evaluate.py --arm "$setting" --step 120 --rollout-tokens "$limit"
+    continue
+  fi
   "$python" -u opd/train.py --arm "$setting" --rollout-tokens "$limit"
   "$python" -u opd/evaluate.py --arm "$setting" --rollout-tokens "$limit"
 done
-if [[ "$arm" == both ]]; then
-  "$python" opd/evaluate.py --rollout-tokens "$limit" --summarize
+if [[ "$arm" == both || "$arm" == all ]]; then
+  "$python" opd/evaluate.py --arm "$arm" --rollout-tokens "$limit" --summarize
 fi

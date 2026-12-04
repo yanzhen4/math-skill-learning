@@ -13,7 +13,7 @@ LIBRARY = ROOT / "data/runs/cluster-skills-quarter-v1/all-skill-reviewed-v2/skil
 
 STUDENT = ("Qwen/Qwen3.5-0.8B", "2fc06364715b967f1860aea9cf38778875588b17")
 TEACHER = ("Qwen/Qwen3.5-2B", "15852e8c16360a2fea060d615a32b45270f8a8fc")
-ARMS = ("no_skill", "one_skill")
+ARMS = ("no_skill", "one_skill", "four_skills")
 CONDITIONS = {"no_skill": 0, "one_skill": 1, "four_skills": 4, "all_skills": 39}
 STEPS = (40, 120)
 EVAL_TOKENS = 2048

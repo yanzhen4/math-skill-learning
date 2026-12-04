@@ -1,7 +1,9 @@
 """Validate the bundled prompts, labels, and v2 skill provenance offline."""
+import hashlib
 import json
+import random
 
-from common import ARMS, CONDITIONS, EVAL, EVAL_TOKENS, LIBRARY, STUDENT, TRAIN, read_rows, sha
+from common import CONDITIONS, EVAL, EVAL_TOKENS, LIBRARY, STUDENT, TRAIN, jsonl, read_rows, sha
 
 CANDIDATES = "\n\nCandidate skills:\n"
 INSTRUCTION = " Choose one applicable skill from the candidates and use it to solve the problem."
@@ -40,7 +42,7 @@ def verify():
         row["group_id"]: row["skill"] for row in read_rows(LIBRARY) if row["side"] == "training"
     }
     arms = {}
-    for arm in ARMS:
+    for arm in ("no_skill", "one_skill"):
         path = TRAIN / f"{arm}.jsonl"
         assert sha(path) == training_manifest["prompt_sha256"][arm]
         arms[arm] = read_rows(path)
@@ -60,6 +62,25 @@ def verify():
         assert row["side"] == "evaluation"
         eval_skills[row["group_id"]] = row["skill"]
     assert len(eval_skills) == 39 and not groups.intersection(eval_skills)
+    # Freeze distractors per problem ID, drawing only from the same training-side library.
+    distractor_groups = sorted(train_skills)
+    four_skill_rows = []
+    for plain in arms["no_skill"]:
+        group = plain["group_id"]
+        rng = random.Random(f"230:{plain['problem_id']}")
+        chosen = rng.sample([other for other in distractor_groups if other != group], 3)
+        chosen.insert(rng.randrange(4), group)
+        assert len(set(chosen)) == 4 and not set(chosen).intersection(eval_skills)
+        candidates = [format_skill(train_skills[g], i) for i, g in enumerate(chosen, 1)]
+        instruction, problem = message(plain).split("\n\nProblem:\n", 1)
+        content = (
+            instruction + INSTRUCTION + "\n\nProblem:\n" + problem + CANDIDATES
+            + "\n\n".join(candidates)
+        )
+        four_skill_rows.append(dict(plain, messages=[dict(role="user", content=content)]))
+    digest = hashlib.sha256(jsonl(four_skill_rows).encode("utf-8")).hexdigest()
+    assert digest == training_manifest["prompt_sha256"]["four_skills"]
+    arms["four_skills"] = four_skill_rows
     label_path = EVAL / "labels.jsonl"
     assert sha(label_path) == eval_manifest["labels_sha256"]
     labels = {row["problem_id"]: row["answer"] for row in read_rows(label_path)}

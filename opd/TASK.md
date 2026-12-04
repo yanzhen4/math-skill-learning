@@ -1,6 +1,6 @@
 # OPD 训练与评测任务单
 
-用冻结的 **Qwen3.5-2B** teacher 蒸馏 **Qwen3.5-0.8B** student。交付两组训练、每组第 **40、120 步**的评测，以及一张 **16 个正确率**的结果表。执行代码位于仓库 `main` 的 [`opd/`](https://github.com/yanzhen4/small-lm-math-skills/tree/main/opd)，实验入口从提交 `4406707` 起可用。
+用冻结的 **Qwen3.5-2B** teacher 蒸馏 **Qwen3.5-0.8B** student。交付三组训练、每组第 **40、120 步**的四项评测，共 **24 个正确率**。执行代码位于仓库 `main` 的 [`opd/`](https://github.com/yanzhen4/small-lm-math-skills/tree/main/opd)，三种训练设置统一使用该目录的当前版本。
 
 ## 要跑的实验
 
@@ -8,10 +8,11 @@
 |---|---|---:|---:|
 | `no_skill` | 题目与解题指令 | 482 | 121 |
 | `one_skill` | 同一题目与解题指令，加 1 个对应的 v2 skill | 482 | 121 |
+| `four_skills` | 1 个对应的 v2 skill，加 3 个训练侧干扰 skill | 482 | 121 |
 
-两组各自从同一个 0.8B Base 初始化。teacher 和 student 在训练时收到相同的 prompt，teacher 对 student 实际采样的 token 给出分布，训练用全词表 reverse KL。固定配置为 BF16、LoRA rank 32、alpha 64、dropout 0、学习率 `1e-5`、seed 230、microbatch 1、梯度累积 4。训练 rollout 上限先用 **2048 tokens**。
+三组各自从同一个 0.8B Base 初始化。teacher 和 student 在训练时收到相同的 prompt，teacher 对 student 实际采样的 token 给出分布，训练用全词表 reverse KL。固定配置为 BF16、LoRA rank 32、alpha 64、dropout 0、学习率 `1e-5`、seed 230、microbatch 1、梯度累积 4。训练 rollout 上限先用 **2048 tokens**。
 
-- 两组各自保留第 **20、40、60、80、100、120 步**的可续训 checkpoint。每组第 120 步已处理 480 题次，第 121 步处理最后 2 道题。报告里用第 120 步和 GRPO 第 60 步的 480 题次对齐。
+- 三组各自保留第 **20、40、60、80、100、120 步**的可续训 checkpoint。每组第 120 步已处理 480 题次，第 121 步处理最后 2 道题。报告里用第 120 步和 GRPO 第 60 步的 480 题次对齐。
 - 第 **40** 步和第 **120** 步分别在同一批 **266 道迁移题**上测四个设置。候选设置为无 skill、1 个相关 v2 skill、1 个相关 + 3 个干扰、全部 39 个。
 - 评测用仓库里冻结的 **AWS v2 prompt**，greedy、thinking off、上限 **2048 新 tokens**。按最终 `\boxed{...}` 答案判分，报告正确题数和百分比。
 - 数据随仓库提供。训练见 [`inputs/train/`](inputs/train/)，测试 prompt 和标签见 [`inputs/eval/`](inputs/eval/)。`opd/verify.py` 检查文件哈希、skill 来源和训练／测试题目隔离。
@@ -52,7 +53,7 @@ HF_HUB_OFFLINE=1 "$OPD_BIN" opd/download_models.py --offline
 HF_HUB_OFFLINE=1 "$OPD_BIN" opd/train.py --preflight
 ```
 
-预检应通过 **482 道题 × 两个训练组**的 tokenizer 一致性校验，以及 reverse KL 的损失和梯度对照。
+预检应通过 **482 道题 × 三个训练组**的 tokenizer 一致性校验，以及 reverse KL 的损失和梯度对照。
 
 ## 2. 运行训练和评测
 
@@ -61,12 +62,12 @@ HF_HUB_OFFLINE=1 "$OPD_BIN" opd/train.py --preflight
 ```bash
 mkdir -p "${OPD_OUTPUT_DIR:-outputs/opd}"
 set -o pipefail
-bash opd/run.sh both 2>&1 | tee -a "${OPD_OUTPUT_DIR:-outputs/opd}/run.log"
+bash opd/run.sh all 2>&1 | tee -a "${OPD_OUTPUT_DIR:-outputs/opd}/run.log"
 ```
 
-一次只跑一组时，入口是 `bash opd/run.sh no_skill` 或 `bash opd/run.sh one_skill`。`run.sh` 调用 [`train.py`](train.py) 训练，并调用 [`evaluate.py`](evaluate.py) 测该组两个 checkpoint 的四种设置。两组都完成后，再汇总 16 个结果。
+一次只跑一组时，使用 `bash opd/run.sh <arm>`，其中 `<arm>` 是 `no_skill`、`one_skill` 或 `four_skills`。3+1 会先测第 40 步，再续训。`run.sh` 调用 [`train.py`](train.py) 训练，并调用 [`evaluate.py`](evaluate.py) 测该组两个 checkpoint 的四种设置。`all` 汇总三组共 24 个结果。
 
-同一训练中断时，用**同一个输出目录和 rollout 上限**重跑原命令，脚本会从最近的 checkpoint 续训。评测按批次保存，可从已完成的题继续。遇到训练 CUDA OOM 时，可用以下命令从 Base 启动一个独立的 1024-token run。记录实际使用的 rollout 上限，评测仍用 2048。两组若用不同上限，结果表里注明各组配置。
+同一训练中断时，用**同一个输出目录和 rollout 上限**重跑原命令，脚本会从最近的 checkpoint 续训。评测按批次保存，可从已完成的题继续。遇到训练 CUDA OOM 时，可用以下命令从 Base 启动一个独立的 1024-token run。记录实际使用的 rollout 上限，评测仍用 2048。各组若用不同上限，结果表里注明各组配置。
 
 ```bash
 OPD_ROLLOUT_TOKENS=1024 bash opd/run.sh no_skill
@@ -80,18 +81,18 @@ export PYTHONPATH="$PWD/src"
 export HF_HUB_OFFLINE=1
 OPD_BIN="${OPD_VENV:-$PWD/.venv/opd}/bin/python"
 "$OPD_BIN" opd/evaluate.py --arm no_skill --step 40 --rollout-tokens 2048
-"$OPD_BIN" opd/evaluate.py --summarize --rollout-tokens 2048
+"$OPD_BIN" opd/evaluate.py --arm all --summarize --rollout-tokens 2048
 ```
 
-把 `--arm`、`--step` 和 `--rollout-tokens` 换成实际设置。两组各自在不同机器上跑时，先将各自的 `evaluation/<arm>-<rollout_cap>/` 复制到同一个输出目录，再执行 `--summarize`。该命令汇总同一 rollout 上限下的完整结果。
+把 `--arm`、`--step` 和 `--rollout-tokens` 换成实际设置。三组各自在不同机器上跑时，先将各自的 `evaluation/<arm>-<rollout_cap>/` 复制到同一个输出目录，再执行 `--summarize`。该命令汇总同一 rollout 上限下的完整结果。
 
 ## 3. 交付结果
 
-结果根目录默认为 `outputs/opd`。请回传结果表、两组训练设置、评测文件和可访问的 checkpoint 位置。
+结果根目录默认为 `outputs/opd`。请回传结果表、各组训练设置、评测文件和可访问的 checkpoint 位置。
 
 | 文件或目录 | 用途 |
 |---|---|
-| `summary-2048.json` | 2048-token 训练设置下的完整 16 个准确率 |
+| `summary-2048-no_skill-one_skill-four_skills.json` | 2048-token 训练设置下的完整 24 个准确率 |
 | `evaluation/<arm>-<rollout_cap>/step-<step>/<setting>/` | 逐题 `results.jsonl`、实验口径 `protocol.json`、聚合 `metrics.json` |
 | `<arm>-<rollout_cap>/settings.json`、`training.json` | 实际训练配置、题数、步数和耗时 |
 | `<arm>-<rollout_cap>/checkpoint-{20,40,60,80,100,120}/` | 可续训 checkpoint，提供存放路径 |
@@ -105,3 +106,5 @@ OPD_BIN="${OPD_VENV:-$PWD/.venv/opd}/bin/python"
 | 1 个相关 v2 skill | 120 | 待填 | 待填 | 待填 | 待填 |
 
 每格写 `正确题数/266（百分比）`。如使用 1024 上限或有评测未完成，在对应组注明实际配置和缺失项。
+| 1 相关 + 3 干扰 | 40 | 待填 | 待填 | 待填 | 待填 |
+| 1 相关 + 3 干扰 | 120 | 待填 | 待填 | 待填 | 待填 |

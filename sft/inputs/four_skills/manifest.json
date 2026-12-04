@@ -1,0 +1,6 @@
+{
+  "examples": 482,
+  "frozen_for_training": true,
+  "train_sha256": "7a2ba3871a2e726fa9280bceb542bc1075e011c288ade9666e5fd968fb079737",
+  "review_policy": "Selected 482 after Grok screening; original 467 retained; 15 empty targets repaired with row-local candidate revisions."
+}
