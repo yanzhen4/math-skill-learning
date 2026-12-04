@@ -27,31 +27,11 @@
     "rows": 558,
     "sha256": "b97a01c8fc31b00352df0945809633b05f6793d9a9efb55f4deb8ef371192e6a"
   },
-  "test_relevant_plain": {
-    "rows": 266,
-    "sha256": "0e7b2f5c336f56261bb4895f53a222ac70ad3d95ac4877cddf66f0a1ab1f7cb2"
-  },
-  "test_relevant_3_plain": {
-    "rows": 266,
-    "sha256": "e2f17bb863acb396a4477c2c38931d02b4d049f9e0d0b051805c8efc77396849"
-  },
-  "test_placebo_plain": {
-    "rows": 266,
-    "sha256": "a462d029378cc21914d92b401f18d96bfac0bf49b6987f168e707afd305202ae"
-  },
-  "test_relevant_plain_nocheck": {
-    "rows": 266,
-    "sha256": "baa128640e9b3452ab7c3f4bea42fe39c06f4a69d71dee9e4c1ed3637f104f25"
-  },
-  "test_placebo_plain_nocheck": {
-    "rows": 266,
-    "sha256": "d58c4ee4acfd3b9e58dd15898a1bcbc63340462c207e94515113a2f8bd499f37"
-  },
   "excluded_training_ids": [
     "1d0b0f359e9e7ebe"
   ],
   "skills": {
-    "path": "output/runs/cluster-skills-quarter-v1/all-skill-reviewed-v2/skills.jsonl",
+    "path": "data/skills/v2.jsonl",
     "sha256": "d89d695460bc32b649abb91bad2342d433df29e50e0b06c5d866c15941614841"
   }
 }

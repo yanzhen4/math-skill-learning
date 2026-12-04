@@ -6,13 +6,14 @@ from datasets import Dataset
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.neighbors import NearestNeighbors
 from scipy.sparse import hstack
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'output/analysis/math-skill-clusters-v1';OUT.mkdir(parents=True,exist_ok=True)
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'output/skill/clustering';OUT.mkdir(parents=True,exist_ok=True)
 rev='21a5633873b6a120296cce3e2df9d5550074f4a3'
 def read(p):return [json.loads(x) for x in p.read_text().splitlines()]
 def pid(s):return hashlib.sha256(' '.join(s.split()).encode()).hexdigest()[:16]
-math500={r['problem_id']:i+1 for i,r in enumerate(read(ROOT/'data/testing/math/math500.jsonl'))}
-seen480={r['problem_id'] for r in read(ROOT/'output/runs/opus-static-480-v1/skills.jsonl')}
-frozen=read(ROOT/'output/runs/sonnet-sft-frozen-v1/train.jsonl');seen475={r.get('problem_id') for r in frozen}
+flags=json.loads((ROOT/'data/skills/clustering_flags.json').read_text())
+math500=flags['math500_number']
+seen480=set(flags['seen_skill_generation_480'])
+seen475=set(flags['seen_frozen_sft475'])
 rows=[];byid={};duplicates=[]
 for path in sorted((Path.home()/'.cache/huggingface/datasets/EleutherAI___hendrycks_math').glob(f'*/0.0.0/{rev}/*.arrow')):
  subject=path.parts[-4];split=path.stem.split('-')[-1]
@@ -21,6 +22,8 @@ for path in sorted((Path.home()/'.cache/huggingface/datasets/EleutherAI___hendry
   if id in byid:duplicates.append({'problem_id':id,'duplicate_source':loc,'retained_source':byid[id]['source']});continue
   obj=dict(problem_id=id,source=loc,subject=subject,original_split=split,source_row=line,level=r['level'],problem=r['problem'],solution=r['solution'],math500_number=math500.get(id),seen_skill_generation_480=id in seen480,seen_frozen_sft475=id in seen475)
   byid[id]=obj;rows.append(obj)
+if not rows:
+ raise RuntimeError('Get the original hendrycks_math Arrow shards before running clustering.')
 # Shared template flags are useful for reviewing near-duplicate transfer claims.
 def norm(s):
  s=re.sub(r'\[asy\].*?\[/asy\]',' DIAGRAM ',s,flags=re.S)

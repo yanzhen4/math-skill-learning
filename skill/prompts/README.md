@@ -15,5 +15,3 @@
 批量请求的JSON封装、格式校验、重试和最终prompt拼接见 `skill/run_cluster_skill_batches.py` 与 `skill/run_all_skill_drafts.py`。解题及训练使用的其他模板见 [grpo/prompts/math.py](../../grpo/prompts/math.py) 和相应实验入口。
 
 每轮skill审核同时考虑静态检查与跨题开发验证，重写最多两轮。全量v1的237条新增草稿采用来源题＋参考解直接提炼；v2记录本地静态修订，保留已有跨题审核来源。
-
-来源题提炼、rollout 提示和 teacher 指令分别见 [oracle.py](oracle.py)、[rollout.py](rollout.py) 与 [teacher.py](teacher.py)。

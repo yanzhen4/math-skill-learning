@@ -1,17 +1,14 @@
-# Frozen training and evaluation data
+# Frozen study data
 
 | Directory | Contents |
 | --- | --- |
-| [`training/math/`](training/math/) | 6,493 cleaned MATH training problems with answers, solutions, and stable problem IDs |
-| [`training/sft/`](training/sft/) | The 482 training conversations for each of the three SFT settings, with configuration and SHA-256 manifests |
-| [`training/grpo/`](training/grpo/) | The three frozen training prompt sets, based on 558 eligible training-side problems |
-| [`training/opd/`](training/opd/) | All 482 prompts for each OPD setting, including the exact 3+1 prompts used on AWS |
-| [`testing/transfer-266/`](testing/transfer-266/) | 266 transfer questions with reference solutions, labels, and the four frozen SFT/OPD evaluation prompt sets |
-| [`testing/grpo/`](testing/grpo/) | GRPO evaluation prompts for the same 266 IDs, plus auxiliary ablation prompts |
-| [`testing/math/`](testing/math/) | 1,000-question development split, MATH-500, and the historical eval50 and holdout450 splits |
+| [`training/sft/`](training/sft/) | 482 training conversations per arm, with allowlists, configurations, and hashes |
+| [`training/grpo/`](training/grpo/) | 558 training prompts per arm |
+| [`training/opd/`](training/opd/) | 482 training prompts per arm, including the exact AWS 3+1 prompts |
+| [`testing/transfer-266/`](testing/transfer-266/) | 266 questions, reference solutions, labels, and four evaluation prompt sets for the project baseline, SFT, and OPD |
+| [`testing/grpo/`](testing/grpo/) | GRPO's four frozen prompt sets for the same 266 question IDs |
+| [`skills/`](skills/) | Frozen v2 skill library, draft inputs, review records, and cluster metadata used by the construction scripts and GRPO prompt builder |
 
-The [GRPO manifest](grpo-prompts-manifest.json) records hashes for its training and testing prompts. The SFT, OPD, and transfer evaluations keep their manifests alongside their input files. [`analysis/`](analysis/) contains the cluster assignments, the frozen transfer split, and training-pool reviews. [`reviews/`](reviews/) holds historical SFT example reviews.
+The [GRPO manifest](grpo-prompts-manifest.json) records hashes for its prompt files. Other input sets keep manifests in their own directories. The cluster construction pool comes from [EleutherAI/hendrycks_math](https://huggingface.co/datasets/EleutherAI/hendrycks_math/tree/21a5633873b6a120296cce3e2df9d5550074f4a3). Its metadata retains the overlap flags from [MATH-500](https://huggingface.co/datasets/HuggingFaceH4/MATH-500/tree/6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be).
 
-The [source manifest](sources.json) pins the upstream MATH and MATH-500 revisions. [`configs/math_split.json`](../configs/math_split.json) defines the original development split. Dataset attribution and licensing remain those of the upstream sources.
-
-Generated answers, checkpoints, and metrics belong under [`output/`](../output/). For case studies, join the [266-question response files](../output/runs/transfer-266-responses/) by `problem_id`.
+Join [the per-question responses](../output/transfer-266/) by `problem_id`.

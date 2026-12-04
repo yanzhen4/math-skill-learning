@@ -7,14 +7,14 @@ from typing import Any
 
 from common.io import read_rows as read_jsonl
 from common.paths import ROOT
-from self_derived_skills.metrics import accuracy_summary
-from grpo.prompts.transfer import no_skill_prompt_rows, placebo_prompt_rows, skill_prompt_rows
-from self_derived_skills.reward import last_boxed_content
+from common.reward import last_boxed_content
+from grpo.metrics import accuracy_summary
+from grpo.prompts.transfer import no_skill_prompt_rows, skill_prompt_rows
 
-EVAL_SPLIT_DIR = ROOT / "data/analysis/skill-transfer-315-v3-one-source"
+SKILL_DATA = ROOT / "data/skills"
 TEST_QUESTIONS = ROOT / "data/testing/transfer-266/test_questions_with_reference.jsonl"
-TRAINING_REVIEW_DIR = ROOT / "data/analysis/training-cluster-quality-v1/full-review"
-SKILLS_V2 = ROOT / "output/runs/cluster-skills-quarter-v1/all-skill-reviewed-v2/skills.jsonl"
+TRAINING_REVIEW_DIR = SKILL_DATA / "training-groups"
+SKILLS_V2 = SKILL_DATA / "v2.jsonl"
 TRAIN_PROMPTS = ROOT / "data" / "training" / "grpo"
 TEST_PROMPTS = ROOT / "data" / "testing" / "grpo"
 PROMPTS_MANIFEST = ROOT / "data" / "grpo-prompts-manifest.json"
@@ -42,7 +42,7 @@ def load_test_questions() -> list[dict[str, Any]]:
     trained on; the source file calls this flag `seen_skill_generation_480`.
     """
     rows = read_jsonl(TEST_QUESTIONS)
-    split = json.loads((EVAL_SPLIT_DIR / "cluster_split.json").read_text())
+    split = json.loads((SKILL_DATA / "cluster_split.json").read_text())
     cluster_of = {pid: c["cluster"] for c in split for pid in c["test_ids"]}
     if len(rows) != NUM_TEST_QUESTIONS or {r["problem_id"] for r in rows} != set(cluster_of):
         raise ValueError("Test questions do not match the 39-cluster split")
@@ -123,15 +123,6 @@ def build_prompt_files() -> dict[str, list[dict[str, Any]]]:
         "test_all_skills": skill_prompt_rows(test, eval_skills, "cluster", None),
         "train_relevant_3": skill_prompt_rows(train, train_skills, "group_id", 3),
         "train_relevant": skill_prompt_rows(train, train_skills, "group_id", 0),
-        "test_relevant_plain": skill_prompt_rows(test, eval_skills, "cluster", 0, plain=True),
-        "test_relevant_3_plain": skill_prompt_rows(test, eval_skills, "cluster", 3, plain=True),
-        "test_placebo_plain": placebo_prompt_rows(test, eval_skills, "cluster"),
-        "test_relevant_plain_nocheck": skill_prompt_rows(
-            test, eval_skills, "cluster", 0, plain=True, with_check=False
-        ),
-        "test_placebo_plain_nocheck": placebo_prompt_rows(
-            test, eval_skills, "cluster", with_check=False
-        ),
     }
 
 

@@ -1,10 +1,10 @@
 """Run one transfer ablation job on a Modal L4 GPU.
 
-The container clones a branch (eric-ablations unless --branch says otherwise) and runs
+The container clones a results branch and runs
 grpo/run_ablation_job.py, which pushes results to that branch every minute and keeps model
 files in the GitHub release. Launch it with:
 
-    uvx modal run --detach grpo/modal_ablation.py --job smoke [--branch BRANCH]
+    uvx modal run --detach grpo/modal_ablation.py --job smoke --branch BRANCH
 """
 
 import subprocess
@@ -13,7 +13,6 @@ from pathlib import Path
 
 import modal
 
-BRANCH = "eric-ablations"
 REPO_URL = "https://github.com/yanzhen4/small-lm-math-skills.git"
 REPO_DIR = "/root/small-lm-math-skills"
 CREDENTIAL_HELPER = (
@@ -40,7 +39,7 @@ def git(*args: str) -> None:
 
 
 @app.function(gpu="L4", timeout=DAY_SECONDS, secrets=[modal.Secret.from_name("cs230-github")])
-def run_job(job: str, branch: str = BRANCH) -> None:
+def run_job(job: str, branch: str) -> None:
     """Clone the branch, install the package, and run one named job from run_ablation_job.py."""
     git("clone", "--branch", branch, REPO_URL, REPO_DIR)
     git("-C", REPO_DIR, "config", "user.name", "CS230 Modal")
@@ -48,7 +47,4 @@ def run_job(job: str, branch: str = BRANCH) -> None:
     subprocess.run(
         [sys.executable, "-m", "pip", "install", "-q", "--no-deps", "-e", REPO_DIR], check=True
     )
-    entrypoint = Path(REPO_DIR) / "grpo" / "run_ablation_job.py"
-    if not entrypoint.is_file():
-        entrypoint = Path(REPO_DIR) / "scripts" / "run_ablation_job.py"
-    subprocess.run([sys.executable, "-u", str(entrypoint), job], cwd=REPO_DIR, check=True)
+    subprocess.run([sys.executable, "-u", "-m", "grpo.run_ablation_job", job], cwd=REPO_DIR, check=True)

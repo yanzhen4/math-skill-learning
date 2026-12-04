@@ -77,7 +77,6 @@ OPD_ROLLOUT_TOKENS=1024 bash opd/run.sh no_skill
 只补一个已有 checkpoint 的评测时，在该 GPU 空闲时运行：
 
 ```bash
-export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
 export HF_HUB_OFFLINE=1
 OPD_BIN="${OPD_VENV:-$PWD/.venv/opd}/bin/python"
 "$OPD_BIN" -m opd.evaluate --arm no_skill --step 40 --rollout-tokens 2048

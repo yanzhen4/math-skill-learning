@@ -9,15 +9,14 @@ import os
 from pathlib import Path
 import random
 import subprocess
-import sys
 import tempfile
 from datetime import datetime, timezone
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'src'))
-from self_derived_skills.reward import math_reward, last_boxed_content
+from common.paths import OUTPUT, ROOT
+from common.reward import math_reward, last_boxed_content
 from skill.prompts.cluster import AUDIT, DISTILL, SKILL_AUDIT, SOLVE, TRANSFER_AUDIT
-OUT = ROOT / 'output/runs/cluster-skills-quarter-v1'
+DATA = ROOT / 'data/skills'
+OUT = OUTPUT / 'skill'
 MODEL = 'claude-opus-5-5-medium'
 
 def now(): return datetime.now(timezone.utc).isoformat()
@@ -43,8 +42,8 @@ def stratify(items, n):
     return selected
 
 def prepare():
-    lookup = {x['problem_id']: x for x in lines(ROOT/'data/analysis/math-skill-clusters-v1/assignments.jsonl')}
-    base = ROOT/'data/analysis/training-cluster-quality-v1/full-review'
+    lookup = {x['problem_id']: x for x in lines(DATA/'assignments.jsonl')}
+    base = DATA/'training-groups'
     train = []
     for pool, file in [('recommended','recommended_groups.jsonl'),('reserve','reserve_groups.jsonl')]:
         for g in lines(base/file):
@@ -52,7 +51,7 @@ def prepare():
             ids = g['problem_ids']
             train.append(dict(group_id=g['group_id'], side='training', pool=pool, method=g['method'], subject=lookup[ids[0]]['subject'], source_id=ids[0], problem_ids=ids, test_ids=ids[1:]))
     ev = []
-    for g in read(ROOT/'data/analysis/skill-transfer-315-v3-one-source/cluster_split.json'):
+    for g in read(DATA/'cluster_split.json'):
         ev.append(dict(group_id=g['cluster'], side='evaluation', subject=lookup[g['source_id']]['subject'], source_id=g['source_id'], test_ids=g['test_ids'], problem_ids=[g['source_id']]+g['test_ids']))
     assert len(train)==219 and len(ev)==39
     chosen = stratify(train,55)+stratify(ev,10)

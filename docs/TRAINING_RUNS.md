@@ -1,6 +1,6 @@
 # Reproducing the nine training settings
 
-Training and evaluation artifacts default to the top-level [`output/`](../output/) directory. The table maps the training settings behind the [266-question main results](main_table.md) to their inputs, entry points, and reported checkpoints. The [per-question response index](../output/runs/transfer-266-responses/) covers the evaluated checkpoints.
+Training and evaluation artifacts default to the top-level [`output/`](../output/) directory. The table maps the training settings behind the [266-question main results](main_table.md) to their inputs, entry points, and reported checkpoints. The [per-question response index](../output/transfer-266/) covers the evaluated checkpoints.
 
 | Method | Training skill setting | Training job | Main table checkpoint |
 | --- | --- | --- | ---: |
@@ -18,16 +18,16 @@ Training and evaluation artifacts default to the top-level [`output/`](../output
 
 ## GRPO reproduction
 
-The [Modal launcher](../grpo/modal_ablation.py) runs the jobs defined in the [ablation runner](../grpo/run_ablation_job.py). For example, `uvx modal run --detach grpo/modal_ablation.py --job rl-relevant --branch YOUR_BRANCH` starts the single-skill run on a results branch. The runner pushes results to that branch and uploads adapters to the project's [ablation-models release](https://github.com/yanzhen4/small-lm-math-skills/releases/tag/ablation-models). Set up the required GitHub secret in Modal and use a branch where results can be written. The original no-skill training job evaluates the no-skill condition. Use the companion `skills-rl-noskill` job for the other three. The resolved configurations are in the [no-skill](../output/runs/ablations/rl-noskill/train/grpo_config.yaml), [one-skill](../output/runs/ablations/rl-relevant/train/grpo_config.yaml), and [3+1](../output/runs/ablations/rl-skill/train/grpo_config.yaml) run directories.
+The [Modal launcher](../grpo/modal_ablation.py) runs the jobs defined in the [ablation runner](../grpo/run_ablation_job.py). For example, `uvx modal run --detach grpo/modal_ablation.py --job rl-relevant --branch YOUR_BRANCH` starts the single-skill run on a results branch. The runner pushes results to that branch and uploads adapters to the project's [ablation-models release](https://github.com/yanzhen4/small-lm-math-skills/releases/tag/ablation-models). Set up the required GitHub secret in Modal and use a branch where results can be written. The original no-skill training job evaluates the no-skill condition. Use the companion `skills-rl-noskill` job for the other three. All three original jobs used the same [training configuration](../grpo/configs/grpo_transfer.yaml).
 
-To train locally without writing to the shared model release, use the resolved configuration and frozen prompts directly. Set `JOB` and `PROMPT` to `rl-noskill` / `train_no_skill`, `rl-relevant` / `train_relevant`, or `rl-skill` / `train_relevant_3`. The original Modal image uses Python 3.13, PyTorch 2.14.1, and the repository's `train` and `cuda` extras.
+To train locally without writing to the shared model release, use the shared configuration and frozen prompts directly. Set `JOB` and `PROMPT` to `rl-noskill` / `train_no_skill`, `rl-relevant` / `train_relevant`, or `rl-skill` / `train_relevant_3`. The original Modal image uses Python 3.13, PyTorch 2.14.1, and the repository's `train` and `cuda` extras.
 
 ```bash
 JOB=rl-relevant
 PROMPT=train_relevant
 OUT="output/grpo/$JOB"
 python -m grpo.train \
-  --config "output/runs/ablations/$JOB/train/grpo_config.yaml" \
+  --config "grpo/configs/grpo_transfer.yaml" \
   --prompts "data/training/grpo/$PROMPT.jsonl" \
   --output-dir "$OUT/train" --checkpoint-root "$OUT/checkpoints" --max-steps 60
 

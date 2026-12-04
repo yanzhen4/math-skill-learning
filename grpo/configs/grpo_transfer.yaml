@@ -1,5 +1,4 @@
-# GRPO for the skill-transfer ablations: grpo_math.yaml's settings, trained on frozen prompt files.
-# Only the precision differs: bf16 weights and autocast, which need an L4 or A100 (not a T4).
+# Shared configuration for all three GRPO transfer runs.
 model:
   name: Qwen/Qwen3.5-0.8B
   revision: 2fc06364715b967f1860aea9cf38778875588b17
@@ -22,8 +21,8 @@ trainer:
   loss_type: dapo
   scale_rewards: group
   beta: 0.0
-  # 1e-4 and 5e-5 both collapsed in earlier runs; 1e-5 is the only stable rate observed.
-  learning_rate: 1.0e-5
+  # Matches the three reported runs.
+  learning_rate: 1.0e-05
   temperature: 1.0
   top_p: 1.0
   top_k: 0

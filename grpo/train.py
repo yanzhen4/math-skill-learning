@@ -13,17 +13,14 @@ from transformers import TrainerCallback, set_seed
 from transformers.trainer_utils import get_last_checkpoint
 from transformers.utils.import_utils import is_flash_linear_attention_available
 
+from common.io import read_rows
 from grpo import github_release
+from grpo.model import load_model_and_tokenizer
+from grpo.run_record import write_run_record
 from grpo.trainer import (
     build_trainer,
     make_prompt_dataset,
-    make_train_dataset,
 )
-from grpo.transfer import read_jsonl
-from self_derived_skills.data import load_math_splits
-from self_derived_skills.model import load_model_and_tokenizer
-from self_derived_skills.run_record import write_run_record
-from skill.skills import load_skill_bank
 
 
 class TrainingLogWriter(TrainerCallback):
@@ -105,9 +102,7 @@ def main() -> None:
         required=True,
         help="Model storage, separate from experiment data",
     )
-    sources = parser.add_mutually_exclusive_group()
-    sources.add_argument("--skill-bank", type=Path, help="Skills for MATH training prompts")
-    sources.add_argument("--prompts", type=Path, help="Frozen prompt rows to train on instead")
+    parser.add_argument("--prompts", type=Path, required=True, help="Frozen training prompts")
     parser.add_argument(
         "--release-prefix", help="Mirror checkpoints and the final adapter to the GitHub release"
     )
@@ -144,23 +139,19 @@ def train(args: argparse.Namespace, final_adapter: Path) -> None:
     checkpoint_dir = args.checkpoint_root / "checkpoints"
     checkpoint_dir.mkdir(parents=True, exist_ok=True)
     checkpoint = get_last_checkpoint(str(checkpoint_dir))
-    skills = load_skill_bank(args.skill_bank) if args.skill_bank else []
-    run_settings = {"max_steps": args.max_steps, "skills": skills}
-    if args.prompts:
-        run_settings["prompts"] = {
+    run_settings = {
+        "max_steps": args.max_steps,
+        "prompts": {
             "path": str(args.prompts),
             "sha256": hashlib.sha256(args.prompts.read_bytes()).hexdigest(),
-        }
+        },
+    }
     write_run_record(args.output_dir, {**config, **run_settings}, device_name)
     print(f"Device: {device_name}. Resuming from: {checkpoint}", flush=True)
 
     # The seed must be set before the trainer creates the adapter's random initial weights.
     set_seed(config["trainer"]["seed"])
-    if args.prompts:
-        train_dataset = make_prompt_dataset(read_jsonl(args.prompts))
-    else:
-        train_problems, _ = load_math_splits(Path(config["split_manifest"]))
-        train_dataset = make_train_dataset(train_problems, skills)
+    train_dataset = make_prompt_dataset(read_rows(args.prompts))
     model, tokenizer = load_model_and_tokenizer(config["model"])
     trainer = build_trainer(
         config,

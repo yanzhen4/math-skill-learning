@@ -4,7 +4,6 @@ import argparse
 import json
 from pathlib import Path
 
-from common.inference import generate_completions
 from common.io import jsonl, read_rows, save, sha, write
 from common.paths import STUDENT
 from common.reward import math_reward, parse_answer
@@ -38,6 +37,8 @@ def load_inputs():
 def score(model, tokenizer, rows, labels, output, token_limit, batch_size):
     """Score one pass and persist completed batches for resume."""
     import torch
+
+    from common.inference import generate_completions
 
     output.mkdir(parents=True, exist_ok=True)
     execution = output / "execution.json"

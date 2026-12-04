@@ -2,7 +2,7 @@
 
 结果快照更新于 2026-12-03 16:54 PST。
 
-[逐题回答与评测索引](../output/runs/transfer-266-responses/) · [9 组训练复现索引](TRAINING_RUNS.md)。
+[逐题回答与评测索引](../output/transfer-266/) · [9 组训练复现索引](TRAINING_RUNS.md)。
 
 | 方法 | 训练设置 | 评测无 skill | 评测 1 个相关 | 评测 1 相关 + 3 干扰 | 评测全部 39 个 |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -17,4 +17,4 @@
 | OPD | 1 个相关 · 第 40 步 | 202/266（75.9%） | 180/266（67.7%） | 196/266（73.7%） | 177/266（66.5%） |
 | OPD | 1 相关 + 3 干扰 · 第 40 步 | 186/266（69.9%） | 187/266（70.3%） | 188/266（70.7%） | 186/266（69.9%） |
 
-Base 使用项目基线。SFT 使用 2048 token 首轮及 4096 token 截断补测后的综合正确率。Base、GRPO 和 OPD 使用 2048 token 上限。GRPO 使用队友分支中的评测 prompt。评测条件名称相同，prompt 和截断处理仍需按各实验记录解读。 [基线划分](../data/analysis/skill-transfer-315-v3-one-source/) · [GRPO 单 skill 结果（PR #2）](https://github.com/yanzhen4/small-lm-math-skills/pull/2) · [GRPO 评测记录](https://github.com/yanzhen4/small-lm-math-skills/tree/a63b6516ac92152cc94e9e94557d801d37fc7aca/data/runs/ablations/rl-relevant)。
+Base 使用项目基线。SFT 使用 2048 token 首轮及 4096 token 截断补测后的综合正确率。Base、GRPO 和 OPD 使用 2048 token 上限。GRPO 使用队友分支中的评测 prompt。评测条件名称相同，prompt 和截断处理仍需按各实验记录解读。 [迁移测试划分](../data/skills/cluster_split.json) · [GRPO 单 skill 结果（PR #2）](https://github.com/yanzhen4/small-lm-math-skills/pull/2) · [GRPO 逐题回答](../output/transfer-266/grpo/)。

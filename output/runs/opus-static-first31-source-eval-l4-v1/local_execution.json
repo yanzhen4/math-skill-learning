@@ -1,9 +1,0 @@
-{
-  "workflow": "teacher-source-eval",
-  "gpu_requested": "L4",
-  "session": "cs230-33716b3299",
-  "elapsed_seconds": 191.4390872910153,
-  "released_verified": false,
-  "status": "failed",
-  "error_type": "ColabRequestError"
-}

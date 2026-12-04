@@ -1,9 +1,0 @@
-{
-  "workflow": "teacher-source-eval",
-  "gpu_requested": "L4",
-  "session": "cs230-f2f9a39e7a",
-  "elapsed_seconds": 0.19272858399199322,
-  "released_verified": false,
-  "status": "failed",
-  "error_type": "RuntimeError"
-}

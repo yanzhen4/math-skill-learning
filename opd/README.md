@@ -55,7 +55,6 @@ For the 3+1 arm, the runner pauses after saving checkpoint **40**, evaluates it,
 To evaluate a single saved checkpoint or collect a shared result directory after training finishes, run the commands below. Substitute the chosen virtual environment path and add `--rollout-tokens 1024` when working with a 1024-token training run.
 
 ```bash
-export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
 export HF_HUB_OFFLINE=1
 .venv/opd/bin/python -m opd.evaluate --arm no_skill --step 40
 .venv/opd/bin/python -m opd.evaluate --arm all --summarize

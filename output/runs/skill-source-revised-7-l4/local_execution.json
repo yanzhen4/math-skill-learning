@@ -1,9 +1,0 @@
-{
-  "workflow": "skill-source-eval",
-  "gpu_requested": "L4",
-  "session": "cs230-2be925b206",
-  "elapsed_seconds": 191.763320417027,
-  "released_verified": false,
-  "status": "failed",
-  "error_type": "ColabRequestError"
-}

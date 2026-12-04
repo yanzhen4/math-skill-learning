@@ -14,19 +14,29 @@ from pathlib import Path
 import yaml
 
 from common.paths import OUTPUT, ROOT
-from self_derived_skills.colab import git
-
-RUNS = OUTPUT / "runs" / "ablations"
 from grpo.transfer import TEST_PROMPTS, TRAIN_PROMPTS
+
+RUNS = OUTPUT / "modal-jobs"
 
 GRPO_CONFIG = ROOT / "grpo/configs/grpo_transfer.yaml"
 SYNC_SECONDS = 60
 EVAL_BATCH_SIZE = 16
 MAX_COMMITTED_BYTES = 20_000_000
 SKILL_CONDITIONS = ["test_relevant", "test_relevant_3", "test_all_skills"]
-# The same skills above the no-skill prompt, so that the skill text is the only change.
-PLAIN_CONDITIONS = ["test_relevant_plain", "test_relevant_3_plain"]
-NOCHECK_CONDITIONS = ["test_relevant_plain_nocheck", "test_placebo_plain_nocheck"]
+CREDENTIAL_HELPER = (
+    "credential.helper=!f() { echo username=x-access-token; echo password=$GH_TOKEN; }; f"
+)
+
+
+def git(*args: str, cwd: Path | None = None, capture: bool = False) -> subprocess.CompletedProcess:
+    """Run Git with the Colab token kept out of URLs and command arguments."""
+    return subprocess.run(
+        ["git", "-c", CREDENTIAL_HELPER, *args],
+        cwd=cwd,
+        check=True,
+        capture_output=capture,
+        text=True,
+    )
 
 
 def evals(model: str, prompt_files: list[str], adapter: str | None = None) -> list[dict]:
@@ -66,11 +76,6 @@ JOBS = {
             },
         ],
     },
-    "eval-0.8b": {
-        "evals": [{"name": "test_no_skill", "model": "0.8B", "prompts": "test_no_skill"}]
-    },
-    "eval-2b": {"evals": [{"name": "test_no_skill", "model": "2B", "prompts": "test_no_skill"}]},
-    "eval-4b": {"evals": [{"name": "test_no_skill", "model": "4B", "prompts": "test_no_skill"}]},
     "rl-noskill": {
         "train": {"prompts": "train_no_skill", "max_steps": 60},
         "evals": [
@@ -101,26 +106,9 @@ JOBS = {
             "trained",
         ),
     },
-    "skills-0.8b": {"evals": evals("0.8B", SKILL_CONDITIONS)},
-    "skills-2b": {"evals": evals("2B", SKILL_CONDITIONS)},
-    "skills-4b": {
-        "evals": [
-            *evals("4B", SKILL_CONDITIONS[:2]),
-            # 4B ran out of the L4's memory on these 9.7k-token prompts at batch 8 (prefill).
-            {**evals("4B", SKILL_CONDITIONS[2:])[0], "batch_size": 4},
-        ]
-    },
     "skills-rl-noskill": {
         "evals": evals("0.8B", SKILL_CONDITIONS, "rl-noskill--final_adapter.tar")
     },
-    "plain-0.8b": {"evals": evals("0.8B", PLAIN_CONDITIONS)},
-    "plain-2b": {"evals": evals("2B", PLAIN_CONDITIONS)},
-    # Another cluster's skill in the same plain format, to test whether skill content helps.
-    "placebo-0.8b": {"evals": evals("0.8B", ["test_placebo_plain"])},
-    "placebo-2b": {"evals": evals("2B", ["test_placebo_plain"])},
-    # The plain relevant and placebo conditions without the skills' "Pitfalls and check" field.
-    "nocheck-0.8b": {"evals": evals("0.8B", NOCHECK_CONDITIONS)},
-    "nocheck-2b": {"evals": evals("2B", NOCHECK_CONDITIONS)},
 }
 
 

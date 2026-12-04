@@ -20,13 +20,13 @@ MODEL = batch.MODEL
 def prepare():
     first_quarter, lookup = old.prepare()
     groups = {g['group_id']: g for g in first_quarter}
-    directory = old.ROOT / 'data/analysis/training-cluster-quality-v1/full-review'
+    directory = old.DATA / 'training-groups'
     for filename in ('recommended_groups.jsonl', 'reserve_groups.jsonl'):
         for row in old.lines(directory / filename):
             groups.setdefault(row['group_id'], dict(
                 group_id=row['group_id'], side='training', source_id=row['problem_ids'][0],
             ))
-    split = old.ROOT / 'data/analysis/skill-transfer-315-v3-one-source/cluster_split.json'
+    split = old.DATA / 'cluster_split.json'
     for row in old.read(split):
         groups.setdefault(row['cluster'], dict(
             group_id=row['cluster'], side='evaluation', source_id=row['source_id'],

@@ -264,7 +264,7 @@ def measure_parallel(groups, pilot, rows):
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
     lock=(BASE/'pipeline.lock').open('w');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-    manifest=old.read(BASE/'manifest.json');lookup={x['problem_id']:x for x in old.lines(old.ROOT/'data/analysis/math-skill-clusters-v1/assignments.jsonl')}
+    manifest=old.read(BASE/'manifest.json');lookup={x['problem_id']:x for x in old.lines(old.DATA/'assignments.jsonl')}
     cfg=OUT/'config.json'
     if not cfg.exists():
         kept={}
@@ -279,7 +279,7 @@ def main():
     old.OUT=OUT;old.MODEL=MODEL
     old.save(BASE/'local_process.json',dict(pid=os.getpid(),model=MODEL,started_at=old.now(),script=__file__))
     old.save(BASE/'execution_policy.json',dict(model=MODEL,batch='one cluster per call',active_run=str(OUT),grok_stopped=True,concurrency=CONCURRENCY))
-    findings={x['group_id']:x for x in old.read(BASE/'review/codex_quality_review_01.json')['findings']}
+    findings={x['group_id']:x for x in old.read(old.DATA/'pilot-review.json')['findings']}
     groups = {g['group_id']: g for g in config['groups']}
     def read_groups():
         return {p.stem: old.read(p) for p in (OUT/'groups').glob('*.json')}

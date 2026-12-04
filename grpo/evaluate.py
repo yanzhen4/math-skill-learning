@@ -15,9 +15,9 @@ from transformers.utils.import_utils import is_flash_linear_attention_available
 from common.inference import generate_completions
 from common.paths import STUDENT
 from common.reward import math_reward
+from grpo.metrics import append_results, load_results
+from grpo.run_record import write_run_record
 from grpo.transfer import read_jsonl, summarize_transfer
-from self_derived_skills.metrics import append_results, load_results
-from self_derived_skills.run_record import write_run_record
 
 # Same family, tokenizer, and prompt bytes once thinking is off; revisions pinned on 2026-12-01.
 MODELS = {

@@ -5,7 +5,6 @@ venv=${OPD_VENV:-"$PWD/.venv/opd"}
 python="$venv/bin/python"
 export HF_HOME=${HF_HOME:-"$HOME/.cache/huggingface"}
 export HF_HUB_OFFLINE=1
-export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
 export OPD_OUTPUT_DIR=${OPD_OUTPUT_DIR:-"$PWD/output/opd"}
 limit=${OPD_ROLLOUT_TOKENS:-2048}
 arm=${1:-both}

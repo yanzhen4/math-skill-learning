@@ -1,6 +1,0 @@
-{
-  "status": "completed_outputs_under_investigation",
-  "released_verified": true,
-  "release_evidence": "read-only list_assignments active_count=0; web disconnected",
-  "issue": "base and SFT results byte-identical (50/50 completions). Verify adapter activation and stored outputs before interpreting comparison."
-}

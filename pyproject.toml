@@ -9,7 +9,7 @@ description = "GRPO for small language models conditioned on self-derived proced
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
 dependencies = [
-    # SFT pins 4.0.0 in requirements/llamafactory.txt; GRPO pins 5.1.0 below.
+    # SFT pins 4.0.0 in sft/requirements.txt; GRPO pins 5.1.0 below.
     "datasets>=4.0.0,<6",
     "math-verify[antlr4_13_2]==0.9.0",
 ]
@@ -45,11 +45,7 @@ dev = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/self_derived_skills", "common", "grpo", "opd", "sft", "skill"]
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-addopts = "-ra --strict-markers"
+packages = ["common", "grpo", "opd", "sft", "skill"]
 
 [tool.ruff]
 line-length = 100
@@ -57,9 +53,6 @@ target-version = "py311"
 
 [tool.ruff.lint]
 select = ["B", "D", "E", "F", "I", "UP"]
-
-[tool.ruff.lint.per-file-ignores]
-"*.ipynb" = ["E501"]
 
 [tool.ruff.lint.pydocstyle]
 convention = "numpy"

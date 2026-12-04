@@ -9,21 +9,6 @@ from peft import LoraConfig
 from trl import GRPOConfig, GRPOTrainer
 
 from grpo.reward import make_grpo_reward
-from self_derived_skills.data import MathProblem
-from grpo.prompts.math import build_math_messages
-
-
-def make_train_dataset(problems: Sequence[MathProblem], skills: Sequence[str] = ()) -> Dataset:
-    """Build the dataset whose columns TRL and the reward function read."""
-    rows = [
-        {
-            "prompt": build_math_messages(problem.problem, skills),
-            "answer": problem.answer,
-            "problem_id": problem.problem_id,
-        }
-        for problem in problems
-    ]
-    return Dataset.from_list(rows)
 
 
 def make_prompt_dataset(rows: Sequence[dict[str, Any]]) -> Dataset:

@@ -1,9 +1,0 @@
-{
-  "workflow": "smoke",
-  "gpu_requested": "T4",
-  "session": "cs230-bac3da1ca0",
-  "elapsed_seconds": 7.309079667000333,
-  "released_verified": true,
-  "status": "failed",
-  "error_type": "CalledProcessError"
-}

@@ -1,9 +1,0 @@
-{
-  "evals": [
-    {
-      "name": "test_placebo_plain",
-      "model": "2B",
-      "prompts": "test_placebo_plain"
-    }
-  ]
-}

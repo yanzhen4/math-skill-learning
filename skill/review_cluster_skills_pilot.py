@@ -31,7 +31,7 @@ def passed(static, validations):
 
 def prepare():
     groups,lookup=old.prepare()
-    audit=read(BASE/'review/codex_quality_review_01.json')
+    audit=read(old.DATA/'pilot-review.json')
     findings={x['group_id']:x for x in audit['findings']}
     assert not KEEP.intersection(findings)
     kept={gid:old.digest(read(BASE/'groups'/(gid+'.json'))) for gid in sorted(KEEP)}

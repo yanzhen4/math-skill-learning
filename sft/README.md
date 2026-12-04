@@ -20,9 +20,8 @@ Run from the repository root on Linux with Python 3.12, a CUDA 12.8-compatible d
 python3.12 -m venv .venv/sft
 .venv/sft/bin/python -m pip install --index-url https://download.pytorch.org/whl/cu128 \
   'torch==2.10.0+cu128' 'torchvision==0.25.0+cu128'
-.venv/sft/bin/python -m pip install -r opd/requirements.txt -r requirements/llamafactory.txt
+.venv/sft/bin/python -m pip install -r opd/requirements.txt -r sft/requirements.txt
 .venv/sft/bin/python -m pip check
-export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
 ```
 
 The first run downloads the pinned student weights and tokenizer. Once cached, set `HF_HUB_OFFLINE=1` for offline use. W&B logging is optional via `--wandb` with your own credentials. Local training logs are saved for every run.

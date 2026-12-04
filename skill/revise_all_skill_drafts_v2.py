@@ -9,12 +9,12 @@ import html
 import json
 from collections import Counter
 from datetime import datetime, timezone
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-BASE = ROOT / 'output/runs/cluster-skills-quarter-v1'
+from common.paths import OUTPUT, ROOT
+
+BASE = OUTPUT / 'skill'
 OUT = BASE / 'all-skill-reviewed-v2'
-ORIGINAL = OUT / 'original-v1/skills.jsonl'
+ORIGINAL = ROOT / 'data/skills/drafts-v1.jsonl'
 rows = [json.loads(s) for s in ORIGINAL.read_text().splitlines()]
 by_id = {r['group_id']: copy.deepcopy(r['skill']) for r in rows}
 notes = {}
@@ -193,7 +193,6 @@ edit('C0276-G2', '保留适用式k/(m√n)中的完整系数m·s。',
 def main():
     now = datetime.now(timezone.utc).isoformat()
     assert len(rows) == len(by_id) == 258
-    assert ORIGINAL.read_bytes() == (BASE/'all-skill-drafts-v1/skills.jsonl').read_bytes()
     reviewed, audit = [], []
     for original in rows:
         gid = original['group_id']
@@ -214,7 +213,7 @@ def main():
                           decision='revised' if changed else 'retained',
                           reasons=notes.get(gid, ['逐条静态检查四个字段，未发现本轮需要修改的明显数学或流程问题。']),
                           original_skill=original['skill'], revised_skill=skill))
-    OUT.mkdir(exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True)
     for name, records in [('skills.jsonl',reviewed), ('review_records.jsonl',audit)]:
         (OUT/name).write_text(''.join(json.dumps(r,ensure_ascii=False)+'\n' for r in records))
     def digest(p): return hashlib.sha256(p.read_bytes()).hexdigest()

@@ -1,8 +1,0 @@
-{
-  "step": 30,
-  "questions": 50,
-  "correct": 14,
-  "accuracy": 0.28,
-  "truncation_rate": 0.1,
-  "mean_completion_tokens": 412.0
-}

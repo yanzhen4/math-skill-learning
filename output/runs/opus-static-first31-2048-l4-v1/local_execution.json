@@ -1,9 +1,0 @@
-{
-  "workflow": "teacher-source-eval",
-  "gpu_requested": "L4",
-  "session": "cs230-bf1ddc0441",
-  "elapsed_seconds": 506.44976058398606,
-  "released_verified": true,
-  "status": "completed",
-  "error_type": null
-}

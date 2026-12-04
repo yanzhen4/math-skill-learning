@@ -8,7 +8,7 @@ from common.paths import OUTPUT, ROOT
 OUT = Path(os.environ.get("OPD_OUTPUT_DIR", OUTPUT / "opd")).resolve()
 TRAIN = ROOT / "data" / "training" / "opd"
 EVAL = ROOT / "data" / "testing" / "transfer-266"
-LIBRARY = ROOT / "output/runs/cluster-skills-quarter-v1/all-skill-reviewed-v2/skills.jsonl"
+LIBRARY = ROOT / "data/skills/v2.jsonl"
 
 TEACHER = ("Qwen/Qwen3.5-2B", "15852e8c16360a2fea060d615a32b45270f8a8fc")
 ARMS = ("no_skill", "one_skill", "four_skills")
