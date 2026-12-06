@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Training and Inference Harnesses for Mathematical Reasoning in Small Language Models</title>
+<style>
+/* Calibri ships with PowerPoint; loading it from there keeps a later .pptx in the same font. */
+@font-face { font-family: "Calibri"; font-weight: 400; font-style: normal;
+  src: url("file:///Applications/Microsoft%20PowerPoint.app/Contents/Resources/DFonts/Calibri.ttf"); }
+@font-face { font-family: "Calibri"; font-weight: 700; font-style: normal;
+  src: url("file:///Applications/Microsoft%20PowerPoint.app/Contents/Resources/DFonts/Calibrib.ttf"); }
+@font-face { font-family: "Calibri"; font-weight: 400; font-style: italic;
+  src: url("file:///Applications/Microsoft%20PowerPoint.app/Contents/Resources/DFonts/Calibrii.ttf"); }
+@font-face { font-family: "Calibri"; font-weight: 700; font-style: italic;
+  src: url("file:///Applications/Microsoft%20PowerPoint.app/Contents/Resources/DFonts/Calibriz.ttf"); }
+
+@page { size: 30in 20in; margin: 0; }
+:root {
+  --cardinal: #8c1515;
+  --ink: #1f1f1f;
+  --muted: #595959;
+  --rule: #d6d6d6;
+  --panel: #f6f6f6;
+  --relevant: #257de0;
+  --other: #f47230;
+  --none: #8c8c8c;
+  --ok-bg: #d6efdc;
+  --err-bg: #fbd9d7;
+  --check-bg: #fde6c8;
+  --ok-ink: #1d6b34;
+  --err-ink: #a4231c;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Calibri", sans-serif; color: var(--ink);
+  font-size: 20pt; line-height: 1.2;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.poster { width: 30in; height: 20in; display: flex; flex-direction: column; overflow: hidden; }
+
+/* Header and footer bars */
+header {
+  flex: 0 0 2.1in; background: var(--cardinal); color: #fff;
+  display: flex; align-items: center; gap: 0.4in; padding: 0 0.45in;
+}
+header .logo { height: 1.75in; }
+header .titles { flex: 1; text-align: center; }
+header h1 { font-size: 44pt; line-height: 1.05; margin: 0 0 0.08in; }
+header .authors { font-size: 28pt; margin-bottom: 0.03in; }
+header .affiliation { font-size: 21pt; opacity: 0.92; }
+header .code {
+  width: 1.75in; background: #fff; color: var(--ink); border-radius: 0.1in;
+  padding: 0.07in 0.07in 0.04in; text-align: center; font-size: 14pt; line-height: 1.1;
+}
+header .code svg { width: 1.5in; height: 1.5in; display: block; margin: 0 auto 0.02in; }
+footer {
+  flex: 0 0 0.55in; background: var(--cardinal); color: #fff; font-size: 21pt;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* Columns and boxes, as on the first version */
+main {
+  flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.36in; padding: 0.26in 0.45in 0.24in;
+}
+.col { display: flex; flex-direction: column; gap: 0.18in; min-height: 0; }
+section { display: flex; flex-direction: column; }
+section.grow { flex: 1; }
+section.grow > .box { flex: 1; }
+h2 { color: var(--cardinal); font-size: 30pt; line-height: 1; margin: 0 0 0.07in; }
+.box { border: 2.5pt solid var(--cardinal); border-radius: 0.2in; padding: 0.13in 0.22in 0.15in; display: flex; flex-direction: column; }
+h3 { color: var(--cardinal); font-size: 22pt; line-height: 1.1; margin: 0.04in 0 0.06in; }
+p { margin: 0 0 0.09in; }
+ul { margin: 0 0 0.06in; padding-left: 0.3in; list-style-type: square; }
+li { margin: 0 0 0.07in; }
+li::marker { color: var(--cardinal); }
+.small { font-size: 16pt; color: var(--muted); line-height: 1.16; }
+.ref { font-size: 15pt; color: var(--muted); }
+.c { color: var(--cardinal); font-weight: 700; }
+
+/* I. Example skill */
+.skill-card {
+  background: var(--panel); border-left: 0.09in solid var(--relevant); border-radius: 0.08in;
+  padding: 0.09in 0.18in; font-size: 17pt; line-height: 1.18;
+}
+.skill-card .label { font-size: 14pt; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.skill-card .name { font-weight: 700; margin: 0.02in 0 0.03in; }
+.skill-card .warn { background: var(--check-bg); padding: 0 0.04in; border-radius: 0.03in; }
+
+/* II. Prompt formats */
+.harnesses { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.12in; margin: 0.04in 0 0.04in; }
+.harness { text-align: center; font-size: 16pt; line-height: 1.1; }
+.harness .mock {
+  height: 0.95in; border: 1.5pt solid var(--rule); border-radius: 0.07in; background: #fff;
+  padding: 0.07in; display: flex; flex-direction: column; gap: 0.045in; margin-bottom: 0.05in;
+}
+.harness .problem { height: 0.24in; background: #4a4a4a; border-radius: 0.03in; color: #fff; font-size: 12pt; line-height: 0.24in; }
+.harness .skill { height: 0.16in; border-radius: 0.03in; }
+.harness .skill.big { height: 0.48in; }
+.harness .rel { background: var(--relevant); }
+.harness .oth { background: var(--other); }
+.harness .library { display: grid; grid-template-columns: repeat(8, 1fr); gap: 0.025in; }
+.harness .library span { height: 0.09in; border-radius: 0.015in; }
+.harness .use { font-size: 14pt; color: var(--muted); }
+.legend { display: flex; gap: 0.3in; justify-content: center; font-size: 15pt; color: var(--muted); margin: 0.02in 0 0.1in; }
+.swatch { display: inline-block; width: 0.2in; height: 0.2in; border-radius: 0.03in; vertical-align: -0.03in; margin-right: 0.06in; }
+
+/* III. Chart */
+.finding-row { display: grid; grid-template-columns: 4.3in 1fr; gap: 0.2in; align-items: center; }
+.finding-row svg { width: 100%; height: auto; }
+.finding-row.wide { grid-template-columns: 5.3in 1fr; }
+.finding-row.narrow { grid-template-columns: 5.3in 1fr; }
+.finding-row.narrow ul { font-size: 21pt; margin: 0; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 0.04in 0.24in; font-size: 15pt; color: var(--muted); margin: 0 0 0.02in 0.1in; }
+
+.big { font-size: 24pt; line-height: 1.35; }
+/* Training methods: one plain line of boxes per method */
+.method { margin-bottom: 0.14in; }
+.method .name { font-weight: 700; margin-bottom: 0.05in; }
+.flow { display: flex; align-items: center; gap: 0.08in; }
+.flow .node {
+  flex: 1; border: 1.5pt solid var(--rule); background: var(--panel); border-radius: 0.07in;
+  padding: 0.07in 0.1in; font-size: 18pt; line-height: 1.15; text-align: center;
+}
+.flow .arrow { color: var(--muted); font-size: 24pt; flex: 0 0 auto; }
+.method .math { font-size: 16pt; color: var(--muted); margin-top: 0.05in; }
+.method .math i { font-family: "Cambria Math", "STIX Two Math", serif; }
+
+/* V. Results table */
+.main-table { width: 100%; border-collapse: collapse; font-size: 19pt; line-height: 1.1; margin: 0.02in 0 0.1in; }
+.main-table th { font-weight: 400; color: var(--muted); font-size: 15pt; padding: 0 0.05in 0.04in; text-align: right; vertical-align: bottom; line-height: 1.05; }
+.main-table th.left { text-align: left; }
+.main-table th.span { text-align: center; border-bottom: 1pt solid var(--rule); padding-bottom: 0.03in; }
+.main-table td { padding: 0.035in 0.05in; text-align: right; }
+.main-table td.left { text-align: left; }
+.main-table td.method { font-weight: 700; }
+.main-table tr.group td { border-top: 1.5pt solid var(--rule); }
+.main-table tr.first td { border-top: 2pt solid var(--ink); }
+.main-table tr.last td { border-bottom: 2pt solid var(--ink); }
+.main-table td.best { font-weight: 700; }
+.main-table tr.highlight td { background: #f7ebeb; }
+
+/* VI. Case study */
+.problem-banner {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 0.2in;
+  background: var(--panel); border-radius: 0.08in; padding: 0.05in 0.14in; margin: 0.04in 0 0.1in; font-size: 18pt;
+}
+.problem-banner .q { font-size: 21pt; font-weight: 700; }
+.cases { display: grid; grid-template-columns: 1fr 1fr; gap: 0.12in; }
+.case { border: 1.5pt solid var(--rule); border-radius: 0.08in; padding: 0.09in 0.14in 0.11in; font-size: 21pt; line-height: 1.22; }
+.case .top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.03in; }
+.case .model { font-size: 22pt; font-weight: 700; }
+.case .verdict { font-size: 18pt; font-weight: 700; }
+.case .verdict.ok { color: var(--ok-ink); }
+.case .verdict.err { color: var(--err-ink); }
+.case .line { margin-bottom: 0.04in; }
+mark { color: inherit; border-radius: 0.03in; padding: 0 0.02in; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+mark.ok { background: var(--ok-bg); }
+mark.err { background: var(--err-bg); }
+
+.conclusion li { font-size: 25pt; line-height: 1.22; margin-bottom: 0.18in; }
+.limits { font-size: 19pt; color: var(--muted); margin: 0.06in 0 0; }
+.budget { font-size: 18pt; margin: 0.12in 0 0; }
+.refs { font-size: 12.5pt; color: var(--muted); line-height: 1.12; }
+
+/* Version 3: fewer words, set larger */
+.ref { white-space: nowrap; }
+.method { margin-bottom: 0.32in; }
+.method .name { font-size: 23pt; margin-bottom: 0.1in; }
+.flow { gap: 0.1in; }
+.flow .node { font-size: 21pt; padding: 0.12in 0.12in; }
+.flow .arrow { font-size: 30pt; }
+.method .math { font-size: 19pt; margin-top: 0.08in; }
+.budget { font-size: 21pt; margin: 0.1in 0 0; }
+.finding-row.wide { grid-template-columns: 5.9in 1fr; }
+.finding-row.narrow { grid-template-columns: 5.6in 1fr; }
+.finding-row.narrow ul { font-size: 22pt; }
+.finding-row p { font-size: 22pt; }
+p.big { font-size: 28pt; line-height: 1.3; text-align: center; margin: 0.06in 0 0; }
+.pair { margin: 0 0.35in; }
+.chart-center { width: 6.1in; margin: 0.04in auto 0.1in; }
+.chart-center svg { width: 100%; height: auto; display: block; }
+.box.spread { justify-content: space-evenly; }
+.box.spread .method { margin-bottom: 0; }
+.case { font-size: 22.5pt !important; line-height: 1.22; padding: 0.1in 0.14in 0.12in !important; }
+.case .model { font-size: 24pt; }
+.case .verdict { font-size: 22pt; }
+.problem-banner { font-size: 21pt; }
+.problem-banner .q { font-size: 24pt; }
+.case-note { font-size: 22pt; margin-top: 0.14in; }
+</style>
+</head>
+<body>
+<div class="poster">
+
+<header>
+  <img class="logo" src="assets/stanford_logo.png" alt="Stanford logo">
+  <div class="titles">
+    <h1>Training and Inference Harnesses for Mathematical Reasoning in Small Language Models</h1>
+    <div class="authors">Yanzhen Shen &nbsp;·&nbsp; Eric Xia</div>
+    <div class="affiliation">Stanford University</div>
+  </div>
+  <div class="code">{{QR}}Code and outputs</div>
+</header>
+
+<main>
+
+<!-- Column 1: motivation, setup, and skills without training -->
+<div class="col">
+  <section>
+    <h2>I. Motivation</h2>
+    <div class="box">
+      <p>A <b>skill</b> is a short written procedure for one type of math problem: when to use it, its steps, and a common mistake to check.</p>
+      <p>When Qwen3.5-0.8B uses the wrong method, the relevant skill contains the right one in 31 of 37 cases. So a skill in the prompt should help.</p>
+      <p>We test whether it does, and which training teaches the model to use skills <span class="ref">[1–7]</span>.</p>
+      <div class="skill-card">
+        <div class="label">Example skill (abridged)</div>
+        <div class="name">Evaluate a trig function at a special angle</div>
+        <div><i>Steps:</i> (1) reduce the angle into [0°, 360°); (2) find the quadrant and reference angle; (3) read |value| from the 30-60-90 or 45-45-90 triangle; (4) apply the quadrant sign.</div>
+        <div><i>Check:</i> <span class="warn">the 30° and 60° values are easy to swap.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>II. Experimental Setup</h2>
+    <div class="box">
+      <p><span class="c">Data.</span> MATH <span class="ref">[8]</span> problems grouped by solution method: 39 test groups (266 problems) and 219 training groups, with one skill per group.</p>
+      <p><span class="c">Four prompt formats</span></p>
+      <div class="harnesses">
+        <div class="harness">
+          <div class="mock"><div class="problem">Problem</div></div>
+          <b>No skills</b><div class="use">train + test</div>
+        </div>
+        <div class="harness">
+          <div class="mock"><div class="problem">Problem</div><div class="skill big rel"></div></div>
+          <b>Single skill</b><div class="use">train + test</div>
+        </div>
+        <div class="harness">
+          <div class="mock"><div class="problem">Problem</div><div class="skill oth"></div><div class="skill rel"></div><div class="skill oth"></div><div class="skill oth"></div></div>
+          <b>Four-skill shortlist</b><div class="use">train + test</div>
+        </div>
+        <div class="harness">
+          <div class="mock"><div class="problem">Problem</div><div class="library">{{LIBRARY}}</div></div>
+          <b>All 39 skills</b><div class="use">test only</div>
+        </div>
+      </div>
+      <div class="legend"><span><span class="swatch" style="background:var(--relevant)"></span>relevant skill</span><span><span class="swatch" style="background:var(--other)"></span>another topic's skill</span></div>
+      <p><span class="c">Design.</span> 3 methods × 3 training formats = <b>9 models</b>, each tested on all 4 formats.</p>
+      <p class="small">Qwen3.5-0.8B with LoRA <span class="ref">[9]</span> · greedy decoding · graded on the final boxed answer</p>
+    </div>
+  </section>
+
+  <section class="grow">
+    <h2>III. Skills Without Training</h2>
+    <div class="box">
+      <h3>A relevant skill lowers accuracy</h3>
+      <div class="chart-legend">
+        <span><span class="swatch" style="background:var(--none)"></span>No skill</span>
+        <span><span class="swatch" style="background:var(--relevant)"></span>Relevant skill</span>
+        <span><span class="swatch" style="background:var(--other)"></span>Another topic's skill</span>
+      </div>
+      <div class="chart-center">{{CHART}}</div>
+      <p>With a plain step-by-step prompt, a relevant skill lowers accuracy for both untrained models:</p>
+      <p class="big"><span class="pair"><b>0.8B:</b> 70.3% → 59.8%</span><span class="pair"><b>2B:</b> 88.3% → 87.2%</span></p>
+    </div>
+  </section>
+</div>
+
+<!-- Column 2: why skills alone don't help, and the training methods -->
+<div class="col">
+  <section>
+    <h2>IV. Why Skills Alone Don't Help</h2>
+    <div class="box">
+      <div class="chart-legend">
+        <span>Untrained 0.8B:</span>
+        <span><span class="swatch" style="background:var(--none)"></span>No skill</span>
+        <span><span class="swatch" style="background:var(--relevant)"></span>Relevant skill</span>
+      </div>
+      <div class="finding-row narrow">
+        {{ERRORS}}
+        <ul>
+          <li><b>0.8B</b> misapplies the skill in 63 of its 107 wrong answers.</li>
+          <li><b>2B:</b> 23 of its 31 mistakes are calculation slips or misreadings.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="grow">
+    <h2>V. Training Methods</h2>
+    <div class="box spread">
+      <div class="method">
+        <div class="name">SFT: copy a finished solution</div>
+        <div class="flow">
+          <div class="node">Claude Opus writes a worked solution</div>
+          <div class="arrow">→</div>
+          <div class="node">The student learns to reproduce it, token by token</div>
+        </div>
+        <div class="math">loss = −Σ<sub>t</sub> log <i>π</i>(<i>y</i>*<sub>t</sub> | <i>x</i>, <i>y</i>*<sub>&lt;t</sub>)</div>
+      </div>
+      <div class="method">
+        <div class="name">RL (GRPO <span class="ref">[6]</span>): reward correct answers</div>
+        <div class="flow">
+          <div class="node">The student writes 4 solutions</div>
+          <div class="arrow">→</div>
+          <div class="node">A grader scores each final answer 1 or 0</div>
+          <div class="arrow">→</div>
+          <div class="node">Solutions that score above the group average become more likely</div>
+        </div>
+        <div class="math">advantage <i>A<sub>i</sub></i> = (<i>r<sub>i</sub></i> − mean <i>r</i>) / std <i>r</i></div>
+      </div>
+      <div class="method" style="margin-bottom:0">
+        <div class="name">OPD (on-policy distillation <span class="ref">[7]</span>): learn from a teacher on its own solutions</div>
+        <div class="flow">
+          <div class="node">The student writes a solution</div>
+          <div class="arrow">→</div>
+          <div class="node">A Qwen3.5-2B teacher scores every token</div>
+          <div class="arrow">→</div>
+          <div class="node">The student learns to match the teacher's next-token probabilities</div>
+        </div>
+        <div class="math">loss = Σ<sub>t</sub> KL( <i>π</i><sub>student</sub> ‖ <i>π</i><sub>teacher</sub> ) over the student's own tokens</div>
+      </div>
+      <p class="budget"><span class="c">Same budget.</span> Each run sees about 480 training problems.</p>
+    </div>
+  </section>
+</div>
+
+<!-- Column 3: results with training, and one example -->
+<div class="col">
+  <section>
+    <h2>VI. Results With Training</h2>
+    <div class="box">
+      <div class="small" style="margin-bottom:0.02in">Accuracy (%) on 266 test problems. Bold: best 0.8B model in each column.</div>
+      {{TABLE}}
+      <ul>
+        <li><b>SFT lowers accuracy</b> in every setting: at best 51.5%, against 70.3% untrained.</li>
+        <li><b>RL needs skills in training:</b> 71.8% on shortlist prompts, against 46.2% when trained without skills.</li>
+        <li><b>OPD trained with the shortlist is best</b> in 3 of 4 formats. Without skills in the prompt, it reaches 76.7%.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="grow">
+    <h2>VII. One Problem, Four Models</h2>
+    <div class="box spread">
+      <div class="problem-banner"><span class="q">Compute cos 60°.</span><span>Answer: 1/2 &nbsp;·&nbsp; four-skill shortlist</span></div>
+      <div class="cases">
+        <div class="case"><div class="top"><span class="model">Untrained 0.8B</span><span class="verdict err">✗ √3/2</span></div>
+          <div class="line">… “<mark class="ok">cos 60° = adjacent/hypotenuse = 1/2</mark>”</div>
+          <div class="line">… “<mark class="err">the point is (√3/2, 1/2). Thus, cos 60° = √3/2.</mark>”</div></div>
+        <div class="case"><div class="top"><span class="model">SFT</span><span class="verdict err">✗ √3/2</span></div>
+          <div class="line">“Selected skill: S1”</div>
+          <div class="line">“Reason: The angle 60° is a special angle (π/3) and <mark class="err">its reference angle is 30°</mark>”</div></div>
+        <div class="case"><div class="top"><span class="model">RL</span><span class="verdict ok">✓ 1/2</span></div>
+          <div class="line">… “4. Find the reference angle: Since it is in QI, <mark class="ok">the reference angle is 60°.</mark>”</div>
+          <div class="line">“5. Retrieve the value: … <mark class="ok">The value for 60° is 1/2.</mark>”</div></div>
+        <div class="case"><div class="top"><span class="model">OPD</span><span class="verdict ok">✓ 1/2</span></div>
+          <div class="line">… “3. Find the reference angle: <mark class="ok">The reference angle for 60° is 60° itself</mark>”</div>
+          <div class="line">… “5. Apply the value: <mark class="ok">The value of cos 60° is 1/2.</mark>”</div></div>
+      </div>
+      <p class="case-note">The untrained model and SFT misapply the skill. RL and OPD follow its steps.</p>
+    </div>
+  </section>
+  <div class="refs">[1] Wei et al., Chain-of-thought, NeurIPS 2022. [2] Yang et al., Buffer of Thoughts, 2024. [3] Agrawal et al., GEPA, ICLR 2026. [4] Zhang et al., ACE, ICLR 2026. [5] Hsieh et al., Distilling step-by-step, ACL Findings 2023. [6] Shao et al., DeepSeekMath, 2024. [7] Agarwal et al., On-policy distillation, ICLR 2024. [8] Hendrycks et al., MATH, NeurIPS 2021. [9] Hu et al., LoRA, ICLR 2022.</div>
+</div>
+
+</main>
+
+<footer>CS 230: Deep Learning &nbsp;|&nbsp; Fall 2026 &nbsp;|&nbsp; Final Project Poster Session</footer>
+</div>
+</body>
+</html>

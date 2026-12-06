@@ -42,8 +42,8 @@ trackio/
 **/active_calls/
 
 # Poster build files; poster.pdf is tracked
-/poster/poster.html
-/poster/poster.png
+/poster/poster*.html
+/poster/poster*.png
 
 # Local notes and scratch space
 tmp/
