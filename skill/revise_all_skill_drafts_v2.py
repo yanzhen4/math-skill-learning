@@ -3,30 +3,32 @@
 This is a record of inspected edits, not an automated mathematical reviewer.
 No provider calls, held-out questions, training data changes, or model evaluations.
 """
+
 import copy
 import hashlib
-import html
 import json
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from common.paths import OUTPUT, ROOT
 
-BASE = OUTPUT / 'skill'
-OUT = BASE / 'all-skill-reviewed-v2'
-ORIGINAL = ROOT / 'data/skills/drafts-v1.jsonl'
+BASE = OUTPUT / "skill"
+OUT = BASE / "all-skill-reviewed-v2"
+ORIGINAL = ROOT / "data/skills/drafts-v1.jsonl"
 rows = [json.loads(s) for s in ORIGINAL.read_text().splitlines()]
-by_id = {r['group_id']: copy.deepcopy(r['skill']) for r in rows}
+by_id = {r["group_id"]: copy.deepcopy(r["skill"]) for r in rows}
 notes = {}
 
 
 def edit(gid, reason, **fields):
+    """Overwrite fields of a skill and record the reason for the edit."""
     assert gid in by_id
     by_id[gid].update(fields)
     notes.setdefault(gid, []).append(reason)
 
 
 def replace(gid, field, old, new, reason):
+    """Replace a unique substring in one field of a skill, or in exactly one of its steps."""
     value = by_id[gid][field]
     if isinstance(value, list):
         assert sum(old in s for s in value) == 1, (gid, old)
@@ -38,10 +40,15 @@ def replace(gid, field, old, new, reason):
 
 
 def append(gid, field, text, reason):
+    """Add a step to a skill's procedure, or a sentence to one of its text fields."""
     value = by_id[gid][field]
-    edit(gid, reason, **{field: value + [text] if isinstance(value, list) else value + ' ' + text})
+    edit(gid, reason, **{field: value + [text] if isinstance(value, list) else value + " " + text})
 
 
+# The v1->v2 edit table, kept verbatim: the edited skills are data/skills/v2.jsonl and the
+# reasons are copied into data/skills/review-v2.jsonl.
+# fmt: off
+# ruff: disable[E501]
 edit('C0003-G1', '区分10^k−1与10^k+1的模数条件，避免把101混入同一类例子。',
      when_to_use='Use for a positive modulus m>1 when 10^k is congruent to +1 or −1 modulo m for a convenient positive integer k. A +1 relation gives a sum of k-digit blocks; a −1 relation gives an alternating sum. Check the chosen relation explicitly before grouping digits.')
 edit('C0014-G1', '原流程在零投影时会取零方向；补齐非零输入与二维退化分支。',
@@ -188,59 +195,94 @@ append('C1132-G1', 'pitfall_check', 'The factorial sequence starts with 0!=1!=1,
 replace('C0185-G1', 'pitfall_check', 'confirm that the number of distinct exponents is right', 'confirm each coefficient sum, allowing an exponent to disappear when its coefficient cancels to zero', '消项后不同指数个数会减少。')
 edit('C0276-G2', '保留适用式k/(m√n)中的完整系数m·s。',
      procedure=['Write n=s²r with s>0 and r squarefree, so k/(m√n)=k/(ms√r), m≠0.', 'Multiply by √r/√r to obtain k√r/(msr).', 'Cancel common factors between the rational numerator coefficient and the full denominator msr, then normalize the denominator sign.'])
+# ruff: enable[E501]
+# fmt: on
 
 
 def main():
-    now = datetime.now(timezone.utc).isoformat()
+    """Apply the edit table and write the v2 skills, review records and summary."""
+    now = datetime.now(UTC).isoformat()
     assert len(rows) == len(by_id) == 258
     reviewed, audit = [], []
     for original in rows:
-        gid = original['group_id']
+        gid = original["group_id"]
         skill = by_id[gid]
-        assert set(skill) == {'name','when_to_use','procedure','pitfall_check'}
-        assert all(isinstance(skill[k], str) and skill[k].strip() for k in ('name','when_to_use','pitfall_check'))
-        assert isinstance(skill['procedure'], list) and all(isinstance(v,str) and v.strip() for v in skill['procedure'])
-        changed = original['skill'] != skill
+        assert set(skill) == {"name", "when_to_use", "procedure", "pitfall_check"}
+        assert all(
+            isinstance(skill[k], str) and skill[k].strip()
+            for k in ("name", "when_to_use", "pitfall_check")
+        )
+        assert isinstance(skill["procedure"], list) and all(
+            isinstance(v, str) and v.strip() for v in skill["procedure"]
+        )
+        changed = original["skill"] != skill
         assert changed == (gid in notes), gid
         record = copy.deepcopy(original)
-        record.update(skill=skill, previous_status=original['status'],
-                      status='static_review_revised' if changed else 'static_review_retained',
-                      static_review={'reviewer':'Codex', 'reviewed_at':now,
-                                     'scope':'all four fields; mathematical identities, assumptions, branches, executable steps, source-specific wording',
-                                     'new_model_cross_validation':False})
+        record.update(
+            skill=skill,
+            previous_status=original["status"],
+            status="static_review_revised" if changed else "static_review_retained",
+            static_review={
+                "reviewer": "Codex",
+                "reviewed_at": now,
+                "scope": (
+                    "all four fields; mathematical identities, assumptions, branches, "
+                    "executable steps, source-specific wording"
+                ),
+                "new_model_cross_validation": False,
+            },
+        )
         reviewed.append(record)
-        audit.append(dict(group_id=gid, side=original['side'], source_id=original['source_id'],
-                          decision='revised' if changed else 'retained',
-                          reasons=notes.get(gid, ['逐条静态检查四个字段，未发现本轮需要修改的明显数学或流程问题。']),
-                          original_skill=original['skill'], revised_skill=skill))
+        audit.append(
+            dict(
+                group_id=gid,
+                side=original["side"],
+                source_id=original["source_id"],
+                decision="revised" if changed else "retained",
+                reasons=notes.get(
+                    gid, ["逐条静态检查四个字段，未发现本轮需要修改的明显数学或流程问题。"]
+                ),
+                original_skill=original["skill"],
+                revised_skill=skill,
+            )
+        )
     OUT.mkdir(parents=True, exist_ok=True)
-    for name, records in [('skills.jsonl',reviewed), ('review_records.jsonl',audit)]:
-        (OUT/name).write_text(''.join(json.dumps(r,ensure_ascii=False)+'\n' for r in records))
-    def digest(p): return hashlib.sha256(p.read_bytes()).hexdigest()
-    summary=dict(reviewed_at=now, reviewer='Codex direct static review', total=len(rows),
-                 original_snapshot=str(ORIGINAL.relative_to(ROOT)),
-                 counts=dict(Counter(r['decision'] for r in audit)),
-                 by_side={s:dict(Counter(r['decision'] for r in audit if r['side']==s)) for s in ('training','evaluation')},
-                 original_sha256=digest(ORIGINAL), revised_sha256=digest(OUT/'skills.jsonl'),
-                 scope='Full static review of 258 skill texts. Edits address explicit mathematical errors, missing conditions/branches, procedural gaps and source-specific wording.',
-                 heldout_questions_used=False, fresh_cross_problem_model_evaluation=False,
-                 prior_review_status_preserved=True,
-                 provenance='Original skills generated by Opus; this revision inspected and edited directly by Codex. Original reference-solution provenance is unchanged.')
-    (OUT/'review_summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n')
-    parts=['<!doctype html><html lang="zh"><meta charset="utf-8"><title>Skill 全量静态审核 v2</title>',
-           '<style>body{font:16px/1.6 system-ui;max-width:1100px;margin:40px auto;padding:20px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:10px;text-align:left}pre{white-space:pre-wrap;word-break:break-word;font:14px/1.6 system-ui}details{margin:20px 0;border:1px solid #ddd;padding:12px}</style>',
-           f'<h1>Skill 全量静态审核 v2</h1><p>共检查 {len(rows)} 条，修订 {len(notes)} 条，保留 {len(rows)-len(notes)} 条。原版和修订版均完整保存。</p>',
-           '<p>本轮逐条核对数学公式、适用条件、边界分支和步骤。跨题模型验证沿用已有记录，本轮未新增模型运行。最终保留测试题未参与此次修改。</p>',
-           '<table><tr><th>聚类</th><th>侧别</th><th>决定</th><th>修改原因</th></tr>']
-    for a in audit:
-        parts.append('<tr>'+''.join('<td>'+html.escape(v)+'</td>' for v in [a['group_id'],a['side'],a['decision'],'；'.join(a['reasons'])])+'</tr>')
-    parts.append('</table><h2>逐条原版与修订版</h2>')
-    for a in audit:
-        parts.append('<details><summary>'+html.escape(a['group_id']+' — '+a['decision'])+'</summary><h3>原版</h3><pre>'+html.escape(json.dumps(a['original_skill'],ensure_ascii=False,indent=2))+'</pre><h3>修订版</h3><pre>'+html.escape(json.dumps(a['revised_skill'],ensure_ascii=False,indent=2))+'</pre></details>')
-    parts.append('</html>')
-    (OUT/'review.html').write_text('\n'.join(parts))
-    print(json.dumps(summary,ensure_ascii=False,indent=2))
+    for name, records in [("skills.jsonl", reviewed), ("review_records.jsonl", audit)]:
+        (OUT / name).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records))
+
+    def digest(p):
+        """Return the SHA-256 hex digest of a file's bytes."""
+        return hashlib.sha256(p.read_bytes()).hexdigest()
+
+    summary = dict(
+        reviewed_at=now,
+        reviewer="Codex direct static review",
+        total=len(rows),
+        original_snapshot=str(ORIGINAL.relative_to(ROOT)),
+        counts=dict(Counter(r["decision"] for r in audit)),
+        by_side={
+            s: dict(Counter(r["decision"] for r in audit if r["side"] == s))
+            for s in ("training", "evaluation")
+        },
+        original_sha256=digest(ORIGINAL),
+        revised_sha256=digest(OUT / "skills.jsonl"),
+        scope=(
+            "Full static review of 258 skill texts. Edits address explicit mathematical errors, "
+            "missing conditions/branches, procedural gaps and source-specific wording."
+        ),
+        heldout_questions_used=False,
+        fresh_cross_problem_model_evaluation=False,
+        prior_review_status_preserved=True,
+        provenance=(
+            "Original skills generated by Opus; this revision inspected and edited directly by "
+            "Codex. Original reference-solution provenance is unchanged."
+        ),
+    )
+    (OUT / "review_summary.json").write_text(
+        json.dumps(summary, ensure_ascii=False, indent=2) + "\n"
+    )
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

@@ -3,7 +3,6 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 venv=${OPD_VENV:-"$PWD/.venv/opd"}
 python=${OPD_PYTHON:-python3.12}
-export HF_HOME=${HF_HOME:-"$HOME/.cache/huggingface"}
 "$python" -m venv "$venv"
 "$venv/bin/python" -m pip install --upgrade pip
 "$venv/bin/python" -m pip install --index-url https://download.pytorch.org/whl/cu128 \

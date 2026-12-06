@@ -3,28 +3,25 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "self-derived-skills"
+name = "math-skill-learning"
 version = "0.1.0"
-description = "GRPO for small language models conditioned on self-derived procedural skills."
+description = "Skills in the prompt and post-training (SFT, RL, OPD) for a small math model."
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
 dependencies = [
-    # SFT pins 4.0.0 in sft/requirements.txt; GRPO pins 5.1.0 below.
+    # SFT and OPD pin 4.0.0 in their own requirements files; RL pins 5.1.0 below.
     "datasets>=4.0.0,<6",
     "math-verify[antlr4_13_2]==0.9.0",
 ]
 
 [project.optional-dependencies]
-# torch stays unpinned so Colab can keep its preinstalled CUDA build. Runs record the actual version.
+# The RL environment. torch is unpinned so that you can install the CUDA build for your GPU; each
+# run records the version it used.
 train = [
     "datasets==5.1.0",
     "accelerate==1.15.0",
     "peft==0.21.2",
     "pyyaml==6.0.3",
-    # GitHub release storage for model files; preinstalled on Colab, so left unpinned.
-    "requests>=2.32",
-    "scikit-learn==1.9.1",
-    "sentence-transformers==6.2.0",
     "torch>=2.6.0",
     "transformers==5.22.1",
     "trl==1.17.1",
@@ -36,11 +33,13 @@ cuda = [
     "flash-linear-attention[cuda]==0.6.0",
 ]
 
+# The clustering script that grouped MATH problems (skill/cluster_math_methods.py).
+skill = [
+    "scikit-learn==1.9.1",
+]
+
 [dependency-groups]
 dev = [
-    "pre-commit==4.7.0",
-    "pytest==9.2.0",
-    "requests>=2.32",
     "ruff==0.17.4",
 ]
 

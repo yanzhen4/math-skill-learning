@@ -7,6 +7,7 @@ INSTRUCTION = " Choose one applicable skill from the candidates and use it to so
 
 
 def format_skill(skill, index=1):
+    """Render one skill as an `S<index>:` candidate block."""
     procedure = skill["procedure"]
     if isinstance(procedure, list):
         procedure = "\n".join(f"{i}. {step}" for i, step in enumerate(procedure, 1))
@@ -17,12 +18,14 @@ def format_skill(skill, index=1):
 
 
 def message(row):
+    """Return the text of a row's single user message."""
     (msg,) = row["messages"]
     assert msg["role"] == "user"
     return msg["content"]
 
 
 def validate_pair(plain, injected, expected):
+    """Check that a skill prompt is the plain prompt plus the instruction and expected skills."""
     prefix, candidates = injected.split(CANDIDATES)
     assert prefix.replace(INSTRUCTION, "", 1) == plain
     assert candidates.strip() == "\n\n".join(expected).strip()
@@ -42,7 +45,11 @@ def build_four_skill_rows(rows, train_skills, eval_skills):
         candidates = [format_skill(train_skills[g], i) for i, g in enumerate(chosen, 1)]
         instruction, problem = message(plain).split("\n\nProblem:\n", 1)
         content = (
-            instruction + INSTRUCTION + "\n\nProblem:\n" + problem + CANDIDATES
+            instruction
+            + INSTRUCTION
+            + "\n\nProblem:\n"
+            + problem
+            + CANDIDATES
             + "\n\n".join(candidates)
         )
         four_skill_rows.append(dict(plain, messages=[dict(role="user", content=content)]))

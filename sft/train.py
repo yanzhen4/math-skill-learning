@@ -9,9 +9,28 @@ import yaml
 
 from common.io import read_rows, save, sha
 from common.paths import OUTPUT, STUDENT
-from sft.data import load_sft_rows
 from sft.llamafactory import prepare_factory_data
 from sft.settings import ARMS, EVAL, INPUTS
+
+
+def load_sft_rows(path: Path, train_path: Path) -> list[dict]:
+    """Validate student-only conversations against the project's training split."""
+    allowed = {json.loads(line)["problem_id"] for line in train_path.read_text().splitlines()}
+    rows = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    seen = set()
+    for row in rows:
+        pid = row["problem_id"]
+        if pid not in allowed or pid in seen:
+            raise ValueError(f"Duplicate or non-training problem: {pid}")
+        seen.add(pid)
+        messages = row["messages"]
+        if [m["role"] for m in messages] != ["user", "assistant"]:
+            raise ValueError(f"Expected one user/assistant pair: {pid}")
+        if any(not isinstance(m["content"], str) or not m["content"].strip() for m in messages):
+            raise ValueError(f"Empty conversation: {pid}")
+    if not rows:
+        raise ValueError("No SFT rows available")
+    return rows
 
 
 def load_inputs(arm):
@@ -78,13 +97,17 @@ def train(arm, output, prepare_only, wandb):
     shutil.copyfile(source, output / "sft_train_snapshot.jsonl")
 
     class Progress(TrainerCallback):
+        """Keep the run's state and training log on disk while it trains."""
+
         def on_train_begin(self, args, state, control, **kwargs):
+            """Record that training has started, and at which step."""
             save(
                 output / "state.json",
                 dict(status="training", step=state.global_step, max_steps=state.max_steps),
             )
 
         def on_log(self, args, state, control, **kwargs):
+            """Save the training log and the current step."""
             save(output / "train_log.json", state.log_history)
             save(
                 output / "state.json",

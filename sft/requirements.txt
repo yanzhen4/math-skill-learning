@@ -1,4 +1,4 @@
-# Core versions from ReVPT's verified LLaMA-Factory environment.
+# SFT environment. Install the CUDA 12.8 PyTorch wheel first, as described in sft/README.md.
 llamafactory==0.9.5
 transformers==5.6.0
 peft==0.18.1

@@ -1,4 +1,4 @@
-# Python
+# Python and virtual environments
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -9,62 +9,56 @@ build/
 dist/
 .ipynb_checkpoints/
 
-# Model files and local caches stay out of Git
-outputs/
-/output/models/
+# Model weights, checkpoints, and training logs
 /checkpoints/
+outputs/
 **/checkpoint-*/
 **/final_adapter/
+*.safetensors
 *.pt
 *.pth
 *.bin
 wandb/
 trackio/
-*.safetensors
 
-# Local working material
-tmp/
-research_notes/
-
-# Credentials
-.env
-
-# OS and editors
-.DS_Store
-.idea/
-.vscode/
-
-# Local Colab CLI environment and private session metadata
-.colab-venv/
-.colab/
-
-# Local SFT validation environment
-.sft-venv/
-
-.llamafactory-venv/
-
-# Credentials and machine-specific live process state
-.env.*
-!.env.example
-*.pem
-*.key
-key.txt
-auth.json
-**/generation.lock
-**/pipeline.lock
-**/worker.lock
-**/local_process.json
-**/active_call.json
-**/active_calls/
+# Local runs. Only the published answers under output/ are tracked.
 /output/skill/
-
-# Keep published evaluation responses alongside ignored local runs.
-/output/opd/**
-!/output/opd/**/
-!/output/opd/*/step-40/*/responses-2048.jsonl
 /output/sft/**
 !/output/sft/**/
 !/output/sft/*/1e-5/step-30/*/responses-2048.jsonl
 /output/grpo/**
 !/output/grpo/**/
 !/output/grpo/*/step-60/*/responses-2048.jsonl
+/output/opd/**
+!/output/opd/**/
+!/output/opd/*/step-*/*/responses-2048.jsonl
+
+# Lock and process files written by the skill scripts
+**/generation.lock
+**/pipeline.lock
+**/worker.lock
+**/local_process.json
+**/active_call.json
+**/active_calls/
+
+# Poster build files; poster.pdf is tracked
+/poster/poster.html
+/poster/poster.png
+
+# Local notes and scratch space
+tmp/
+research_notes/
+
+# Credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+key.txt
+auth.json
+
+# OS and editors
+.DS_Store
+.idea/
+.vscode/

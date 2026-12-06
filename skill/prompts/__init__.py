@@ -1,1 +1,1 @@
-"""Prompt templates and builders."""
+"""Model prompts used to build and review the skills."""

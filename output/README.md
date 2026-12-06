@@ -1,18 +1,54 @@
-# Per-question responses for the 266-question transfer evaluation
+# Model answers
 
-Use [the evaluation index](manifest.json) to find results by method, training setting, checkpoint, and the skills shown at test time. Join responses across runs on `problem_id`. [The problem registry](problems.jsonl) contains the question, cluster, and reference answer for each ID. [The results table](../docs/main_table.md) gives the aggregate scores.
+Every answer behind the report's numbers. Each answer file has one JSON row per test problem,
+with its `problem_id`, the model's `completion`, whether it is `correct`, and whether it was
+`truncated` at the token limit. Join files on `problem_id`. [`problems.jsonl`](problems.jsonl)
+holds each problem's question, group, and reference answer.
 
-| Method | Completed evaluations and response files |
+| Folder | Contents |
 | --- | --- |
-| Base | [Four inference conditions](base/untrained/) |
-| SFT | [No skill, step 30](sft/no_skill/1e-5/step-30/), [one relevant skill, step 30](sft/one_skill/1e-5/step-30/), [one relevant skill plus three distractors, step 30](sft/four_skills/1e-5/step-30/) |
-| GRPO | [No skill, step 60](grpo/no_skill/step-60/), [one relevant skill, step 60](grpo/one_skill/step-60/), and [one relevant skill plus three distractors, step 60](grpo/four_skills/step-60/) |
-| OPD | [No skill, step 121](opd/no_skill/step-121/), [one relevant skill, step 120](opd/one_skill/step-120/), and [one relevant skill plus three distractors, step 120](opd/four_skills/step-120/) |
+| [`base/untrained/<condition>/`](base/untrained/) | The untrained 0.8B model, with the SFT and OPD test prompts |
+| [`sft/<setting>/1e-5/step-30/<condition>/`](sft/) | SFT at step 30 |
+| [`grpo/<setting>/step-60/<condition>/`](grpo/) | RL at step 60 |
+| [`opd/<setting>/step-<N>/<condition>/`](opd/) | OPD at step 121 (`no_skill`) or 120 (the other two settings) |
+| [`untrained/`](untrained/) | The untrained 0.8B and 2B models with RL's prompts and with a plain step-by-step prompt |
+| [`labels/`](labels/) | The error labels behind the report's error analysis |
 
-Each first-pass file contains 266 responses. `completion` contains the generated answer text, `correct` is the recorded grade, and `truncated` marks a response that hit the output limit. The index provides the file path, row count, and SHA-256 hash. The [GRPO ablation prompts](../data/testing/grpo/) preserve the exact inputs for those runs.
+`<setting>` names the skills in the training prompts (`no_skill`, `one_skill`, `four_skills`), and
+`<condition>` names the skills in the test prompts (the same three, or `all_skills`).
+[`manifest.json`](manifest.json) lists the 40 main evaluations, each with its file, hash, and
+correct count. [`docs/TRAINING_RUNS.md`](../docs/TRAINING_RUNS.md#from-local-outputs-to-output)
+shows how each evaluator's output maps to these folders.
 
-For SFT, `responses-2048.jsonl` keeps the first pass at the top level and embeds the 4096-token retry under `retry_4096` on the same row. For the reported combined accuracy, use `retry_4096.correct` where present and top-level `correct` otherwise. A retry may itself be truncated. The index records the number of embedded retries as `retry_4096_rows`.
+SFT's answers that hit the 2,048-token limit were rerun with a 4,096-token limit. The rerun is
+stored in the same row, under `retry_4096`, and the reported accuracy uses its `correct` field.
 
-The archive covers the 40 conditions in the 266-question results table.
+## Untrained models
 
-OPD responses use checkpoints 120 (skill-trained arms, 480 prompt presentations) and 121 (no-skill arm, 482 presentations). They replace the previous step-40 snapshot; earlier responses remain in Git history. OPD index entries include the original evaluation protocol and metrics for provenance.
+| Folder | Prompts | Used for |
+| --- | --- | --- |
+| `rl_prompt/<model>/<condition>/` | [`data/testing/grpo/`](../data/testing/grpo/) | The 2B row of the main table |
+| `plain_prompt/<model>/one_skill/` | [`test_relevant_plain.jsonl`](../data/testing/plain/test_relevant_plain.jsonl) | The report's comparison of the untrained models with and without a skill |
+| `plain_prompt/<model>/other_topic_skill/` | [`test_placebo_plain.jsonl`](../data/testing/plain/test_placebo_plain.jsonl) | The same comparison, with another topic's skill |
+
+The plain prompt without a skill is the same file as RL's no-skill prompt, so those runs are
+stored once, in `rl_prompt/<model>/no_skill/`. All runs used greedy decoding, up to 2,048 new
+tokens, and an NVIDIA L4 GPU. The models are Qwen/Qwen3.5-0.8B at revision `2fc0636` and
+Qwen/Qwen3.5-2B at revision `15852e8`.
+
+## Error labels
+
+Claude Sonnet assigned these labels by following each folder's codebook, with model names hidden.
+Where a folder has a `key.jsonl`, it maps each label's `id` to its problem and model.
+
+| Folder | Labels |
+| --- | --- |
+| [`labels/failure_modes/`](labels/failure_modes/) | The first error in each of the 570 wrong answers of the untrained 0.8B and 2B models |
+| [`labels/skill_checks/`](labels/skill_checks/) | Whether the skill contains the method the 0.8B got wrong (`skill_fix`), and whether the 2B's correct answers already follow the skill (`method_use`) |
+| [`labels/sft_opd/`](labels/sft_opd/) | The first error in 218 answers that SFT or OPD got wrong |
+
+In `failure_modes/`, the conditions are `none` (no skill), `relevant` and `placebo` (the plain
+prompt with the relevant skill or another topic's skill), and `phase2` (RL's prompt with the
+relevant skill). In `sft_opd/`, the 59 rows in the `opd_changed` set label answers from an earlier
+OPD snapshot, the one-skill setting at step 40. Those answers aren't in `output/`. They're in Git
+history at commit `a662f58`.
