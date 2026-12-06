@@ -1,1 +1,1 @@
-"""Skill construction, validation, and evaluation."""
+"""Construction, revision, and checks of the MATH skill library."""

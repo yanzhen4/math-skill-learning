@@ -1,8 +1,21 @@
-"""Evaluate a model, optionally with a LoRA adapter, on one frozen transfer prompt file."""
+"""Evaluate a model, optionally with a LoRA adapter, on one frozen prompt file with greedy decoding.
+
+Results are appended after each batch, so an interrupted run resumes where it stopped. The
+untrained 2B model can be evaluated too, as in the report's comparison.
+
+Run from the repository root:
+
+    python -m grpo.evaluate --model 0.8B --prompts data/testing/grpo/test_relevant_3.jsonl \
+        --adapter output/grpo/four_skills/models/final_adapter \
+        --output-dir output/grpo/four_skills/eval/test_relevant_3
+"""
 
 import argparse
 import hashlib
 import json
+import math
+from collections import defaultdict
+from collections.abc import Iterable, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -13,19 +26,78 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 from transformers.utils.import_utils import is_flash_linear_attention_available
 
 from common.inference import generate_completions
+from common.io import read_rows
 from common.paths import STUDENT
 from common.reward import math_reward
-from grpo.metrics import append_results, load_results
 from grpo.run_record import write_run_record
-from grpo.transfer import read_jsonl, summarize_transfer
 
 # Same family, tokenizer, and prompt bytes once thinking is off; revisions pinned on 2026-12-01.
 MODELS = {
     "0.8B": STUDENT,
     "2B": ("Qwen/Qwen3.5-2B", "15852e8c16360a2fea060d615a32b45270f8a8fc"),
-    "4B": ("Qwen/Qwen3.5-4B", "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"),
 }
 TEMPLATE_KWARGS = {"enable_thinking": False}
+
+
+def load_results(path: Path) -> list[dict[str, Any]]:
+    """Load per-problem results, ignoring a final line left incomplete by an interruption."""
+    if not path.exists():
+        return []
+    lines = [line for line in path.read_text().splitlines() if line.strip()]
+    results = []
+    for index, line in enumerate(lines):
+        try:
+            results.append(json.loads(line))
+        except json.JSONDecodeError:
+            if index != len(lines) - 1:
+                raise
+    return results
+
+
+def append_results(path: Path, results: Iterable[dict[str, Any]]) -> None:
+    """Append per-problem results to a JSON Lines file."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if path.exists():
+        text = path.read_text()
+        if text and not text.endswith("\n"):
+            # An interrupted write left a partial line, which new results must not join.
+            path.write_text(text[: text.rfind("\n") + 1])
+    with path.open("a") as file:
+        for result in results:
+            file.write(json.dumps(result) + "\n")
+
+
+def accuracy_summary(results: Sequence[dict[str, Any]]) -> dict[str, float]:
+    """Return the count, accuracy, and binomial standard error of some results."""
+    n = len(results)
+    if n == 0:
+        raise ValueError("Cannot summarize zero results")
+    accuracy = sum(result["correct"] for result in results) / n
+    return {
+        "n": n,
+        "accuracy": accuracy,
+        "standard_error": math.sqrt(accuracy * (1 - accuracy) / n),
+    }
+
+
+def summarize(results: Sequence[dict[str, Any]]) -> dict[str, Any]:
+    """Summarize accuracy overall and averaged per cluster.
+
+    The cluster average weights each cluster equally, because two clusters hold 27% of the test.
+    """
+    by_cluster = defaultdict(list)
+    for result in results:
+        by_cluster[result["cluster"]].append(result)
+    per_cluster = {name: accuracy_summary(rows) for name, rows in sorted(by_cluster.items())}
+    return {
+        **accuracy_summary(results),
+        "cluster_macro_accuracy": sum(c["accuracy"] for c in per_cluster.values())
+        / len(per_cluster),
+        "num_clusters": len(per_cluster),
+        "truncated_frac": sum(r["truncated"] for r in results) / len(results),
+        "mean_completion_tokens": sum(r["completion_tokens"] for r in results) / len(results),
+        "by_cluster": per_cluster,
+    }
 
 
 def load_adapter(model: Any, tokenizer: Any, adapter: Path) -> tuple[Any, dict[str, Any]]:
@@ -93,11 +165,9 @@ def main() -> None:
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--batch-size", type=int, default=16)
     parser.add_argument("--max-new-tokens", type=int, default=2048)
-    parser.add_argument("--limit", type=int, help="Evaluate only the first N prompts")
-    parser.add_argument("--dtype", choices=["bfloat16", "float32"], default="bfloat16")
     args = parser.parse_args()
 
-    rows = read_jsonl(args.prompts)[: args.limit]
+    rows = read_rows(args.prompts)
     name, revision = MODELS[args.model]
     use_gpu = torch.cuda.is_available()
     device_name = torch.cuda.get_device_name(0) if use_gpu else "cpu"
@@ -113,12 +183,11 @@ def main() -> None:
         if args.adapter
         else None,
         "loader": "AutoModelForCausalLM",
-        "dtype": args.dtype,
+        "dtype": "bfloat16",
         "batch_size": args.batch_size,
         "max_new_tokens": args.max_new_tokens,
         "do_sample": False,
         "template_kwargs": TEMPLATE_KWARGS,
-        "limit": args.limit,
         "device": device_name,
     }
     args.output_dir.mkdir(parents=True, exist_ok=True)
@@ -143,7 +212,7 @@ def main() -> None:
         write_run_record(args.output_dir, settings, device_name)
         tokenizer = AutoTokenizer.from_pretrained(name, revision=revision)
         model = AutoModelForCausalLM.from_pretrained(
-            name, revision=revision, dtype=getattr(torch, args.dtype)
+            name, revision=revision, dtype=torch.bfloat16
         ).to("cuda" if use_gpu else "cpu")
         model.eval()
         if args.adapter:
@@ -177,7 +246,7 @@ def main() -> None:
     results = load_results(results_path)
     if sorted(r["problem_id"] for r in results) != sorted(r["problem_id"] for r in rows):
         raise ValueError(f"{results_path} does not cover exactly the requested prompts")
-    summary = summarize_transfer(results)
+    summary = summarize(results)
     write_summary(args.output_dir, settings, summary)
     print(json.dumps({k: v for k, v in summary.items() if k != "by_cluster"}, indent=2))
 

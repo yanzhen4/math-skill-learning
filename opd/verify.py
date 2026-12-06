@@ -1,18 +1,37 @@
 """Validate the bundled prompts, labels, and v2 skill provenance offline."""
+
 import json
 
 from common.io import read_rows, sha
 from common.paths import STUDENT
-from opd.prompts.transfer import CANDIDATES, build_four_skill_rows, format_skill, message, validate_pair
+from opd.prompts.transfer import (
+    CANDIDATES,
+    build_four_skill_rows,
+    format_skill,
+    message,
+    validate_pair,
+)
 from opd.settings import CONDITIONS, EVAL, EVAL_TOKENS, LIBRARY, TRAIN
 
+
 def verify():
+    """Check the frozen OPD inputs offline.
+
+    Returns the training rows by arm, the test prompts by condition, the labels, and the manifest.
+    """
     training_manifest = json.loads((TRAIN / "inputs_manifest.json").read_text())
     eval_manifest = json.loads((EVAL / "manifest.json").read_text())
     assert (eval_manifest["model"], eval_manifest["revision"]) == STUDENT
-    assert (eval_manifest["max_new_tokens"], eval_manifest["do_sample"],
-            eval_manifest["enable_thinking"]) == (EVAL_TOKENS, False, False)
-    assert sha(LIBRARY) == training_manifest["v2_library_sha256"] == eval_manifest["skill_source_sha256"]
+    assert (
+        eval_manifest["max_new_tokens"],
+        eval_manifest["do_sample"],
+        eval_manifest["enable_thinking"],
+    ) == (EVAL_TOKENS, False, False)
+    assert (
+        sha(LIBRARY)
+        == training_manifest["v2_library_sha256"]
+        == eval_manifest["skill_source_sha256"]
+    )
     train_skills = {
         row["group_id"]: row["skill"] for row in read_rows(LIBRARY) if row["side"] == "training"
     }
@@ -27,9 +46,14 @@ def verify():
     assert len(groups) == training_manifest["groups"] == 195
     for plain, injected in zip(arms["no_skill"], arms["one_skill"], strict=True):
         assert set(plain) == set(injected) == {"problem_id", "group_id", "messages"}
-        assert (plain["problem_id"], plain["group_id"]) == (injected["problem_id"], injected["group_id"])
+        assert (plain["problem_id"], plain["group_id"]) == (
+            injected["problem_id"],
+            injected["group_id"],
+        )
         assert CANDIDATES not in message(plain)
-        validate_pair(message(plain), message(injected), [format_skill(train_skills[plain["group_id"]])])
+        validate_pair(
+            message(plain), message(injected), [format_skill(train_skills[plain["group_id"]])]
+        )
 
     assert sha(EVAL / "skills.jsonl") == eval_manifest["frozen_skills_sha256"]
     eval_skills = {}
@@ -63,12 +87,17 @@ def verify():
             continue
         for plain, injected in zip(conditions["no_skill"], rows, strict=True):
             assert plain["cluster"] == injected["cluster"]
-            skills = [format_skill(eval_skills[group], i)
-                      for i, group in enumerate(injected["candidate_group_ids"], 1)]
+            skills = [
+                format_skill(eval_skills[group], i)
+                for i, group in enumerate(injected["candidate_group_ids"], 1)
+            ]
             validate_pair(message(plain), message(injected), skills)
     return arms, conditions, labels, eval_manifest
 
 
 if __name__ == "__main__":
     verify()
-    print("Verified 482 training prompts per arm, the frozen v2 library, and 266 test prompts per condition.")
+    print(
+        "Verified 482 training prompts per arm, the frozen v2 library, "
+        "and 266 test prompts per condition."
+    )

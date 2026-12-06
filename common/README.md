@@ -1,10 +1,8 @@
-# Shared training and evaluation utilities
+# Shared helpers
 
-SFT, GRPO, and OPD all use this directory for:
+SFT, RL, and OPD use these modules; the skill scripts use some of them:
 
-- [inference.py](inference.py): batched generation and token-limit detection.
-- [reward.py](reward.py): final boxed-answer parsing and mathematical correctness.
-- [io.py](io.py): JSON Lines, file hashes, and atomic artifact writes.
-- [paths.py](paths.py): the repository output root and the pinned 0.8B student model.
-
-Method-specific trainers, reward callbacks, prompts, and runtime configuration live with their own method.
+- [`inference.py`](inference.py): batched generation that flags answers cut off by the token limit.
+- [`reward.py`](reward.py): reads the final boxed answer and checks it against the reference.
+- [`io.py`](io.py): JSON Lines files, SHA-256 hashes, and atomic writes.
+- [`paths.py`](paths.py): the repository root, the `output/` folder, and the pinned 0.8B model.

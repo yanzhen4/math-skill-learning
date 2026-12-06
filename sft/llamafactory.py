@@ -80,6 +80,5 @@ def prepare_factory_data(rows: list[dict], tokenizer, config: dict, output: Path
         "supervised_tokens": sum(targets),
         "prompt_loss": False,
         "truncated_examples": 0,
-        "independent_reasoning_audit": "pending",
         "data_sha256": hashlib.sha256(json.dumps(rows, sort_keys=True).encode()).hexdigest(),
     }

@@ -1,46 +1,82 @@
-# Reproducing the nine training settings
+# Reproducing the training runs
 
-Training and evaluation artifacts default to the top-level [`output/`](../output/) directory. The table maps the training settings behind the [266-question main results](main_table.md) to their inputs, entry points, and reported checkpoints. The [per-question response index](../output/) covers the evaluated checkpoints.
+Each of the three methods trains with three prompt formats, which makes nine runs. This page lists
+the command for each run, the checkpoint the report uses, and where its answers go. Run every
+command from the repository root, in that method's environment: see the [SFT](../sft/README.md),
+[RL](../grpo/README.md), and [OPD](../opd/README.md) guides. All runs used one NVIDIA L4 GPU.
 
-| Method | Training skill setting | Training job | Main table checkpoint |
+The settings are named by the skills in the training prompts: `no_skill`, `one_skill` (the
+relevant skill), and `four_skills` (the relevant skill and three others).
+
+| Method | Setting | Command | Reported checkpoint |
 | --- | --- | --- | ---: |
-| SFT | No skill | `python -m sft.train --arm no_skill --output output/sft/no_skill` | 30 |
-| SFT | One relevant | `python -m sft.train --arm one_skill --output output/sft/one_skill` | 30 |
-| SFT | One relevant + three distractors | `python -m sft.train --arm four_skills --output output/sft/four_skills` | 30 |
-| GRPO | No skill | `rl-noskill` | 60 |
-| GRPO | One relevant | `rl-relevant` | 60 |
-| GRPO | One relevant + three distractors | `rl-skill` | 60 |
-| OPD | No skill | `bash opd/run.sh no_skill` | 121 |
-| OPD | One relevant | `bash opd/run.sh one_skill` | 120 |
-| OPD | One relevant + three distractors | `bash opd/run.sh four_skills` | 120 |
+| SFT | `no_skill` | `python -m sft.train --arm no_skill` | 30 |
+| SFT | `one_skill` | `python -m sft.train --arm one_skill` | 30 |
+| SFT | `four_skills` | `python -m sft.train --arm four_skills` | 30 |
+| RL | `no_skill` | [RL commands](#rl) with `PROMPT=train_no_skill` | 60 |
+| RL | `one_skill` | [RL commands](#rl) with `PROMPT=train_relevant` | 60 |
+| RL | `four_skills` | [RL commands](#rl) with `PROMPT=train_relevant_3` | 60 |
+| OPD | `no_skill` | `bash opd/run.sh no_skill` | 121 |
+| OPD | `one_skill` | `bash opd/run.sh one_skill` | 120 |
+| OPD | `four_skills` | `bash opd/run.sh four_skills` | 120 |
 
-**SFT.** The [SFT handoff](../sft/README.md) describes the pinned environment, shared LoRA trainer, and the three frozen 482-example datasets. Use `sft.evaluate` for the four test conditions and the 4096-token truncation retries.
+Every reported checkpoint has seen about 480 training problems. SFT takes 30 updates of 16
+problems, RL takes 60 updates of 8 problems with 4 answers each, and OPD takes 120 updates of 4. SFT trains for 60 steps, and the report uses step 30. OPD's no-skill run is reported at
+step 121, which adds a final update with the last 2 of its 482 problems.
 
-## GRPO reproduction
-
-The [Modal launcher](../grpo/modal_ablation.py) runs the jobs defined in the [ablation runner](../grpo/run_ablation_job.py). For example, `uvx modal run --detach grpo/modal_ablation.py --job rl-relevant --branch YOUR_BRANCH` starts the single-skill run on a results branch. The runner pushes results to that branch and uploads adapters to the project's [ablation-models release](https://github.com/yanzhen4/math-skill-learning/releases/tag/ablation-models). Set up the required GitHub secret in Modal and use a branch where results can be written. The original no-skill training job evaluates the no-skill condition. Use the companion `skills-rl-noskill` job for the other three. All three original jobs used the same [training configuration](../grpo/configs/grpo_transfer.yaml).
-
-To train locally without writing to the shared model release, use the shared configuration and frozen prompts directly. Set `JOB` and `PROMPT` to `rl-noskill` / `train_no_skill`, `rl-relevant` / `train_relevant`, or `rl-skill` / `train_relevant_3`. The original Modal image uses Python 3.13, PyTorch 2.14.1, and the repository's `train` and `cuda` extras.
+## SFT
 
 ```bash
-JOB=rl-relevant
-PROMPT=train_relevant
-OUT="output/grpo/$JOB"
-python -m grpo.train \
-  --config "grpo/configs/grpo_transfer.yaml" \
-  --prompts "data/training/grpo/$PROMPT.jsonl" \
-  --output-dir "$OUT/train" --checkpoint-root "$OUT/checkpoints" --max-steps 60
+ARM=four_skills
+python -m sft.train --arm "$ARM" --prepare-only   # check the data, lengths, and loss mask
+python -m sft.train --arm "$ARM"
+python -m sft.evaluate --checkpoint "output/sft/$ARM/final_adapter/checkpoint-30" \
+  --output "output/sft/$ARM/eval-step-30"
+```
 
-for CONDITION in test_no_skill test_relevant test_relevant_3 test_all_skills; do
-  python -m grpo.evaluate \
-    --model 0.8B --batch-size 16 --max-new-tokens 2048 \
-    --prompts "data/testing/grpo/$CONDITION.jsonl" \
-    --adapter "$OUT/checkpoints/final_adapter" --output-dir "$OUT/eval/$CONDITION"
+The evaluator runs the four test conditions. It reruns answers that hit the 2,048-token limit with
+a 4,096-token limit and grades the problem by the rerun.
+
+## RL
+
+```bash
+SETTING=four_skills       # no_skill, one_skill, or four_skills
+PROMPT=train_relevant_3   # train_no_skill, train_relevant, or train_relevant_3, to match
+OUT="output/grpo/$SETTING"
+python -m grpo.train --config grpo/configs/grpo_transfer.yaml \
+  --prompts "data/training/grpo/$PROMPT.jsonl" --max-steps 60 \
+  --output-dir "$OUT/train" --checkpoint-root "$OUT/models"
+for TEST in test_no_skill test_relevant test_relevant_3 test_all_skills; do
+  python -m grpo.evaluate --model 0.8B --prompts "data/testing/grpo/$TEST.jsonl" \
+    --adapter "$OUT/models/final_adapter" --output-dir "$OUT/eval/$TEST"
 done
 ```
 
-## OPD reproduction
+The same evaluator produced the untrained-model runs in [`output/untrained/`](../output/untrained/).
+Leave out `--adapter`, and choose `--model 0.8B` or `--model 2B`. The plain-prompt runs use the
+prompt files in [`data/testing/plain/`](../data/testing/plain/).
 
-The [OPD handoff](../opd/README.md) covers all three settings, pinned student and teacher weights, the shared 482-question training pool, rollout configuration, and evaluation. The 3+1 runner saves and evaluates checkpoint 40 before resuming to step 121, then evaluates checkpoint 120, as in the AWS run. The main table uses checkpoint 120 for the two skill-trained arms and checkpoint 121 for the no-skill arm. To reproduce the latter evaluation, run `python -m opd.evaluate --arm no_skill --step 121` after training finishes. Each OPD replicate uses the [frozen evaluation prompts](../data/testing/transfer-266/).
+## OPD
 
-Training commands produce local checkpoint files. The GitHub release contains the GRPO adapters. The SFT and OPD training packages include configurations and data for reproducing their checkpoints.
+```bash
+bash opd/run.sh all   # or one setting: no_skill, one_skill, or four_skills
+```
+
+The script checks the frozen inputs, trains each setting, and evaluates its reported checkpoint
+under the four test conditions. The original four-skill run paused at step 40 for an early
+evaluation, then resumed. `python -m opd.train --arm four_skills --stop-after-step-40` repeats that
+pause.
+
+## From local outputs to `output/`
+
+The published answers in [`output/`](../output/) were copied by hand from each evaluator's output.
+The rows are unchanged.
+
+| Method | The evaluator writes | Published as |
+| --- | --- | --- |
+| SFT | `output/sft/<setting>/eval-step-30/<condition>/responses.jsonl` | `output/sft/<setting>/1e-5/step-30/<condition>/responses-2048.jsonl` |
+| RL | `output/grpo/<setting>/eval/<test file>/results.jsonl` | `output/grpo/<setting>/step-60/<condition>/responses-2048.jsonl` |
+| OPD | `output/opd/evaluation/<setting>-2048/step-<N>/<condition>/results.jsonl` | `output/opd/<setting>/step-<N>/<condition>/responses-2048.jsonl` |
+
+RL's test files map to the conditions as follows: `test_no_skill` -> `no_skill`, `test_relevant`
+-> `one_skill`, `test_relevant_3` -> `four_skills`, and `test_all_skills` -> `all_skills`.
